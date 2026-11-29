@@ -1,4 +1,4 @@
-"""#625 (the instruction language per learner): a part's taught sentence (``learned_wholes``, ``wholes_taught``) keeps the items it was made of, so
+"""#643 (the instruction language per learner): a part's taught sentence (``learned_wholes``, ``wholes_taught``) keeps the items it was made of, so
 its meaning is read from the curriculum in the language the lesson is given in, not the one it was taught in.
 
 A sentence taught through a line («Hvenær fer strætó?») means what the line means; one taught through a pattern means what the pattern means with

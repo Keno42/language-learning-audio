@@ -1,4 +1,4 @@
-"""#625: a part's taught sentence keeps the items it was made of (``fills``), so its meaning is read in the language the lesson is given in. A
+"""#643: a part's taught sentence keeps the items it was made of (``fills``), so its meaning is read in the language the lesson is given in. A
 learner taught in English who switches to Japanese hears «これは危険です。», not «This is dangerous.», for the sentence «Þetta er hættulegt.»."""
 import unittest
 from pathlib import Path
