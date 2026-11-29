@@ -497,16 +497,23 @@ class CommandTests(unittest.TestCase):
         self.assertEqual(said(70, build_up)[0], [("speak", "Byrjum á endanum."), ("narrate", en.get("build_up_lead")), ("speak", "Endurtaktu.")])
         self.assertEqual(said(None, build_up)[0], [("narrate", en.get("build_up_lead")), ("speak", "Endurtaktu.")], "before it is taught, as always")
 
+    def test_every_instruction_phrase_passes_the_trust_check(self):
+        """#631: the lessons say no line with a pair of words that no Icelandic text has, and an instruction phrase held back is never taught,
+        so its English stays («Samtalið aftur. Þú kannt setningarnar þínar. …», #429 step 15: «kannt þínar» is in no text)."""
+        self.assertIsNotNone(self.cur.trust)
+        held = [it.id for it in self.cur.items if it.command and not self.cur.trust.usual(it.target)]
+        self.assertEqual(held, [], "an instruction phrase the trust check holds back")
+
     def test_a_use_of_known_words_and_a_known_conversation_say_their_lines_in_icelandic_once_taught(self):
         """#429 step 9 (lessons 66–73 on the replay of lesson 66's export, a part's frames and a build-up's lead taught in lessons 71–73: «Made of
         words you know.» 15 times and «The conversation again. You know your lines: say them when it's your turn.» 14, the most frequent English
         instructions left that an authored phrase can say): the first is «Úr orðum sem þú kannt.», a framing line with a beat after it, the
-        second «Samtalið aftur. Þú kannt þínar setningar. Segðu þær þegar þú átt að tala.»; the English after each in the lesson that teaches it and the next, alone from the
+        second «Samtalið aftur. Þú kannt setningarnar þínar. Segðu þær þegar þú átt að tala.»; the English after each in the lesson that teaches it and the next, alone from the
         third; before, as always."""
         en = Prompts.load("en")
         items = {k: next(i for i in self.cur.items if i.command == k) for k in ("from_known", "listening_intro_known")}
         self.assertEqual([items[k].target for k in ("from_known", "listening_intro_known")],
-                         ["Úr orðum sem þú kannt.", "Samtalið aftur. Þú kannt þínar setningar. Segðu þær þegar þú átt að tala."])
+                         ["Úr orðum sem þú kannt.", "Samtalið aftur. Þú kannt setningarnar þínar. Segðu þær þegar þú átt að tala."])
         # review of #588: the English says three things, the last the learner's action («say them when it's your turn»); once the English fades,
         # the Icelandic alone says all three, the action as «Segðu …»
         known = items["listening_intro_known"].target
@@ -530,9 +537,9 @@ class CommandTests(unittest.TestCase):
         self.assertTrue(all(g.speaker == COMMAND_VOICE for g in sc.segments if g.type == "speak"))
         self.assertEqual(said(75, "from_known", True)[0], [("speak", "Úr orðum sem þú kannt."), ("narrate", en.get("from_known"))])
         self.assertEqual(said(None, "from_known", True)[0], [("narrate", en.get("from_known"))], "before it is taught, as always")
-        self.assertEqual(said(60, "listening_intro_known", False)[0], [("speak", "Samtalið aftur. Þú kannt þínar setningar. Segðu þær þegar þú átt að tala.")])
+        self.assertEqual(said(60, "listening_intro_known", False)[0], [("speak", "Samtalið aftur. Þú kannt setningarnar þínar. Segðu þær þegar þú átt að tala.")])
         self.assertEqual(said(75, "listening_intro_known", False)[0],
-                         [("speak", "Samtalið aftur. Þú kannt þínar setningar. Segðu þær þegar þú átt að tala."), ("narrate", en.get("listening_intro_known"))])
+                         [("speak", "Samtalið aftur. Þú kannt setningarnar þínar. Segðu þær þegar þú átt að tala."), ("narrate", en.get("listening_intro_known"))])
         self.assertEqual(said(None, "listening_intro_known", False)[0], [("narrate", en.get("listening_intro_known"))])
 
         # in place: a plain number made of known words opens on the Icelandic frame (``Builder._intro_from_known``)

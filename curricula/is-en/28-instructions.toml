@@ -20,10 +20,12 @@
 # «Kláraðu setninguna:», and a build-up's lead, «Byrjum á endanum.» («Let's build it up from the end.»: 13), said before «Endurtaktu.».
 # Lessons 66–73 on the replay of lesson 66's export (a part's frames and a build-up's lead taught in lessons 71–73) for «Úr orðum sem þú
 # kannt.» («Made of words you know.»: 15 times in eight lessons), a framing line before a line asked as a use of known words, and a known
-# conversation's opening, «Samtalið aftur. Þú kannt þínar setningar. Segðu þær þegar þú átt að tala.» («The conversation again. You know your
+# conversation's opening, «Samtalið aftur. Þú kannt setningarnar þínar. Segðu þær þegar þú átt að tala.» («The conversation again. You know your
 # lines: say them when it's your turn.»: 14), each of the English line's three parts said, the last the learner's action; it builds on
 # «setninguna», «Segðu hverja setningu.» and «Aftur að tala.» (review of #588: without «Segðu þær …», the action went with the English;
 # the owner chose «þegar þú átt að tala», words the learner has, over «þegar röðin kemur að þér», which brings a new word).
+# «setningarnar þínar», the noun before «your» as Icelandic usually says it: the trust check (#631) finds «kannt þínar» in no text, and a
+# phrase it holds back is never taught.
 # Lessons 67–74 on the replay of lesson 67's export (the lines above taught in lessons 67–75) for a pick-out's need, said before the line to
 # listen to: «Listen for how long it takes, then say it.» (13 times in eight lessons) and «Listen for the price, then say it.» (8), the most
 # frequent of the seven needs (35 in all). Each is the question the learner asks for that information, which they have («Hvað tekur þetta
@@ -294,7 +296,7 @@ command = "from_known"
 [[items]]
 id = "samtalid_aftur_command"
 kind = "phrase"
-target = "Samtalið aftur. Þú kannt þínar setningar. Segðu þær þegar þú átt að tala."
+target = "Samtalið aftur. Þú kannt setningarnar þínar. Segðu þær þegar þú átt að tala."
 meaning = "the instruction \"The conversation again. You know your sentences. Say them when you are to speak\""
 meaning_ja = "指示の「もう一度、会話です。あなたの文は知っています。話す番になったら言ってください」"
 meaning_spoken = "An instruction: The conversation again. You know your sentences. Say them when you are to speak"
