@@ -45,32 +45,42 @@ def record(construction, fills: dict) -> dict:
     return {slot: it.id for slot, it in fills.items()} if construction.slots else {}
 
 
-def meaning(cur, whole: dict) -> str:
-    """``whole``'s meaning in ``cur``'s language (its stored one when the curriculum cannot make it)."""
+def rebuilt(cur, whole: dict) -> tuple[str, dict | None] | None:
+    """``whole``'s meaning in ``cur``'s language and its fills by id (None for a line), or None when the curriculum cannot make it."""
     through = cur.by_id.get(whole.get("through", ""))
     if through is None:
-        return whole.get("meaning", "")
+        return None
     if not through.slots:
-        return through.spoken_meaning
+        return through.spoken_meaning, None
     ids = whole.get("fills")
-    fills = ({s: cur.by_id[i] for s, i in ids.items() if i in cur.by_id} if isinstance(ids, dict) else None)
+    fills = {s: cur.by_id[i] for s, i in ids.items() if i in cur.by_id} if isinstance(ids, dict) else None
     if fills is None or set(fills) != set(through.slots):
         fills = fills_of(cur, through, whole.get("answer", ""))
-    if not fills and through.slots:
-        return whole.get("meaning", "")
-    return cur.resolve_slots(through, fills)[1]
+    if not fills:
+        return None
+    return cur.resolve_slots(through, fills)[1], record(through, fills)
 
 
-def localized(cur, wholes: dict[str, dict]) -> dict[str, dict]:
-    """Every taught sentence with its meaning in ``cur``'s language and its fills kept."""
+def meaning(cur, whole: dict) -> str:
+    """``whole``'s meaning in ``cur``'s language (its stored one when the curriculum cannot make it)."""
+    found = rebuilt(cur, whole)
+    return found[0] if found else whole.get("meaning", "")
+
+
+def localized(cur, wholes: dict[str, dict], stored_lang: str | None = None) -> dict[str, dict]:
+    """Every taught sentence with its meaning in ``cur``'s language and its fills kept. One the curriculum cannot make keeps its stored
+    meaning when that is in ``cur``'s language (``stored_lang``, the language the records were taught in: ``cur``'s by default), and is left
+    out when it is not: no line in the old language in a lesson given in the new one; the part is then asked through its current sentence."""
     out = {}
     for i, whole in wholes.items():
-        through = cur.by_id.get(whole.get("through", ""))
+        found = rebuilt(cur, whole)
+        if found is None:
+            if (stored_lang or cur.known_lang) == cur.known_lang:
+                out[i] = dict(whole)
+            continue
         w = dict(whole)
-        w["meaning"] = meaning(cur, whole)
-        if through is not None and through.slots and not isinstance(whole.get("fills"), dict):
-            fills = fills_of(cur, through, whole.get("answer", ""))
-            if fills:
-                w["fills"] = record(through, fills)
+        w["meaning"] = found[0]
+        if found[1] is not None:
+            w["fills"] = found[1]
         out[i] = w
     return out
