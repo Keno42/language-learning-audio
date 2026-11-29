@@ -1174,6 +1174,13 @@ family = "meaning-gloss"
 class = "twenty"
 answered_by = ["#633"]
 
+[[lesson]]
+n = 71
+form = true
+load = "right"
+built = ["#634", "#635", "#637", "#638", "#639", "#640"]
+long_run = ["#635"]
+
 # Built changes: the rows of the §8 table after lesson 50, in its order
 
 [[change]]
@@ -2273,4 +2280,43 @@ family = "meaning-gloss"
 title = "«Ég sakna fjölskyldunnar.» says its words in an aside, 'I miss the family' (lesson 70: #633, data)"
 issue = ["#627"]
 pr = ["#633"]
+family = "meaning-gloss"
+first_heard = 71
+
+[[change]]
+title = "the lessons say only lines whose word pairs are found in Icelandic texts (owner, 2026-11-28: #631: #634)"
+issue = ["#631"]
+pr = ["#634"]
+family = "scene-plausibility"
+first_heard = 71
+heard = "lesson 71 and its replay: «Samtalið aftur. Þú kannt þínar setningar. …» held back («kannt þínar»), #641"
+
+[[change]]
+title = "a part's «Use it in a sentence.» in Icelandic once taught: «Notaðu það í setningu.» (#429 step 14: #635)"
+issue = ["#429"]
+pr = ["#635"]
+family = "instruction-language"
+
+[[change]]
+title = "the Japanese instructor lines say what to do, in natural Japanese (owner: #637)"
+issue = []
+pr = ["#637"]
+family = "note-by-ear"
+
+[[change]]
+title = "«Áttu …?», «Ertu með …?» and «Eruð þið með …?» told apart: at all, on you now, in a shop (owner, 2026-11-28: #638)"
+issue = []
+pr = ["#638"]
+family = "form-why"
+
+[[change]]
+title = "a cue with a context names the word as it is in that sentence: «「スキールをください。」と言うときの「スキール」» (#639)"
+issue = []
+pr = ["#639"]
+family = "meaning-gloss"
+
+[[change]]
+title = "an item's literal words, said once at the introduction and shown with the review's answer (#627: #640)"
+issue = ["#627"]
+pr = ["#640"]
 family = "meaning-gloss"

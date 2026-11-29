@@ -1,6 +1,6 @@
 # Evidence of older lessons (archive of LEARNING-DESIGN §5)
 
-This file holds §5.1–§5.56 (lessons 1–67), moved from `docs/LEARNING-DESIGN.md` §5 since 2026-10-15 with only their
+This file holds §5.1–§5.57 (lessons 1–68), moved from `docs/LEARNING-DESIGN.md` §5 since 2026-10-15 with only their
 references fixed. Older subsections move here as new ones are written (LEARNING-DESIGN §10 "Documents"), under their
 own numbers, so a reference such as "§5.14" in any document finds it here. These are a dated record: a statement about what was built or open holds for its
 lesson. Where things stand now is in LEARNING-DESIGN §4, §7 and §8.
@@ -2363,3 +2363,37 @@ one over §9 "Governance"'s two at the owner's request.
 **This round:** the long run's step 10 (#600), taught in lessons 76 and 77 on the replay, and neither English line is said from lesson 79. The
 remarks' place goes to the `form-why` family, the one that recurs (lessons 29, 33, 49, 52, 57, 58, 67), as data (#601); #599 waits for the
 owner's choice.
+
+### 5.57 Lesson 68: the first lesson built with #600, #603, #605, #606, #611 and #613
+
+Lesson 68 was generated with LLA `34c46e7` (main with #600–#619), the bot at site_update_notifier `d635c43`, `--instructions gradual`. Rebuilt
+from its export it is the same lesson: 112 of 112 exercises, 31.3 minutes, the same six new items; the replay's transcript differs only by the
+pronunciation notes, which `replay_lesson.py` does not pass to the transcript. It is the first built with six behaviour PRs, two of them the long
+run's (#600, #611), all merged by the owner after lesson 67.
+
+| | lesson 68 |
+|---|---|
+| length | 31.3 min, 112 exercises |
+| new items; new components, weighted (target) | 6; 7 (7), «Æfingunni er lokið.» taught on top |
+| theme (level) | daily (1), your day (#610); **4 of the 6 new items inside it** |
+| the last lesson's new items in the review | lesson 67's: **8 of 10 recalled**; «Hvar er sendiráðið?» and «Ég er með sjúkratryggingu.», its two «sooner» marks, not recalled |
+| items reviewed / due | 35 the lesson could ask of 46 due by date; **none left over** |
+| instruction lines in Icelandic | 125 (lesson 67: 131) |
+| feedback form: load; friction; note | **right**; other; one remark |
+| «sooner» (reason: to remember) | «Mér er illt í fætinum.», «Ég horfi á sjónvarpið.» |
+
+- **New material in its scene (H4, #327, #579):** the daily level's lines were taught in the lesson that played it, 4 of 6 new items as its turns
+  (#610, #612); on the replay of lesson 68's export the played level holds 1–6 of 6–14 new items a lesson to lesson 76, and none from lesson
+  77, when the ranked levels run out (#327's next batch).
+- **The pace (H9):** lesson 67's new items, at a target of 6, were recalled 8 of 10 (80%). The two failures were lesson 67's «sooner» marks, and
+  are the two items the replay lists as hard with no connection to practise them through (#326). Lesson 68 asked every due item it could. Confirmed
+  recall after a gap: 90% at 3–6 days (46 of 51), 93% at 7–13 (67 of 72), 88% at 14+ (38 of 43).
+- **The long run, #429:** «Æfingunni er lokið.» was taught. On the replay of lesson 68's export, the phrases already authored are taught in lessons
+  69–80; after them, the most frequent English instruction is a hinted cue's «It starts with:», 46 times in lessons 68–75: this round's step
+  (#620, «Fyrsta orðið er:»).
+- **One remark, `meaning-gloss`:** the review question «Now say…» has an answer with no «nú». The cue was «the instruction "Now say each one"»: an
+  instruction's cue quoted the English line it replaces (#583), and 13 of the 27 instruction phrases say other words. Lesson 67 remarked the same
+  phrase; #601's aside said its literal words once, and the cue kept asking for the line. #621 (data) gives each instruction's cue its own words.
+- **The other learner:** no new export since lesson 32 (2026-11-14).
+
+**This round:** the long run's step 12 (#620), taught in lesson 81 on the replay; the remark's cause as data (#621).
