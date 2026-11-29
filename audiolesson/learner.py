@@ -121,7 +121,7 @@ class LearnerState:
     # ``heard_utterances`` (a form sentence already said or heard counts as modelled) and the next lesson saves it.
     forms_modelled: set[str] | None = None
     # #262: the exact line a part was taught in. Knowing that line does not make its pattern met.
-    learned_wholes: dict[str, dict[str, str]] = field(default_factory=dict)
+    learned_wholes: dict[str, dict] = field(default_factory=dict)  # {through, answer, meaning, fills}: fills (slot -> item id) read its meaning in any language (#643)
     # #220: the confirmed outcomes of items tested after a gap, by the gap bucket ("3", "7", "14" days: the longest one the gap reached): [recalled, tested].
     # The retention rate at 3, 7 and 14 days that H1/H2 and the pace rule (#218) need; the bot passes the gap with each answer (``report(gaps=…)``).
     retention: dict[str, list[int]] = field(default_factory=dict)
