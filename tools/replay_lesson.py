@@ -275,6 +275,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--background", default=None, help="the learner's background for the asides (ja), where the export's arguments have none")
     ap.add_argument("--lessons", type=int, default=3, help="lessons to build, the exported one included (default 3)")
     ap.add_argument("--curriculum", default="curricula/is-en")
+    ap.add_argument("--known", default=None, help="the instructions' language, where it differs from the export's (#643: a learner switched to it)")
     ap.add_argument("--fail-words", type=int, default=3, help="continuation: open items of this many words or more fail again")
     ap.add_argument("--scene-sheet", action="store_true", help="print the scene check's sheet of the sentences said with no verdict (TOML), not the table")
     ap.add_argument("--rows", default="", help="only the rows whose label holds one of these words, comma-separated, case ignored (e.g. 'new items,theme')")
@@ -290,9 +291,10 @@ def main(argv: list[str] | None = None) -> int:
     if "--trip" in gen and args.trip is None:
         print("warning: the lesson was generated with --trip; without --trip here the new items differ", file=sys.stderr)
     minutes = float(arg("--minutes", 30))
-    known = arg("--known")
+    known = args.known or arg("--known")
     cur = load_curriculum(args.curriculum, known_lang=known)
     learner = LearnerState.load(args.export / "learner.before.json")
+    learner.switch_known(cur)  # #643: as `generate` does when the instructions' language changed
     cur, _mode, _withdrawn = for_instructions(cur, learner, arg("--instructions", "gradual"))  # #429: the learner's choice, as `generate` reads it
     cur = for_background(cur, args.background if args.background is not None else arg("--background", ""))  # the asides the learner's background can follow
     priority: list[str] = []

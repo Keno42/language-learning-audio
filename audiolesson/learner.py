@@ -785,16 +785,26 @@ class LearnerState:
             ls.notes_last_heard.setdefault(note_id, ls.lessons_completed)
         return ls
 
+    def switch_known(self, cur) -> str | None:
+        """#643: the learner follows the lessons in ``cur``'s known language from now on, with the same items, schedule and history. Each taught
+        sentence's meaning is read in the new language (``whole_meaning.localized``); one the curriculum no longer makes is left out. Returns
+        the language switched from, or None when it is the same."""
+        if self.known_lang == cur.known_lang:
+            return None
+        from .whole_meaning import localized
+
+        old, self.learned_wholes = self.known_lang, localized(cur, self.learned_wholes, stored_lang=self.known_lang)
+        self.known_lang = cur.known_lang
+        return old
+
     @classmethod
     def load_or_create(cls, path: str | Path, target_lang: str, known_lang: str, level: str = "A1") -> "LearnerState":
         p = Path(path)
         if p.exists():
             ls = cls.load(p)
-            if (ls.target_lang, ls.known_lang) != (target_lang, known_lang):
-                raise ValueError(
-                    f"{path} is for {ls.target_lang}/{ls.known_lang}, curriculum is {target_lang}/{known_lang}"
-                )
-            return ls
+            if ls.target_lang != target_lang:
+                raise ValueError(f"{path} is for {ls.target_lang}, curriculum is {target_lang}")
+            return ls  # another known language is a switch of the instructions (#643): ``switch_known``
         return cls(target_lang=target_lang, known_lang=known_lang, level=level)
 
 

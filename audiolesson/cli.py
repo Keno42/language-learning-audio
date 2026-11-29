@@ -284,6 +284,8 @@ def _load(path: str, known: str | None, allow_fallback: bool = False):
 def cmd_generate(args) -> int:
     cur = _load(args.curriculum, args.known, args.allow_fallback)
     learner = LearnerState.load_or_create(args.learner, cur.target_lang, cur.known_lang, cur.level)
+    if (was := learner.switch_known(cur)) is not None:
+        print(f"  instructions in {cur.known_lang} from this lesson (were {was}): the learner's items and schedule are kept (#643)")
     cur, instructions, withdrawn = for_instructions(cur, learner, args.instructions)  # #429: the learner's choice, before the pace reads the course
     cur = for_background(cur, args.background or "")  # the asides the learner's background can follow
     level = args.level or learner.level or cur.level
@@ -952,7 +954,7 @@ def cmd_refine_review(args) -> int:
     if args.learner and Path(args.learner).exists():
         learner = LearnerState.load(Path(args.learner))
         met |= {it.id for it in cur.items if learner.has_met(it.id)}
-        taught = whole_meaning.localized(cur, learner.learned_wholes)  # #643: in the review's language
+        taught = whole_meaning.localized(cur, learner.learned_wholes, stored_lang=learner.known_lang)  # #643: in the review's language
     prompts = Prompts.load(cur.known_lang)
     review, refined = refine_review(reword_review(list(data.get("review") or []), prompts, cur.target_lang, cur), cur, met, prompts, taught)  # #312: the queue's old questions lose their lesson cues too
     print(json.dumps({"review": with_literal_words(cur, with_also(cur, review)), "refined": refined}, ensure_ascii=False))
