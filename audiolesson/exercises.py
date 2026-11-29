@@ -14,6 +14,7 @@ from collections import Counter
 from collections.abc import Callable
 from dataclasses import dataclass, field
 
+from . import whole_meaning
 from .content import SUBJECTS, Curriculum, Dialogue, Item, Note, NOTE_TARGET_RE, TransformExample, said_of_words, split_note_span
 from .learner import LearnerState
 from .lines import familiarity
@@ -898,7 +899,8 @@ class Builder:
         introduction."""
         if (home := self.whole_home(item)) is not None:
             construction, fills = home
-            return {"through": construction.id, "answer": self._filled(construction, fills)[1], "meaning": self.cur.resolve_slots(construction, fills)[1]}
+            return {"through": construction.id, "answer": self._filled(construction, fills)[1], "meaning": self.cur.resolve_slots(construction, fills)[1],
+                    "fills": whole_meaning.record(construction, fills)}
         if (phrase := self.phrase_home(item)) is not None:
             return {k: v for k, v in self.whole_of(phrase).items() if k in ("through", "answer", "meaning")}
         if item.id in self.modeled_wholes and item.id not in self.wholes_taught:
@@ -1065,7 +1067,7 @@ class Builder:
         voice = VOICE_OF[gender or "f"]
         parts = [item, *self.joint_parts.get(item.id, [])]  # #280: the other new parts of the same line, taken out in the same exercise
         for part in parts:
-            self.wholes_taught[part.id] = {k: whole[k] for k in ("through", "answer", "meaning")}
+            self.wholes_taught[part.id] = {k: whole[k] for k in ("through", "answer", "meaning", "fills") if k in whole}
         ex = sc.new_exercise("intro", "intro", [item.id], f"new: {target} ({item.target})")
         ex.item_ids.extend(p.id for p in parts[1:])
         self.said[_norm_utterance(item.target)] += 1
@@ -1541,7 +1543,7 @@ class Builder:
             construction, fills = home
             gender, target = self._filled(construction, fills)
             meaning = self.cur.resolve_slots(construction, fills)[1]
-            self.wholes_taught[item.id] = {"through": construction.id, "answer": target, "meaning": meaning}
+            self.wholes_taught[item.id] = {"through": construction.id, "answer": target, "meaning": meaning, "fills": whole_meaning.record(construction, fills)}
         else:
             gender, target, meaning = None, item.target, item.spoken_meaning
         ex = sc.new_exercise("intro", "intro", [item.id], f"from known words: {target}")
@@ -1561,7 +1563,7 @@ class Builder:
         gender, target = self._filled(construction, fills)
         meaning = self.cur.resolve_slots(construction, fills)[1]
         voice = VOICE_OF[gender or "f"]
-        self.wholes_taught[item.id] = {"through": construction.id, "answer": target, "meaning": meaning}
+        self.wholes_taught[item.id] = {"through": construction.id, "answer": target, "meaning": meaning, "fills": whole_meaning.record(construction, fills)}
         ex = sc.new_exercise("intro", "intro", [item.id], f"new: {target} ({item.target})")
         self.said[_norm_utterance(target)] += 1  # the introduction counts once, however often it models the line
         self._intro_scene(sc, ex, construction, fills)
@@ -1674,7 +1676,7 @@ class Builder:
         ex.item_ids += [f.id for s_, f in fills.items() if f.id not in ex.item_ids and s_ not in (worked_fills or {})]
         for f in (worked_fills or {}).values():  # the sentence heard here is the part's whole when it is introduced next (#262)
             gender_, target_ = self._filled(item, fills)
-            self.modeled_wholes[f.id] = {"through": item.id, "answer": target_, "meaning": meaning, "gender": gender_}
+            self.modeled_wholes[f.id] = {"through": item.id, "answer": target_, "meaning": meaning, "gender": gender_, "fills": whole_meaning.record(item, fills)}
         known_example = not self.is_new_utterance(target)  # #239: «Eigðu góðan dag.» is known: the pattern is that phrase with other words, not news
         self._intro_scene(sc, ex, item, fills)
         if known_example:

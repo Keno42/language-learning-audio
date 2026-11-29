@@ -9,6 +9,7 @@ import sys
 from datetime import date, timedelta
 from pathlib import Path
 
+from . import whole_meaning
 from . import __version__
 from .themes import load_themes, scenario_coverage, scenario_order, unranked_themes
 from .cando import check_horizon, coverage, for_season, format_coverage, load_cando, priority_items, simulate_reach
@@ -951,7 +952,7 @@ def cmd_refine_review(args) -> int:
     if args.learner and Path(args.learner).exists():
         learner = LearnerState.load(Path(args.learner))
         met |= {it.id for it in cur.items if learner.has_met(it.id)}
-        taught = learner.learned_wholes
+        taught = whole_meaning.localized(cur, learner.learned_wholes)  # #625: in the review's language
     prompts = Prompts.load(cur.known_lang)
     review, refined = refine_review(reword_review(list(data.get("review") or []), prompts, cur.target_lang, cur), cur, met, prompts, taught)  # #312: the queue's old questions lose their lesson cues too
     print(json.dumps({"review": with_literal_words(cur, with_also(cur, review)), "refined": refined}, ensure_ascii=False))

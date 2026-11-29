@@ -20,6 +20,7 @@ from dataclasses import dataclass, field
 from datetime import date, timedelta
 from itertools import groupby
 
+from . import whole_meaning
 from .claims import unkept_claims
 from .content import SUBJECTS, Curriculum, Dialogue, Item
 from .exercises import NOUN_CASES, Builder, NoAllowedSentence, _norm_utterance, cue_is_answer
@@ -323,6 +324,8 @@ class Planner:
     def __init__(self, cur: Curriculum, learner: LearnerState, prompts: Prompts, timing: Timing, cfg: PlanConfig, today: date | None = None):
         self.cur = cur
         self.learner = learner
+        # #625: each taught sentence's meaning in this lesson's language, read from its fills (worked out once for a record kept without them)
+        learner.learned_wholes = whole_meaning.localized(cur, learner.learned_wholes)
         self.prompts = prompts
         self.timing = timing
         self.cfg = cfg
@@ -4831,7 +4834,7 @@ def apply_to_learner(sc: Script, learner: LearnerState, today: date, presume_suc
     """Update the learner model from a built script's metadata."""
     # Store only parts actually taught, not a worked example's queued parts. A new teaching replaces the old line.
     learner.learned_wholes.update({
-        i: {k: whole[k] for k in ("through", "answer", "meaning")}
+        i: {k: whole[k] for k in ("through", "answer", "meaning", "fills") if k in whole}  # #625: the fills, so its meaning is read in the lesson's language
         for i, whole in (sc.meta.get("wholes_taught") or {}).items()
     })
     learner.record_lesson(
