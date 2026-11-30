@@ -2415,6 +2415,38 @@ class Planner:
             self.__dict__.update(again.__dict__)
         return sc
 
+    # #281 finding 1 (one decision, one place): what a lesson asks a part in, and how often a sentence was asked, read from the builder and the script
+    # alone, so the build loop's steps share one answer and each can be tested on its own
+
+    def part_whole(self, b: Builder, item: Item) -> dict | None:
+        """The sentence a noun is asked in: the one it was taught in today, else the one it was taught in before (``learned_wholes``), else a construction or
+        phrase the learner has that holds it (``review_wholes.whole_for``, the rule the written review uses)."""
+        met = {i for i in self.cur.by_id if self.learner.has_met(i) or i in b.in_lesson}
+        taught = b.wholes_taught.get(item.id) or self.learner.learned_wholes.get(item.id)
+        return whole_for(self.cur, item, met, self.prompts, taught)
+
+    @staticmethod
+    def sentence_asks(sc: Script, text: str) -> int:
+        """How often the sentence ``text`` was asked in this lesson, whatever path it came by (#336): a ladder's recall of a phrase or of a pattern's example, a
+        connection, a generated sentence."""
+        want = _norm_utterance(text)
+        return sum(1 for e in sc.exercises if e.kind in ("recall", "connect", "generative") and _norm_utterance(e.label.split(": ", 1)[-1]) == want)
+
+    @staticmethod
+    def asked_times(sc: Script, whole: Item) -> int:
+        """How often ``whole`` was asked (recall or connect) in this lesson."""
+        return sum(1 for e in sc.exercises if e.kind in ("recall", "connect") and whole.id in e.item_ids)
+
+    @staticmethod
+    def said_in_sentence(sc: Script, item: Item) -> bool:
+        """Whether ``item`` has been said inside a sentence in this lesson (#179): a generated
+        sentence, or a whole sentence that holds it."""
+        return any(e.kind == "generative" and item.id in e.item_ids or e.kind == "recall" and item.id in e.item_ids[1:] for e in sc.exercises)
+
+    def holds_sentence(self, item: Item) -> bool:
+        """A sentence that can be said holds ``item`` (a known or practised phrase that contains it, not a stable one)."""
+        return any(not self._stable(w) for w in self.containing_items(item))
+
     def _build(self) -> Script:
         cfg = self.cfg
         self._reset_components()
@@ -2982,7 +3014,7 @@ class Planner:
                 return False  # its sentence has been said as often as a lesson allows: the bare word does not take its place
             if allow_cap and item.kind == "vocab" and not scene and cue_is_answer(item):
                 return False  # #277: a question whose cue is its own answer asks nothing: the sentence above, or nothing
-            if allow_cap and stage in BARE_STAGES and short_today(item) and said_in_sentence(item) and ask_a_sentence(item):
+            if allow_cap and stage in BARE_STAGES and short_today(item) and self.said_in_sentence(sc, item) and ask_a_sentence(item):
                 return True
             if allow_cap and stage in BARE_STAGES and short_review(item) and ask_a_sentence(item, repeat=True, review=True):
                 return True  # #187: a due review item is a sentence too, where one holds it
@@ -3008,7 +3040,7 @@ class Planner:
             """Whether the sentence a recall of ``item`` would ask (a part's sentence, else its own line) was asked within the last minute."""
             if item.kind == "construction" or item.kind == "transform":
                 return False  # asked with other fillers: not the same sentence
-            whole = part_whole(item) if item.kind == "vocab" else None
+            whole = self.part_whole(b, item) if item.kind == "vocab" else None
             return _norm_utterance(whole["answer"] if whole else item.target) in answered_lately()
 
         def item_sentences(item: Item) -> list[str]:
@@ -3022,7 +3054,7 @@ class Planner:
                 return [self.cur.resolve_slots(item, {slot: f})[0] for f in fills]
             if item.kind == "transform":
                 return []
-            whole = part_whole(item) if item.kind == "vocab" else None
+            whole = self.part_whole(b, item) if item.kind == "vocab" else None
             return [whole["answer"] if whole else item.target]
 
         def saturated(item: Item) -> bool:
@@ -3140,7 +3172,7 @@ class Planner:
                 limit = min(limit, cfg.max_sentence_utterances + 1)  # a linked phrase hands the rest to its pattern's other instances (#192)
             capped = b.said[_norm_utterance(item.target)] >= limit - reserve
             if not capped and item.instance_of and item.instance_of in self.cur.by_id and (b._frame_available(item.instance_of) or item.instance_of in b.in_lesson):
-                capped = sentence_asks(item.target) >= cfg.construction_asks_per_filling - reserve  # #336: the sentence counts whatever path asked it (its pattern taught today too)
+                capped = self.sentence_asks(sc, item.target) >= cfg.construction_asks_per_filling - reserve  # #336: the sentence counts whatever path asked it (its pattern taught today too)
             hard_cap_held[0] = hard_cap_held[0] or capped
             return capped
 
@@ -3149,45 +3181,21 @@ class Planner:
             wholes = [w for w in self.containing_items(item) if not self._stable(w)]
             return bool(wholes) and all(over_hard_cap(w) for w in wholes)
 
-        def asked_times(whole: Item) -> int:
-            """How often ``whole`` was asked (recall or connect) in this lesson."""
-            return sum(1 for e in sc.exercises if e.kind in ("recall", "connect") and whole.id in e.item_ids)
 
-        def sentence_asks(text: str) -> int:
-            """How often the sentence ``text`` was asked in this lesson, whatever path it came by (#336): a ladder's recall of a phrase or of a pattern's example, a
-            connection, a generated sentence."""
-            want = _norm_utterance(text)
-            return sum(1 for e in sc.exercises if e.kind in ("recall", "connect", "generative") and _norm_utterance(e.label.split(": ", 1)[-1]) == want)
-
-        b.ask_count = sentence_asks
+        b.ask_count = lambda text: self.sentence_asks(sc, text)
         b.ask_cap = cfg.construction_asks_per_filling
 
         def pattern_spent(c: Item) -> bool:
             """Every sentence the learner can be asked of the pattern ``c`` has been asked ``construction_asks_per_filling`` times (#336): past that the practice
             goes to another pattern, not to more of the same sentences."""
             sentences = b.filling_sentences(c)
-            return bool(sentences) and all(sentence_asks(t) >= cfg.construction_asks_per_filling for t in sentences)
+            return bool(sentences) and all(self.sentence_asks(sc, t) >= cfg.construction_asks_per_filling for t in sentences)
 
-        def holds_sentence(item: Item) -> bool:
-            """A sentence that can be said holds ``item`` (a known or practised phrase that contains it, not a stable one)."""
-            return any(not self._stable(w) for w in self.containing_items(item))
-
-        def said_in_sentence(item: Item) -> bool:
-            """Whether ``item`` has been said inside a sentence in this lesson (#179): a generated
-            sentence, or a whole sentence that holds it."""
-            return any(e.kind == "generative" and item.id in e.item_ids or e.kind == "recall" and item.id in e.item_ids[1:] for e in sc.exercises)
-
-        def part_whole(item: Item) -> dict | None:
-            """The sentence a noun is asked in: the one it was taught in today, else the one it was taught in before (``learned_wholes``), else a construction or
-            phrase the learner has that holds it (``review_wholes.whole_for``, the rule the written review uses)."""
-            met = {i for i in self.cur.by_id if self.learner.has_met(i) or i in b.in_lesson}
-            taught = b.wholes_taught.get(item.id) or self.learner.learned_wholes.get(item.id)
-            return whole_for(self.cur, item, met, self.prompts, taught)
 
         def ask_part(item: Item) -> bool:
             """Ask a noun in its sentence from the sentence's meaning (``Builder.recall_whole``), credited to the noun. False when no sentence exists or it has been said as often as a
             lesson allows: the caller asks it as it would have (#270)."""
-            whole = part_whole(item)
+            whole = self.part_whole(b, item)
             if whole is not None and (lately := asked_lately_as(whole["answer"])) is not None:
                 if item.id not in lately.item_ids:
                     lately.item_ids.append(item.id)  # #280, #273: this sentence was asked within the last minute (the one just asked for a part of the same line, or its whole): that question counts for the part, it is not asked again
@@ -3206,19 +3214,19 @@ class Planner:
             fills the lesson until its time is up would ask it for ever."""
             if not any(i.id == item.id for i in introduced) or len(self.homes_of(item)) > 1 or self.candidate_wholes(item):
                 return False
-            whole = part_whole(item)
+            whole = self.part_whole(b, item)
             return whole is not None and asked_lately_as(whole["answer"]) is None
 
         def part_sentence_capped(item: Item) -> bool:
             """A noun has a sentence but it has been said as often as a lesson allows: nothing more is asked of it, not the bare word in its place (#270)."""
-            whole = part_whole(item)
+            whole = self.part_whole(b, item)
             return whole is not None and (whole_spent(whole) or bool(b.said_cap) and b.said[_norm_utterance(whole["answer"])] >= b.said_cap)
 
         def whole_spent(whole: dict) -> bool:
             """A part's whole that is a pattern's sentence, asked ``construction_asks_per_filling`` times this lesson by any path (#336): the part is not asked
             through it again (nor bare in its place), so «á flugvöllinn» does not keep its pattern's sentence going past the cap."""
             through = self.cur.by_id.get(whole.get("through", ""))
-            return bare_cap[0] > 0 and through is not None and through.kind == "construction" and sentence_asks(whole["answer"]) >= cfg.construction_asks_per_filling
+            return bare_cap[0] > 0 and through is not None and through.kind == "construction" and self.sentence_asks(sc, whole["answer"]) >= cfg.construction_asks_per_filling
 
         def ask_a_sentence(item: Item, repeat: bool = False, review: bool = False) -> bool:
             """A short item already said in a sentence is asked as a sentence from then on (#179):
@@ -3232,7 +3240,7 @@ class Planner:
                     touch(item)
                     return True
                 for whole in sorted(self.containing_items(item), key=over_utterance_cap):  # one not yet said as often as a lesson allows first
-                    if self._stable(whole) or over_hard_cap(whole) or (review and (bare_capped(whole) or whole.id in recent or asked_times(whole) >= 2)):
+                    if self._stable(whole) or over_hard_cap(whole) or (review and (bare_capped(whole) or whole.id in recent or self.asked_times(sc, whole) >= 2)):
                         continue  # a stable one keeps to its date, a short whole to its own bare uses, the one just asked is not asked again
                     ex = recall_ex(whole, "meaning")
                     if ex is None:
@@ -3242,7 +3250,7 @@ class Planner:
                     touch(whole)
                     return True
                 if review:
-                    produced = next((w for w in self.containing_items(item) if not self._stable(w) and (w.id in recent or asked_times(w) >= 2)), None)
+                    produced = next((w for w in self.containing_items(item) if not self._stable(w) and (w.id in recent or self.asked_times(sc, w) >= 2)), None)
                     if produced is not None:  # the part was just said inside that sentence: the review is done through it, nothing more to play (#190)
                         self._record([item.id], "meaning", [produced.id])
                         touch(item)
@@ -3273,7 +3281,7 @@ class Planner:
                     used.add(ex.label)
                     return True
             for whole in sorted(self.containing_items(item), key=over_utterance_cap):
-                if whole.id in used or whole.id in recent or bare_capped(whole) or over_hard_cap(whole) or (review and asked_times(whole) >= 2):
+                if whole.id in used or whole.id in recent or bare_capped(whole) or over_hard_cap(whole) or (review and self.asked_times(sc, whole) >= 2):
                     continue  # a short whole item has its own bare uses to keep to
                 if self._stable(whole):
                     continue  # a stable item is practised on its own dates, never as the sentence for another (#94, #151)
@@ -3398,7 +3406,7 @@ class Planner:
                     continue
                 if is_part(it) and bare_capped(it):
                     continue  # a part is not said alone in a scene either: its situation turn counts against the cap (#187)
-                if short_review(it) and holds_sentence(it):
+                if short_review(it) and self.holds_sentence(it):
                     continue  # a sentence that holds it can be said: not the bare word (#187)
                 if over_hard_cap(it):
                     continue  # said as often as a lesson allows: not in a scene either (#192)
@@ -4276,7 +4284,7 @@ class Planner:
                     if owed_id not in slow_done:
                         slow_done.add(owed_id)
                         owed = self.cur.by_id[owed_id]
-                        whole = (b.wholes_taught.get(owed_id) or self.learner.learned_wholes.get(owed_id) or part_whole(owed)) if owed.kind == "vocab" else None
+                        whole = (b.wholes_taught.get(owed_id) or self.learner.learned_wholes.get(owed_id) or self.part_whole(b, owed)) if owed.kind == "vocab" else None
                         if b.slow_word_exercise(sc, owed, whole) is not None:
                             slow_models.append(owed_id)
                             if owed_id in owed_hear and b.slow_model_plays_line(owed, whole):
@@ -4289,7 +4297,7 @@ class Planner:
                 for owed_id in ([] if acted else owed_hear):
                     if owed_id not in hear_supports and owed_id not in hear_settled:
                         item = self.cur.by_id[owed_id]
-                        whole = part_whole(item) if b.hearing_line(item) is None else None
+                        whole = self.part_whole(b, item) if b.hearing_line(item) is None else None
                         b.hear_support_exercise(sc, item, whole["answer"] if whole else None)
                         hear_supports.append(owed_id)
                         acted = True
@@ -4600,12 +4608,12 @@ class Planner:
                     stage = "meaning"  # #136: the lesson's last word on a new item is unhinted
                 if stage == "recombine":
                     stage = self.recombine_or_instead(item)  # no fresh sentence: a meaning recall
-                if (stage in BARE_STAGES or stage == "recombine") and short_today(item) and said_in_sentence(item) and ask_a_sentence(item, repeat=True):
+                if (stage in BARE_STAGES or stage == "recombine") and short_today(item) and self.said_in_sentence(sc, item) and ask_a_sentence(item, repeat=True):
                     closed.update(sc.exercises[-1].item_ids)
                     continue  # #179: said in a sentence today, so asked in one now, not as a bare part
                 if over_hard_cap(item, closing=True):
                     continue  # #192: it was just said as often as a lesson allows; the closing recall would be one more identical drill
-                if (stage in BARE_STAGES or stage == "recombine") and short_today(item) and said_in_sentence(item) and holders_all_capped(item):
+                if (stage in BARE_STAGES or stage == "recombine") and short_today(item) and self.said_in_sentence(sc, item) and holders_all_capped(item):
                     continue  # asked in a sentence today and every sentence that holds it is at the cap: no bare part in its place
                 if item.kind == "vocab" and (stage in BARE_STAGES or stage == "recombine") and (ask_part(item) or part_sentence_capped(item)):
                     shared = b.wholes_taught.get(item.id)
