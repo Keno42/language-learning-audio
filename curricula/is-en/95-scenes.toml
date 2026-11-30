@@ -132,7 +132,7 @@ fisk = "The waiter asks what you would like for dinner."
 kjukling = "The waiter asks what you would like for dinner."
 lambakjot = "The waiter asks what you would like for dinner."
 
-[scenes.mig_langar_i]  # «Mig langar í …» I feel like …
+[scenes.mig_langar_i]  # «Mig langar í …» I feel like having …
 kaffi = "It's a cold afternoon, and your friend asks what you'd like."
 te = "It's a cold afternoon, and your friend asks what you'd like."
 vatn = "After the hike, your friend asks what you'd like to drink."

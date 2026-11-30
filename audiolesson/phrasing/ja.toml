@@ -22,6 +22,7 @@ command_means = "意味は「{meaning}」です。"
 once_more = "もう一度。"
 build_up = "最後から始めましょう。それぞれ繰り返してください。"
 build_up_lead = "最後から始めましょう。"  # #429 step 2: the line before its instruction, once that is taught («Endurtaktu.», «Hlustaðu.»)
+build_up_lead_purpose = "文を、最後の言葉から組み立てていく練習です。"  # #648: what the instruction is for, said once when it is taught (`Builder._intro_command`: any `<command>_purpose`)
 slowly = "ゆっくり。"
 natural = "自然な速さで。"
 split_slowly = "ゆっくり、区切って言います。それぞれ繰り返してください。"

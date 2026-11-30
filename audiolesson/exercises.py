@@ -214,6 +214,7 @@ class Builder:
     joint_parts: dict = field(default_factory=dict)  # part id → the other new parts of the same line taken out of it in the same exercise (#280)
     modeled_wholes: dict = field(default_factory=dict)  # part id → {through, answer, meaning, gender}: the sentence a pattern's worked example modelled with it (#262)
     wholes_taught: dict = field(default_factory=dict)  # part id → {through, answer, meaning}: the sentence it was introduced in (#239), taught whole today, as taught
+    purposes_said: set = field(default_factory=set)  # #648: instructions whose ``<key>_purpose`` was said this lesson (once a lesson, while supported)
     form_reasons_said: set = field(default_factory=set)  # constructions whose ``form_reason`` was said this lesson (#270: once a lesson per frame)
     _cue_frame_rx: list | None = None  # #429 step 4: ``cue_frames`` for the learner's language, built on first use
     novelty_announced: set = field(default_factory=set)  # (construction, form) already announced as «something you haven't heard yet» this lesson (#197)
@@ -538,10 +539,22 @@ class Builder:
         self._speak(sc, ex, item.target, speaker=COMMAND_VOICE, role=role or "command")
         if self.command_support(item):
             self._narr(sc, ex, self.prompts.get(key), role=role or "command_support")
+            self._purpose(sc, ex, key)
             if frame:
                 self._beat(sc, ex)
         else:
             self._beat(sc, ex)
+
+    def _purpose(self, sc: Script, ex: Exercise, key: str, role: str | None = "command_support") -> bool:
+        """#648: an instruction whose words do not say what it is for («Byrjum á endanum.», 'let's begin at the end': the sentence is built up
+        from its last words) says it (``<key>_purpose``) once a lesson: at its introduction, and after its English while that follows it
+        (``command_support``). True when it was said."""
+        purpose = f"{key}_purpose"
+        if purpose not in self.prompts.data or key in self.purposes_said:
+            return False
+        self.purposes_said.add(key)
+        self._narr(sc, ex, self.prompts.get(purpose), role=role)
+        return True
 
     def _lead_instruct(self, sc: Script, ex: Exercise, whole_key: str, key: str, frame: bool = False, gender: str | None = None) -> bool:
         """#429 step 2 (lesson 56: «"Repeat" was learned in Icelandic, but some instructions still say it only in English»): a line that ends
@@ -568,7 +581,8 @@ class Builder:
 
     def _intro_command(self, sc: Script, item: Item) -> Exercise:
         """#429: an instruction taught as material. «From now on, this instruction is in Icelandic:» «Endurtaktu.» «It means: Repeat.», said after
-        the model, and a first retrieval from its meaning, which the next day's review asks too."""
+        the model, what it is for where its words do not say it (#648: ``<command>_purpose``), and a first retrieval from its meaning, which the
+        next day's review asks too."""
         ex = sc.new_exercise("intro", "intro", [item.id], f"new instruction: {item.target}")
         self.said[_norm_utterance(item.target)] += 1
         self._frame(sc, ex, self.prompts.get("command_intro"))
@@ -576,6 +590,8 @@ class Builder:
         self._beat(sc, ex)
         self._narr(sc, ex, self.prompts.get("command_means", meaning=self._m(self.prompts.get(item.command).rstrip(":："))))  # «It means: The answer.», not «The answer:.»
         self._beat(sc, ex)
+        if self._purpose(sc, ex, item.command, role=None):
+            self._beat(sc, ex)
         self._instruct(sc, ex, "repeat")
         self._speak(sc, ex, item.target, speaker=COMMAND_VOICE)
         self._repeat_pause(sc, ex, item.target)
