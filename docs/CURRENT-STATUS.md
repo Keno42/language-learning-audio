@@ -123,7 +123,8 @@ what a fix costs. The latest export is lesson 72's; the next lesson is 73. Lesso
    replay of its export the played level holds 3–6 new items a lesson to lesson 76 and none in lessons 77–79, where the pharmacy and the accident
    (C4, #592) play. **Next:** #327's next batch (the taxi, daily life) before lesson 77, four lessons away.
 3. **Next-day recall and the «sooner» marks (H9, #579, #326).** Lesson 71's new items were recalled 3 of 7; its two failures were both «sooner»
-   marks, as every failure of lessons 67 and 68 was, and those were recalled at their next ask: the first night is what fails. Lesson 72 marked
+   marks. In lessons 67 and 68 every «sooner» mark failed its first night, with one other line; all but one of those failures were recalled at
+   their next ask («Ég er með sjúkratryggingu.» failed again, and was recalled at its third). The first night is what fails most, not always alone. Lesson 72 marked
    none and was «light» with 11 new items. **Next:** lesson 71's failures at their next ask, and lesson 72's recall; #518's heavy dose by the
    learner's mark stays a design choice for the owner.
 4. **The catch task in an urgent scene, and a caught word never practised (#599, lesson 67).** **Built (#603, #604):** «Mér er illt í
