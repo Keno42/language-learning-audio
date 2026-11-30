@@ -130,6 +130,34 @@ tags = ["dest"]
 topics = ["transport", "directions"]
 pronunciation_notes = "á + accusative (movement towards): safnið is neuter, so the accusative is the same as the nominative"
 
+# #327 (the owner's conversation practice): «á flugvöllinn» alone does not say which airport; a taxi driver in Reykjavík asks.
+# Candidates until native-checked (#209).
+[[items]]
+id = "a_keflavikurflugvoll"
+kind = "vocab"
+target = "á Keflavíkurflugvöll"
+meaning = "to Keflavík Airport"
+meaning_ja = "ケプラヴィーク空港まで"
+difficulty = 3
+tags = ["dest"]
+topics = ["transport"]
+prereqs = ["a_flugvollinn"]
+word_syllables = { "keflavíkurflugvöll" = ["kefla", "víkur", "flug", "völl"] }
+pronunciation_notes = "the international airport: «Keflavíkur-» (of Keflavík) in front of «flugvöll», the form «á flugvöllinn» has without «-inn»"
+
+[[items]]
+id = "a_reykjavikurflugvoll"
+kind = "vocab"
+target = "á Reykjavíkurflugvöll"
+meaning = "to Reykjavík Airport"
+meaning_ja = "レイキャビク空港まで"
+difficulty = 3
+tags = ["dest"]
+topics = ["transport"]
+prereqs = ["a_flugvollinn"]
+word_syllables = { "reykjavíkurflugvöll" = ["reykja", "víkur", "flug", "völl"] }
+pronunciation_notes = "the domestic airport, in the city: «Reykjavíkur-» (of Reykjavík) in front of «flugvöll»"
+
 [[items]]
 id = "a_stoppistodina"
 kind = "vocab"

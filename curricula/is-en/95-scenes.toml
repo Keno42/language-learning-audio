@@ -205,6 +205,8 @@ flugid = "You're checking in at the airport."
 [scenes.dest_takk]  # «…, takk.» (to the taxi driver)
 i_midbaeinn = "You get into a taxi at the bus terminal."
 a_flugvollinn = "You get into a taxi at your hotel with your suitcase."
+a_keflavikurflugvoll = "You're flying home, and the taxi driver asks which airport."
+a_reykjavikurflugvoll = "You're flying north inside Iceland, and the taxi driver asks which airport."
 
 [scenes.virkar_ekki]  # «… virkar ekki.» … doesn't work.
 sturtan = "Only cold water comes out in your hotel room."

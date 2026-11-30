@@ -85,3 +85,21 @@ turns = [
   { who = "partner", say = "Já, auðvitað.", meaning = "Yes, of course.", meaning_ja = "はい、もちろんです。", variants = [{ say = "Já, ekkert mál.", meaning = "Yes, no problem.", meaning_ja = "はい、大丈夫ですよ。" }] },
   { who = "you", cue = "Thank him.", cue_ja = "お礼を言ってください。", aim = "thank him", aim_ja = "お礼を言う", say = "Takk fyrir.", items = ["takk_fyrir"] },
 ]
+
+# #327 (the owner's conversation practice): «Á flugvöllinn, takk.» leaves the driver to ask which airport. Candidates until
+# native-checked (#209).
+[[themes.levels]]
+goal = "Take a taxi to the airport: say which airport, and catch how long it takes."
+goal_ja = "タクシーで空港へ。どの空港かを言い、かかる時間を聞き取る。"
+scene_line = "You get into a taxi with your suitcase."
+scene_line_ja = "スーツケースを持ってタクシーに乗ります。"
+turns = [
+  { who = "partner", say = "Góðan daginn. Hvert ertu að fara?", meaning = "Good morning. Where are you going?", meaning_ja = "おはようございます。どちらまで？" },
+  { who = "you", cue = "Say to the airport, please.", cue_ja = "空港までお願いしますと言ってください。", aim = "say where you're going", aim_ja = "行き先を言う", say = "Á flugvöllinn, takk.", items = ["a_flugvollinn_takk"] },
+  { who = "partner", say = "Á hvaða flugvöll? Keflavík eða Reykjavík?", meaning = "Which airport? Keflavík or Reykjavík?", meaning_ja = "どの空港ですか？ケプラヴィークですか、レイキャビクですか？", word_glosses = { "hvaða" = { en = "which", ja = "どの" } } },
+  { who = "you", cue = "Say to Keflavík Airport, please.", cue_ja = "ケプラヴィーク空港までお願いしますと言ってください。", aim = "say which airport", aim_ja = "どの空港か言う", say = "Á Keflavíkurflugvöll, takk.", items = ["dest_takk", "a_keflavikurflugvoll"] },
+  { who = "partner", say = "Ekkert mál. Það tekur um fjörutíu og fimm mínútur.", meaning = "No problem. It takes about forty-five minutes.", meaning_ja = "わかりました。45分くらいかかります。", word_glosses = { um = { en = "about", ja = "くらい" } }, probes = [{ kind = "duration", answer = "fjörutíu og fimm mínútur", meanings = { en = "forty-five minutes", ja = "45分" } }], variants = [
+      { say = "Ekkert mál. Það tekur um fimmtíu mínútur.", meaning = "No problem. It takes about fifty minutes.", meaning_ja = "わかりました。50分くらいかかります。", word_glosses = { um = { en = "about", ja = "くらい" } }, probes = [{ kind = "duration", answer = "fimmtíu mínútur", meanings = { en = "fifty minutes", ja = "50分" } }] },
+    ] },
+  { who = "you", cue = "Thank him.", cue_ja = "お礼を言ってください。", aim = "thank him", aim_ja = "お礼を言う", say = "Takk.", items = ["takk"] },
+]
