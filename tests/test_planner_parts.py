@@ -8,7 +8,7 @@ from pathlib import Path
 from audiolesson.content import load_curriculum
 from audiolesson.exercises import Builder
 from audiolesson.learner import LearnerState
-from audiolesson.planner import PlanConfig, Planner
+from audiolesson.planner import PlanConfig, Planner, _BuildState
 from audiolesson.prompts import Prompts
 from audiolesson.script import Script
 from audiolesson.timing import Timing
@@ -43,6 +43,23 @@ class PlannerPartsTests(unittest.TestCase):
         self.assertTrue(Planner.said_in_sentence(sc, self.cur.by_id["kaffi"]), "in a generated sentence")
         self.assertTrue(Planner.said_in_sentence(sc, self.cur.by_id["takk"]), "inside a whole that holds it")
         self.assertFalse(Planner.said_in_sentence(sc, self.cur.by_id["takk_fyrir"]), "asked as itself, not inside a sentence")
+
+
+    def test_a_pattern_s_sentence_asked_to_its_cap_is_spent(self):
+        """#336: a part is not asked through a pattern's sentence past ``construction_asks_per_filling``, nor bare in its place (#270); not while
+        the bare cap has lapsed (``state.bare_cap`` 0)."""
+        whole = {"through": "thetta_er_adj", "answer": "Þetta er hættulegt.", "meaning": "This is dangerous."}
+        self.b.wholes_taught["haett"] = whole
+        state = _BuildState(bare_cap=self.planner.cfg.max_bare_uses)
+        sc = Script(1, "t", "is", "en")
+        cap = self.planner.cfg.construction_asks_per_filling
+        for k in range(cap):
+            self.assertFalse(self.planner.whole_spent(sc, state, whole), k)
+            sc.new_exercise("recall", "meaning", ["thetta_er_adj"], "meaning: Þetta er hættulegt.")
+        self.assertTrue(self.planner.whole_spent(sc, state, whole))
+        self.assertTrue(self.planner.part_sentence_capped(self.b, sc, state, self.cur.by_id["haett"]))
+        self.assertFalse(self.planner.whole_spent(sc, _BuildState(bare_cap=0), whole), "the bare cap lapsed: nothing else is left")
+        self.assertFalse(self.planner.whole_spent(sc, state, {"through": "takk", "answer": "Takk.", "meaning": "Thanks."}), "a line, not a pattern")
 
 
 if __name__ == "__main__":
