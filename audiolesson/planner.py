@@ -2460,6 +2460,18 @@ class Planner:
         """A sentence that can be said holds ``item`` (a known or practised phrase that contains it, not a stable one)."""
         return any(not self._stable(w) for w in self.containing_items(item))
 
+    def whole_spent(self, sc: Script, state: _BuildState, whole: dict) -> bool:
+        """A part's whole that is a pattern's sentence, asked ``construction_asks_per_filling`` times this lesson by any path (#336): the part is not asked
+        through it again (nor bare in its place), so «á flugvöllinn» does not keep its pattern's sentence going past the cap. Not while the bare cap
+        has lapsed (``state.bare_cap`` 0: nothing else is left to ask)."""
+        through = self.cur.by_id.get(whole.get("through", ""))
+        return state.bare_cap > 0 and through is not None and through.kind == "construction" and self.sentence_asks(sc, whole["answer"]) >= self.cfg.construction_asks_per_filling
+
+    def part_sentence_capped(self, b: Builder, sc: Script, state: _BuildState, item: Item) -> bool:
+        """A noun has a sentence but it has been said as often as a lesson allows: nothing more is asked of it, not the bare word in its place (#270)."""
+        whole = self.part_whole(b, item)
+        return whole is not None and (self.whole_spent(sc, state, whole) or bool(b.said_cap) and b.said[_norm_utterance(whole["answer"])] >= b.said_cap)
+
     def _build(self) -> Script:
         cfg = self.cfg
         self._reset_components()
@@ -3022,7 +3034,7 @@ class Planner:
                     stage = "meaning"
             if allow_cap and item.kind == "vocab" and (stage in BARE_STAGES or (stage == "recombine" and b.recombine_status(item) != "novel")) and ask_part(item):
                 return True  # #270: a noun is never a context-free memory question, whatever stage asked it, when a sentence exists
-            if allow_cap and item.kind == "vocab" and (stage in BARE_STAGES or stage == "recombine") and part_sentence_capped(item):
+            if allow_cap and item.kind == "vocab" and (stage in BARE_STAGES or stage == "recombine") and self.part_sentence_capped(b, sc, state, item):
                 return False  # its sentence has been said as often as a lesson allows: the bare word does not take its place
             if allow_cap and item.kind == "vocab" and not scene and cue_is_answer(item):
                 return False  # #277: a question whose cue is its own answer asks nothing: the sentence above, or nothing
@@ -3213,7 +3225,7 @@ class Planner:
                 self._record([item.id], "meaning", lately.item_ids)
                 touch(item)
                 return True
-            if whole is None or whole_spent(whole) or (ex := b.recall_whole(sc, item, whole)) is None:
+            if whole is None or self.whole_spent(sc, state, whole) or (ex := b.recall_whole(sc, item, whole)) is None:
                 return False
             self._record([item.id], "meaning", ex.item_ids)
             touch(item)
@@ -3228,16 +3240,7 @@ class Planner:
             whole = self.part_whole(b, item)
             return whole is not None and asked_lately_as(whole["answer"]) is None
 
-        def part_sentence_capped(item: Item) -> bool:
-            """A noun has a sentence but it has been said as often as a lesson allows: nothing more is asked of it, not the bare word in its place (#270)."""
-            whole = self.part_whole(b, item)
-            return whole is not None and (whole_spent(whole) or bool(b.said_cap) and b.said[_norm_utterance(whole["answer"])] >= b.said_cap)
 
-        def whole_spent(whole: dict) -> bool:
-            """A part's whole that is a pattern's sentence, asked ``construction_asks_per_filling`` times this lesson by any path (#336): the part is not asked
-            through it again (nor bare in its place), so «á flugvöllinn» does not keep its pattern's sentence going past the cap."""
-            through = self.cur.by_id.get(whole.get("through", ""))
-            return state.bare_cap > 0 and through is not None and through.kind == "construction" and self.sentence_asks(sc, whole["answer"]) >= cfg.construction_asks_per_filling
 
         def ask_a_sentence(item: Item, repeat: bool = False, review: bool = False) -> bool:
             """A short item already said in a sentence is asked as a sentence from then on (#179):
@@ -4622,7 +4625,7 @@ class Planner:
                     continue  # #192: it was just said as often as a lesson allows; the closing recall would be one more identical drill
                 if (stage in BARE_STAGES or stage == "recombine") and short_today(item) and self.said_in_sentence(sc, item) and holders_all_capped(item):
                     continue  # asked in a sentence today and every sentence that holds it is at the cap: no bare part in its place
-                if item.kind == "vocab" and (stage in BARE_STAGES or stage == "recombine") and (ask_part(item) or part_sentence_capped(item)):
+                if item.kind == "vocab" and (stage in BARE_STAGES or stage == "recombine") and (ask_part(item) or self.part_sentence_capped(b, sc, state, item)):
                     shared = b.wholes_taught.get(item.id)
                     if shared:  # #280: parts taken out of one line share it: the closing asks it once for all of them
                         mates = [o.id for o in order if o.id != item.id and (b.wholes_taught.get(o.id) or {}).get("answer") == shared["answer"]]
