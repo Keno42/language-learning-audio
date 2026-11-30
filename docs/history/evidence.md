@@ -2397,3 +2397,42 @@ run's (#600, #611), all merged by the owner after lesson 67.
 - **The other learner:** no new export since lesson 32 (2026-11-14).
 
 **This round:** the long run's step 12 (#620), taught in lesson 81 on the replay; the remark's cause as data (#621).
+
+### 5.58 Lesson 69: the first lesson built with #620, #624, #625 and #626
+
+Lesson 69 was generated with LLA `fed8ad5` (main with #620–#626), the bot at site_update_notifier `5d4080e`, `--instructions gradual` and
+`--background ja` (#625). Rebuilt from its export it is the same lesson: 119 of 119 exercises, 30.1 minutes, the same new items; the transcript
+differs only by the pronunciation notes, which `replay_lesson.py` does not pass to the transcript. It is the first built with four behaviour PRs,
+one of them the long run's (#620), all merged by the owner after lesson 68.
+
+| | lesson 69 |
+|---|---|
+| length | 30.1 min, 119 exercises |
+| new items; new components, weighted (target) | 11; 8 (7), «Smá útúrdúr.» taught on top |
+| theme (level) | likes (1); **6 of the 11 new items inside it** |
+| the last lesson's new items in the review | lesson 68's: **3 of 6 recalled**; «Ég borða hádegismat.», «Ég horfi á sjónvarpið.» and «Mér er illt í fætinum.» not, the last two its «sooner» marks |
+| lesson 67's two failures at their next ask | «Hvar er sendiráðið?» recalled; «Ég er með sjúkratryggingu.» not, its second failure |
+| items reviewed / due | 44 the lesson could ask of 50 due by date; **7 left over** |
+| instruction lines in Icelandic | 126 (lesson 68: 125) |
+| feedback form: load; friction; note | **right**; other; one remark |
+| «sooner» (reason: to remember) | «hjúkrunarfræðingur» |
+
+- **The pace (H9):** lesson 68's new items, at a target of 7, were recalled 3 of 6 (50%), the lowest since lesson 58's 2 of 12. For the third
+  lesson running, the items the learner marked «sooner» are the ones that failed the next day (lesson 67's two, lesson 68's two): the mark
+  predicts the failure. The three failures and «Ég er með sjúkratryggingu.» are the replay's hard items with no connection to practise them
+  through (#326). Confirmed recall after a gap: 91% at 3–6 days (50 of 55), 93% at 7–13 (68 of 73), 87% at 14+ (41 of 47).
+- **New material in its scene (H4, #327):** the likes level played with 6 of 11 new items as its turns; on the replay the played level holds
+  1–6 new items a lesson to lesson 76.
+- **The long run, #429:** «Smá útúrdúr.» was taught. On the replay of lesson 69's export the phrases already authored are taught in lessons 69–81
+  («Fyrsta orðið er:», #620, in 81); after them, the most frequent English instruction is «Here you would say:», 17 times in lessons 69–76, before
+  a learner's line heard, not asked: this round's step (#628, «Hér segir maður:», taught in lesson 82).
+- **One remark, `meaning-gloss`:** the written review put «Literally: I'm doing well.» after «Say you're doing well.» for «Ég hef það gott.», and
+  the learner wrote that it is literally 'I have it good'. The line is the item's meaning (#559), labelled as its words; 18 of lesson 69's 47 review
+  questions carry it, several not literal («Mér er illt í fætinum.», «Ég er með sjúkratryggingu.», «Ég fíla það.»). It is the family's third
+  lesson in a row: English named as the Icelandic's words when it is not (#621, #624 for an instruction's cue). #629 names the line «Meaning:»
+  (#627); an authored literal for such items is an idea that waits there.
+- **The other learner:** no new export since lesson 32 (2026-11-14).
+
+**This round:** the long run's step 13 (#628), taught in lesson 82 on the replay; the remark's shared cause in the review's wording (#629).
+
+---
