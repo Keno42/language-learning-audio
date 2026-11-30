@@ -486,6 +486,8 @@ topics = ["home", "nature"]
 chunks = ["ókeypis", "næstum ókeypis", "vatnið er næstum ókeypis", "Heita vatnið er næstum ókeypis."]
 situation = "Your visitor is amazed by the long showers. Explain the hot water is almost free."
 situation_ja = "来客が長いシャワーに驚いています。お湯はほとんど無料だと説明してください。"
+form_why = "«heitt vatn», hot water, becomes «heita vatnið», the hot water: before a word with «the» on its end, the word that describes it ends in «-a» (in «-i» before a «hann» word: «heiti potturinn»)."  # #548: an adjective's short ending, for the bot's card
+form_why_ja = "«heitt vatn»（お湯）は、«vatnið»（その水）の前では «heita vatnið» になります。最後に「その」が付いた言葉の前では、様子を表す言葉は «-a» で終わります（«hann» の言葉の前では «-i»：«heiti potturinn»）。"
 
 [[dialogues]]
 id = "heimsokn"

@@ -64,6 +64,22 @@ class CaseFrameTests(unittest.TestCase):
             validate(bad)
 
 
+    def test_an_adjective_s_short_ending_has_its_line_for_the_card(self):
+        """Lesson 64 (the bot's 解説: «Næsta の変化について»): «næsti / næsta», «fyrsta», and a word that describes one with «the» on its end
+        («Heita vatnið», «Bláa lónið») take the short ending, by the word they go with: «-i» before a «hann» word, «-a» otherwise. Named by those
+        pronouns, not by grammatical terms (the owner, 2026-11-16)."""
+        ids = ["hvar_er_naesti_hradbanki", "hvar_er_naesta_apotek", "naesta_stopp", "eg_er_her_i_fyrsta_sinn", "heitt_vatn_er_okeypis",
+               "eg_vil_fara_i_blaa_lonid"]
+        out = _case_frames(self.cur, ids)
+        self.assertEqual(list(out["items"]), ids)
+        ja = load_curriculum(IS_EN, known_lang="ja")
+        for i in ids:
+            for cur in (self.cur, ja):
+                why = cur.by_id[i].form_why
+                self.assertIn("«-a»", why, i)
+                self.assertNotRegex(why.lower(), r"masculine|feminine|neuter|weak|definite|男性|女性|中性", i)
+        self.assertIn("«næsti»", self.cur.by_id["hvar_er_naesta_apotek"].form_why, "the other form, beside its word")
+
     def test_a_why_line_says_some_feelings_not_every_feeling(self):
         """Review of #607: «Ég er svöng» says the one who feels with «ég»; a line about feelings says «some», in both languages."""
         for lang, generic, some in (("en", "feelings happen to you", "Some feelings"), ("ja", "「自分に起こる」", "中には")):

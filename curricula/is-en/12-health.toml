@@ -316,6 +316,8 @@ topics = ["health", "directions"]
 prereqs = ["apotekid"]
 situation = "You need painkillers. Ask where the nearest pharmacy is."
 situation_ja = "鎮痛剤が必要です。一番近い薬局はどこか聞いてください。"
+form_why = "«næsta», the nearest, ends in «-a» before a «það» or «hún» word like «apótek»; before a «hann» word it is «næsti»: «næsti hraðbanki»."  # #548: an adjective's short ending, for the bot's card
+form_why_ja = "«næsta»（いちばん近い）は、«apótek» のような «það» や «hún» の言葉の前では «-a» で終わります。«hann» の言葉の前では «næsti» です（«næsti hraðbanki»）。"
 
 [[items]]
 id = "attu_eitthvad_vid_hofudverk"

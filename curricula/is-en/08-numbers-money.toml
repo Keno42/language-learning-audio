@@ -235,6 +235,8 @@ topics = ["money", "directions"]
 prereqs = ["hradbankinn"]
 situation = "You need cash for the stall. Ask where the nearest ATM is."
 situation_ja = "屋台のために現金が必要です。一番近いATMはどこか聞いてください。"
+form_why = "«næsti», the nearest, ends in «-i» before a «hann» word like «hraðbanki», and in «-a» before a «hún» or «það» word: «næsta apótek». It never takes «-ur»."  # #548: an adjective's short ending, for the bot's card
+form_why_ja = "«næsti»（いちばん近い）は、«hraðbanki» のような «hann» の言葉の前では «-i»、«hún» や «það» の言葉の前では «-a» で終わります（«næsta apótek»）。«-ur» にはなりません。"
 
 [[items]]
 id = "get_eg_fengid_kvittun"

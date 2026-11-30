@@ -221,6 +221,8 @@ difficulty = 2
 topics = ["transport"]
 situation = "You recognise your street. Tell the driver: next stop, please."
 situation_ja = "自分の通りが見えました。運転手に次で降りると言ってください。"
+form_why = "«næsta», next, ends in «-a» before a «það» word like «stopp»; before a «hann» word it is «næsti»: «næsti strætó»."  # #548: an adjective's short ending, for the bot's card
+form_why_ja = "«næsta»（次の）は、«stopp» のような «það» の言葉の前では «-a» で終わります。«hann» の言葉の前では «næsti» です（«næsti strætó»）。"
 
 [[items]]
 id = "einn_mida_takk"
