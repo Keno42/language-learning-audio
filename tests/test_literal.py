@@ -40,7 +40,9 @@ class LiteralTests(unittest.TestCase):
         cur = load_curriculum(ROOT / "curricula" / "is-en")
         prompts = Prompts.load("en")
         sc = Script(1, "t", "is", "en")
-        Builder(cur, prompts, Timing(level="A1"), LearnerState("is", "en", "A1")).intro(sc, cur.by_id["eg_sakna_fjolskyldunnar"])
+        it = cur.by_id["hvad_heitir_hann"]
+        self.assertFalse(it.literal, "a candidate with none authored")
+        Builder(cur, prompts, Timing(level="A1"), LearnerState("is", "en", "A1")).intro(sc, it)
         self.assertFalse(any(g.text.startswith("Word for word") for g in sc.segments if g.type == "narrate"))
 
     def test_the_review_carries_it_beside_the_answer_not_in_the_prompt(self):
@@ -84,6 +86,8 @@ class LiteralTests(unittest.TestCase):
 
     def test_the_candidates_are_the_items_whose_meaning_says_words_the_target_lacks(self):
         cur = load_curriculum(ROOT / "curricula" / "is-en")
+        for i in ("eg_hef_thad_gott", "eg_sakna_fjolskyldunnar"):  # authored (#627's data); the rule is read without them
+            cur.by_id[i].literal = ""
         found = {it.id: lack for it, lack in candidates(cur)}
         self.assertEqual(found.get("eg_hef_thad_gott"), ["i'm"])
         self.assertEqual(found.get("eg_sakna_fjolskyldunnar"), ["my"])
@@ -92,6 +96,15 @@ class LiteralTests(unittest.TestCase):
         cur.by_id["eg_hef_thad_gott"].literal = "I have it good."
         self.assertNotIn("eg_hef_thad_gott", {it.id for it, _ in candidates(cur)}, "an authored one is no longer a candidate")
         self.assertEqual(candidates(load_curriculum(ROOT / "curricula" / "is-en", known_lang="ja")), [], "the rules read English meanings")
+
+    def test_the_items_the_learner_has_met_carry_their_literal_words(self):
+        """#627's data (lesson 72: «Ég fer út að ganga.» read as 'I go for a walk' with no «out»): the candidates a learner had met by lesson 72,
+        and the line remarked, carry their own words in both instruction languages."""
+        for lang in ("en", "ja"):
+            cur = load_curriculum(ROOT / "curricula" / "is-en", known_lang=lang)
+            for i in ("eg_hef_thad_gott", "eg_sakna_fjolskyldunnar", "mer_er_illt_i_hofdinu", "gjordu_svo_vel", "eg_fer_ut_ad_ganga"):
+                self.assertTrue(cur.by_id[i].literal, (lang, i))
+        self.assertEqual(load_curriculum(ROOT / "curricula" / "is-en").by_id["eg_fer_ut_ad_ganga"].literal, "I go out to walk.")
 
 
 if __name__ == "__main__":
