@@ -1181,6 +1181,34 @@ load = "right"
 built = ["#634", "#635", "#637", "#638", "#639", "#640"]
 long_run = ["#635"]
 
+[[lesson]]
+n = 72
+form = true
+load = "light"
+built = ["#641"]
+long_run = ["#641"]
+
+[[lesson.remarks]]
+who = "main"
+text = "«Byrjum á endanum.» would be better as «let's build», «let's make» or «let's practise» than «let's begin». (The build-up's lead, taught this lesson, is said and glossed «Let's begin at the end.», its own words since #624; the English line it replaced, «Let's build it up from the end.», said what the exercise does. A phrase that says the action needs authored Icelandic and the owner's choice: #648.)"
+family = "meaning-gloss"
+class = "precision"
+answered_by = []
+
+[[lesson.remarks]]
+who = "main"
+text = "The English of «Ég fer út að ganga.» leaves out «out» and feels wrong. (Its meaning is «I go for a walk.»; the words are 'I go out to walk', and nothing said so: #627's literal, which no item had yet, #647.)"
+family = "meaning-gloss"
+class = "twenty"
+answered_by = ["#647"]
+
+[[lesson.remarks]]
+who = "main"
+text = "The English of «Mig langar í (a noun)» is «I feel like …», which leaves out «having» or the like and feels wrong. (A pattern's meaning; its aside, «literally 'me longs for coffee'», played at 04:16 of this lesson. A pattern takes no literal (#640), so its English is a choice for the owner: #648.)"
+family = "meaning-gloss"
+class = "precision"
+answered_by = []
+
 # Built changes: the rows of the §8 table after lesson 50, in its order
 
 [[change]]
@@ -2319,4 +2347,22 @@ family = "meaning-gloss"
 title = "an item's literal words, said once at the introduction and shown with the review's answer (#627: #640)"
 issue = ["#627"]
 pr = ["#640"]
+family = "meaning-gloss"
+
+[[change]]
+title = "a known conversation's opening said «Samtalið aftur. Þú kannt setningarnar þínar. …», which the trust check no longer holds back (#429 step 15: #641)"
+issue = ["#429"]
+pr = ["#641"]
+family = "instruction-language"
+
+[[change]]
+title = "a part of a conversation's «Now part of a conversation.» in Icelandic once taught («Nú kemur hluti af samtali.»), a catch's replay «Hlustaðu aftur.» (#429 step 16: #646)"
+issue = ["#429"]
+pr = ["#646"]
+family = "instruction-language"
+
+[[change]]
+title = "the literal words of the 21 candidates the learner has met, and «Ég fer út að ganga.» 'I go out to walk' (#627: #647)"
+issue = ["#627"]
+pr = ["#647"]
 family = "meaning-gloss"
