@@ -4648,8 +4648,8 @@ class Planner:
             b.goal_form_work(sc, goal_ex)  # #528 step 3: the goal names the day's form work, once it is known to have played
         listening_closed, conversations_closed = close_tasks(sc, self.prompts, b.timing, self.cur.known_lang)  # the way back between tasks (#387, #415)
         # #429: the way in («Listen.»), the ways back («Back to speaking.», «That's the end of the conversation.») and a conversation's opening
-        # («Now a short conversation.»), written on the finished script, in Icelandic once taught
-        opening = self.prompts.get(OPENING_SAID)
+        # («Now a short conversation.», «Now part of a conversation.»), written on the finished script, in Icelandic once taught
+        openings = {self.prompts.get(k): k for k in OPENING_SAID}
         segs = []
         for seg in sc.segments:
             said = None
@@ -4657,8 +4657,8 @@ class Planner:
                 said = b.command_segments("listen", seg.exercise)
             elif seg.type == "narrate" and seg.role in WAYS_BACK_SAID and seg.text == self.prompts.get(seg.role):
                 said = b.command_segments(seg.role, seg.exercise, role=seg.role)
-            elif seg.type == "narrate" and seg.speaker == "instructor" and seg.role is None and seg.text == opening:
-                said = b.command_segments(OPENING_SAID, seg.exercise)
+            elif seg.type == "narrate" and seg.speaker == "instructor" and seg.role is None and seg.text in openings:
+                said = b.command_segments(openings[seg.text], seg.exercise)
                 if said and len(said) == 1:
                     # alone, a beat keeps it apart from the scene's setting, which follows in the learner's language (as ``Builder._instruct``)
                     said.append(Segment("pause", None, None, None, 1.0, b.timing.beat, "beat", seg.exercise))

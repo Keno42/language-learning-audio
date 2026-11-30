@@ -247,7 +247,10 @@ def _build(b, sc: Script, task: ListeningTask, introduces: str = "") -> None:
         b._speak(sc, ex, word_as_asked(task.line, task.answer), speaker=task.speaker, role="listening_word")  # as the learner asked it: «og», not «Og» (the line's capital)
         b._narr(sc, ex, b.prompts.get("catch_unknown_means", meaning=b._m(task.meaning)))
         b._beat(sc, ex)
-        b._frame(sc, ex, b.prompts.get("catch_unknown_again"))
+        if b.command_item("pick_out_again") is not None:
+            b._instruct(sc, ex, "pick_out_again", frame=True)  # #429 step 16: «Now listen again.» is a pick-out's «Hlustaðu aftur.», once taught
+        else:
+            b._frame(sc, ex, b.prompts.get("catch_unknown_again"))
     else:
         b._narr(sc, ex, b._m(task.meaning))
         b._beat(sc, ex)

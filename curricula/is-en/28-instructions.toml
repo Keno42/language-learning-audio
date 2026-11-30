@@ -412,3 +412,19 @@ meaning_spoken_ja = "指示：文の中で使ってください"
 difficulty = 1
 topics = ["instructions"]
 command = "recombine_vocab_again_lead"
+
+# #429 step 16: a part of a conversation's opening, «Now part of a conversation.» (8 times in lessons 72–79 on the replay of lesson 72's export, in
+# every lesson, with a known conversation's opening the most frequent English instruction no phrase says), said as «Nú kemur stutt samtal.» is.
+# «Nú kemur hluti af samtali.» builds on it («Nú kemur», «samtal»); «hluti af» ('part of') is new. The English line says the same words, as
+# «Now a short conversation.» does for «Nú kemur stutt samtal.». Candidates until native-checked (#209).
+[[items]]
+id = "hluti_af_samtali_command"
+kind = "phrase"
+target = "Nú kemur hluti af samtali."
+meaning = "the instruction \"Now part of a conversation\""
+meaning_ja = "指示の「ここからは会話の一部です」"
+meaning_spoken = "An instruction: Now part of a conversation"
+meaning_spoken_ja = "指示：ここからは会話の一部です"
+difficulty = 1
+topics = ["instructions"]
+command = "dialogue_start_part"

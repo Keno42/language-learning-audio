@@ -57,10 +57,11 @@ BUILT_IN = {"conversation_back"}
 # script after ``close_tasks``; a part's «That's enough of that conversation.» is not one of them. Step 6 (lesson 62): the form work's «The exercise
 # is over.» («Æfingunni er lokið.»)
 WAYS_BACK_SAID = ("listening_back", "conversation_back", "form_back")
-# #429 step 3: a conversation's opening («Now a short conversation.», ``Builder.dialogue``) said in the target language once taught («Nú kemur
-# stutt samtal.»), on the finished script after ``close_tasks``, which reads the line by its text to say «Now another short conversation.» right
-# after a conversation. That line and a part's «Now part of a conversation.» are not it: they stay in the learner's language
-OPENING_SAID = "dialogue_start"
+# #429: a conversation's opening (``Builder.dialogue``) said in the target language once taught, on the finished script after ``close_tasks``,
+# which reads the line by its text to say «Now another short conversation.» right after a conversation: «Now a short conversation.» («Nú kemur
+# stutt samtal.», step 3) and a part's «Now part of a conversation.» («Nú kemur hluti af samtali.», step 16); «Now another short conversation.»
+# stays in the learner's language
+OPENING_SAID = ("dialogue_start", "dialogue_start_part")
 # the line that opens a mode when its exercise would otherwise start with a target-language line straight after the task before: a catch with no
 # scene to frame it, such as one that introduces a word through its home sentence (``Builder.whole_home``); a pick-out always opens with its need
 WAY_IN = {"listening": "listen"}
