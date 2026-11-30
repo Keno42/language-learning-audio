@@ -92,7 +92,8 @@ class TransportFrameTests(unittest.TestCase):
     def test_the_bus_pattern_does_not_say_the_bus_stop_or_this_hotel(self):
         c = self.cur.by_id["fer_thessi_straeto_dest"]
         ids = [i.id for i in self.cur.items_with_tag("dest", c)]
-        self.assertEqual(sorted(ids), ["a_flugvollinn", "a_safnid", "i_midbaeinn"])
+        self.assertEqual(sorted(ids), ["a_flugvollinn", "a_keflavikurflugvoll", "a_reykjavikurflugvoll", "a_safnid", "i_midbaeinn"],
+                         "#327: city buses go to both airports")
         self.assertIn("a_stoppistodina", [i.id for i in self.cur.items_with_tag("dest", self.cur.by_id["dest_takk"])], "a taxi does go there")
 
     def test_the_japanese_meanings_of_the_destinations_match_the_authored_phrases(self):
