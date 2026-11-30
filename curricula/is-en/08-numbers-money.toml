@@ -235,8 +235,8 @@ topics = ["money", "directions"]
 prereqs = ["hradbankinn"]
 situation = "You need cash for the stall. Ask where the nearest ATM is."
 situation_ja = "屋台のために現金が必要です。一番近いATMはどこか聞いてください。"
-form_why = "«næsti», the nearest, ends in «-i» before a «hann» word like «hraðbanki», and in «-a» before a «hún» or «það» word: «næsta apótek». It never takes «-ur»."  # #548: an adjective's short ending, for the bot's card
-form_why_ja = "«næsti»（いちばん近い）は、«hraðbanki» のような «hann» の言葉の前では «-i»、«hún» や «það» の言葉の前では «-a» で終わります（«næsta apótek»）。«-ur» にはなりません。"
+form_why = "«næsti», the nearest, ends in «-i» here because «hraðbanki» is a «hann» word and the one the question is about. After a word such as «tek» the same «hann» word takes «næsta»: «Ég tek næsta strætó». Before a «það» word it is always «næsta» («næsta apótek»), and never «-ur»."  # #548: an adjective's short ending, by the word it goes with and the words before it, for the bot's card
+form_why_ja = "«næsti»（いちばん近い）がここで «-i» なのは、«hraðbanki» が «hann» の言葉で、質問の中心（〜は）だからです。«tek»（乗る）のような言葉の後では、同じ «hann» の言葉でも «næsta» になります：«Ég tek næsta strætó»。«það» の言葉の前ではいつも «næsta»（«næsta apótek»）で、«-ur» にはなりません。"
 
 [[items]]
 id = "get_eg_fengid_kvittun"

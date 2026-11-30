@@ -76,9 +76,14 @@ class CaseFrameTests(unittest.TestCase):
         for i in ids:
             for cur in (self.cur, ja):
                 why = cur.by_id[i].form_why
-                self.assertIn("«-a»", why, i)
+                self.assertTrue("«-a»" in why or "«næsta»" in why, (i, why))
                 self.assertNotRegex(why.lower(), r"masculine|feminine|neuter|weak|definite|男性|女性|中性", i)
         self.assertIn("«næsti»", self.cur.by_id["hvar_er_naesta_apotek"].form_why, "the other form, beside its word")
+        for i in ("hvar_er_naesti_hradbanki", "hvar_er_naesta_apotek", "naesta_stopp"):
+            # review of site_update_notifier#263: «næsti» is only the form a «hann» word takes as the one the sentence is about; after «tek» it is
+            # «næsta», so the line names both, with an example of each
+            for cur in (self.cur, ja):
+                self.assertIn("«Ég tek næsta strætó»", cur.by_id[i].form_why, i)
 
     def test_a_why_line_says_some_feelings_not_every_feeling(self):
         """Review of #607: «Ég er svöng» says the one who feels with «ég»; a line about feelings says «some», in both languages."""

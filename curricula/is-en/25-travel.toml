@@ -74,8 +74,8 @@ topics = ["travel"]
 chunks = ["lónið", "Bláa lónið", "í Bláa lónið", "Ég vil fara í Bláa lónið."]
 situation = "The receptionist asks about your plans. Say you want to go to the Blue Lagoon."
 situation_ja = "受付に予定を聞かれました。ブルーラグーンに行きたいと言ってください。"
-form_why = "«blátt lón», a blue lagoon, becomes «Bláa lónið», the Blue Lagoon: before a word with «the» on its end, the word that describes it ends in «-a»."  # #548: an adjective's short ending, for the bot's card
-form_why_ja = "«blátt lón»（青い潟）は、«lónið»（その潟）の前では «Bláa lónið»（ブルーラグーン）になります。最後に「その」が付いた言葉の前では、様子を表す言葉は «-a» で終わります。"
+form_why = "«blátt lón», a blue lagoon, becomes «Bláa lónið», the Blue Lagoon: before a «það» word with «the» on its end, the word that describes it ends in «-a», whatever comes before it."  # #548: an adjective's short ending, by the word it goes with and the words before it, for the bot's card
+form_why_ja = "«blátt lón»（青い潟）は、«lónið»（その潟）の前では «Bláa lónið»（ブルーラグーン）になります。最後に「その」が付いた «það» の言葉の前では、様子を表す言葉は、前に何が来ても «-a» で終わります。"
 
 [[items]]
 id = "eg_vil_fara_gullna_hringinn"
