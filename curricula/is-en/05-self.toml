@@ -527,8 +527,8 @@ topics = ["social"]
 chunks = ["sinn", "fyrsta sinn", "í fyrsta sinn", "Ég er hér í fyrsta sinn."]
 situation = "The taxi driver asks if you've been to Iceland before. Say it's your first time."
 situation_ja = "タクシーの運転手にアイスランドは初めてか聞かれました。初めてだと答えてください。"
-form_why = "«fyrsta», first, ends in «-a» before «sinn» (time), a «það» word; «fyrsti» and «næsti» always take these short endings, never «-ur»."  # #548: an adjective's short ending, for the bot's card
-form_why_ja = "«fyrsta»（最初の）は、«það» の言葉 «sinn»（回）の前で «-a» で終わります。«fyrsti» や «næsti» はいつもこの短い語尾で、«-ur» にはなりません。"
+form_why = "«fyrsta», first, ends in «-a» before «sinn» (time), a «það» word, whatever comes before it. Words like «fyrsti» and «næsti» never take «-ur»; their ending follows the word they go with and the words before it."  # #548: an adjective's short ending, by the word it goes with and the words before it, for the bot's card
+form_why_ja = "«fyrsta»（最初の）は、«það» の言葉 «sinn»（回）の前では、前に何が来ても «-a» です。«fyrsti» や «næsti» のような言葉は «-ur» にはならず、語尾は後ろの言葉と、その前に来る言葉で決まります。"
 
 [[items]]
 id = "eg_er_her_i_viku"
