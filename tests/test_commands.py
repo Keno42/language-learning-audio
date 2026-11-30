@@ -523,7 +523,9 @@ class CommandTests(unittest.TestCase):
         self.assertEqual(said(None, words)[0], [("narrate", en.get("embed_part_words"))], "before it is taught, as always")
         self.assertEqual(said(60, lambda b, sc, ex: b._instruct(sc, ex, "embed_part", frame=True))[0], [("speak", "Þetta orð er í setningunni:")])
         self.assertEqual(said(60, build_up)[0], [("speak", "Byrjum á endanum."), ("speak", "Endurtaktu.")])
-        self.assertEqual(said(70, build_up)[0], [("speak", "Byrjum á endanum."), ("narrate", en.get("build_up_lead")), ("speak", "Endurtaktu.")])
+        self.assertEqual(said(70, build_up)[0], [("speak", "Byrjum á endanum."), ("narrate", en.get("build_up_lead")),
+                                                 ("narrate", en.get("build_up_lead_purpose")), ("speak", "Endurtaktu.")],
+                         "#648: with its English, once a lesson, what it is for")
         self.assertEqual(said(None, build_up)[0], [("narrate", en.get("build_up_lead")), ("speak", "Endurtaktu.")], "before it is taught, as always")
 
     def test_every_instruction_phrase_passes_the_trust_check(self):

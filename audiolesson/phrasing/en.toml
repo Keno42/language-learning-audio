@@ -23,6 +23,7 @@ command_means = "It means: {meaning}"
 once_more = "Once more."
 build_up = "Let's begin at the end. Repeat each part."
 build_up_lead = "Let's begin at the end."  # #429 step 2: the line before its instruction, once that is taught («Endurtaktu.», «Hlustaðu.»)
+build_up_lead_purpose = "We build the sentence up from its last words."  # #648: what the instruction is for, said once when it is taught (`Builder._intro_command`: any `<command>_purpose`)
 slowly = "Slowly."
 natural = "And at natural speed."
 split_slowly = "Slowly, in parts. Repeat each part."
