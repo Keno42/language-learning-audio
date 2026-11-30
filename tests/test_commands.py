@@ -181,12 +181,12 @@ class CommandTests(unittest.TestCase):
     def test_a_conversation_opens_in_icelandic_once_taught(self):
         """#429 step 3: «Now a short conversation.» is the next line of #429's list by how often a lesson says it (lesson 57: 4 times). Once
         «Nú kemur stutt samtal.» is taught a conversation opens with it: with the English after it in the lesson that teaches it and the
-        next, then alone, a beat before the scene's setting. «Now another short conversation.» and «Now part of a conversation.» are not
-        it, and stay as they were."""
+        next, then alone, a beat before the scene's setting. «Now another short conversation.» is not it, and stays as it was; a part's
+        «Now part of a conversation.» has its own phrase (#429 step 16)."""
         from audiolesson.transitions import unmarked_turns
 
         en = Prompts.load("en")
-        start, others = en.get("dialogue_start"), {en.get("dialogue_start_another"), en.get("dialogue_start_part")}
+        start, others = en.get("dialogue_start"), {en.get("dialogue_start_another")}
         item = next(i for i in self.cur.items if i.command == "dialogue_start")
         self.assertEqual(item.target, "Nú kemur stutt samtal.")
 
@@ -219,12 +219,41 @@ class CommandTests(unittest.TestCase):
         self.assertFalse(any(g.text == start and g.role != "command_support" for g in supported.segments))
 
         for sc in (alone, supported):
-            self.assertFalse(any(g.type != "narrate" for g in sc.segments if g.text in others), "the other openings stay in the learner's language")
+            self.assertFalse(any(g.type != "narrate" for g in sc.segments if g.text in others), "the other opening stays in the learner's language")
 
         learner = LearnerState("is", "en", "A1")
         learner.lessons_completed = 40
         untaught = Builder(self.cur, en, Timing(level="A1"), learner)
         self.assertIsNone(untaught.command_segments("dialogue_start", 0), "not taught: the line as it was")
+
+    def test_a_part_of_a_conversation_and_a_catch_s_replay_are_said_in_icelandic_once_taught(self):
+        """#429 step 16 (lessons 72–79 on the replay of lesson 72's export: «Now part of a conversation.» in every lesson, «Now listen again.» in
+        six of eight): a part's opening is «Nú kemur hluti af samtali.», written on the finished script as «Nú kemur stutt samtal.» is, and a
+        catch's replay says the pick-out's «Hlustaðu aftur.», which the learner already has; before either is taught, the English as it was."""
+        from audiolesson.listening_tasks import ListeningTask, _build
+        from audiolesson.transitions import OPENING_SAID
+
+        en = Prompts.load("en")
+        self.assertIn("dialogue_start_part", OPENING_SAID)
+        self.assertNotIn("dialogue_start_another", OPENING_SAID, "«Now another short conversation.» has no phrase")
+        item = next(i for i in self.cur.items if i.command == "dialogue_start_part")
+        self.assertEqual(item.target, "Nú kemur hluti af samtali.")
+        _, learner = self.themed_lesson()
+        b = Builder(self.cur, en, Timing(level="A1"), learner)
+        self.assertEqual([g.text for g in b.command_segments("dialogue_start_part", 0)], [item.target], "taught twenty lessons ago: alone")
+
+        def catch(learner):
+            sc = Script(1, "t", "is", "en")
+            _build(Builder(self.cur, en, Timing(level="A1"), learner), sc,
+                   ListeningTask("catch_unknown", "x", "", "Ég fer út að ganga.", "ganga", "walk", "catch_unknown_pointer", cue="the last word"))
+            replay = next(k for k, g in enumerate(sc.segments) if g.role == "listening_replay")
+            return [(g.type, g.text) for g in sc.segments[:replay] if g.type != "pause"][-1]
+
+        self.assertEqual(catch(learner), ("speak", "Hlustaðu aftur."))
+        untaught = LearnerState("is", "en", "A1")
+        untaught.lessons_completed = 40
+        self.assertEqual(catch(untaught), ("narrate", en.get("catch_unknown_again")), "not taught: the English as it was")
+        self.assertIsNone(Builder(self.cur, en, Timing(level="A1"), untaught).command_segments("dialogue_start_part", 0))
 
     def test_a_line_that_ends_on_an_instruction_says_it_as_a_line_of_its_own(self):
         """#429 step 2, lesson 56: «"Repeat" was learned in Icelandic, but some instructions still say it only in English» («A sentence from a
@@ -664,7 +693,8 @@ class CommandTests(unittest.TestCase):
                                  "sma_utudur_command", "aftur_ad_efninu_command",
                                  "thessi_ord_command", "byrjum_a_endanum_command", "thetta_ord_command", "ur_ordum_command", "samtalid_aftur_command",
                                  "hlustadu_tima_command", "hlustadu_verd_command", "hlustadu_numer_command", "hlustadu_klukkan_command", "hlustadu_hiti_command",
-                                 "fyrsta_ordid_command", "her_segir_madur_command", "notadu_thad_i_setningu_command"],
+                                 "fyrsta_ordid_command", "her_segir_madur_command", "notadu_thad_i_setningu_command",
+                                 "hluti_af_samtali_command"],
                          "lesson 54's then lesson 57's, by how often the lessons say them")
         learner = LearnerState("is", "en", "A1")
         for i in ("endurtaktu", "hlustadu"):
