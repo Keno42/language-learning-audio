@@ -428,3 +428,32 @@ meaning_spoken_ja = "指示：ここからは会話の一部です"
 difficulty = 1
 topics = ["instructions"]
 command = "dialogue_start_part"
+
+# #429 step 17: a part of a conversation's way back, said where a drill follows (8 times in lessons 73–80 on the replay of lesson 73's export, in
+# every lesson), as «Samtalinu er lokið.» is said after a whole one. «Nóg af þessu samtali.» ('enough of this conversation') builds on «samtal»;
+# the English line says the same words. Candidates until native-checked (#209).
+[[items]]
+id = "nog_af_samtali_command"
+kind = "phrase"
+target = "Nóg af þessu samtali."
+meaning = "the instruction \"Enough of this conversation\""
+meaning_ja = "指示の「この会話はこのくらいにします」"
+meaning_spoken = "An instruction: Enough of this conversation"
+meaning_spoken_ja = "指示：この会話はこのくらいにします"
+difficulty = 1
+topics = ["instructions"]
+command = "conversation_part_back"
+
+# #429 step 17: the form work's contrast, before each line is asked by its meaning (7 times in lessons 73–80 on the replay of lesson 73's export).
+# «Svaraðu núna.» ('answer now'); the English line says the same words. Candidates until native-checked (#209).
+[[items]]
+id = "svaradu_nuna_command"
+kind = "phrase"
+target = "Svaraðu núna."
+meaning = "the instruction \"Answer now\""
+meaning_ja = "指示の「今、答えてください」"
+meaning_spoken = "An instruction: Answer now"
+meaning_spoken_ja = "指示：今、答えてください"
+difficulty = 1
+topics = ["instructions"]
+command = "contrast_answer"
