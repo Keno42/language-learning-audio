@@ -106,6 +106,14 @@ class LiteralTests(unittest.TestCase):
                 self.assertTrue(cur.by_id[i].literal, (lang, i))
         self.assertEqual(load_curriculum(ROOT / "curricula" / "is-en").by_id["eg_fer_ut_ad_ganga"].literal, "I go out to walk.")
 
+    def test_an_english_that_can_say_the_words_says_them(self):
+        """#657 (#624's rule: a line and its gloss that differ are not left standing): «Ég fer út að ganga.» is said «I go out for a walk.»
+        wherever a lesson says its English, its cue, its situation, a partner's line and the daily-life level's cue."""
+        import re
+        text = "\n".join(p.read_text(encoding="utf-8") for p in (ROOT / "curricula" / "is-en").rglob("*.toml"))
+        self.assertNotRegex(text, r"\bgo for a walk\b")
+        self.assertEqual(load_curriculum(ROOT / "curricula" / "is-en").by_id["eg_fer_ut_ad_ganga"].meaning, "I go out for a walk.")
+
 
 if __name__ == "__main__":
     unittest.main()
