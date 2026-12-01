@@ -503,3 +503,53 @@ tags = ["acc_language"]
 topics = ["clarifying"]
 meaning_forms = { in_sentence = "Spanish" }  # sentence prompts drop the recall-only disambiguator (issue #29 audit)
 meaning_forms_ja = { in_sentence = "スペイン語" }
+
+# #327 (the owner's conversation practice): a local asks about the tours and recommends where to buy food for them. Candidates until
+# native-checked (#209).
+[[items]]
+id = "eg_fer_i_rutuferd"
+kind = "phrase"
+target = "Ég fer í rútuferð."
+meaning = "I'm going on a coach tour."
+meaning_ja = "バスツアーに行きます。"
+difficulty = 2
+topics = ["travel"]
+situation = "A friend asks which tours you're going on. Say you're going on a coach tour."
+situation_ja = "友達にどんなツアーに行くのか聞かれました。バスツアーに行くと言ってください。"
+
+[[items]]
+id = "hun_tekur_allan_daginn"
+kind = "phrase"
+target = "Hún tekur allan daginn."
+meaning = "It takes the whole day."
+meaning_ja = "一日がかりです。"
+difficulty = 2
+topics = ["travel", "time"]
+situation = "Say the tour takes the whole day."
+situation_ja = "そのツアーは一日がかりだと言ってください。"
+literal = "She takes the whole day."
+literal_ja = "彼女は一日中かかる。"
+
+[[items]]
+id = "hvad_er_gott_ad_taka_med_i_nesti"
+kind = "phrase"
+target = "Hvað er gott að taka með í nesti?"
+meaning = "What's good to take for a packed lunch?"
+meaning_ja = "お弁当に何を持っていくといいですか？"
+difficulty = 3
+topics = ["travel", "food"]
+situation = "Your tour takes the whole day. Ask what's good to take for a packed lunch."
+situation_ja = "ツアーは一日がかりです。お弁当に何を持っていくといいか聞いてください。"
+word_syllables = { "nesti" = ["nes", "ti"] }
+
+[[items]]
+id = "eg_aetla_ad_kikja_i_bonus"
+kind = "phrase"
+target = "Ég ætla að kíkja í Bónus."
+meaning = "I'll pop into Bónus."
+meaning_ja = "スーパーのボーナスに寄ってみます。"
+difficulty = 2
+topics = ["travel", "shopping"]
+prereqs = ["eg_aetla_ad"]
+situation = "A friend recommends the cheapest supermarket, Bónus. Say you'll pop in there."
+situation_ja = "友達がいちばん安いスーパー、ボーナスをすすめてくれました。寄ってみると言ってください。"
