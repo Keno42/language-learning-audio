@@ -2395,9 +2395,9 @@ first_heard = 73
 heard = "«We build the sentence up from its last words.» after «Byrjum á endanum.» in lesson 73"
 
 [[change]]
-title = "a part's way back «That's enough of that conversation.» and «Now answer.» in Icelandic once taught (#429 step 17: STEP17)"
+title = "a part's way back «That's enough of that conversation.» and «Now answer.» in Icelandic once taught (#429 step 17: #660)"
 issue = ["#429"]
-pr = ["STEP17"]
+pr = ["#660"]
 family = "instruction-language"
 
 [[change]]

@@ -63,8 +63,9 @@ In order:
    þínar», the noun first; taught in lesson 75 on the replay. Lesson 72 (LLA `06001d4`) taught «Byrjum á endanum.» and said 134 instructor lines in
    Icelandic. **Built, step 16 (#646):** a part of a conversation's «Now part of a conversation.», said «Nú kemur hluti af samtali.» once taught, and a
    catch's «Now listen again.», said as the pick-out's «Hlustaðu aftur.»; lesson 73 (LLA `2fcc82c`) said the catch's «Hlustaðu aftur.», taught «Þetta orð
-   er í setningunni:» and said 142 instructor lines in Icelandic. **This round (step 17, STEP17):** the most frequent English lines no phrase says on the
-   replay of lesson 73's export: a part's way back, «That's enough of that conversation.» (8 of lessons 73–80), and «Now answer.» (7). **Then (step
+   er í setningunni:» and said 142 instructor lines in Icelandic. **This round (step 17, #660):** the most frequent English lines no phrase says on the
+   replay of lesson 73's export: a part's way back, «That's enough of that conversation.» (8 of lessons 73–80), and «Now answer.» (7), said «Nóg af þessu samtali.» and «Svaraðu núna.»
+   (taught in lessons 85 and 86 on the replay, gone in English from 87 and 88; their word pairs wait for the owner's attestation run). **Then (step
    18):** «Good. And the Icelandic?» (8) and the closing's «To finish, let's go back over some of today's new material.» (7).
 2. **Forms as choices (#528, owner 2026-11-12).** «New material should not be more numbers, colours and words to memorise; I want to feel a
    coach who makes me choose the right case and the right verb form.» The course itself is one-sided: of 256 sentences that open with a
@@ -104,7 +105,7 @@ In order:
 4. **The learner's own details (#428)** in what they say about themselves, in place of fictional ones.
 5. **The listening pool's variety (#339)** and **a fluent speaker's review of the most-heard exchanges (#209)**.
 
-**This round:** after lesson 73, one behaviour PR, the long run's step 17 (STEP17), and one data PR, #659: «Ég fer út að ganga.» said «I go out for a
+**This round:** after lesson 73, one behaviour PR, the long run's step 17 (#660), and one data PR, #659: «Ég fer út að ganga.» said «I go out for a
 walk.» wherever a lesson says its English (#657). Lesson 73 was «right»; its one remark is `meaning-gloss`, the family's sixth lesson in seven: the
 literal #647 gave the line shows in the review, but the lessons kept saying «I go for a walk.». The other 21 items with a literal wait for the owner (#657).
 
