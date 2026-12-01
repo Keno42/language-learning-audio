@@ -37,7 +37,7 @@ from .themes import level_dialogue, pick_variants, written_value_lines
 from . import wholes
 from .text import WORD, words as _words
 from .timing import Timing
-from .transitions import LISTENING_TASK_KINDS, OPENING_SAID, SCENE_UNIT_KINDS, WAYS_BACK_SAID, close_tasks
+from .transitions import LISTENING_TASK_KINDS, OPENING_SAID, SCENE_UNIT_KINDS, WAY_BACK, WAYS_BACK_SAID, close_tasks
 
 
 @dataclass
@@ -1339,6 +1339,27 @@ class Planner:
         horizon = self.today + timedelta(days=self.cfg.review_ahead_days)
         met = [i for i in met if not self.learner.items[i.id].due or date.fromisoformat(self.learner.items[i.id].due) <= horizon]
         return self._by_urgency([i for i in met if not self.reviewed_today(i.id)])
+
+    def said_in_target(self, sc: Script, b: Builder) -> None:
+        """#429: the way in («Listen.»), the ways back («Back to speaking.», «That's the end of the conversation.», «Enough of this conversation.»,
+        «The exercise is over.») and a conversation's opening («Now a short conversation.», «Now part of a conversation.»), written on the
+        finished script after ``close_tasks``, in the target language once taught; a way back keeps its role, which ``unmarked_turns`` reads."""
+        openings = {self.prompts.get(k): k for k in OPENING_SAID}
+        backs = {self.prompts.get(k): k for k in WAYS_BACK_SAID}
+        segs = []
+        for seg in sc.segments:
+            said = None
+            if seg.type == "narrate" and seg.role == "listen":
+                said = b.command_segments("listen", seg.exercise)
+            elif seg.type == "narrate" and seg.role in WAY_BACK.values() and seg.text in backs:
+                said = b.command_segments(backs[seg.text], seg.exercise, role=seg.role)
+            elif seg.type == "narrate" and seg.speaker == "instructor" and seg.role is None and seg.text in openings:
+                said = b.command_segments(openings[seg.text], seg.exercise)
+                if said and len(said) == 1:
+                    # alone, a beat keeps it apart from the scene's setting, which follows in the learner's language (as ``Builder._instruct``)
+                    said.append(Segment("pause", None, None, None, 1.0, b.timing.beat, "beat", seg.exercise))
+            segs.extend(said if said else [seg])
+        sc.segments = segs
 
     def _spare_time(self, sc: Script, introduced: list[Item], theme_pick: tuple | None, early_ids: set[str], delivered_at: float | None = None) -> dict:
         """The daily-read figures for #238. ``target_reached_at``: the end of the last introduction of a new item that costs something.
@@ -4665,23 +4686,7 @@ class Planner:
         if goal_ex is not None and subject_played:
             b.goal_form_work(sc, goal_ex)  # #528 step 3: the goal names the day's form work, once it is known to have played
         listening_closed, conversations_closed = close_tasks(sc, self.prompts, b.timing, self.cur.known_lang)  # the way back between tasks (#387, #415)
-        # #429: the way in («Listen.»), the ways back («Back to speaking.», «That's the end of the conversation.») and a conversation's opening
-        # («Now a short conversation.», «Now part of a conversation.»), written on the finished script, in Icelandic once taught
-        openings = {self.prompts.get(k): k for k in OPENING_SAID}
-        segs = []
-        for seg in sc.segments:
-            said = None
-            if seg.type == "narrate" and seg.role == "listen":
-                said = b.command_segments("listen", seg.exercise)
-            elif seg.type == "narrate" and seg.role in WAYS_BACK_SAID and seg.text == self.prompts.get(seg.role):
-                said = b.command_segments(seg.role, seg.exercise, role=seg.role)
-            elif seg.type == "narrate" and seg.speaker == "instructor" and seg.role is None and seg.text in openings:
-                said = b.command_segments(openings[seg.text], seg.exercise)
-                if said and len(said) == 1:
-                    # alone, a beat keeps it apart from the scene's setting, which follows in the learner's language (as ``Builder._instruct``)
-                    said.append(Segment("pause", None, None, None, 1.0, b.timing.beat, "beat", seg.exercise))
-            segs.extend(said if said else [seg])
-        sc.segments = segs
+        self.said_in_target(sc, b)
         switches = sc.separate_switches(b.timing.switch_gap, b.timing.switch_gap_same, b.timing.switch_gap_sentence)  # #301: the last pass over the finished script
         sc.retime()
         spare = self._spare_time(sc, introduced, theme_pick, early_ids, state.delivered_at)

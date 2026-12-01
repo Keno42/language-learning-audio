@@ -53,10 +53,10 @@ WAY_BACK = {"listening": "listening_back", "conversation": "conversation_back", 
 # the ways back the builder writes into every exercise of their mode, so the lesson's time counts them (``Builder.close_conversations``);
 # ``close_tasks`` drops them where they are not wanted, and inserts the others where they are
 BUILT_IN = {"conversation_back"}
-# #429 step 1 (lesson 57): the ways back said in the target language once taught («Aftur að tala.», «Samtalinu er lokið.»), on the finished
-# script after ``close_tasks``; a part's «That's enough of that conversation.» is not one of them. Step 6 (lesson 62): the form work's «The exercise
-# is over.» («Æfingunni er lokið.»)
-WAYS_BACK_SAID = ("listening_back", "conversation_back", "form_back")
+# #429: the ways back said in the target language once taught, on the finished script after ``close_tasks``, each found by its text (its phrasing
+# key): «Aftur að tala.» and «Samtalinu er lokið.» (step 1), the form work's «Æfingunni er lokið.» (step 6) and a part of a conversation's «Nóg af
+# þessu samtali.» (step 17), which keeps the role ``conversation_back`` that ``close_tasks`` and ``unmarked_turns`` read
+WAYS_BACK_SAID = ("listening_back", "conversation_back", "form_back", "conversation_part_back")
 # #429: a conversation's opening (``Builder.dialogue``) said in the target language once taught, on the finished script after ``close_tasks``,
 # which reads the line by its text to say «Now another short conversation.» right after a conversation: «Now a short conversation.» («Nú kemur
 # stutt samtal.», step 3) and a part's «Now part of a conversation.» («Nú kemur hluti af samtali.», step 16); «Now another short conversation.»

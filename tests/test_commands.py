@@ -255,6 +255,70 @@ class CommandTests(unittest.TestCase):
         self.assertEqual(catch(untaught), ("narrate", en.get("catch_unknown_again")), "not taught: the English as it was")
         self.assertIsNone(Builder(self.cur, en, Timing(level="A1"), untaught).command_segments("dialogue_start_part", 0))
 
+    def test_a_part_s_way_back_and_a_contrast_s_answer_are_said_in_icelandic_once_taught(self):
+        """#429 step 17 (lessons 73–80 on the replay of lesson 73's export: a part's way back in every lesson, a contrast's turn to the learner in
+        seven of eight): a part of a conversation ends «Nóg af þessu samtali.», written on the finished script as «Samtalinu er lokið.» is and
+        keeping the role ``conversation_back``, so it is still the part's last line (``unmarked_turns``); a contrast's «Answer now.» is «Svaraðu
+        núna.». The English says the same words (#624). Before either is taught, the English as it was."""
+        from audiolesson.cando import load_cando
+        from audiolesson.themes import load_themes, scenario_order
+        from audiolesson.transitions import WAYS_BACK_SAID, close_tasks, unmarked_turns
+
+        en = Prompts.load("en")
+        self.assertIn("conversation_part_back", WAYS_BACK_SAID)
+        back = next(i for i in self.cur.items if i.command == "conversation_part_back")
+        answer = next(i for i in self.cur.items if i.command == "contrast_answer")
+        self.assertEqual((back.target, answer.target), ("Nóg af þessu samtali.", "Svaraðu núna."))
+        self.assertEqual((en.get("conversation_part_back"), en.get("contrast_answer")), ("Enough of this conversation.", "Answer now."))
+        path = ROOT / "curricula" / "is-en"
+        scenarios = load_cando(path, self.cur)
+        cfg = PlanConfig(minutes=30, new_target=8, themes=load_themes(path, self.cur, scenarios), theme_scenarios=scenario_order(scenarios))
+
+        def part(taught_in):
+            """A part of a conversation, then a drill: its lines as said, pauses left out, and the script's unmarked turns."""
+            learner = LearnerState("is", "en", "A1")
+            for i in ("attu_thetta_i_staerra", "thetta_er_of_litid"):
+                learner.items[i] = ItemState(stage="meaning", durable_successes=2, successes=6, interval_days=7, recalled=3, last_outcome="recalled",
+                                             due=(TODAY + timedelta(days=5)).isoformat(), last_practiced=(TODAY - timedelta(days=2)).isoformat())
+            if taught_in is not None:
+                learner.items[back.id] = ItemState(stage="meaning", successes=2, recalled=2, last_outcome="recalled", introduced_lesson=taught_in)
+            learner.lessons_completed = 40
+            p = Planner(self.cur, learner, en, Timing(level="A1"), cfg, today=TODAY)
+            dlg, turn_items, _, _, lead = p.scene_line_of(self.cur.by_id["attu_thetta_i_staerra"], set())
+            self.assertTrue(dlg.part)
+            sc = Script(41, "t", "is", "en")
+            p.builder.close_conversations = True
+            ex = p.builder.dialogue(sc, dlg, translate=True, turn_items=turn_items, heard_turns=frozenset(lead), lead_turns=frozenset(k for k, v in lead.items() if v))
+            p.builder._instruct(sc, sc.new_exercise("recall", "meaning", [], "x"), "repeat")
+            close_tasks(sc, en, p.builder.timing, "en")
+            p.said_in_target(sc, p.builder)
+            return [(g.type, g.text, g.role) for g in sc.segments if g.exercise == ex.index and g.type != "pause"][-2:], unmarked_turns(sc, en)
+
+        lines, unmarked = part(20)
+        self.assertEqual(lines[-1], ("speak", back.target, "conversation_back"), "taught twenty lessons ago: alone, the part's last line")
+        self.assertEqual(unmarked, [])
+        lines, _ = part(40)
+        self.assertEqual(lines, [("speak", back.target, "conversation_back"), ("narrate", en.get("conversation_part_back"), "conversation_back")],
+                         "the lesson after the one that teaches it: the English after it")
+        lines, _ = part(None)
+        self.assertEqual(lines[-1], ("narrate", en.get("conversation_part_back"), "conversation_back"), "not taught: the English as it was")
+
+        def contrast(taught_in):
+            learner = LearnerState("is", "en", "A1")
+            learner.lessons_completed = 40
+            if taught_in is not None:
+                learner.items[answer.id] = ItemState(stage="meaning", successes=2, recalled=2, last_outcome="recalled", introduced_lesson=taught_in)
+            c = self.cur.contrasts[0]
+            sc = Script(41, "t", "is", "en")
+            builder(self.cur, learner=learner).contrast_choice(sc, c, [None] * len(c.lines))
+            texts = [g.text for g in sc.segments if g.type != "pause"]
+            k = texts.index(c.lines[1].ask)
+            return texts[k - 2 : k]
+
+        self.assertEqual(contrast(20)[-1], answer.target, "taught: «Svaraðu núna.» before the first question")
+        self.assertEqual(contrast(40), [answer.target, en.get("contrast_answer")], "the English after it the lesson after")
+        self.assertEqual(contrast(None)[-1], en.get("contrast_answer"), "not taught: the English as it was")
+
     def test_a_line_that_ends_on_an_instruction_says_it_as_a_line_of_its_own(self):
         """#429 step 2, lesson 56: «"Repeat" was learned in Icelandic, but some instructions still say it only in English» («A sentence from a
         pattern you know. Listen, then repeat.», «Let's begin at the end. Repeat each part.»). Once taught, the lead is said in English
@@ -696,7 +760,7 @@ class CommandTests(unittest.TestCase):
                                  "thessi_ord_command", "byrjum_a_endanum_command", "thetta_ord_command", "ur_ordum_command", "samtalid_aftur_command",
                                  "hlustadu_tima_command", "hlustadu_verd_command", "hlustadu_numer_command", "hlustadu_klukkan_command", "hlustadu_hiti_command",
                                  "fyrsta_ordid_command", "her_segir_madur_command", "notadu_thad_i_setningu_command",
-                                 "hluti_af_samtali_command"],
+                                 "hluti_af_samtali_command", "nog_af_samtali_command", "svaradu_nuna_command"],
                          "lesson 54's then lesson 57's, by how often the lessons say them")
         learner = LearnerState("is", "en", "A1")
         for i in ("endurtaktu", "hlustadu"):

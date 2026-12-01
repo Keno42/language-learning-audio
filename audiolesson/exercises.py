@@ -1394,7 +1394,7 @@ class Builder:
                 if not (sc.segments and sc.segments[-1].type == "pause"):
                     self._beat(sc, ex)
             self.heard.add(_norm_utterance(ln.target))
-        self._narr(sc, ex, self.prompts.get("contrast_answer"))
+        self._instruct(sc, ex, "contrast_answer")  # #429 step 17: «Svaraðu núna.» once taught
         order = contrast.lines[1:] + contrast.lines[:1]
         for n, ln in enumerate(order):
             self._narr(sc, ex, ln.ask)
