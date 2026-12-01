@@ -1209,6 +1209,20 @@ family = "meaning-gloss"
 class = "precision"
 answered_by = []
 
+[[lesson]]
+n = 73
+form = true
+load = "right"
+built = ["#646", "#650"]
+long_run = ["#646"]
+
+[[lesson.remarks]]
+who = "main"
+text = "Some lines still say «go for a walk»: the «out» is missing. («Ég fer út að ganga.»'s literal, 'I go out to walk' (#647), shows with the written review's answer, and a lesson says a literal only at an introduction (#640); the item was met in lesson 71, so its English «I go for a walk.» was said at 01:29 and in the daily-life level's cue, which the replay says in every lesson 73–80. #624's rule, align where natural English can: «I go out for a walk.», #657.)"
+family = "meaning-gloss"
+class = "twenty"
+answered_by = ["#659"]
+
 # Built changes: the rows of the §8 table after lesson 50, in its order
 
 [[change]]
@@ -2354,15 +2368,40 @@ title = "a known conversation's opening said «Samtalið aftur. Þú kannt setni
 issue = ["#429"]
 pr = ["#641"]
 family = "instruction-language"
+first_heard = 72
 
 [[change]]
 title = "a part of a conversation's «Now part of a conversation.» in Icelandic once taught («Nú kemur hluti af samtali.»), a catch's replay «Hlustaðu aftur.» (#429 step 16: #646)"
 issue = ["#429"]
 pr = ["#646"]
 family = "instruction-language"
+first_heard = 73
+heard = "a catch's replay said «Hlustaðu aftur.» in lesson 73; «Now part of a conversation.» is taught later on the replay"
 
 [[change]]
 title = "the literal words of the 21 candidates the learner has met, and «Ég fer út að ganga.» 'I go out to walk' (#627: #647)"
 issue = ["#627"]
 pr = ["#647"]
+family = "meaning-gloss"
+first_heard = 73
+heard = "4 of lesson 73's 48 review questions carry their literal; the lesson still said «I go for a walk.» (#657)"
+
+[[change]]
+title = "«Byrjum á endanum.» says what it is for, and «Mig langar í …» reads «I feel like having …» (#648: #650)"
+issue = ["#648"]
+pr = ["#650"]
+family = "meaning-gloss"
+first_heard = 73
+heard = "«We build the sentence up from its last words.» after «Byrjum á endanum.» in lesson 73"
+
+[[change]]
+title = "a part's way back «That's enough of that conversation.» and «Now answer.» in Icelandic once taught (#429 step 17: #660)"
+issue = ["#429"]
+pr = ["#660"]
+family = "instruction-language"
+
+[[change]]
+title = "«Ég fer út að ganga.» is said «I go out for a walk.» wherever a lesson says its English (#657: #659, data)"
+issue = ["#657"]
+pr = ["#659"]
 family = "meaning-gloss"

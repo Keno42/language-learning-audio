@@ -2436,3 +2436,42 @@ one of them the long run's (#620), all merged by the owner after lesson 68.
 **This round:** the long run's step 13 (#628), taught in lesson 82 on the replay; the remark's shared cause in the review's wording (#629).
 
 ---
+
+### 5.59 Lesson 70: the first lesson built with #628 and #629
+
+Lesson 70 was generated with LLA `a1759f1` (main with #628 and #629), the bot at site_update_notifier `7121dcb`, `--instructions gradual` and
+`--background ja`. Rebuilt from its export it is the same lesson: 126 of 126 exercises, 30.4 minutes, the same new items.
+
+| | lesson 70 |
+|---|---|
+| length | 30.4 min, 126 exercises |
+| new items; new components, weighted (target) | 12; 8 (7), «Aftur að efninu.» taught on top |
+| theme (level) | visit (1); **1 of the 12 new items inside it** («Já, takk.»); 10 are family lines of small talk's sixth and seventh levels |
+| the last lesson's new items in the review | lesson 69's: **10 of 11 recalled**; «tónlist» hesitated |
+| lesson 68's three failures at their next ask | all recalled («Ég borða hádegismat.», «Ég horfi á sjónvarpið.», «Mér er illt í fætinum.»); «Ég er með sjúkratryggingu.» too, at its third ask |
+| items reviewed / due | 52 reviewed; 54 the lesson could ask of 70 due by date, **2 left over** |
+| instruction lines in Icelandic | 131 (lesson 69: 126) |
+| feedback form: load; friction; note | **light**, the first since lesson 55; other; one remark |
+| «sooner» (reason: to remember) | «Aftur að efninu.», «Ég sakna fjölskyldunnar.», «Ég er í stærð medium.» |
+
+- **The pace (H9):** lesson 69's new items, at a target of 7, were recalled 10 of 11 (91%), after lesson 68's 3 of 6; every failure of lessons 67
+  and 68 but «Ég er með sjúkratryggingu.» was recalled at its next ask (it was recalled at its third). The «sooner» marks of lessons 67 and 68 predicted the next-day failure; lesson 69's one mark
+  («hjúkrunarfræðingur», an old item) was not asked since. Lesson 70 is the first «light» after fourteen «right»: one rating does not raise the
+  target (the rule wants two). Confirmed recall after a gap: 91% at 3–6 days (50 of 55), 93% at 7–13 (68 of 73), 88% at 14+ (42 of 48).
+- **New material in its scene (H4, H5, #327):** the visit level played with 1 of its 12 new items inside it. Ten were the family's lines
+  («bróðir minn», «Áttu systkini?», «Ég á tvær systur.», «Ég sakna fjölskyldunnar.» …), which small talk's sixth and seventh levels want: on
+  the replay those levels play in lessons 82 and 84, and from lesson 77 to 81 the played level holds no new item (0 of 7–12). The ranked levels
+  run out after lesson 76, as the replay of lesson 69's export said.
+- **The long run, #429:** «Aftur að efninu.» was taught. On the replay of lesson 70's export the phrases already authored are taught in lessons
+  70–82 («Hér segir maður:», #628, in 82); after them, the most frequent English instruction is «Use it in a sentence.», before a part's sentence
+  right after the exercise that practised it: 9 times in lessons 70–77 and 9 in 78–79, rising as the course's parts grow. This round's step
+  (#635, «Notaðu það í setningu.», taught in lesson 83).
+- **One remark, `meaning-gloss`:** the learner wrote that «Ég sakna fjölskyldunnar.» (I miss my family.) is literally 'I miss the family', with
+  no «my», and that its literal words would help. The item's English is its meaning, and the lesson said nothing of its words: the authored
+  literal that #627 left waiting «unless the learner asks for it», now asked. #633 (data, merged) says them in an aside, played in lesson 71 on
+  the replay. It is the family's fourth lesson in a row (67–70): each time the learner reads the English as the Icelandic's words.
+- **The other learner:** no new export since lesson 32 (2026-11-14).
+
+**This round:** the long run's step 14 (#635), taught in lesson 83 on the replay; the remark answered by an aside (#633, data).
+
+---
