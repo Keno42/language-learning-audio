@@ -200,15 +200,15 @@ situation_ja = "アンナに、仕事のあと何をするか聞かれました�
 id = "eg_fer_ut_ad_ganga"
 kind = "phrase"
 target = "Ég fer út að ganga."
-meaning = "I go for a walk."
+meaning = "I go out for a walk."  # #657: the English says «út» ('out'), as natural English can (#624: a line and its gloss that differ are not left standing)
 meaning_ja = "散歩に出かけます。"
 literal = "I go out to walk."
 literal_ja = "歩きに外へ行く。"
 difficulty = 3
 topics = ["daily", "hobbies"]
 chunks = ["ganga", "að ganga", "út að ganga", "Ég fer út að ganga."]
-situation = "It's a fine evening, and your friend asks what you're doing. Say you go for a walk."
-situation_ja = "気持ちのいい夕方、友達に何をするのか聞かれました。散歩に行くと言ってください。"
+situation = "It's a fine evening, and your friend asks what you're doing. Say you go out for a walk."
+situation_ja = "気持ちのいい夕方、友達に何をするのか聞かれました。散歩に出かけると言ってください。"
 
 [[items]]
 id = "eg_versla"
@@ -378,7 +378,7 @@ requires = ["eg_vakna", "eg_fer_i_vinnuna", "eg_fer_i_sund", "eg_elda_kvoldmat",
   expect_meaning = "I go to bed at eleven. What do you do at weekends?"
   expect_meaning_ja = "11時に寝ます。週末は何をしていますか？"
   partner = "Ég fer út að ganga."
-  partner_meaning = "I go for a walk."
+  partner_meaning = "I go out for a walk."
   partner_meaning_ja = "散歩に出かけるの。"
 
 [[items]]

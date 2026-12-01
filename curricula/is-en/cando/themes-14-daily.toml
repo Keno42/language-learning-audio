@@ -37,7 +37,7 @@ turns = [
   { who = "partner", say = "Ég fer í sund. En þú?", meaning = "I go swimming. And you?", meaning_ja = "プールに行きます。あなたは？", variants = [
       { say = "Ég fer í sund, eins og núna. En þú?", meaning = "I go swimming, like now. And you?", meaning_ja = "今みたいにプールに行きます。あなたは？", word_glosses = { eins = { en = "like", ja = "みたいに" } } },
     ] },
-  { who = "you", cue = "Say you go to the gym, and you go for a walk.", cue_ja = "ジムに行って、散歩に行くと言ってください。", aim = "say what you do at weekends", aim_ja = "週末の過ごし方を言う", say = "Ég fer í ræktina. Ég fer út að ganga.", items = ["eg_fer_i_raektina", "eg_fer_ut_ad_ganga"] },
+  { who = "you", cue = "Say you go to the gym, and you go out for a walk.", cue_ja = "ジムに行って、散歩に出かけると言ってください。", aim = "say what you do at weekends", aim_ja = "週末の過ごし方を言う", say = "Ég fer í ræktina. Ég fer út að ganga.", items = ["eg_fer_i_raektina", "eg_fer_ut_ad_ganga"] },
   { who = "partner", say = "Gott. Og íslenskan?", meaning = "Good. And the Icelandic?", meaning_ja = "いいですね。それで、アイスランド語は？" },
   { who = "you", cue = "Say you study Icelandic every day.", cue_ja = "毎日アイスランド語を勉強していると言ってください。", aim = "say you study Icelandic", aim_ja = "アイスランド語を勉強していると言う", say = "Ég læri íslensku á hverjum degi.", items = ["eg_laeri_islensku"] },
   { who = "partner", say = "Það heyrist!", meaning = "You can hear it!", meaning_ja = "聞いてわかりますよ！" },  # a reaction: no gloss, so no catch takes it out of the exchange
