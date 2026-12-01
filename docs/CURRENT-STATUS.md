@@ -61,11 +61,11 @@ In order:
    lesson 71's export. Lesson 71 (LLA `0646004`) taught «Þessi orð eru í setningunni:» and said 133 instructor lines in Icelandic. **Built, step 15
    (#641):** a known conversation's opening, step 9's «Samtalið aftur. …», which the trust check (#634) held back («kannt þínar»), says «setningarnar
    þínar», the noun first; taught in lesson 75 on the replay. Lesson 72 (LLA `06001d4`) taught «Byrjum á endanum.» and said 134 instructor lines in
-   Icelandic. **This round (step 16, #646):** the most frequent English lines no phrase says on the replay of lesson 72's export: a part of a
-   conversation's «Now part of a conversation.» (8 in lessons 72–79, every lesson), said «Nú kemur hluti af samtali.» as «Nú kemur stutt samtal.»
-   is (taught in lesson 84 on the replay, gone in English from 86), and a catch's «Now listen again.» (6), which says the pick-out's «Hlustaðu
-   aftur.» the learner has (gone in English from lesson 73). **Then (step 17):** a part's way back, «That's enough of that conversation.» (8 in
-   lessons 72–79), and «Now answer.» (7).
+   Icelandic. **Built, step 16 (#646):** a part of a conversation's «Now part of a conversation.», said «Nú kemur hluti af samtali.» once taught, and a
+   catch's «Now listen again.», said as the pick-out's «Hlustaðu aftur.»; lesson 73 (LLA `2fcc82c`) said the catch's «Hlustaðu aftur.», taught «Þetta orð
+   er í setningunni:» and said 142 instructor lines in Icelandic. **This round (step 17, STEP17):** the most frequent English lines no phrase says on the
+   replay of lesson 73's export: a part's way back, «That's enough of that conversation.» (8 of lessons 73–80), and «Now answer.» (7). **Then (step
+   18):** «Good. And the Icelandic?» (8) and the closing's «To finish, let's go back over some of today's new material.» (7).
 2. **Forms as choices (#528, owner 2026-11-12).** «New material should not be more numbers, colours and words to memorise; I want to feel a
    coach who makes me choose the right case and the right verb form.» The course itself is one-sided: of 256 sentences that open with a
    subject pronoun, 207 say «ég»; «vilja», «þurfa» and «eiga» exist in one form; the learner has two forms of three nouns. **Built, step 1 (#531):** the
@@ -104,34 +104,33 @@ In order:
 4. **The learner's own details (#428)** in what they say about themselves, in place of fictional ones.
 5. **The listening pool's variety (#339)** and **a fluent speaker's review of the most-heard exchanges (#209)**.
 
-**This round:** after lesson 72, two behaviour PRs: the long run's step 16 (#646) and #627's literal words for the 21 candidates the learner has
-met and «Ég fer út að ganga.» (#647, data that changes what the review shows). Lesson 72 was «light»; its three remarks are `meaning-gloss`, the
-family's fifth lesson in six: «I go for a walk.» has no «out», «I feel like …» no verb after it, and «Byrjum á endanum.» says 'begin', not what the
-exercise does. The last two wait for the owner (#648).
+**This round:** after lesson 73, one behaviour PR, the long run's step 17 (STEP17), and one data PR, #659: «Ég fer út að ganga.» said «I go out for a
+walk.» wherever a lesson says its English (#657). Lesson 73 was «right»; its one remark is `meaning-gloss`, the family's sixth lesson in seven: the
+literal #647 gave the line shows in the review, but the lessons kept saying «I go for a walk.». The other 21 items with a literal wait for the owner (#657).
 
-## Now (updated 2026-11-30, after lesson 72), in order
+## Now (updated 2026-12-01, after lesson 73), in order
 
 The remarks' half of each round (LD §9 "Governance"): each remark ranked by how often its cause recurs on the replay of the latest export and
-what a fix costs. The latest export is lesson 72's; the next lesson is 73. Lessons 56–69 and 71 were rated «right», lessons 70 and 72 «light».
-1. **English read as the Icelandic's words (`meaning-gloss`, lessons 67–70 and 72).** The cause the remarks share is a line whose English is not
-   its words, said with nothing that tells the learner so. Lesson 72 found it three times: «Ég fer út að ganga.» («I go for a walk.», no «out»),
-   «Mig langar í …» («I feel like …», no verb; its aside played the same lesson) and «Byrjum á endanum.» (its own words, 'let's begin', not what
-   the exercise does). **Built (#647, the owner's option 2 on #627):** the literal words of the 21 candidates the learner has met and «Ég fer út
-   að ganga.», shown with the written review's answer (5 of lesson 72's 52 questions). **Next:** the owner's choice on a pattern's English and an
-   instruction's purpose (#648); then the next three feedbacks, read for a gloss remark on a line with or without a literal.
-2. **New material ahead of its scene (#579, #327, H4, H5).** Lesson 72 played the likes level with 3 of its 11 new items inside it. On the
-   replay of its export the played level holds 3–6 new items a lesson to lesson 76 and none in lessons 77–79, where the pharmacy and the accident
-   (C4, #592) play. **Next:** #327's next batch (the taxi, daily life) before lesson 77, four lessons away.
-3. **Next-day recall and the «sooner» marks (H9, #579, #326).** Lesson 71's new items were recalled 3 of 7; its two failures were both «sooner»
-   marks. In lessons 67 and 68 every «sooner» mark failed its first night, with one other line; all but one of those failures were recalled at
-   their next ask («Ég er með sjúkratryggingu.» failed again, and was recalled at its third). The first night is what fails most, not always alone. Lesson 72 marked
-   none and was «light» with 11 new items. **Next:** lesson 71's failures at their next ask, and lesson 72's recall; #518's heavy dose by the
-   learner's mark stays a design choice for the owner.
+what a fix costs. The latest export is lesson 73's; the next lesson is 74. Lessons 56–69, 71 and 73 were rated «right», lessons 70 and 72 «light».
+1. **English read as the Icelandic's words (`meaning-gloss`, lessons 67–70, 72 and 73).** The cause the remarks share is a line whose English is not
+   its words, said with nothing that tells the learner so. #647's literals show with the written review's answer (4 of lesson 73's 48 questions), and
+   a lesson says one only when it introduces the item (#640); the learner met all 22 before that, so the lessons keep saying their English. Lesson 73
+   found it on «Ég fer út að ganga.», whose «I go for a walk.» the daily-life level's cue says in every lesson 73–80 on the replay. **Built (#659,
+   data):** «I go out for a walk.», #624's rule (align where natural English can say the words). #648's answers (#650) played in lesson 73 with no
+   remark. **Next:** the owner's choice on #657 for the other 21 (the «heita» lines' English, or a met item's literal said at its next ask); then the
+   next three feedbacks, read for a gloss remark on a line with a literal.
+2. **New material ahead of its scene (#579, #327, H4, H5).** Lesson 73 played the visit level with 4 of its 13 new items inside it. On the
+   replay of its export the played level holds 3–4 new items a lesson to lesson 76, and 1 or none in lessons 77–80, where the pharmacy, the
+   accident (C4, #592) and the bus play. **Next:** #327's next batch (the taxi, daily life) before lesson 77, three lessons away.
+3. **Next-day recall and the «sooner» marks (H9, #579, #326).** Lesson 72's new items were recalled 11 of 11 after a «light» lesson with no
+   «sooner» mark. Lesson 71's two failures, both «sooner» marks, were asked again: «Hvað gerir þú um helgar?» was recalled, «Ég fer í ræktina.» failed
+   again. In lessons 67, 68 and 71 every «sooner» mark failed its first night. **Next:** «Ég fer í ræktina.» at its third ask, and lesson 73's recall;
+   #518's heavy dose by the learner's mark stays a design choice for the owner.
 4. **The catch task in an urgent scene, and a caught word never practised (#599, lesson 67).** **Built (#603, #604):** «Mér er illt í
    fætinum.» is a line the learner says; it failed its first next-day recall and was recalled at its next ask. **Next:** the accident's second
-   level when it plays (lesson 79 on the replay of lesson 72's export).
+   level when it plays (lesson 79 on the replay of lesson 73's export).
 
-**Alongside:** practice by what is hard in an item (#518, #439, G11): lesson 60's two heavy-dose items were hesitated and not recalled, lesson 59's 2 of 7 recalled; the dose alone does not hold them, and #579 reads it with the pace. A conversation once (#519): lessons 54–61 had four to eight conversations and no remark on their number, eight feedbacks. Hard to hear (#447): «Ég missti af strætó.» and «Hafið þið laust herbergi?», reported after lesson 59, were not recalled the next day and recalled at their next ask. The listening pool's sameness (#339): none of lesson 56's, 57's or 58's pick-outs was on a line heard in the three lessons before (0 of 8, 0 of 6, 0 of 6; lesson 55: 3 of 4). On the replay of lesson 72's export none of lesson 72's 6 pick-outs was on a line heard in the three lessons before, and lessons 73–79 have 0–1 of 4–6 each. The town names as dative fillers, left unfitted in lessons 53–55, were fitted in 56 and 57. The same exchange heard lesson after lesson (#483): the other learner's next feedback, and the learner's own line that varies in use («Áttu {item}?», #336). Long parts that do not stick (#469's family): read the next-day recall of «við hliðina á bankanum» and «hinum megin við götuna»
+**Alongside:** practice by what is hard in an item (#518, #439, G11): lesson 60's two heavy-dose items were hesitated and not recalled, lesson 59's 2 of 7 recalled; the dose alone does not hold them, and #579 reads it with the pace. A conversation once (#519): lessons 54–61 had four to eight conversations and no remark on their number, eight feedbacks. Hard to hear (#447): «Ég missti af strætó.» and «Hafið þið laust herbergi?», reported after lesson 59, were not recalled the next day and recalled at their next ask. The listening pool's sameness (#339): none of lesson 56's, 57's or 58's pick-outs was on a line heard in the three lessons before (0 of 8, 0 of 6, 0 of 6; lesson 55: 3 of 4). None of lesson 73's 6 pick-outs was on a line heard in the three lessons before; on the replay of its export lessons 74–80 have 0–3 of 5–12 each (3 of 12 in lesson 76, the most pick-outs). The town names as dative fillers, left unfitted in lessons 53–55, were fitted in 56 and 57. The same exchange heard lesson after lesson (#483): the other learner's next feedback, and the learner's own line that varies in use («Áttu {item}?», #336). Long parts that do not stick (#469's family): read the next-day recall of «við hliðina á bankanum» and «hinum megin við götuna»
 before adding practice. Scene coherence (#327): lesson 50 said four of its six new items as turns of the played exchange, lesson 51 none of its
 ten (its exchange was a level played again). The note's pieces (#481) have not played yet. A silent clip taken as cut off (#503) is built; «vettlinga», whose syllable «lin» it was found on, has not played since.
 
