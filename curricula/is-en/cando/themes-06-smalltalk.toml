@@ -155,3 +155,26 @@ turns = [
   { who = "you", cue = "Say yes, you miss your family.", cue_ja = "はい、家族が恋しいですと言ってください。", aim = "say you miss your family", aim_ja = "家族が恋しいと伝える", say = "Já, ég sakna fjölskyldunnar.", items = ["ja", "eg_sakna_fjolskyldunnar"] },
   { who = "partner", say = "Ég skil það vel.", meaning = "I understand that well.", meaning_ja = "よくわかります。", variants = [{ say = "Það skil ég vel.", meaning = "That I understand well.", meaning_ja = "それはよくわかります。" }] },
 ]
+
+# #327 (the owner's conversation practice): a local asks about the tours, then recommends food for the day and where to buy it. The
+# partner's last line is heard, not said: «ódýrasta» (the cheapest) is in no other line. Candidates until native-checked (#209).
+[[themes.levels]]
+goal = "Say which tour you're going on and that it takes all day, ask what to take for lunch, and catch where to buy it."
+goal_ja = "どんなツアーに行くか、一日がかりなことを言い、お弁当に何を持っていくか聞いて、どこで買うといいかを聞き取る。"
+partner_speaker = "native_a"  # the partner is a woman
+scene_line = "Over coffee, Anna asks about your trip."
+scene_line_ja = "コーヒーを飲みながら、アンナが旅行のことを聞いてきます。"
+turns = [
+  { who = "partner", say = "Hvaða skoðunarferðir ertu að fara í?", meaning = "Which tours are you going on?", meaning_ja = "どんなツアーに行くんですか？", word_glosses = { "skoðunarferðir" = { en = "tours", ja = "ツアー" } } },
+  { who = "you", cue = "Say you're going on a coach tour.", cue_ja = "バスツアーに行くと言ってください。", aim = "say which tour", aim_ja = "どんなツアーか言う", say = "Ég fer í rútuferð.", items = ["eg_fer_i_rutuferd"] },
+  { who = "partner", say = "Hvað tekur hún langan tíma?", meaning = "How long does it take?", meaning_ja = "どのくらいかかるんですか？", variants = [
+      { say = "Og hvað tekur hún langan tíma?", meaning = "And how long does it take?", meaning_ja = "それで、どのくらいかかるんですか？" },
+    ] },
+  { who = "you", cue = "Say it takes the whole day.", cue_ja = "一日がかりだと言ってください。", aim = "say how long", aim_ja = "かかる時間を言う", say = "Hún tekur allan daginn.", items = ["hun_tekur_allan_daginn"] },
+  { who = "partner", say = "Þá þarftu nesti.", meaning = "Then you need a packed lunch.", meaning_ja = "それならお弁当が要りますね。", word_glosses = { "nesti" = { en = "a packed lunch", ja = "お弁当" } }, variants = [
+      { say = "Þá þarftu að taka nesti með þér.", meaning = "Then you need to take a packed lunch with you.", meaning_ja = "それならお弁当を持っていかないとね。", word_glosses = { "nesti" = { en = "a packed lunch", ja = "お弁当" } } },
+    ] },
+  { who = "you", cue = "Ask what's good to take for a packed lunch.", cue_ja = "お弁当に何を持っていくといいか聞いてください。", aim = "ask what to take", aim_ja = "何を持っていくか聞く", say = "Hvað er gott að taka með í nesti?", items = ["hvad_er_gott_ad_taka_med_i_nesti"] },
+  { who = "partner", say = "Brauð, ost og skinku. Ég mæli með Bónus. Það er ódýrasta matvöruverslunin hérna.", meaning = "Bread, cheese and ham. I recommend Bónus. It's the cheapest grocery store here.", meaning_ja = "パンとチーズとハムですね。ボーナスがおすすめです。ここでいちばん安いスーパーです。", word_glosses = { "ódýrasta" = { en = "the cheapest", ja = "いちばん安い" }, "matvöruverslunin" = { en = "grocery store", ja = "スーパー" } } },
+  { who = "you", cue = "Say you'll pop into Bónus.", cue_ja = "ボーナスに寄ってみると言ってください。", aim = "say you'll go there", aim_ja = "寄ってみると言う", say = "Ég ætla að kíkja í Bónus.", items = ["eg_aetla_ad_kikja_i_bonus"] },
+]
