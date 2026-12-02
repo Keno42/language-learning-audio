@@ -115,5 +115,16 @@ class LiteralTests(unittest.TestCase):
         self.assertEqual(load_curriculum(ROOT / "curricula" / "is-en").by_id["eg_fer_ut_ad_ganga"].meaning, "I go out for a walk.")
 
 
+    def test_eiga_ad_is_said_in_the_english(self):
+        """#662 (lesson 74: the written review's «Where does the rubbish go?» was answered «Hvar fer ruslið?», since the English has no word for
+        «á … að»): «Hvar á ruslið að fara?» says «supposed to», as «Ég á að vinna á morgun.» does, and an English with no word for «eiga að» is
+        listed as a candidate."""
+        cur = load_curriculum(ROOT / "curricula" / "is-en")
+        self.assertEqual(cur.by_id["hvar_er_ruslid"].meaning, "Where is the rubbish supposed to go?")
+        found = {it.id: lack for it, lack in candidates(cur)}
+        self.assertFalse([i for i, lack in found.items() if "eiga að" in lack], "every «eiga að» has its word in the English")
+        cur.by_id["hvar_er_ruslid"].meaning = "Where does the rubbish go?"
+        self.assertEqual({it.id: lack for it, lack in candidates(cur)}.get("hvar_er_ruslid"), ["eiga að"])
+
 if __name__ == "__main__":
     unittest.main()

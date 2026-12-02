@@ -29,13 +29,13 @@ turns = [
     ] },
 ]
 [[themes.levels]]
-goal = "After dinner in her kitchen: ask where the rubbish goes, and whether you may open the window."
+goal = "After dinner in her kitchen: ask where the rubbish is supposed to go, and whether you may open the window."
 goal_ja = "夕食後の台所で、ゴミをどこに捨てるか、窓を開けていいか聞く。"
 partner_speaker = "native_a"  # the partner is a woman
 scene_line = "After dinner, you help your friend in her kitchen."
 scene_line_ja = "夕食のあと、友達の台所で片付けを手伝います。"
 turns = [
-  { who = "you", cue = "Ask her where the rubbish goes.", cue_ja = "ゴミをどこに捨てればいいか聞いてください。", aim = "ask where the rubbish goes", aim_ja = "ゴミの捨て場所を聞く", say = "Hvar á ruslið að fara?", items = ["hvar_er_ruslid"] },
+  { who = "you", cue = "Ask her where the rubbish is supposed to go.", cue_ja = "ゴミをどこに捨てればいいか聞いてください。", aim = "ask where the rubbish is supposed to go", aim_ja = "ゴミの捨て場所を聞く", say = "Hvar á ruslið að fara?", items = ["hvar_er_ruslid"] },
   { who = "partner", say = "Undir vaskinum.", meaning = "Under the sink.", meaning_ja = "流しの下よ。", word_glosses = { "vaskinum" = { en = "the sink", ja = "流し" } } },
   { who = "you", cue = "Ask if you may open the window.", cue_ja = "窓を開けていいか聞いてください。", aim = "ask to open the window", aim_ja = "窓を開けていいか聞く", say = "Má ég opna gluggann?", items = ["ma_eg_opna_gluggann"] },
   { who = "partner", say = "Já, auðvitað. Það er heitt hérna.", meaning = "Yes, of course. It's warm in here.", meaning_ja = "ええ、もちろん。ここ暑いよね。", word_glosses = { "auðvitað" = { en = "of course", ja = "もちろん" } }, variants = [
