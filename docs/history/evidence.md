@@ -2475,3 +2475,41 @@ Lesson 70 was generated with LLA `a1759f1` (main with #628 and #629), the bot at
 **This round:** the long run's step 14 (#635), taught in lesson 83 on the replay; the remark answered by an aside (#633, data).
 
 ---
+
+### 5.60 Lesson 71: the first lesson built with #634, #635, #637, #638, #639 and #640
+
+Lesson 71 was generated with LLA `0646004` (main with #633–#640), the bot at site_update_notifier `d9e3fb6`, `--instructions gradual` and
+`--background ja`. Rebuilt from its export it is the same lesson: 125 of 125 exercises, 30.8 minutes, the same new items; the transcript differs
+only by the pronunciation notes, which `replay_lesson.py` does not print. It is the first built with six behaviour PRs, one of them the long run's
+(#635), all merged by the owner after lesson 70; #637 changes only the Japanese lines, which this learner does not hear.
+
+| | lesson 71 |
+|---|---|
+| length | 30.8 min, 125 exercises |
+| new items; new components, weighted (target) | 7; 7 (7), «Þessi orð eru í setningunni:» taught on top |
+| theme (level) | daily (2), the weekend; **4 of the 7 new items inside it** |
+| the last lesson's new items in the review | lesson 70's: **9 of 12 recalled**; «Áttu systkini?», «Hann býr í Japan.» and «Ég sakna fjölskyldunnar.» (a «sooner» mark) hesitated |
+| items reviewed / due | 64 reviewed; 65 the lesson could ask of 78 due by date, **none left over** |
+| instruction lines in Icelandic | 133 (lesson 70: 131) |
+| feedback form: load; friction; note | **right**; none; no note |
+| «sooner» (reason: to remember) | «Þessi orð eru í setningunni:», «Hvað gerir þú um helgar?», «Ég fer í ræktina.», «Ég horfi á sjónvarpið.», «hleðslutæki» |
+| help request | on «Hvað gerir þú um helgar?»: how a small word such as «um» is chosen (answered by the bot) |
+
+- **The pace (H9):** lesson 70's new items, at a target of 7, were recalled 9 of 12 (75%), none failed outright; the three hesitations are family
+  lines of small talk's sixth and seventh levels, one of them the learner's «sooner» mark. Lesson 71 was «right» after one «light», and asked
+  every due item it could. Confirmed recall after a gap: 91% at 3–6 days (51 of 56), 93% at 7–13 (68 of 73), 88% at 14+ (44 of 50).
+- **New material in its scene (H4, H5, #327):** the daily level's second play held 4 of the 7 new items as its turns. On the replay of lesson 71's
+  export the played level holds 3–7 new items a lesson to lesson 76 and none in lessons 77–82 (0 of 9–19): the ranked levels run out after lesson
+  76, as the last two replays said.
+- **`meaning-gloss`:** #633's aside played («Ég sakna fjölskyldunnar.» is literally 'I miss the family', 02:32), and no remark came: the first
+  lesson without one of the family after four (67–70). #640's literal at an introduction has no authored literal to say yet on the replay.
+- **The long run, #429:** «Þessi orð eru í setningunni:» was taught. On the replay of lesson 71's export the phrases already authored are taught in
+  lessons 71–82, and «Notaðu það í setningu.» (#635) in 82, but one never is: a known conversation's opening, «Samtalið aftur. Þú kannt þínar
+  setningar. …» (#588, step 9), which the trust check (#634) holds back, since no Icelandic text has «kannt þínar». Its English line is the most
+  frequent one left, 14 times in lessons 71–78. This round's step (#641) says «setningarnar þínar», the noun first as Icelandic usually says it:
+  the phrase is taught in lesson 75 on the replay and its English is not said from lesson 77 (11 times in lessons 77–84 on main).
+- **The other learner:** no new export since lesson 32 (2026-11-14).
+
+**This round:** the long run's step 15 (#641), taught in lesson 75 on the replay. No remark to answer.
+
+---
