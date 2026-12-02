@@ -729,6 +729,42 @@ class CommandTests(unittest.TestCase):
         _, milestone = aside(60, milestone=True)
         self.assertEqual(milestone, [("narrate", en.get("milestone_intro")), ("narrate", "Some cultural fact."), ("narrate", en.get("milestone_end"))])
 
+    def test_the_closing_and_the_goal_say_their_leads_in_icelandic_once_taught(self):
+        """#429 step 18 (lessons 74–81 on the replay of lesson 74's export: the closing's announcement and «Today's goal:» in every lesson, the most
+        frequent English instructions no phrase said): the closing opens on «Að lokum: nýtt efni dagsins.», the English line the same words,
+        «some of» in it when the closing leaves an item out; the goal's lead is «Markmið dagsins:» from the lesson after the one that teaches
+        it (the goal comes before the day's new instruction), the goal itself in the learner's language."""
+        en = Prompts.load("en")
+        ids = {"final_block": "ad_lokum_command", "lesson_goal_lead": "markmid_dagsins_command"}
+
+        def said(introduced, call):
+            learner = LearnerState("is", "en", "A1")
+            learner.lessons_completed = 80
+            if introduced is not None:
+                for i in ids.values():
+                    learner.items[i] = ItemState(stage="meaning", successes=2, recalled=2, last_outcome="recalled", introduced_lesson=introduced)
+            b = builder(self.cur, learner=learner)
+            sc = Script(81, "t", "is", "en")
+            call(b, sc)
+            return [(g.type, g.text) for g in sc.segments if g.type != "pause"]
+
+        def closing(some):
+            def call(b, sc):
+                ex = b.final_block_announce(sc)
+                if some:
+                    b.final_block_some(sc, ex)
+            return call
+
+        goal = lambda b, sc: b._say_goal(sc, sc.new_exercise("opening", None, [], "lesson goal"), en.get("lesson_goal", goal="Ask the way."))
+        self.assertEqual(said(70, closing(False)), [("speak", "Að lokum: nýtt efni dagsins.")], "from the third lesson, the Icelandic alone")
+        self.assertEqual(said(70, closing(True)), [("speak", "Að lokum: nýtt efni dagsins.")], "it claims no «all»: it stays as it is")
+        self.assertEqual(said(80, closing(True)), [("speak", "Að lokum: nýtt efni dagsins."), ("narrate", en.get("final_block_some"))])
+        self.assertEqual(said(None, closing(False)), [("narrate", "To finish: today's new material.")], "before it is taught, the same words")
+        self.assertEqual(said(None, closing(True)), [("narrate", "To finish: some of today's new material.")])
+        self.assertEqual(said(70, goal), [("speak", "Markmið dagsins:"), ("narrate", "Ask the way.")])
+        self.assertEqual(said(80, goal), [("speak", "Markmið dagsins:"), ("narrate", "Today's goal:"), ("narrate", "Ask the way.")])
+        self.assertEqual(said(None, goal), [("narrate", "Today's goal:"), ("narrate", "Ask the way.")], "before it is taught, as always")
+
     def test_an_instruction_is_asked_as_an_instruction_by_name(self):
         """#583: an instruction's meaning, the cue the lesson and the written review ask it by, names it an instruction, in every language: «Say:
         the instruction "How do you say".», never «Say: How do you say», read as two frames in a row. It gives the phrase's own words: where they
@@ -760,7 +796,8 @@ class CommandTests(unittest.TestCase):
                                  "thessi_ord_command", "byrjum_a_endanum_command", "thetta_ord_command", "ur_ordum_command", "samtalid_aftur_command",
                                  "hlustadu_tima_command", "hlustadu_verd_command", "hlustadu_numer_command", "hlustadu_klukkan_command", "hlustadu_hiti_command",
                                  "fyrsta_ordid_command", "her_segir_madur_command", "notadu_thad_i_setningu_command",
-                                 "hluti_af_samtali_command", "nog_af_samtali_command", "svaradu_nuna_command"],
+                                 "hluti_af_samtali_command", "nog_af_samtali_command", "svaradu_nuna_command",
+                                 "ad_lokum_command", "markmid_dagsins_command"],
                          "lesson 54's then lesson 57's, by how often the lessons say them")
         learner = LearnerState("is", "en", "A1")
         for i in ("endurtaktu", "hlustadu"):

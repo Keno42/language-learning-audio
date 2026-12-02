@@ -772,7 +772,16 @@ class Builder:
     def _say_goal(self, sc: Script, ex: Exercise, text: str) -> None:
         """The goal sentence by sentence, a beat between them, as a note's prose is (#259; lesson 48: «Today's goal: Ask about tomorrow's weather and
         say you need an umbrella. Listen for how to say the weather is good today.» in one breath was hard to follow). «Today's goal:» is a sentence
-        of its own (``_SENTENCE_BREAK`` breaks at «: » before a capital); the Japanese goal breaks at «。»."""
+        of its own (``_SENTENCE_BREAK`` breaks at «: » before a capital); the Japanese goal breaks at «。». #429 step 18: the lead is said as
+        «Markmið dagsins:» once the learner met it in an earlier lesson (the goal comes before the day's new instruction is taught), the goal
+        itself in their language, as a cue's frame is."""
+        lead = self.prompts.get("lesson_goal_lead")
+        item = self.command_item("lesson_goal_lead")
+        if item is not None and self.learner.has_met(item.id) and text.startswith(lead) and text[len(lead):].strip():
+            self._instruct(sc, ex, "lesson_goal_lead")
+            if self.command_support(item):
+                self._beat(sc, ex)
+            text = text[len(lead):].strip()
         for k, sentence in enumerate(s.strip() for s in _SENTENCE_BREAK.split(text) if s.strip()):
             if k:
                 self._beat(sc, ex)
@@ -809,15 +818,21 @@ class Builder:
         return aims[0] if len(aims) == 1 else f"{', '.join(aims[:-1])} and {aims[-1]}"
 
     def final_block_announce(self, sc: Script) -> Exercise:
+        """The closing's announcement: «To finish: today's new material.», said as «Að lokum: nýtt efni dagsins.» once taught (#429 step 18)."""
         ex = sc.new_exercise("closing", None, [], "final review")
-        self._narr(sc, ex, self.prompts.get("final_block"))
+        self._instruct(sc, ex, "final_block")
+        if sc.segments[-1].type == "pause":  # the phrase alone ends on a beat, and the gap follows it anyway
+            sc.segments.pop()
         self._gap(sc, ex)
         return ex
 
     def final_block_some(self, sc: Script, ex: Exercise) -> None:
         """The announcement says «some of today's new material» once the closing is built and leaves some of today's new items out (lesson 35:
-        «go back over today's new material», then three of six)."""
-        seg = next(s for s in sc.segments if s.exercise == ex.index and s.type == "narrate")
+        «today's new material», then three of six). Its line in the learner's language says it; «Að lokum: nýtt efni dagsins.» claims no «all»
+        and stays, alone when no English follows it."""
+        seg = next((s for s in sc.segments if s.exercise == ex.index and s.type == "narrate"), None)
+        if seg is None:
+            return
         seg.text = self.prompts.get("final_block_some")
         seg.duration = self.timing.speech_estimate(seg.text, self.kl)
 
