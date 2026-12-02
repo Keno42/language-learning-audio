@@ -1,4 +1,5 @@
-"""#627: the items whose meaning holds a word their target does not say, so their literal words may need authoring (``Item.literal``).
+"""#627: the items whose meaning holds a word their target does not say, or lacks one it says, so their literal words may need authoring
+(``Item.literal``) or their English may say them (#624's rule).
 
 An English meaning that says «is» / «I'm», «my» / «your» or «not» where the Icelandic has no form of «vera», no possessive and no «ekki»
 names words the Icelandic lacks («Ég hef það gott.» "I'm doing well", «Ég sakna fjölskyldunnar.» "I miss my family"). The list is a
@@ -18,11 +19,24 @@ _RULES_IS_EN = (
 )
 
 
+# #662: «eiga að» ('to be to', what should be done) said in the target with no word of it in the meaning: «Hvar á ruslið að fara?» read
+# "Where does the rubbish go?", and the learner built «Hvar fer ruslið?» from the English
+_EIGA_AD = re.compile(r"\b(á|átt|eigum|eigið|eiga|ætti|ættir|ættum)\b(\s+\w+){0,2}\s+að\s+\w+")
+_EIGA_AD_SAID = {"supposed", "should", "must", "ought", "have", "has", "meant"}
+
+
 def missing_words(item) -> list[str]:
-    """The words of ``item``'s meaning (its first rendering, brackets and slots left out) that its target does not say."""
+    """The words of ``item``'s meaning (its first rendering, brackets and slots left out) that its target does not say, and «eiga að» when the
+    target says it and the meaning has no word for it."""
     meaning = re.sub(r"\{[^}]*\}|\([^)]*\)", "", item.meaning.split(" / ")[0]).lower()
-    words, target = set(re.findall(r"[a-z']+", meaning)), item.target.lower()
-    return [w for said, pattern in _RULES_IS_EN for w in sorted(words & said) if not re.search(pattern, target)]
+    target = item.target.lower()
+    if _EIGA_AD.search(target) and re.search(r"\bsupposed\b", meaning):  # «I'm supposed to», «Where is … supposed to» say «eiga að», not «vera»
+        meaning = re.sub(r"\b(i'm|am|is|are|you're|we're|it's|he's|she's)\b", "", meaning)
+    words = set(re.findall(r"[a-z']+", meaning))
+    lack = [w for said, pattern in _RULES_IS_EN for w in sorted(words & said) if not re.search(pattern, target)]
+    if _EIGA_AD.search(target) and not (words & _EIGA_AD_SAID or re.search(r"\b(am|is|are) to\b", meaning)):  # «when you are to speak»
+        lack.append("eiga að")
+    return lack
 
 
 def candidates(cur) -> list[tuple[object, list[str]]]:

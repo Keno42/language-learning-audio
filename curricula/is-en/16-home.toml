@@ -466,13 +466,13 @@ situation_ja = "明日お客さんが来ます。掃除しないといけない�
 id = "hvar_er_ruslid"
 kind = "phrase"
 target = "Hvar á ruslið að fara?"
-meaning = "Where does the rubbish go?"
+meaning = "Where is the rubbish supposed to go?"
 meaning_ja = "ごみはどこに捨てればいいですか？"
 difficulty = 4
 topics = ["home"]
 prereqs = ["ruslid"]
 chunks = ["fara", "að fara", "ruslið að fara", "Hvar á ruslið að fara?"]
-situation = "You're staying at a friend's. Ask where the rubbish goes."
+situation = "You're staying at a friend's. Ask where the rubbish is supposed to go."
 situation_ja = "友達の家に泊まっています。ごみはどこに捨てるか聞いてください。"
 
 [[items]]
