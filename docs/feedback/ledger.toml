@@ -1223,6 +1223,20 @@ family = "meaning-gloss"
 class = "twenty"
 answered_by = ["#659"]
 
+[[lesson]]
+n = 74
+form = true
+load = "light"
+built = ["#660"]
+long_run = ["#660"]
+
+[[lesson.remarks]]
+who = "main"
+text = "Add the literal words from the Icelandic to the written review's question: from «Where does the rubbish go?» the English gives «Hvar fer ruslið?», and the answer is «Hvar á ruslið að fara?». (The English has no word for «á … að», the item has no literal, and #627's candidate rules did not find it; #624's rule: «Where is the rubbish supposed to go?», #662. Whether a literal shows with the question is the owner's choice, #662.)"
+family = "meaning-gloss"
+class = "twenty"
+answered_by = ["#663"]
+
 # Built changes: the rows of the §8 table after lesson 50, in its order
 
 [[change]]
@@ -2399,9 +2413,23 @@ title = "a part's way back «That's enough of that conversation.» and «Now ans
 issue = ["#429"]
 pr = ["#660"]
 family = "instruction-language"
+first_heard = 74
+heard = "«Answer now.» said in its new English words in lesson 74; both phrases are taught later on the replay"
 
 [[change]]
 title = "«Ég fer út að ganga.» is said «I go out for a walk.» wherever a lesson says its English (#657: #659, data)"
 issue = ["#657"]
 pr = ["#659"]
+family = "meaning-gloss"
+
+[[change]]
+title = "the closing's «To finish: today's new material.» and «Today's goal:» in Icelandic once taught (#429 step 18: #664)"
+issue = ["#429"]
+pr = ["#664"]
+family = "instruction-language"
+
+[[change]]
+title = "«Hvar á ruslið að fara?» is said «Where is the rubbish supposed to go?»; validate lists an «eiga að» the English has no word for (#662: #663, data)"
+issue = ["#662"]
+pr = ["#663"]
 family = "meaning-gloss"
