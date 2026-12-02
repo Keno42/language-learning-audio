@@ -6,8 +6,9 @@ lesson_goal = "今日の目標：{goal}"
 lesson_goal_parts = "{said}。「{listen}」の言い方は、今日は聞くだけです。"
 lesson_goal_listen_only = "「{listen}」の言い方を聞き取る。"
 lesson_close = "レッスン{n}はこれで終わりです。お疲れさまでした。"
-final_block = "最後に、今日の新しい表現をもう一度確認しましょう。"
-final_block_some = "最後に、今日の新しい表現のいくつかをもう一度確認しましょう。"
+lesson_goal_lead = "今日の目標："  # 目標の前置き。教えた後は «Markmið dagsins:» (#429 step 18)
+final_block = "最後に、今日の新しい表現です。"  # #429 step 18: 教えた後は «Að lokum: nýtt efni dagsins.»
+final_block_some = "最後に、今日の新しい表現のいくつかです。"
 
 intro_new = "新しい表現です。「{meaning}」は、こう言います。"
 literal_intro = "直訳すると「{literal}」です。"  # #627: an item's own words where they differ from its meaning, said once after its first model (`Item.literal`)

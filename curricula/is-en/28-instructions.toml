@@ -457,3 +457,33 @@ meaning_spoken_ja = "指示：今、答えてください"
 difficulty = 1
 topics = ["instructions"]
 command = "contrast_answer"
+
+# #429 step 18: the closing's announcement, said in every lesson (8 of lessons 74–81 on the replay of lesson 74's export, the most frequent English
+# instruction no phrase says), before the closing goes back over the day's new items. «Að lokum: nýtt efni dagsins.» ('to finish: the day's new
+# material') builds on «Eitthvað nýtt.» and «Aftur að efninu.»; «að lokum» is new. The English line says the same words. Candidates until
+# native-checked (#209).
+[[items]]
+id = "ad_lokum_command"
+kind = "phrase"
+target = "Að lokum: nýtt efni dagsins."
+meaning = "the instruction \"To finish: today's new material\""
+meaning_ja = "指示の「最後に、今日の新しい表現です」"
+meaning_spoken = "An instruction: To finish: today's new material"
+meaning_spoken_ja = "指示：最後に、今日の新しい表現です"
+difficulty = 1
+topics = ["instructions"]
+command = "final_block"
+
+# #429 step 18: the goal's lead after the opening, in every lesson with a theme (8 of lessons 74–81 on the replay of lesson 74's export).
+# «Markmið dagsins:» ('the day's goal:'); the goal itself stays in the learner's language, as a cue's frame does. Candidates until native-checked (#209).
+[[items]]
+id = "markmid_dagsins_command"
+kind = "phrase"
+target = "Markmið dagsins:"
+meaning = "the instruction \"Today's goal\""
+meaning_ja = "指示の「今日の目標」"
+meaning_spoken = "An instruction: Today's goal"
+meaning_spoken_ja = "指示：今日の目標"
+difficulty = 1
+topics = ["instructions"]
+command = "lesson_goal_lead"

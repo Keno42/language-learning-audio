@@ -7,8 +7,9 @@ lesson_goal = "Today's goal: {goal}"
 lesson_goal_parts = "{said}. Listen for how to {listen}."
 lesson_goal_listen_only = "Listen for how to {listen}."
 lesson_close = "That's the end of lesson {n}. Well done."
-final_block = "To finish, let's go back over today's new material."
-final_block_some = "To finish, let's go back over some of today's new material."  # the closing leaves some of today's new items out (each said as often as a lesson allows; lesson 35)
+lesson_goal_lead = "Today's goal:"  # the goal's lead, said as «Markmið dagsins:» once taught (#429 step 18); ``lesson_goal`` starts with it
+final_block = "To finish: today's new material."  # #429 step 18: said as «Að lokum: nýtt efni dagsins.» once taught, the same words
+final_block_some = "To finish: some of today's new material."  # the closing leaves some of today's new items out (lesson 35)
 
 intro_new = "Something new. {meaning}"
 literal_intro = "Word for word, that is: {literal}"  # #627: an item's own words where they differ from its meaning, said once after its first model (`Item.literal`)
