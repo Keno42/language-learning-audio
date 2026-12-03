@@ -2513,3 +2513,43 @@ only by the pronunciation notes, which `replay_lesson.py` does not print. It is 
 **This round:** the long run's step 15 (#641), taught in lesson 75 on the replay. No remark to answer.
 
 ---
+
+### 5.61 Lesson 72: the first lesson built with #641
+
+Lesson 72 was generated with LLA `06001d4` (main with #641, #644 and #645), the bot at site_update_notifier `07cf180`, `--instructions gradual` and
+`--background ja`. Rebuilt from its export it is the same lesson: 118 of 118 exercises, 30.7 minutes, the same new items. It is the first built with
+one behaviour PR, the long run's (#641); #644 and #645 leave the lessons as they were (#643, a switch of the instructions' language).
+
+| | lesson 72 |
+|---|---|
+| length | 30.7 min, 118 exercises |
+| new items; new components, weighted (target) | 11; 8 (7), «Byrjum á endanum.» taught on top |
+| theme (level) | likes (2), favourite food and the fermented shark; **3 of the 11 new items inside it** |
+| the last lesson's new items in the review | lesson 71's: **3 of 7 recalled**; «Hvað gerir þú um helgar?» and «Ég fer í ræktina.» (both «sooner» marks) not recalled, «Ég fer út að ganga.» and «Ég læri íslensku.» hesitated |
+| items reviewed / due | 40 reviewed; 38 the lesson could ask of 44 due by date, 2 left over |
+| instruction lines in Icelandic | 134 (lesson 71: 133) |
+| feedback form: load; friction; note | **light**; other; three remarks (below) |
+| «sooner» | none |
+
+- **The pace (H9):** lesson 71's new items, at a target of 7, were recalled 3 of 7 (43%): both failures were the learner's «sooner» marks, as in
+  lessons 67 and 68, and the two hesitations family and daily lines. Lesson 72 was «light» with 11 new items (8 weighted components). Confirmed
+  recall after a gap: 92% at 3–6 days (54 of 59), 93% at 7–13 (71 of 76), 88% at 14+ (49 of 56).
+- **New material in its scene (H4, H5, #327):** the likes level's second play held 3 of the 11 new items as its turns. On the replay of lesson
+  72's export the played level holds 3–6 new items a lesson to lesson 76, and none in lessons 77–79, where the pharmacy and the accident play
+  (C4, #592) with none of the day's new items inside them.
+- **`meaning-gloss`, its fifth lesson in six (67–70, 72):** the three remarks read the English beside a line as its words. «Ég fer út að ganga.»'s
+  «I go for a walk.» has no «out»; «Mig langar í …»'s «I feel like …» has no verb after it (its aside, «literally 'me longs for coffee'», played at
+  04:16); and «Byrjum á endanum.», glossed with its own words since #624 («Let's begin at the end»), does not say what the exercise does, which the
+  English line it replaced did («Let's build it up from the end»). The first is #627's literal, which no item had: #647 authors the 21 candidates
+  the learner has met and this line. The other two are a pattern's English and an instruction's purpose, the owner's choice (#648).
+- **The long run, #429:** «Byrjum á endanum.» was taught. On the replay of lesson 72's export the phrases already authored are taught in lessons
+  72–83, «Samtalið aftur. …» (#641) in 75. The most frequent English lines no phrase says are «Now part of a conversation.» (8 in lessons 72–79,
+  every lesson) and a catch's «Now listen again.» (6), the pick-out's «Listen again.», which the learner has as «Hlustaðu aftur.». This round's
+  step (#646) says the part's opening «Nú kemur hluti af samtali.» (taught in lesson 84 on the replay, gone in English from 86) and the catch's
+  replay «Hlustaðu aftur.» (gone in English from lesson 73).
+- **The other learner:** no new export since lesson 32 (2026-11-14).
+
+**This round:** the long run's step 16 (#646); the remark's cause as data (#647, #627's literals); the two remarks it does not answer wait for the
+owner (#648).
+
+---
