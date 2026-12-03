@@ -57,6 +57,13 @@ class TrimTailTests(unittest.TestCase):
             eth = _cached(Provider(), Path(td), "Hvað er að?", "is", "v", 1.0, True)
             plain = _cached(Provider(), Path(td), "Takk.", "is", "v", 1.0, True)
         self.assertAlmostEqual(eth.seconds - plain.seconds, (PROVIDER_TAIL_MS - 60) / 1000, places=2)
+        # review of #676: the provider's clip already ends where the line's tail ends, so nothing is cut; the fade still is applied
+        tail = array.array("h")
+        tail.frombytes(eth.pcm)
+        fade = int(RATE * TRAILING_FADE_MS / 1000)
+        self.assertEqual(tail[-1], 0, "faded to silence after both trims")
+        self.assertLess(abs(tail[-fade // 2]), 120, "halfway through the fade, under the breath's level")
+        self.assertTrue(any(abs(x) == 120 for x in tail[-int(0.15 * RATE):-fade]), "the breath is there before the fade")
 
 
 if __name__ == "__main__":

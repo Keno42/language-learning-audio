@@ -46,9 +46,9 @@ class AudioClip:
             end -= 1
         start = max(0, start - int(self.rate * keep_ms / 1000))
         end = min(n, end + int(self.rate * tail_ms / 1000))
-        if start == 0 and end == n:
+        if start == 0 and end == n and not fade_ms:
             return self
-        out = samples[start:end]
+        out = samples[start:end]  # a fade is applied even when nothing is cut: a provider's clip may already end where this tail ends
         fade = min(len(out), int(self.rate * fade_ms / 1000))
         for k in range(fade):  # the last ``fade`` samples, down to silence: no click where a breath is stopped
             i = len(out) - fade + k
