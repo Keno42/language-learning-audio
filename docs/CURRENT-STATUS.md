@@ -67,7 +67,7 @@ In order:
    núna.» once taught; lesson 74 (LLA `f04673c`) said «Answer now.» in its new words, taught «Úr orðum sem þú kannt.» and said 151 instructor
    lines in Icelandic. **Built, step 18 (#664):** the closing's «To finish: today's new material.» and «Today's goal:», said «Að lokum: nýtt efni dagsins.» and «Markmið dagsins:»
    once taught (lessons 87 and 88 on the replay of lesson 74's export); lesson 75 (LLA `1ac55a5`) said the closing's line in its new English words, taught
-   «Samtalið aftur. …» and said 136 instructor lines in Icelandic. Its remarks: the three-sentence instruction was too long, split one this long (PR_SPLIT:
+   «Samtalið aftur. …» and said 136 instructor lines in Icelandic. Its remarks: the three-sentence instruction was too long, split one this long (#669:
    a taught instruction is one sentence, one of several is said once each is had); and an instruction needs no drill like other lines, the owner's
    choice (#666). **This round (step 19, #668):** a catch's «He tells you:», the most frequent English instruction left on the replay of lesson 75's
    export (7 of lessons 75–82), said «Hann svarar:» («Hún svarar:» for her), built on «Svaraðu núna.»; the English line says the same words. **Then (step
@@ -110,7 +110,7 @@ In order:
 4. **The learner's own details (#428)** in what they say about themselves, in place of fictional ones.
 5. **The listening pool's variety (#339)** and **a fluent speaker's review of the most-heard exchanges (#209)**.
 
-**This round:** after lesson 75, two behaviour PRs: the long run's step 19 (#668), and the answer to the remark that recurs on the replay (PR_SPLIT:
+**This round:** after lesson 75, two behaviour PRs: the long run's step 19 (#668), and the answer to the remark that recurs on the replay (#669:
 lessons 76–80 would each teach a two-sentence pick-out need). Lesson 75 was «light», with three remarks. Two are a new family, `instruction-drill`: the
 instruction was too long (answered), and an instruction needs no drill like other lines (#666, the owner's choice). The third is a bracket said aloud,
 «This is my friend (male).» (`note-by-ear`, precision, #667).
@@ -122,7 +122,7 @@ what a fix costs. The latest export is lesson 75's; the next lesson is 76. Lesso
 1. **An instruction taught as a line to say (`instruction-drill`, lesson 75).** The lesson that teaches an instruction drills it as the day's material is
    drilled (an introduction, a cloze, a recall in the closing, the written review), and teaches it whole however long it is. The learner needs to
    understand it when heard, and hears it in every exercise that uses it. Lesson 75's «Samtalið aftur. …» took 90 s for three sentences. On the replay of
-   its export lessons 76–80 would teach the five pick-out needs, two sentences each. **Built (PR_SPLIT):** a taught instruction is one sentence; one of
+   its export lessons 76–80 would teach the five pick-out needs, two sentences each. **Built (#669):** a taught instruction is one sentence; one of
    several is said once the learner has each, so «Hlustaðu og segðu það.» is taught once for the five needs. **Next:** the owner's choice on #666
    (recommended: an introduction, then a next-day check of what it means, no drill).
 2. **English read as the Icelandic's words (`meaning-gloss`, lessons 67–70 and 72–74).** A line whose English is not its words, said or asked with

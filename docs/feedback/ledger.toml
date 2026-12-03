@@ -1256,10 +1256,10 @@ answered_by = []
 
 [[lesson.remarks]]
 who = "main"
-text = "Today's new instruction was a little too long; split one this long next time. («Samtalið aftur. Þú kannt setningarnar þínar. Segðu þær þegar þú átt að tala.», three sentences taught whole; on the replay the next five, lessons 76–80, are the pick-out needs, two sentences each. A taught instruction is one sentence, and one of several is said once each is had: PR_SPLIT.)"
+text = "Today's new instruction was a little too long; split one this long next time. («Samtalið aftur. Þú kannt setningarnar þínar. Segðu þær þegar þú átt að tala.», three sentences taught whole; on the replay the next five, lessons 76–80, are the pick-out needs, two sentences each. A taught instruction is one sentence, and one of several is said once each is had: #669.)"
 family = "instruction-drill"
 class = "twenty"
-answered_by = ["PR_SPLIT"]
+answered_by = ["#669"]
 
 [[lesson.remarks]]
 who = "main"
@@ -2474,7 +2474,7 @@ pr = ["#668"]
 family = "instruction-language"
 
 [[change]]
-title = "a taught instruction is one sentence; one of several is said once the learner has each («Hlustaðu og segðu það.» once for the five needs) (lesson 75: PR_SPLIT)"
+title = "a taught instruction is one sentence; one of several is said once the learner has each («Hlustaðu og segðu það.» once for the five needs) (lesson 75: #669)"
 issue = ["#429"]
-pr = ["PR_SPLIT"]
+pr = ["#669"]
 family = "instruction-drill"
