@@ -46,14 +46,37 @@ class UnknownCueTests(unittest.TestCase):
                 self.assertNotIn(task.meaning, cue)
                 self.assertEqual([g.text for g in sc.segments if g.type == "answer"], ["Hvað þýðir kjötsúpa?"])
                 self.assertEqual([g.text for g in sc.segments if g.type == "speak"], [task.line, task.answer, task.line])
-                # #279: the partner answered; the narrator reports it (he/she from the line's speaker), then the line is heard again
+                # #279: the partner answered; the narrator reports it (he/she from the line's speaker; #429 step 19: «He answers:», the words of
+                # «Hann svarar:», which says it once taught), then the line is heard again
                 told = [g.text for g in sc.segments if g.type == "narrate"]
-                who = {"en": "He tells you:", "ja": "男性が教えてくれました。"}[lang]
+                who = {"en": "He answers:", "ja": "男性が答えます："}[lang]
                 self.assertIn(who, told)
                 self.assertIn({"en": "Now listen again.", "ja": "もう一度聞いてみましょう。"}[lang], told)
                 self.assertTrue(any(task.meaning.lower() in t.lower() for t in told[told.index(who) + 1:]), "the meaning follows the word")
                 self.assertEqual(sc.review_questions(), [])
                 self.assertEqual(b.learner.items, {})
+
+    def test_the_partners_answer_is_said_in_icelandic_once_taught(self):
+        """#429 step 19 (7 of lessons 75–82 on the replay of lesson 75's export: «He tells you:», the most frequent English instruction no phrase
+        said): the catch reports the partner's answer as «Hann svarar:» / «Hún svarar:» by the line's voice, with «He answers:» after it in the
+        lesson that teaches it and the next, alone from the third; before it is taught, «He answers:», the same words."""
+        from audiolesson.learner import ItemState
+        for speaker, phrase, english in (("native_b", "Hann svarar:", "He answers:"), ("native_a", "Hún svarar:", "She answers:")):
+            for introduced, expect in ((None, [english]), (80, [phrase, english]), (70, [phrase])):
+                with self.subTest(speaker=speaker, introduced=introduced):
+                    learner = LearnerState("is", "en", "A1")
+                    learner.lessons_completed = 80
+                    if introduced is not None:
+                        for i in ("hann_svarar_command", "hun_svarar_command"):
+                            learner.items[i] = ItemState(stage="meaning", successes=2, recalled=2, last_outcome="recalled", introduced_lesson=introduced)
+                    b = Builder(self.cur, Prompts.load("en"), Timing(level="A1"), learner)
+                    sc = Script(81, "catch", "is", "en")
+                    task = self.task(speaker=speaker)
+                    append_task(b, sc, task, 120)
+                    said = [g.text for g in sc.segments if g.type in ("speak", "narrate")]
+                    k = said.index(expect[0])
+                    self.assertEqual(said[k:k + len(expect)], expect)
+                    self.assertEqual(said[k + len(expect)], task.answer, "the word in the partner's voice follows")
 
     def test_an_authored_pointer_handles_a_different_translation(self):
         gloss = {"en": "a moment", "ja": "少しの間", "pointer": {"en": "the word used when asking you to wait", "ja": "待つように言った部分"}}
