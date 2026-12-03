@@ -20,7 +20,7 @@ from .planner import PlanConfig, Planner, apply_to_learner
 from .prompts import Prompts
 from .review_wholes import also_answers, has_home, refine_review, with_also
 from .literal import candidates as literal_candidates, with_literal_words
-from .review_wording import lesson_cue_count, reword_review, with_literal
+from .review_wording import ask_instructions_by_meaning, instruction_question, lesson_cue_count, reword_review, with_literal
 from .script import Script
 from .timing import Timing
 from .reading import load_deck
@@ -303,11 +303,11 @@ def cmd_generate(args) -> int:
     if args.new is not None:
         new_items, why = args.new, f"--new {args.new}"
     elif args.pace is not None:
-        new_items, why = learner.suggest_pace(args.minutes, today, frozenset(cur.by_id))  # an explicit pace in items: this lesson counts items (#218 b3)
+        new_items, why = learner.suggest_pace(args.minutes, today, cur.lesson_review_ids)  # an explicit pace in items: this lesson counts items (#218 b3)
     else:
         # the target is a rate per 30 minutes, so its rules (the backlog's review slots included) run at 30 minutes: at 5, the slots
         # are about 0 and the backlog rule would lower the rate every lesson (#242)
-        new_items, items_why, new_target, why = learner.plan_pace(args.minutes, today, frozenset(cur.by_id))
+        new_items, items_why, new_target, why = learner.plan_pace(args.minutes, today, cur.lesson_review_ids)
         why += f" (≈ {new_items} items)"
     priority: list[str] = []
     scenarios = load_cando(args.curriculum, cur) if Path(args.curriculum).is_dir() else []
@@ -492,6 +492,7 @@ def _plan(script: Script, cur) -> dict:
     review = reword_review(review, prompts, cur.target_lang, cur)  # #312: the written review asks in its own words, not the lesson's cue
     review = with_also(cur, review)  # the other answers a question accepts, shown beside its answer
     review = with_literal_words(cur, review)  # #627: the answer's own words, where they differ from its meaning, shown with the answer
+    review = ask_instructions_by_meaning(review, cur, prompts)  # #666: an instruction is asked for what it means, its Icelandic shown and played
     return {
         "lesson_number": script.lesson_number,
         "date": meta.get("date"),
@@ -928,10 +929,15 @@ def cmd_questions(args) -> int:
     out = {}
     for i in _split(args.ids):
         it = cur.by_id.get(i)
-        if it is not None and it.kind != "construction":
+        if it is not None and it.command:
+            # #666: asked for what it means, the one way it is asked: ``listen`` differing from the stored one tells the bot the way changed
+            q = instruction_question(it, prompts)
+            out[i] = {"prompt": q["prompt"], "answer": q["answer"], "cues": [q["prompt"]], "also": [], "literal": "", "listen": q["listen"]}
+        elif it is not None and it.kind != "construction":
             out[i] = {"prompt": _review_cue(cur, prompts, it), "answer": it.target, "cues": _review_cues(cur, prompts, it),
                       "also": also_answers(cur, [i], it.target)}
             out[i]["literal"] = it.literal  # #627: shown with the answer; "" drops a stored one
+            out[i]["listen"] = ""  # #666: nothing to play before the answer
     print(json.dumps(out, ensure_ascii=False))
     return 0
 
@@ -957,7 +963,8 @@ def cmd_refine_review(args) -> int:
         taught = whole_meaning.localized(cur, learner.learned_wholes, stored_lang=learner.known_lang)  # #643: in the review's language
     prompts = Prompts.load(cur.known_lang)
     review, refined = refine_review(reword_review(list(data.get("review") or []), prompts, cur.target_lang, cur), cur, met, prompts, taught)  # #312: the queue's old questions lose their lesson cues too
-    print(json.dumps({"review": with_literal_words(cur, with_also(cur, review)), "refined": refined}, ensure_ascii=False))
+    review = ask_instructions_by_meaning(with_literal_words(cur, with_also(cur, review)), cur, prompts)  # #666: as plan.json asks an instruction
+    print(json.dumps({"review": review, "refined": refined}, ensure_ascii=False))
     return 0
 
 

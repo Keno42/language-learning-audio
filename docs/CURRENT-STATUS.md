@@ -112,7 +112,8 @@ In order:
 
 **This round:** after lesson 75, two behaviour PRs: the long run's step 19 (#668), and the answer to the remark that recurs on the replay (#669:
 lessons 76–80 would each teach a two-sentence pick-out need). Lesson 75 was «light», with three remarks. Two are a new family, `instruction-drill`: the
-instruction was too long (answered), and an instruction needs no drill like other lines (#666, the owner's choice). The third is a bracket said aloud,
+instruction was too long (answered), and an instruction needs no drill like other lines (#666: the owner chose a next-day check of its meaning,
+built by #675 for the round after lesson 76). The third is a bracket said aloud,
 «This is my friend (male).» (`note-by-ear`, precision, #667).
 
 ## Now (updated 2026-12-03, after lesson 75), in order
@@ -123,8 +124,12 @@ what a fix costs. The latest export is lesson 75's; the next lesson is 76. Lesso
    drilled (an introduction, a cloze, a recall in the closing, the written review), and teaches it whole however long it is. The learner needs to
    understand it when heard, and hears it in every exercise that uses it. Lesson 75's «Samtalið aftur. …» took 90 s for three sentences. On the replay of
    its export lessons 76–80 would teach the five pick-out needs, two sentences each. **Built (#669):** a taught instruction is one sentence; one of
-   several is said once the learner has each, so «Hlustaðu og segðu það.» is taught once for the five needs. **Next:** the owner's choice on #666
-   (recommended: an introduction, then a next-day check of what it means, no drill).
+   several is said once the learner has each, so «Hlustaðu og segðu það.» is taught once for the five needs. **Built (#675, site_update_notifier#268;
+   the owner's choice on #666, 2026-12-03):** an instruction is introduced and asked nothing more in a lesson, then or later; the written review
+   asks what it means, its Icelandic played. On the replay of lesson 75's export lessons 75–78 spend 18–28 s on instructions, not 63–73 s. The
+   pace no longer counts a due instruction among the reviews a lesson can ask (H9), and on that replay its target is 2 higher (10, not 8, in lesson
+   75: 53 due, not 57, against about 70 review slots), which the owner kept. **Next:** merged after lesson 76 is generated; then three feedbacks
+   read for an `instruction-drill` remark, and the meaning cards' recall against the saying cards'.
 2. **English read as the Icelandic's words (`meaning-gloss`, lessons 67–70 and 72–74).** A line whose English is not its words, said or asked with
    nothing that tells the learner so. Lesson 75 had no gloss remark, the first lesson without one since lesson 71. #659's and #663's lines did not play.
    **Next:** the owner's choices on #657 (the other 21 literals) and #662 (a literal with the question); then the next two feedbacks, read for a gloss

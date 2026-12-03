@@ -9,7 +9,10 @@ A situation is kept with the answer's meaning after it (#559): with no scene aro
 by bus instead.» does not say which sentence to give. Where the instruction does not already hold the meaning's words, the review adds «Meaning:
 We'll go by bus.». It is named the meaning, not the words: an item's ``meaning`` is what it says in the learner's language, and «Ég hef það gott.»
 is «I'm doing well.», not literally so. An item that answers a partner's line is asked with that line in Icelandic instead, which is what tells
-two close answers apart (#627)."""
+two close answers apart (#627).
+
+An instruction is asked the other way (#666, the owner's choice of 2026-12-03): the learner needs to understand it when heard and never says it,
+so the review shows its Icelandic, which the bot can play (``listen``), and the answer is what it means."""
 
 from __future__ import annotations
 
@@ -126,6 +129,43 @@ def reword_review(review: list[dict], prompts: Prompts, target_lang: str, cur=No
     input is not changed)."""
     out = [{**q, "prompt": review_prompt(q["prompt"], prompts, target_lang)} if isinstance(q.get("prompt"), str) else q for q in review]
     return [{**q, "prompt": literal_prompt(q, cur, prompts)} if cur is not None and isinstance(q.get("prompt"), str) else q for q in out]
+
+
+# an instruction's meaning names it an instruction and gives its own words (#583, pinned by tests/test_commands.py): what the review takes as its answer
+_INSTRUCTION_WORDS = (re.compile(r'the instruction "(?P<words>.+)"', re.S), re.compile(r"指示の「(?P<words>.+)」", re.S))
+
+
+def instruction_words(item) -> str:
+    """An instruction's own words in the learner's language, from its meaning ('the instruction "Repeat"' → «Repeat», «指示の「繰り返してください」» →
+    «繰り返してください»); the meaning as it is when it has neither form."""
+    meaning = (getattr(item, "meaning", "") or "").strip()
+    for pattern in _INSTRUCTION_WORDS:
+        m = pattern.fullmatch(meaning)
+        if m:
+            return m.group("words").strip()
+    return meaning
+
+
+def instruction_question(item, prompts: Prompts) -> dict:
+    """#666: the written review's question about an instruction: its Icelandic shown and played (``listen``), its meaning the answer. It is never
+    asked from its meaning, so nothing else goes with the answer (no other right lines, no literal words)."""
+    return {"prompt": prompts.get("review_instruction", line=item.target), "answer": instruction_words(item), "listen": item.target, "also": [], "literal": ""}
+
+
+def ask_instructions_by_meaning(review: list[dict], cur, prompts: Prompts) -> list[dict]:
+    """``review`` with every question whose items are all instructions asked for what it means (``instruction_question``): the instruction whose
+    line is the question's answer, else its first («Segðu hverja setningu.» for the question that also names «Segðu.», its part). Any other
+    question is kept as it is (new dicts for the ones changed; the input is not changed)."""
+    out = []
+    for q in review:
+        items = [cur.by_id.get(i) for i in q.get("items") or []]
+        if not items or not all(it is not None and it.command for it in items):
+            out.append(q)
+            continue
+        answer = norm_utterance(q["answer"]) if isinstance(q.get("answer"), str) else None
+        item = next((it for it in items if norm_utterance(it.target) == answer), items[0])
+        out.append({**q, **instruction_question(item, prompts)})
+    return out
 
 
 def lesson_cue_count(review: list[dict], prompts: Prompts) -> int:

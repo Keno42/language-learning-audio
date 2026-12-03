@@ -60,7 +60,8 @@ class PlanConfig:
     # in their own language, the first steps being hard enough
     commands_from: int = 10
     # #518 (owner, 2026-11-12: «reduce the first lesson's practice for every item, and raise it by feedback for the kinds that need more»): a new
-    # item's dose in the lesson that teaches it. Light: one timed recall (an instruction, a plain number, a phrase made of known words). Middle,
+    # item's dose in the lesson that teaches it. Intro: its introduction only, then heard in every exercise that says it (an instruction, #666).
+    # Light: one timed recall (a plain number, a phrase made of known words). Middle,
     # the default: the timed recalls of ``intro_recall_times``, the hinted one given to the due reviews when they cannot fit
     # (``starved_skip_rung``), which is most lessons at the pace the reviews set (#530). Heavy: every recall, whatever the reviews, for an item
     # with a trait whose new items the next-day review found weak at more than ``dose_heavy_rate`` (a failure 1, a hesitation ½) over the
@@ -677,13 +678,14 @@ class Planner:
 
     def trait_rates(self) -> dict[str, tuple[float, int]]:
         """#518's feedback loop: for each trait, (the share of its new items the next-day review found weak, how many it had), over the latest
-        ``dose_window`` new items that have an outcome for the lesson that taught them. A failure counts 1, a hesitation ½, as the pace counts."""
+        ``dose_window`` new items that have an outcome for the lesson that taught them. A failure counts 1, a hesitation ½, as the pace counts.
+        Not an instruction (#666): it has no dose to raise, and its next-day question asks what it means, not to say it."""
         if getattr(self, "_trait_rates", None) is None:
             seen = []
             for item_id, st in self.learner.items.items():
                 item = self.cur.by_id.get(item_id)
                 entry = next((h for h in st.history if h.get("lesson") == st.introduced_lesson and h.get("outcome")), None)
-                if item is not None and entry is not None:
+                if item is not None and entry is not None and not item.command:
                     seen.append((st.introduced_lesson, item_id, item, {"recalled": 0.0, "hesitated": 0.5}.get(entry["outcome"], 1.0)))
             seen.sort(key=lambda t: (-t[0], t[1]))
             rates: dict[str, list[float]] = {}
@@ -694,10 +696,14 @@ class Planner:
         return self._trait_rates
 
     def dose(self, item: Item) -> str:
-        """``light``, ``middle`` or ``heavy`` (#518): how much a new item is practised in the lesson that teaches it. The owner, 2026-11-12: start
-        every item on less, and let the reviews say which kinds need more: «it cannot be judged before the lesson is taken and the review tried».
-        Heavy needs evidence: a trait of the item whose new items were weak the next day at more than ``dose_heavy_rate``."""
-        if item.command or plain_number(item, self.cur) or self.made_of_known_words(item):
+        """``intro``, ``light``, ``middle`` or ``heavy`` (#518): how much a new item is practised in the lesson that teaches it. The owner, 2026-11-12:
+        start every item on less, and let the reviews say which kinds need more: «it cannot be judged before the lesson is taken and the review
+        tried». Heavy needs evidence: a trait of the item whose new items were weak the next day at more than ``dose_heavy_rate``. An instruction
+        is ``intro`` (#666, the owner's choice of 2026-12-03): the learner needs to understand it when heard, never to say it, and hears it in every
+        exercise that says it; the written review asks what it means."""
+        if item.command:
+            return "intro"
+        if plain_number(item, self.cur) or self.made_of_known_words(item):
             return "light"
         rates = self.trait_rates()
         failing = [t for t in self.item_traits(item) if t in rates and rates[t][1] >= self.cfg.dose_min_samples and rates[t][0] > self.cfg.dose_heavy_rate]
@@ -1334,8 +1340,9 @@ class Planner:
     def select_reviews(self) -> list[Item]:
         """The review queue: items due, or due within ``review_ahead_days``, most urgent first.
         Not-due items further off are left for ``select_early_reviews``, the last filler."""
-        # the trust check: an item met before the table had it, with a pair no Icelandic text has, is not practised again
-        met = [self.cur.by_id[i] for i in self.learner.items if i in self.cur.by_id and self.usual_item(self.cur.by_id[i])]
+        # the trust check: an item met before the table had it, with a pair no Icelandic text has, is not practised again. #666: nor an instruction,
+        # which the learner understands when heard and never says: the written review asks what it means, and every exercise that says it plays it
+        met = [self.cur.by_id[i] for i in self.learner.items if i in self.cur.by_id and self.usual_item(self.cur.by_id[i]) and not self.cur.by_id[i].command]
         horizon = self.today + timedelta(days=self.cfg.review_ahead_days)
         met = [i for i in met if not self.learner.items[i.id].due or date.fromisoformat(self.learner.items[i.id].due) <= horizon]
         return self._by_urgency([i for i in met if not self.reviewed_today(i.id)])
@@ -1520,7 +1527,7 @@ class Planner:
             (i.id not in prefer, self.learner.items[i.id].last_practiced, i.order, i)
             for i in self.cur.items
             if i.id in self.learner.items and i.id not in exclude and (not rested_only or self._rested(i.id)) and not self._stable(i)
-            and not self.reviewed_today(i.id) and self.usual_item(i)
+            and not self.reviewed_today(i.id) and self.usual_item(i) and not i.command  # #666: an instruction is never asked to be said
         ]
         return [i for *_, i in sorted(out, key=lambda t: t[:3])]
 
@@ -2534,7 +2541,8 @@ class Planner:
             new_queue.appendleft(command)
         open_ids = self.learner.open_items()
         open_ids = [i for i in open_ids if i in self.cur.by_id]
-        open_today = open_ids[: cfg.max_open_items]
+        # #666: an open instruction is asked by the written review (as ``open_not_fitted``: what it means), never practised to be said
+        open_today = [i for i in open_ids if not self.cur.by_id[i].command][: cfg.max_open_items]
         reviews = deque(i for i in self.select_reviews() if i.id not in open_today)
         pending: list[_Pending] = []
         seq = 0
@@ -2705,7 +2713,7 @@ class Planner:
                 arc_target[current_arc_id] = max(0, arc_target.get(current_arc_id, 0) - 1)
                 return
             if item.command:
-                b.plain.add(item.id)  # #429: an instruction is asked once more later, then heard in every exercise that says it
+                b.plain.add(item.id)  # #429, #666: no slow model and no sentence made of it; its introduction is all the lesson asks of it
             if plain_number(item, self.cur):
                 b.plain.add(item.id)  # #439 step 1a: introduced plainly, whichever path introduces it
                 cost = self.component_by_item.get(item.id)
@@ -2838,6 +2846,11 @@ class Planner:
                 own_practice[part.id] = len(sc.exercises) - 1
                 touch(part)
                 ladder = self.ladder(part)
+                if part.command:
+                    # #666 (the owner's choice of 2026-12-03): an instruction is to be understood when heard, never said. Its introduction is
+                    # all the lesson asks of it; it is heard in every exercise that says it, and the next day's written review asks what it means
+                    doses[part.id] = "intro"
+                    continue
                 if part.id in b.plain:
                     doses[part.id] = "light"
                     # #439 step 1a (lesson 49: «sextán», «tvö þúsund krónur» each recalled four times, «use it in another sentence» included): a plain number
@@ -4606,14 +4619,16 @@ class Planner:
 
         # ---- closing block: end on success with today's new material -----
         closing_left: list[str] = []
-        if introduced:
+        # #666: an instruction is never asked to be said, so the closing neither asks it nor counts it as material it left out
+        closing_new = [i for i in introduced if not i.command]
+        if closing_new:
             announce = b.final_block_announce(sc)
             # any reactivation that never came due is folded into the closing recall
             # #327: the lesson ends in its scene, in the exchange's order. An item made only of known words was no new material (lesson 51): its one
             # later recall is enough, and the closing goes back over what was new
             # a plain number made of known words is left out (lesson 51); a phrase made of them is a sentence the learner says, and keeps its
             # late recall without a hint (#518)
-            order = [i for i in self.closing_order(introduced, theme_pick) if i.id not in b.from_known or not plain_number(i, self.cur)]
+            order = [i for i in self.closing_order(closing_new, theme_pick) if i.id not in b.from_known or not plain_number(i, self.cur)]
             closed: set[str] = set()  # every item a closing recall made the learner say: its holder (#238), and the pattern or the filler in it, is not asked again
             closing_from = len(sc.exercises)
 
@@ -4674,7 +4689,7 @@ class Planner:
                             closed.update(sc.exercises[-1].item_ids)
             asked = {i for e in sc.exercises[closing_from:] for i in e.item_ids}
             # today's new material as plan.json lists it: the items introduced and those taught inside a sentence (`embedded`, which keep no closing recall, #192)
-            closing_left = [i for i in dict.fromkeys([i.id for i in introduced] + list(self.embedded)) if i not in asked]
+            closing_left = [i for i in dict.fromkeys([i.id for i in closing_new] + list(self.embedded)) if i not in asked]
             if closing_left:
                 b.final_block_some(sc, announce)
         if subject_played:
@@ -4777,9 +4792,9 @@ class Planner:
             "open_not_fitted": [i for i in open_ids if i not in open_today],
             "reviewed_early": [i for i in reviews_used if i in early_ids],
             **spare,
-            # H9, lesson 54: the due items this lesson could ask (in the course, not asked by the learner's review today): what the pace's
-            # rules read. ``due_by_date`` keeps every item due by its date, the figure before
-            "due_at_start": self.learner.due_count(self.today, frozenset(self.cur.by_id)),
+            # H9, lesson 54: the due items this lesson could ask (in the course, not an instruction (#666), not asked by the learner's review
+            # today): what the pace's rules read. ``due_by_date`` keeps every item due by its date, the figure before
+            "due_at_start": self.learner.due_count(self.today, self.cur.lesson_review_ids),
             "due_by_date": sum(1 for i in self.learner.items if self.learner.review_priority(i, self.today) >= 1.0),
             # each item once: the queue can hold an item twice, and the pace's rule counts this list (lesson 53: 20 items, listed 31 times)
             "due_not_fitted": list(dict.fromkeys(i.id for i in reviews if i.id not in self.exposures and self.learner.review_priority(i.id, self.today) >= 1.0)),
