@@ -214,7 +214,8 @@ speaker_she = "she"
 catch_unknown_context = "You heard: {context} Ask what the missing word means."
 catch_unknown_pointer = "Ask what {pointer} means."
 # #279: the partner answers the question; the narrator only reports it, then the line is heard again with its meaning known
-catch_unknown_told = "{who} tells you:"
+catch_told_he = "He answers:"  # a catch: the partner answered the learner's question (#279); #429 step 19: said as «Hann svarar:» once taught, the same words
+catch_told_she = "She answers:"  # the same for her voice; «Hún svarar:» once taught
 catch_unknown_means = "means: {meaning}"
 catch_unknown_again = "Now listen again."
 
