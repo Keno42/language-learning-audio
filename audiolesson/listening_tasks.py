@@ -220,7 +220,6 @@ def _build(b, sc: Script, task: ListeningTask, introduces: str = "") -> None:
         ex = sc.new_exercise(task.kind, ("multi" if task.pieces > 1 else "single") if task.kind == "pick_out" else None, list(task.item_ids), task.source)
     if task.scene:
         b._frame(sc, ex, task.scene)
-    who = b.prompts.get("speaker_he" if task.speaker == "native_b" else "speaker_she")
     if task.kind == "pick_out":
         # #303: concept 2 is finding the information one needs, so the need is named before the line (after the scene), and the learner listens for it
         if task.ask:
@@ -243,7 +242,8 @@ def _build(b, sc: Script, task: ListeningTask, introduces: str = "") -> None:
     b._beat(sc, ex)
     if task.kind == "catch_unknown":
         # #279: the partner answered the question; the narrator reports it, the line is then heard again with the meaning known
-        b._narr(sc, ex, b.prompts.get("catch_unknown_told", who=who[:1].upper() + who[1:]))
+        # #429 step 19: «He answers:» from the line's speaker, said «Hann svarar:» / «Hún svarar:» once taught (alone, a beat before the word)
+        b._instruct(sc, ex, "catch_told_he" if task.speaker == "native_b" else "catch_told_she")
         b._speak(sc, ex, word_as_asked(task.line, task.answer), speaker=task.speaker, role="listening_word")  # as the learner asked it: «og», not «Og» (the line's capital)
         b._narr(sc, ex, b.prompts.get("catch_unknown_means", meaning=b._m(task.meaning)))
         b._beat(sc, ex)

@@ -214,7 +214,8 @@ speaker_she = "女性"
 catch_unknown_context = "「{context}」と言っていました。そこに入ることばの意味を聞いてください。"
 catch_unknown_pointer = "{pointer}を表すことばの意味を聞いてください。"
 # #279: 相手が質問に答える。ナレーションはそれを伝え、意味がわかったうえでもう一度聞く
-catch_unknown_told = "{who}が教えてくれました。"
+catch_told_he = "男性が答えます："  # キャッチで相手が答えたこと (#279); #429 step 19: 教えた後は «Hann svarar:»
+catch_told_she = "女性が答えます："  # 女性の声のとき; 教えた後は «Hún svarar:»
 catch_unknown_means = "「{meaning}」という意味です。"
 catch_unknown_again = "もう一度聞いてみましょう。"
 

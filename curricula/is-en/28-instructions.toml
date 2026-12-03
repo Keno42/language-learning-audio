@@ -571,3 +571,32 @@ meaning_spoken_ja = "指示：今日の目標"
 difficulty = 1
 topics = ["instructions"]
 command = "lesson_goal_lead"
+
+# #429 step 19: a catch's report that the partner answered the learner's «Hvað þýðir …?» (7 of lessons 75–82 on the replay of lesson 75's export,
+# the most frequent English instruction no phrase says), before the word in the partner's voice. «Hann svarar:» ('he answers:') builds on «Svaraðu
+# núna.»; the English line says the same words. Each one short sentence (lesson 75: a long new instruction is hard to take in). Candidates until
+# native-checked (#209).
+[[items]]
+id = "hann_svarar_command"
+kind = "phrase"
+target = "Hann svarar:"
+meaning = "the instruction \"He answers\""
+meaning_ja = "指示の「男性が答えます」"
+meaning_spoken = "An instruction: He answers"
+meaning_spoken_ja = "指示：男性が答えます"
+difficulty = 1
+topics = ["instructions"]
+command = "catch_told_he"
+
+# #429 step 19: the same for a partner in the woman's voice, «Hún svarar:».
+[[items]]
+id = "hun_svarar_command"
+kind = "phrase"
+target = "Hún svarar:"
+meaning = "the instruction \"She answers\""
+meaning_ja = "指示の「女性が答えます」"
+meaning_spoken = "An instruction: She answers"
+meaning_spoken_ja = "指示：女性が答えます"
+difficulty = 1
+topics = ["instructions"]
+command = "catch_told_she"
