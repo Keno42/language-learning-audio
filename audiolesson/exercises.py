@@ -511,7 +511,10 @@ class Builder:
     def command_item(self, key: str) -> Item | None:
         """#429: the phrase that says the instruction ``key`` in the target language, once the learner has it (met before, or taught in this
         lesson); None while they do not, and the instruction is said in their language."""
-        return next((i for i in self.cur.items if i.command == key and (self.learner.has_met(i.id) or i.id in self.in_lesson)), None)
+        return next((i for i in self.cur.items if i.command == key and (self._had(i.id) or (i.made_of and all(self._had(p) for p in i.made_of)))), None)
+
+    def _had(self, item_id: str) -> bool:
+        return self.learner.has_met(item_id) or item_id in self.in_lesson
 
     def command_support(self, item: Item) -> bool:
         """#429: whether the instruction in the learner's language follows the target-language one: in the lesson that teaches it and the next
@@ -519,6 +522,11 @@ class Builder:
         never end»): no complaint is understanding, and a complaint can only come in a lesson's feedback, so the English goes from the third
         lesson. Before, it waited for two recalls in the written review, which «Endurtaktu.» had not had four lessons after it was taught."""
         st = self.learner.items.get(item.id)
+        if item.made_of and (st is None or not st.introduced_lesson):
+            # #429, lesson 75: said from its sentences, it has the English while one of its taught instructions does; a line the learner has
+            # (the question «Hvað kostar þetta?») needs none
+            parts = [p for p in (self.cur.by_id.get(ref) for ref in item.made_of) if p is not None and p.command]
+            return any(self.command_support(p) for p in parts)
         if st is None or not st.introduced_lesson or self.learner.is_open(item.id):
             return True  # taught in this lesson, or failing
         return self.learner.next_lesson_number() - st.introduced_lesson < COMMAND_SUPPORT_LESSONS
