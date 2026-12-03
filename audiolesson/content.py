@@ -514,6 +514,12 @@ class Curriculum:
     def item(self, item_id: str) -> Item:
         return self.by_id[item_id]
 
+    @property
+    def lesson_review_ids(self) -> frozenset[str]:
+        """The item ids a lesson may review, as the pace counts its due items (``LearnerState.due_count``): every item but an instruction, which
+        the learner understands when heard and never says; the written review asks what it means (#666)."""
+        return frozenset(i.id for i in self.items if not i.command)
+
     def items_with_tag(self, tag: str, construction: Item | None = None) -> list[Item]:
         """The items with ``tag``; for ``construction``'s slot, without the fills its ``exclude_fills`` names, and without a ``reflexive`` fill when the
         construction's plain template speaks to the other person."""

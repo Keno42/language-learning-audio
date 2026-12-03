@@ -57,7 +57,8 @@ class CommandTests(unittest.TestCase):
             narrated = [g.text for g in sc.segments if g.type == "narrate"]
             self.assertEqual(narrated[0], intro)
             self.assertIn({"en": "It means: Repeat.", "ja": "意味は「繰り返してください」です。"}[lang], narrated)
-            self.assertEqual([g.text for g in sc.segments if g.type == "answer"], ["Endurtaktu."], "a first retrieval, which the review asks too")
+            # #666: the introduction is as it was (the owner's option 3: «introduces it as now»); the review asks what it means
+            self.assertEqual([g.text for g in sc.segments if g.type == "answer"], ["Endurtaktu."], "a first retrieval, in the introduction only")
 
     def test_a_command_names_an_instruction_the_lessons_say(self):
         import dataclasses
@@ -87,6 +88,86 @@ class CommandTests(unittest.TestCase):
         # review of #507: charged at 0, so the caps that read the charged costs (``arc_size``, the new-item cap) do not count it as 1
         self.assertEqual(self.planner.component_by_item.get("endurtaktu"), 0.0)
         self.assertFalse(any(e.label.startswith("new instruction") for e in self.lesson(5).exercises), "not before the tenth lesson")
+
+    def test_an_instruction_is_introduced_and_never_asked_to_be_said(self):
+        """#666 (lesson 75's remark: an instruction in Icelandic is heard many times through the instructions, so it needs no practice like other
+        expressions; the owner chose option 3 on 2026-12-03): the lesson introduces an instruction as before and asks no other recall of it, then
+        or in a later lesson, due or failed. The written review asks a failed one, what it means, and the pace does not count a due one as a
+        review the lesson could ask."""
+        from audiolesson.cli import _plan
+
+        sc = self.lesson(30)
+        self.assertEqual(sc.meta["doses"]["endurtaktu"], "intro")
+        self.assertEqual([e.label for e in sc.exercises if e.kind in ("recall", "generative", "connect") and "endurtaktu" in e.item_ids], [],
+                         "no cloze, no closing recall")
+        self.assertNotIn("endurtaktu", sc.meta["closing_left"], "nor counted as new material the closing left out")
+
+        learner = LearnerState("is", "en", "A1")
+        for i in self.cur.items:
+            if i.order < self.cur.by_id["tvaer"].order and not i.command:
+                learner.items[i.id] = ItemState(stage="meaning", durable_successes=2, successes=6, recalled=3, interval_days=30, last_outcome="recalled",
+                                                due=(TODAY + timedelta(days=60)).isoformat(), last_practiced=(TODAY - timedelta(days=5)).isoformat())
+        week_ago = (TODAY - timedelta(days=7)).isoformat()
+        learner.items["endurtaktu"] = ItemState(stage="meaning", successes=3, recalled=2, interval_days=3, last_outcome="recalled", introduced_lesson=20,
+                                                due=TODAY.isoformat(), last_practiced=week_ago)
+        learner.items["haegt_command"] = ItemState(stage="meaning", successes=3, recalled=2, interval_days=3, last_outcome="recalled", introduced_lesson=22,
+                                                   due=TODAY.isoformat(), last_practiced=week_ago)
+        learner.items["hlustadu"] = ItemState(stage="meaning", successes=2, recalled=1, failures=1, last_outcome="not_recalled", introduced_lesson=21,
+                                              due=TODAY.isoformat(), last_practiced=week_ago,
+                                              history=[{"lesson": 30, "stages": ["meaning"], "ok": False, "outcome": "not_recalled"}])
+        learner.lessons_completed = 30
+        self.assertEqual(learner.open_items(), ["hlustadu"])
+        later = Planner(self.cur, learner, Prompts.load("en"), Timing(level="A1"), PlanConfig(minutes=30, seed=1), today=TODAY).build()
+        commands = {i.id for i in self.cur.items if i.command}
+        self.assertEqual([e.label for e in later.exercises if e.kind in ("recall", "generative", "connect") and commands & set(e.item_ids)], [],
+                         "neither the due ones nor the failed one")
+        self.assertFalse(commands & set(later.meta["reviewed_items"]))
+        self.assertEqual((later.meta["open_items"], later.meta["open_not_fitted"]), ([], ["hlustadu"]), "the written review asks it")
+        everything = learner.due_count(TODAY, frozenset(self.cur.by_id))
+        self.assertEqual(later.meta["due_at_start"], learner.due_count(TODAY, self.cur.lesson_review_ids))
+        self.assertGreaterEqual(everything - later.meta["due_at_start"], 2, "the pace reads the reviews the lesson can ask, the instructions apart")
+        asked = {q["items"][0]: q for q in _plan(later, self.cur)["review"] if len(q["items"]) == 1}
+        self.assertEqual({k: asked["hlustadu"][k] for k in ("prompt", "answer", "listen")},
+                         {"prompt": "What does this instruction mean?\nHlustaðu.", "answer": "Listen", "listen": "Hlustaðu."})
+
+    def test_the_written_review_asks_what_an_instruction_means(self):
+        """#666: the review shows the instruction's Icelandic, which the bot plays (``listen``), and its answer is the instruction's own words
+        (#583), in plan.json, the ``questions`` command (a queued question of one item) and ``refine-review`` (the bot's queue, where a question of
+        lesson 75 asks a sentence with its part). It is never asked from its meaning, so no other right line or literal words go with it."""
+        import argparse
+        import contextlib
+        import io
+        import json
+        import sys
+
+        from audiolesson.cli import _plan, cmd_refine_review, main
+
+        sc = self.lesson(30)
+        q = next(q for q in _plan(sc, self.cur)["review"] if "endurtaktu" in q["items"])
+        self.assertEqual({k: q[k] for k in ("items", "prompt", "answer", "listen", "also", "literal")},
+                         {"items": ["endurtaktu"], "prompt": "What does this instruction mean?\nEndurtaktu.", "answer": "Repeat", "listen": "Endurtaktu.",
+                          "also": [], "literal": ""}, "the lesson that teaches it")
+        queued = [{"items": ["segdu_hverja_setningu_command", "segdu_command"], "prompt": "How do you say: x", "answer": "Segðu hverja setningu."},
+                  {"items": ["takk"], "prompt": "Thank someone.", "answer": "Takk."}]
+        for lang, prompt, answer in (("en", "What does this instruction mean?\nSegðu hverja setningu.", "Say each sentence"),
+                                     ("ja", "この指示の意味は？\nSegðu hverja setningu.", "それぞれの文を言ってください")):
+            stdin, sys.stdin = sys.stdin, io.StringIO(json.dumps({"review": queued, "met": ["segdu_hverja_setningu_command", "segdu_command", "takk"]}))
+            buf = io.StringIO()
+            try:
+                with contextlib.redirect_stdout(buf):
+                    cmd_refine_review(argparse.Namespace(curriculum=ROOT / "curricula" / "is-en", known=lang, learner=None))
+            finally:
+                sys.stdin = stdin
+            first, other = json.loads(buf.getvalue())["review"]
+            self.assertEqual((first["prompt"], first["answer"], first["listen"]), (prompt, answer, "Segðu hverja setningu."), lang)
+            self.assertEqual((other["answer"], other.get("listen", "")), ("Takk.", ""), "any other question is asked as it was")
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                main(["questions", str(ROOT / "curricula" / "is-en"), "--known", lang, "--ids", "segdu_hverja_setningu_command,takk"])
+            got = json.loads(buf.getvalue())
+            self.assertEqual(got["segdu_hverja_setningu_command"], {"prompt": prompt, "answer": answer, "cues": [prompt], "also": [], "literal": "",
+                                                                     "listen": "Segðu hverja setningu."}, lang)
+            self.assertEqual(got["takk"]["listen"], "", "nothing to play before the answer")
 
     def test_slowly_and_listen_again_are_said_in_icelandic_once_taught(self):
         """Lesson 54 («アイスランド語の指示文が増えなかった»): #429's second step. «Hægt.» where «Slowly.» was, joined to its line; «Hlustaðu aftur.» where a

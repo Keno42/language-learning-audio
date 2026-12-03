@@ -1,7 +1,7 @@
 """#518 (the owner, 2026-11-12): every new item starts on less practice, and the reviews say which kinds need more. «It cannot be judged before the
-lesson is taken and the review tried, so use a feedback loop.» Three doses: light (an instruction, a plain number, a phrase made of known words: one
-timed recall), middle (the default: the timed recalls, the hinted one given to the due reviews when they cannot fit, #478) and heavy (every recall,
-whatever the reviews), for an item with a trait whose new items the next-day review found weak."""
+lesson is taken and the review tried, so use a feedback loop.» Three doses: light (a plain number, a phrase made of known words: one timed recall),
+middle (the default: the timed recalls, the hinted one given to the due reviews when they cannot fit, #478) and heavy (every recall, whatever the
+reviews), for an item with a trait whose new items the next-day review found weak. An instruction is ``intro``: its introduction only (#666)."""
 import re
 import unittest
 from datetime import date, timedelta
@@ -53,6 +53,15 @@ class DoseTests(unittest.TestCase):
         few = self.planner({i: "not_recalled" for i in had[:5]})
         self.assertEqual(few.dose(self.long[-1]), "middle", "five samples are under dose_min_samples")
 
+    def test_an_instruction_s_next_day_outcome_is_no_evidence_for_a_dose(self):
+        """#666: an instruction's next-day question asks what it means, and it has no dose to raise: its outcome says nothing of how much a line
+        to say needs."""
+        had = [i.id for i in self.long[:10]]
+        commands = [i.id for i in self.cur.items if i.command and i.word_count >= 5][:3]
+        self.assertTrue(commands, "instructions of five words or more")
+        p = self.planner({**{i: "recalled" for i in had}, **{i: "not_recalled" for i in commands}})
+        self.assertEqual(p.trait_rates()["five words or more"], (0.0, 10))
+
     def test_the_rates_are_read_from_the_latest_items(self):
         had = [i.id for i in self.long[:12]]
         p = self.planner({i: "not_recalled" for i in had}, dose_window=4)
@@ -63,9 +72,10 @@ class DoseTests(unittest.TestCase):
                 p.learner.items[i].history[0]["outcome"] = "recalled"
         self.assertEqual(p.trait_rates()["five words or more"], (0.0, 4), "the four latest, all recalled")
 
-    def test_an_instruction_a_plain_number_and_a_phrase_of_known_words_are_light(self):
+    def test_a_plain_number_is_light_and_an_instruction_is_its_introduction_only(self):
+        """#666 (the owner's choice of 2026-12-03): an instruction is understood when heard, never said, so the lesson asks no recall of it."""
         p = self.planner({})
-        self.assertEqual(p.dose(self.cur.by_id["endurtaktu"]), "light")
+        self.assertEqual(p.dose(self.cur.by_id["endurtaktu"]), "intro")
         self.assertEqual(p.dose(self.cur.by_id["sextan"]), "light")
 
     def lesson(self, weak: bool):
@@ -138,7 +148,7 @@ class DoseTests(unittest.TestCase):
         sc = self.lesson(weak=True)
         plan = _plan(sc, self.cur)
         self.assertEqual((plan["doses"], plan["trait_rates"]), (sc.meta["doses"], sc.meta["trait_rates"]))
-        self.assertEqual(set(plan["doses"].values()), {"light", "middle", "heavy"} & set(plan["doses"].values()))
+        self.assertEqual(set(plan["doses"].values()), {"intro", "light", "middle", "heavy"} & set(plan["doses"].values()))
         self.assertTrue(set(plan["doses"]) <= set(sc.meta["new_items"]))
         self.assertIn("heavy", plan["doses"].values())
 
