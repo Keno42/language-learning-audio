@@ -686,6 +686,66 @@ class CommandTests(unittest.TestCase):
         self.assertEqual(heard(60, "pick_out_time", "klukkan fimm", "Safnið lokar klukkan fimm."), [("narrate", en.get("pick_out_need_time"))],
                          "another need stays in English")
 
+    def test_an_instruction_of_several_sentences_is_taught_by_its_sentences(self):
+        """#429, lesson 75's remark («the new instruction was too long; split one this long»): a taught instruction is one sentence. One of
+        several (``made_of``) is never taught whole; its sentences are, a line the learner has is not taught again, and it is said, the same
+        Icelandic, once each is had, with the English while a part taught alone still has it. A learner taught one whole before keeps it, and
+        its parts are not taught again."""
+        from audiolesson.listening_tasks import ListeningTask, _build
+
+        whole = [i for i in self.cur.items if i.command and i.made_of]
+        self.assertEqual({i.command for i in whole}, {"listening_intro_known", "pick_out_need_duration", "pick_out_need_price",
+                                                     "pick_out_need_number", "pick_out_need_time", "pick_out_need_temperature"})
+        for i in self.cur.items:
+            if i.command and not i.made_of:
+                self.assertLessEqual(len(re.findall(r"[^.?!]+[.?!]", i.target)), 1, i.id)
+        bad = replace(self.cur.by_id["samtalid_aftur_command"], made_of=[])
+        with self.assertRaisesRegex(CurriculumError, "one sentence"):
+            validate(replace(self.cur, items=[bad if i.id == bad.id else i for i in self.cur.items]))
+
+        def learner_with(met, lessons=80, introduced=60):
+            learner = LearnerState("is", "en", "A1")
+            learner.lessons_completed = lessons
+            for i in self.cur.items:
+                if i.command and not i.made_of:
+                    learner.items[i.id] = ItemState(stage="meaning", successes=2, recalled=2, last_outcome="recalled", introduced_lesson=introduced)
+            for k in met:
+                learner.items[k] = ItemState(stage="meaning", successes=2, recalled=2, last_outcome="recalled", introduced_lesson=introduced)
+            return learner
+
+        def taught_next(learner):
+            return Planner(self.cur, learner, Prompts.load("en"), Timing(level="A1"), PlanConfig(minutes=30, seed=1), today=TODAY).next_command()
+
+        parts = ("samtalid_aftur_part", "thu_kannt_setningarnar_part", "segdu_thaer_part", "hlustadu_og_segdu_command", "hvada_numer_command",
+                 "hvad_er_hitinn_command")
+        fresh = learner_with(())
+        for k in parts + ("samtalid_aftur_command", "hlustadu_tima_command"):
+            fresh.items.pop(k, None)
+        self.assertEqual(taught_next(fresh).id, "samtalid_aftur_part", "a sentence alone, never the whole")
+        had_whole = learner_with(("samtalid_aftur_command",))
+        for k in parts:
+            had_whole.items.pop(k, None)
+        self.assertEqual(taught_next(had_whole).id, "hlustadu_og_segdu_command", "lesson 75's learner: the conversation's parts not again")
+
+        en = Prompts.load("en")
+        need = self.cur.by_id["hlustadu_verd_command"]
+
+        def heard(learner):
+            b = builder(self.cur, learner=learner)
+            sc = Script(81, "t", "is", "en")
+            line = "Það kostar þrjú þúsund krónur."
+            _build(b, sc, ListeningTask("pick_out", "x", "You're in town.", line, "þrjú þúsund krónur", "3000 krónur.", "pick_out_price"))
+            segs = [(g.type, g.text) for g in sc.segments if g.type != "pause"]
+            return segs[1 : next(k for k, s in enumerate(segs) if s[1] == line)]
+
+        no_question = learner_with(())
+        no_question.items.pop("hvad_kostar_thetta", None)
+        self.assertEqual(heard(no_question), [("narrate", en.get("pick_out_need_price"))], "the question not had: as always")
+        has = learner_with(("hvad_kostar_thetta",))
+        self.assertEqual(heard(has), [("speak", need.target)], "both sentences had: the Icelandic alone, the same words")
+        has.items["hlustadu_og_segdu_command"].introduced_lesson = 80
+        self.assertEqual(heard(has), [("speak", need.target), ("narrate", en.get("pick_out_need_price"))], "its new sentence still has the English")
+
     def test_an_aside_says_its_own_lines_in_icelandic_once_taught(self):
         """#429 step 7 (lessons 64–71 on the replay of lesson 64's export, the form work's lines taught in lessons 67 and 68: «A quick aside.» and
         «Back to the lesson.» 19 times each in eight lessons, the most frequent English instructions left that an authored phrase can say): an
@@ -793,8 +853,8 @@ class CommandTests(unittest.TestCase):
                                  "aftur_ad_tala_command", "samtalinu_lokid_command", "stutt_samtal_command", "segdu_command", "hvernig_segir_madur_command",
                                  "klaradu_setninguna_command", "eitthvad_nytt_command", "segdu_hverja_setningu_command", "aefingunni_lokid_command",
                                  "sma_utudur_command", "aftur_ad_efninu_command",
-                                 "thessi_ord_command", "byrjum_a_endanum_command", "thetta_ord_command", "ur_ordum_command", "samtalid_aftur_command",
-                                 "hlustadu_tima_command", "hlustadu_verd_command", "hlustadu_numer_command", "hlustadu_klukkan_command", "hlustadu_hiti_command",
+                                 "thessi_ord_command", "byrjum_a_endanum_command", "thetta_ord_command", "ur_ordum_command", "samtalid_aftur_part", "thu_kannt_setningarnar_part", "segdu_thaer_part", "samtalid_aftur_command",
+                                 "hlustadu_og_segdu_command", "hvada_numer_command", "hvad_er_hitinn_command", "hlustadu_tima_command", "hlustadu_verd_command", "hlustadu_numer_command", "hlustadu_klukkan_command", "hlustadu_hiti_command",
                                  "fyrsta_ordid_command", "her_segir_madur_command", "notadu_thad_i_setningu_command",
                                  "hluti_af_samtali_command", "nog_af_samtali_command", "svaradu_nuna_command",
                                  "ad_lokum_command", "markmid_dagsins_command"],

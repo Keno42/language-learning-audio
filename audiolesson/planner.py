@@ -1729,8 +1729,11 @@ class Planner:
         material: its component cost is 0, so it takes no place among them (a simulated lesson lost a planned item to it)."""
         if self.learner.lessons_completed < self.cfg.commands_from:
             return None
-        return next((i for i in self.cur.items if i.command and not self.learner.has_met(i.id) and i.id not in self.learner.embedded
-                     and self.usual_item(i)), None)
+        # #429, lesson 75's remark: an instruction of several sentences (``made_of``) is never taught whole, and a part of one the learner met
+        # whole (taught before the split) is not taught again
+        had_whole = {p for i in self.cur.items if i.made_of and self.learner.has_met(i.id) for p in i.made_of}
+        return next((i for i in self.cur.items if i.command and not i.made_of and i.id not in had_whole and not self.learner.has_met(i.id)
+                     and i.id not in self.learner.embedded and self.usual_item(i)), None)
 
     def choice_wants(self) -> list[str]:
         """#439 step 1b: a line not met yet that would give the number choice a gender it lacks («fyrir tvær nætur» once «tvo miða» and «tvö þúsund»

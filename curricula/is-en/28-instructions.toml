@@ -293,6 +293,45 @@ difficulty = 1
 topics = ["instructions"]
 command = "from_known"
 
+# #429, lesson 75's remark («the new instruction was too long; split one this long»): a taught instruction is one sentence. A known
+# conversation's opening is said from its three, each taught alone; a learner who was taught it whole is not taught them again
+# (``Planner.next_command``). Candidates until native-checked (#209).
+[[items]]
+id = "samtalid_aftur_part"
+kind = "phrase"
+target = "Samtalið aftur."
+meaning = "the instruction \"The conversation again\""
+meaning_ja = "指示の「もう一度、会話です」"
+meaning_spoken = "An instruction: The conversation again"
+meaning_spoken_ja = "指示：もう一度、会話です"
+difficulty = 1
+topics = ["instructions"]
+command = "known_dialogue_again"
+
+[[items]]
+id = "thu_kannt_setningarnar_part"
+kind = "phrase"
+target = "Þú kannt setningarnar þínar."
+meaning = "the instruction \"You know your sentences\""
+meaning_ja = "指示の「あなたの文は知っています」"
+meaning_spoken = "An instruction: You know your sentences"
+meaning_spoken_ja = "指示：あなたの文は知っています"
+difficulty = 1
+topics = ["instructions"]
+command = "known_dialogue_lines"
+
+[[items]]
+id = "segdu_thaer_part"
+kind = "phrase"
+target = "Segðu þær þegar þú átt að tala."
+meaning = "the instruction \"Say them when you are to speak\""
+meaning_ja = "指示の「話す番になったら言ってください」"
+meaning_spoken = "An instruction: Say them when you are to speak"
+meaning_spoken_ja = "指示：話す番になったら言ってください"
+difficulty = 1
+topics = ["instructions"]
+command = "known_dialogue_say"
+
 [[items]]
 id = "samtalid_aftur_command"
 kind = "phrase"
@@ -304,6 +343,46 @@ meaning_spoken_ja = "指示：もう一度、会話です。あなたの文は�
 difficulty = 1
 topics = ["instructions"]
 command = "listening_intro_known"
+made_of = ["samtalid_aftur_part", "thu_kannt_setningarnar_part", "segdu_thaer_part"]
+
+# #429, lesson 75: a pick-out's need is the question the learner asks for that information, then «Hlustaðu og segðu það.», taught once
+# for every need; «Hvaða númer?» and «Hvað er hitinn?», questions the course has no item for, are taught alone, the others are lines the learner
+# has. Each need is said once its two sentences are had, never taught whole. Candidates until native-checked (#209).
+[[items]]
+id = "hlustadu_og_segdu_command"
+kind = "phrase"
+target = "Hlustaðu og segðu það."
+meaning = "the instruction \"Listen and say it\""
+meaning_ja = "指示の「聞いて、言ってください」"
+meaning_spoken = "An instruction: Listen and say it"
+meaning_spoken_ja = "指示：聞いて、言ってください"
+difficulty = 1
+topics = ["instructions"]
+command = "pick_out_need_listen"
+
+[[items]]
+id = "hvada_numer_command"
+kind = "phrase"
+target = "Hvaða númer?"
+meaning = "the instruction \"Which number?\""
+meaning_ja = "指示の「何番ですか？」"
+meaning_spoken = "An instruction: Which number?"
+meaning_spoken_ja = "指示：何番ですか？"
+difficulty = 1
+topics = ["instructions"]
+command = "need_question_number"
+
+[[items]]
+id = "hvad_er_hitinn_command"
+kind = "phrase"
+target = "Hvað er hitinn?"
+meaning = "the instruction \"What is the temperature?\""
+meaning_ja = "指示の「気温は何度ですか？」"
+meaning_spoken = "An instruction: What is the temperature?"
+meaning_spoken_ja = "指示：気温は何度ですか？"
+difficulty = 1
+topics = ["instructions"]
+command = "need_question_temperature"
 
 [[items]]
 id = "hlustadu_tima_command"
@@ -316,6 +395,7 @@ meaning_spoken_ja = "指示：どのくらいかかりますか？聞いて、�
 difficulty = 1
 topics = ["instructions"]
 command = "pick_out_need_duration"
+made_of = ["hvad_tekur_thetta_langan_tima", "hlustadu_og_segdu_command"]
 
 [[items]]
 id = "hlustadu_verd_command"
@@ -328,6 +408,7 @@ meaning_spoken_ja = "指示：いくらですか？聞いて、言ってくだ�
 difficulty = 1
 topics = ["instructions"]
 command = "pick_out_need_price"
+made_of = ["hvad_kostar_thetta", "hlustadu_og_segdu_command"]
 
 # #429 step 11: the other needs a pick-out names most often, as step 10's: the question the learner has for that information, then «listen and
 # say it». Candidates until native-checked (#209).
@@ -342,6 +423,7 @@ meaning_spoken_ja = "指示：何番ですか？聞いて、言ってくださ�
 difficulty = 1
 topics = ["instructions"]
 command = "pick_out_need_number"
+made_of = ["hvada_numer_command", "hlustadu_og_segdu_command"]
 
 [[items]]
 id = "hlustadu_klukkan_command"
@@ -354,6 +436,7 @@ meaning_spoken_ja = "指示：何時ですか？聞いて、言ってくださ�
 difficulty = 1
 topics = ["instructions"]
 command = "pick_out_need_time"
+made_of = ["klukkan_hvad", "hlustadu_og_segdu_command"]
 
 [[items]]
 id = "hlustadu_hiti_command"
@@ -366,6 +449,7 @@ meaning_spoken_ja = "指示：気温は何度ですか？聞いて、言って�
 difficulty = 1
 topics = ["instructions"]
 command = "pick_out_need_temperature"
+made_of = ["hvad_er_hitinn_command", "hlustadu_og_segdu_command"]
 
 # #429 step 12: a hinted cue's last words, «It starts with:» (46 times in lessons 68–75 on the replay of lesson 68's export, every lesson), said
 # as a line of its own before the first word. «Fyrsta orðið er:» ('the first word is:') is made of words the learner has («í fyrsta sinn», «Þetta

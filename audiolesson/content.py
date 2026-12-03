@@ -172,6 +172,10 @@ class Item:
     # once taught it replaces the instruction, said in a native voice, with the instruction after it in the lesson that teaches it and the next
     # (``Builder.command_support``)
     command: str = ""
+    # #429, lesson 75's remark («too long: split it»): a taught instruction is one sentence. One of several sentences names them here, in order
+    # (items: an instruction taught alone, or a line the learner has, such as the question «Hvað kostar þetta?»); it is never taught whole and is
+    # said once the learner has each of them (``Planner.next_command``, ``Builder.command_item``). Its target is its parts' targets joined.
+    made_of: list[str] = field(default_factory=list)
     said_of_meaning: dict[str, str] = field(default_factory=dict)
     # #528 step 1 (the owner, 2026-11-12: «I want to feel a coach who makes me choose the right verb form»): a sentence the learner says with
     # «ég», said with other subjects. ``subjects_base`` is the «ég» sentence («Ég fer á morgun.»; for a pattern, one of its sentences),
@@ -911,6 +915,7 @@ def _item_from_dict(entry: dict, order: int) -> Item:
 
 # written-only marks: brackets and 〜 read aloud as noise (or «から») by TTS
 _UNSPEAKABLE_RE = re.compile(r"[()（）〜～]")
+_INSTRUCTION_SENTENCE = re.compile(r"[^.?!]+[.?!]")  # a sentence of an instruction: «Hvað kostar þetta?» and «Hlustaðu og segðu það.» are two
 _ANY_SLOT_RE = re.compile(r"\{[^{}]+\}")  # {slot} and {slot:form}
 def _slot_names(text: str) -> list[str]:
     """The slots a template names, ignoring a ``:form`` suffix."""
@@ -933,7 +938,8 @@ COMMAND_KEYS = ("repeat", "listen", "slowly", "pick_out_again", "natural", "pick
                 "embed_part_words", "build_up_lead", "embed_part", "from_known", "listening_intro_known",
                 "pick_out_need_duration", "pick_out_need_price", "pick_out_need_number", "pick_out_need_time", "pick_out_need_temperature",
                 "hint_frame", "listening_line", "recombine_vocab_again_lead", "dialogue_start_part", "conversation_part_back", "contrast_answer",
-                "final_block", "lesson_goal_lead")
+                "final_block", "lesson_goal_lead", "known_dialogue_again", "known_dialogue_lines", "known_dialogue_say", "pick_out_need_listen",
+                "need_question_number", "need_question_temperature")
 PROBE_KINDS = ("price", "time", "count", "place", "duration", "number", "temperature")  # what an information probe asks to listen for (#248); "number": a number used as a name, a room, a bus, a code (#451 step 2c); "temperature" (#451 step 2d)
 # #548 step 2: the anchor frames a form points to (``Item.like``), as a native teacher gave the cases: one noun, the small word in front changed
 CASE_FRAMES = ("um", "frá", "til")
@@ -1430,6 +1436,14 @@ def validate(cur: Curriculum) -> None:
             _check_subjects(it)
         if it.command and (it.kind != "phrase" or it.command not in COMMAND_KEYS):
             raise CurriculumError(f"item {it.id!r}: command names an instruction the lessons say ({', '.join(COMMAND_KEYS)}), on a phrase")
+        if it.made_of:
+            parts = [cur.by_id.get(ref) for ref in it.made_of]
+            if not it.command or None in parts or any(p.made_of for p in parts):
+                raise CurriculumError(f"item {it.id!r}: made_of names the items an instruction of several sentences is said from: {it.made_of}")
+            if " ".join(p.target for p in parts) != it.target:
+                raise CurriculumError(f"item {it.id!r}: its target is its made_of parts' targets joined by a space (#429, lesson 75)")
+        elif it.command and len(_INSTRUCTION_SENTENCE.findall(it.target)) > 1:
+            raise CurriculumError(f"item {it.id!r}: a taught instruction is one sentence; one of several names them in made_of (#429, lesson 75)")
         if it.instance_of or it.instance_fill or it.instance_form:
             c = cur.by_id.get(it.instance_of)
             if it.kind != "phrase" or c is None or c.kind != "construction":

@@ -59,6 +59,7 @@ NO_CLAIM = {
     "slow_hear_intro": "«try to say this sentence … again»: a sentence the learner reported hard after an earlier lesson (#337, #423), which one lesson's script does not show",
     "hear_support_sentence": "«you found this one hard to catch»: a line the learner reported hard to hear after an earlier lesson (#444), which one lesson's script does not show",
     "hear_support_word": "«you found this word hard to catch»: a word the learner reported hard to hear after an earlier lesson (#444), which one lesson's script does not show",
+    "known_dialogue_again": "the first sentence of ``listening_intro_known``, taught alone (#429, lesson 75); the lessons say only the whole line",
     "listening_intro_known_voiced": "the same, with the learner's known set replies played (#416)",
     "listening_intro_again": "«The conversation again.»: a scene played in an earlier lesson, once the lesson has said that short replies are played (#438)",
     "subjects_intro": "«other subjects»: the sentences with them follow in the same exercise, which is built from them (``Builder.subject_choice``, #528); no line of a lesson's script could fail to keep it",
