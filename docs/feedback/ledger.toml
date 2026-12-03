@@ -129,6 +129,9 @@ cause = "Every instruction is in the known language: the Icelandic the learner w
 [families.review-audio]
 cause = "The written review's 🔊 reply carried no text of its own, and Discord's preview of the review message shows the card on screen now (site_update_notifier#175)."
 
+[families.instruction-drill]
+cause = "An instruction in Icelandic is taught as a line to say: introduced, drilled, recalled in the closing and asked in the written review like the day's material, and taught whole however long it is, though the lessons say it in every exercise that uses it and the learner only needs to understand it (lesson 75, #666)."
+
 [families.instruction-voice]
 cause = "An instruction in Icelandic is said in a voice the scenes also use: nothing marks the instructor's Icelandic as the instructor's, so it sounds like a line of the conversation (#563)."
 
@@ -1236,6 +1239,34 @@ text = "Add the literal words from the Icelandic to the written review's questio
 family = "meaning-gloss"
 class = "twenty"
 answered_by = ["#663"]
+
+[[lesson]]
+n = 75
+form = true
+load = "light"
+built = ["#664"]
+long_run = ["#664"]
+
+[[lesson.remarks]]
+who = "main"
+text = "The Icelandic of an instruction is heard many times through the instructions themselves, so it needs no practice like other expressions. (The lesson that teaches one drills it as a line to say: an introduction, a cloze, a recall in the closing, then the written review; 44–52 s in lessons 72–74, 90 s for lesson 75's. What it is for is understanding it when heard (O2). Changing the way an instruction is taught is the owner's choice, #666.)"
+family = "instruction-drill"
+class = "mechanism"
+answered_by = []
+
+[[lesson.remarks]]
+who = "main"
+text = "Today's new instruction was a little too long; split one this long next time. («Samtalið aftur. Þú kannt setningarnar þínar. Segðu þær þegar þú átt að tala.», three sentences taught whole; on the replay the next five, lessons 76–80, are the pick-out needs, two sentences each. A taught instruction is one sentence, and one of several is said once each is had: #669.)"
+family = "instruction-drill"
+class = "twenty"
+answered_by = ["#669"]
+
+[[lesson.remarks]]
+who = "main"
+text = "«Friend (male)» is fine to read but unnatural to hear. («This is my friend (male).» and «(female)», 12 times: a pattern sentence's spoken English fills its slot from a meaning written for the eye; `validate` checks only an item said alone, #667.)"
+family = "note-by-ear"
+class = "precision"
+answered_by = []
 
 # Built changes: the rows of the §8 table after lesson 50, in its order
 
@@ -2427,9 +2458,23 @@ title = "the closing's «To finish: today's new material.» and «Today's goal:�
 issue = ["#429"]
 pr = ["#664"]
 family = "instruction-language"
+first_heard = 75
+heard = "«To finish: some of today's new material.» said in its new English words in lesson 75; both phrases are taught later on the replay"
 
 [[change]]
 title = "«Hvar á ruslið að fara?» is said «Where is the rubbish supposed to go?»; validate lists an «eiga að» the English has no word for (#662: #663, data)"
 issue = ["#662"]
 pr = ["#663"]
 family = "meaning-gloss"
+
+[[change]]
+title = "a catch's «He tells you:» in Icelandic once taught, «Hann svarar:» and «Hún svarar:» (#429 step 19: #668)"
+issue = ["#429"]
+pr = ["#668"]
+family = "instruction-language"
+
+[[change]]
+title = "a taught instruction is one sentence; one of several is said once the learner has each («Hlustaðu og segðu það.» once for the five needs) (lesson 75: #669)"
+issue = ["#429"]
+pr = ["#669"]
+family = "instruction-drill"
