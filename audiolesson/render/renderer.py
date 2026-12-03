@@ -23,7 +23,7 @@ from pathlib import Path
 
 from ..script import Script
 from ..timing import Timing
-from .audio import AudioClip, concat, loudness, read_wav, scaled, silence, to_mp3, write_wav
+from .audio import PROVIDER_TAIL_MS, AudioClip, concat, loudness, read_wav, scaled, silence, to_mp3, write_wav
 from .tts import PROVIDERS, Provider, cache_family, get_provider
 
 # Spelling substitutions applied only to target-language text sent to the TTS engine; the
@@ -465,6 +465,21 @@ class ShortClip(RuntimeError):
     """A speaker's own provider said a line far shorter than the profile's voice says it, twice (``OWN_VOICE_MIN_SHARE``)."""
 
 
+# A line whose last sound trails off as a breath keeps the breath: «Hvað er að?»'s final «ð» was still at about -50 dBFS when the 60 ms
+# tail after the last louder sample stopped it, heard as cut off. Such a line keeps ``PROVIDER_TAIL_MS`` after its speech, the last
+# ``TRAILING_FADE_MS`` faded out; any other line keeps the 60 ms it always had, so its clip and the lesson's timing are unchanged.
+TRAILING_LETTERS = ("ð",)
+TRAILING_FADE_MS = 20
+
+
+def tail_for(text: str) -> dict[str, int]:
+    """``AudioClip.trimmed``'s tail for ``text``: longer, and faded out, when its last letter is one of ``TRAILING_LETTERS``."""
+    letters = re.findall(r"[^\W\d_]", text)
+    if letters and letters[-1].lower() in TRAILING_LETTERS:
+        return {"tail_ms": PROVIDER_TAIL_MS, "fade_ms": TRAILING_FADE_MS}
+    return {}
+
+
 def _cached(provider: Provider, cache: Path, text: str, lang: str, voice: str, rate: float, trim: bool, held: dict[Path, AudioClip] | None = None,
             short: Callable[[AudioClip], bool] | None = None, take: int = 0) -> AudioClip:
     """The clip for a request: from the cache, else synthesized and cached. ``held`` (one render's) keeps a clip left out of the cache
@@ -487,7 +502,7 @@ def _cached(provider: Provider, cache: Path, text: str, lang: str, voice: str, r
 
     def synth() -> AudioClip:
         clip = provider.synthesize(text, lang, voice, rate)
-        return clip.trimmed() if trim else clip
+        return clip.trimmed(**tail_for(text)) if trim else clip
 
     def bad(clip: AudioClip) -> bool:
         return (provider.parallel and looks_cut_off(clip, text, lang, rate)) or (short is not None and short(clip))

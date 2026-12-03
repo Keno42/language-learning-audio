@@ -22,7 +22,7 @@ import time
 import urllib.request
 from pathlib import Path
 
-from .audio import DEFAULT_RATE, AudioClip, silence, to_pcm, wav_bytes_to_clip
+from .audio import DEFAULT_RATE, PROVIDER_TAIL_MS, AudioClip, silence, to_pcm, wav_bytes_to_clip
 
 
 class _UseFallback(Exception):
@@ -115,7 +115,7 @@ class EspeakProvider(Provider):
             out = Path(td) / "o.wav"
             subprocess.run([exe, "-v", voice or lang, "-s", str(wpm), "-w", str(out), "--", text], check=True, capture_output=True)
             data = out.read_bytes()
-        return to_pcm(data, "wav").trimmed()
+        return to_pcm(data, "wav").trimmed(tail_ms=PROVIDER_TAIL_MS)
 
     def default_voices(self, lang: str) -> list[str]:
         base = lang.split("-")[0].lower()
@@ -181,7 +181,7 @@ class EdgeProvider(Provider):
         except _UseFallback:
             assert self.fallback is not None
             return self.fallback.synthesize(text, lang, voice, rate)
-        return to_pcm(data, "mp3").trimmed()
+        return to_pcm(data, "mp3").trimmed(tail_ms=PROVIDER_TAIL_MS)
 
     def _switch_to_fallback(self) -> None:
         """The service refused (403) and a fallback can run: every worker's clips go to it from now on; said once."""
@@ -337,7 +337,7 @@ class AzureProvider(Provider):
 
     def synthesize(self, text: str, lang: str, voice: str, rate: float = 1.0) -> AudioClip:
         data = self._post(self.ssml(text, voice, rate).encode("utf-8"))
-        return to_pcm(data, "mp3").trimmed()
+        return to_pcm(data, "mp3").trimmed(tail_ms=PROVIDER_TAIL_MS)
 
     def _post(self, body: bytes) -> bytes:
         import urllib.error
@@ -412,7 +412,7 @@ class OpenAIProvider(Provider):
         )
         with urllib.request.urlopen(req, timeout=120) as resp:
             data = resp.read()
-        return wav_bytes_to_clip(data).trimmed()
+        return wav_bytes_to_clip(data).trimmed(tail_ms=PROVIDER_TAIL_MS)
 
     def default_voices(self, lang: str) -> list[str]:
         return ["nova", "onyx", "shimmer"]
@@ -549,7 +549,7 @@ class SayProvider(Provider):
                 cmd += ["-v", voice]
             subprocess.run(cmd + ["--", text], check=True, capture_output=True)
             data = out.read_bytes()
-        return to_pcm(data, "aiff").trimmed()
+        return to_pcm(data, "aiff").trimmed(tail_ms=PROVIDER_TAIL_MS)
 
     def default_voices(self, lang: str) -> list[str]:
         base = lang.split("-")[0].lower()

@@ -16,6 +16,11 @@ from pathlib import Path
 DEFAULT_RATE = 24000
 
 
+# a provider's own trim keeps this much after the speech, the most any line keeps; the renderer trims again to the line's own tail
+# (``renderer.tail_for``), so the end of a line whose last sound trails off is still there to keep
+PROVIDER_TAIL_MS = 200
+
+
 @dataclass
 class AudioClip:
     pcm: bytes  # 16-bit little-endian mono
@@ -25,8 +30,10 @@ class AudioClip:
     def seconds(self) -> float:
         return len(self.pcm) / 2 / self.rate
 
-    def trimmed(self, threshold: int = 300, keep_ms: int = 60) -> "AudioClip":
-        """Strip leading/trailing near-silence so pauses are exact, not padded by TTS."""
+    def trimmed(self, threshold: int = 300, keep_ms: int = 60, tail_ms: int = 60, fade_ms: int = 0) -> "AudioClip":
+        """Strip leading/trailing near-silence so pauses are exact, not padded by TTS. Before the speech ``keep_ms`` is kept, after it
+        ``tail_ms``, and the last ``fade_ms`` fade to silence (``renderer.tail_for``: a line whose last sound trails off as a breath keeps
+        more of it). A clip with no sample above ``threshold`` keeps ``keep_ms`` (silence: ``renderer.looks_cut_off``)."""
         import array
 
         samples = array.array("h")
@@ -37,12 +44,16 @@ class AudioClip:
             start += 1
         while end > start and abs(samples[end - 1]) < threshold:
             end -= 1
-        keep = int(self.rate * keep_ms / 1000)
-        start = max(0, start - keep)
-        end = min(n, end + keep)
-        if start == 0 and end == n:
+        start = max(0, start - int(self.rate * keep_ms / 1000))
+        end = min(n, end + int(self.rate * tail_ms / 1000))
+        if start == 0 and end == n and not fade_ms:
             return self
-        return AudioClip(samples[start:end].tobytes(), self.rate)
+        out = samples[start:end]  # a fade is applied even when nothing is cut: a provider's clip may already end where this tail ends
+        fade = min(len(out), int(self.rate * fade_ms / 1000))
+        for k in range(fade):  # the last ``fade`` samples, down to silence: no click where a breath is stopped
+            i = len(out) - fade + k
+            out[i] = int(out[i] * (fade - k) / fade)
+        return AudioClip(out.tobytes(), self.rate)
 
 
 def loudness(clip: AudioClip, floor: int = 500) -> float:
