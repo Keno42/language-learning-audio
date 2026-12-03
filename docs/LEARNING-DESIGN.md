@@ -404,11 +404,11 @@ items. It is the first built with the long run's step 18 (#664); #663 is data.
   was said in a pattern sentence, 12 times in lesson 75. `validate` checks an item said alone for brackets, but not a sentence's slot filled from
   `meaning` (#667). On the replay it comes back in lessons 77 and 80, twice each.
 - **The long run, #429:** «Samtalið aftur. …» (#588, #641) was taught. On the replay of lesson 75's export, the catch's «He tells you:» is the most
-  frequent English instruction that no phrase says (7 of lessons 75–82). This round's step 19 (PR_STEP19) says it «Hann svarar:» («Hún svarar:» for
+  frequent English instruction that no phrase says (7 of lessons 75–82). This round's step 19 (#668) says it «Hann svarar:» («Hún svarar:» for
   her). «Put it together yourself.» played in only one of the eight lessons.
 - **The other learner:** no new export since lesson 32 (2026-11-14).
 
-**This round:** the long run's step 19 (PR_STEP19), and the long instruction answered by PR_SPLIT. Whether an instruction is drilled at all waits for the owner (#666). The bracket said aloud waits as a precision fix (#667).
+**This round:** the long run's step 19 (#668), and the long instruction answered by PR_SPLIT. Whether an instruction is drilled at all waits for the owner (#666). The bracket said aloud waits as a precision fix (#667).
 
 ---
 

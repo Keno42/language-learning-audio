@@ -2468,9 +2468,9 @@ pr = ["#663"]
 family = "meaning-gloss"
 
 [[change]]
-title = "a catch's «He tells you:» in Icelandic once taught, «Hann svarar:» and «Hún svarar:» (#429 step 19: PR_STEP19)"
+title = "a catch's «He tells you:» in Icelandic once taught, «Hann svarar:» and «Hún svarar:» (#429 step 19: #668)"
 issue = ["#429"]
-pr = ["PR_STEP19"]
+pr = ["#668"]
 family = "instruction-language"
 
 [[change]]

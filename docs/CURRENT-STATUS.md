@@ -69,7 +69,7 @@ In order:
    once taught (lessons 87 and 88 on the replay of lesson 74's export); lesson 75 (LLA `1ac55a5`) said the closing's line in its new English words, taught
    «Samtalið aftur. …» and said 136 instructor lines in Icelandic. Its remarks: the three-sentence instruction was too long, split one this long (PR_SPLIT:
    a taught instruction is one sentence, one of several is said once each is had); and an instruction needs no drill like other lines, the owner's
-   choice (#666). **This round (step 19, PR_STEP19):** a catch's «He tells you:», the most frequent English instruction left on the replay of lesson 75's
+   choice (#666). **This round (step 19, #668):** a catch's «He tells you:», the most frequent English instruction left on the replay of lesson 75's
    export (7 of lessons 75–82), said «Hann svarar:» («Hún svarar:» for her), built on «Svaraðu núna.»; the English line says the same words. **Then (step
    20):** the next most frequent on the replay, each one short sentence.
 2. **Forms as choices (#528, owner 2026-11-12).** «New material should not be more numbers, colours and words to memorise; I want to feel a
@@ -110,7 +110,7 @@ In order:
 4. **The learner's own details (#428)** in what they say about themselves, in place of fictional ones.
 5. **The listening pool's variety (#339)** and **a fluent speaker's review of the most-heard exchanges (#209)**.
 
-**This round:** after lesson 75, two behaviour PRs: the long run's step 19 (PR_STEP19), and the answer to the remark that recurs on the replay (PR_SPLIT:
+**This round:** after lesson 75, two behaviour PRs: the long run's step 19 (#668), and the answer to the remark that recurs on the replay (PR_SPLIT:
 lessons 76–80 would each teach a two-sentence pick-out need). Lesson 75 was «light», with three remarks. Two are a new family, `instruction-drill`: the
 instruction was too long (answered), and an instruction needs no drill like other lines (#666, the owner's choice). The third is a bracket said aloud,
 «This is my friend (male).» (`note-by-ear`, precision, #667).
