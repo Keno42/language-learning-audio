@@ -874,7 +874,8 @@ revised by the owner after lesson 20 to fit the concept (§3) and "Good enough o
     - **An instruction: its introduction only (#666; owner, 2026-12-03).** The learner needs to understand it when heard and never says it, and
       hears it in every exercise that says it. The lesson asks no other recall of it, then or later, due or failed; the written review asks what
       it means, its Icelandic shown and played, and a failure brings the English back after it (`command_support`). That answer is no evidence
-      for the dose of a line to say.
+      for the dose of a line to say. The pace does not count a due instruction among the reviews a lesson can ask (H9); the owner kept the
+      higher target that follows (10, not 8, on lesson 75's replay).
     - **Middle, the default:** the four timed recalls (about 1, 3, 8 and 15 minutes of 30), the second given to the due reviews when they
       cannot fit (#478). At the pace the reviews set (#530) that is most lessons: seven of eight on the replay of lesson 58's export. As
       heard: in lessons 56–58, whose reviews could not fit, a new sentence was said six times at most but for one said seven; in lessons

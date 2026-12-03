@@ -128,8 +128,8 @@ what a fix costs. The latest export is lesson 75's; the next lesson is 76. Lesso
    the owner's choice on #666, 2026-12-03):** an instruction is introduced and asked nothing more in a lesson, then or later; the written review
    asks what it means, its Icelandic played. On the replay of lesson 75's export lessons 75–78 spend 18–28 s on instructions, not 63–73 s. The
    pace no longer counts a due instruction among the reviews a lesson can ask (H9), and on that replay its target is 2 higher (10, not 8, in lesson
-   75: 53 due, not 57, against about 70 review slots). **Next:** merged after lesson 76 is generated; then three feedbacks read for an
-   `instruction-drill` remark, and the meaning cards' recall against the saying cards'.
+   75: 53 due, not 57, against about 70 review slots), which the owner kept. **Next:** merged after lesson 76 is generated; then three feedbacks
+   read for an `instruction-drill` remark, and the meaning cards' recall against the saying cards'.
 2. **English read as the Icelandic's words (`meaning-gloss`, lessons 67–70 and 72–74).** A line whose English is not its words, said or asked with
    nothing that tells the learner so. Lesson 75 had no gloss remark, the first lesson without one since lesson 71. #659's and #663's lines did not play.
    **Next:** the owner's choices on #657 (the other 21 literals) and #662 (a literal with the question); then the next two feedbacks, read for a gloss
