@@ -113,7 +113,7 @@ In order:
 **This round:** after lesson 75, two behaviour PRs: the long run's step 19 (#668), and the answer to the remark that recurs on the replay (#669:
 lessons 76–80 would each teach a two-sentence pick-out need). Lesson 75 was «light», with three remarks. Two are a new family, `instruction-drill`: the
 instruction was too long (answered), and an instruction needs no drill like other lines (#666: the owner chose a next-day check of its meaning,
-built by #674 for the round after lesson 76). The third is a bracket said aloud,
+built by #675 for the round after lesson 76). The third is a bracket said aloud,
 «This is my friend (male).» (`note-by-ear`, precision, #667).
 
 ## Now (updated 2026-12-03, after lesson 75), in order
@@ -124,7 +124,7 @@ what a fix costs. The latest export is lesson 75's; the next lesson is 76. Lesso
    drilled (an introduction, a cloze, a recall in the closing, the written review), and teaches it whole however long it is. The learner needs to
    understand it when heard, and hears it in every exercise that uses it. Lesson 75's «Samtalið aftur. …» took 90 s for three sentences. On the replay of
    its export lessons 76–80 would teach the five pick-out needs, two sentences each. **Built (#669):** a taught instruction is one sentence; one of
-   several is said once the learner has each, so «Hlustaðu og segðu það.» is taught once for the five needs. **Built (#674, site_update_notifier#267;
+   several is said once the learner has each, so «Hlustaðu og segðu það.» is taught once for the five needs. **Built (#675, site_update_notifier#268;
    the owner's choice on #666, 2026-12-03):** an instruction is introduced and asked nothing more in a lesson, then or later; the written review
    asks what it means, its Icelandic played. On the replay of lesson 75's export lessons 75–78 spend 18–28 s on instructions, not 63–73 s. The
    pace no longer counts a due instruction among the reviews a lesson can ask (H9), and on that replay its target is 2 higher (10, not 8, in lesson

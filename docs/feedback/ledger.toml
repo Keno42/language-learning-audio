@@ -1249,10 +1249,10 @@ long_run = ["#664"]
 
 [[lesson.remarks]]
 who = "main"
-text = "The Icelandic of an instruction is heard many times through the instructions themselves, so it needs no practice like other expressions. (The lesson that teaches one drills it as a line to say: an introduction, a cloze, a recall in the closing, then the written review; 44–52 s in lessons 72–74, 90 s for lesson 75's. What it is for is understanding it when heard (O2). The owner chose #666's option 3: an introduction, then the written review asks what it means, #674.)"
+text = "The Icelandic of an instruction is heard many times through the instructions themselves, so it needs no practice like other expressions. (The lesson that teaches one drills it as a line to say: an introduction, a cloze, a recall in the closing, then the written review; 44–52 s in lessons 72–74, 90 s for lesson 75's. What it is for is understanding it when heard (O2). The owner chose #666's option 3: an introduction, then the written review asks what it means, #675.)"
 family = "instruction-drill"
 class = "mechanism"
-answered_by = ["#674"]
+answered_by = ["#675"]
 
 [[lesson.remarks]]
 who = "main"
@@ -2480,7 +2480,7 @@ pr = ["#669"]
 family = "instruction-drill"
 
 [[change]]
-title = "an instruction is introduced, then asked by the written review what it means, its Icelandic played: no cloze, no closing recall, no review in a later lesson (lesson 75: #674, site_update_notifier#267)"
+title = "an instruction is introduced, then asked by the written review what it means, its Icelandic played: no cloze, no closing recall, no review in a later lesson (lesson 75: #675, site_update_notifier#268)"
 issue = ["#666"]
-pr = ["#674"]
+pr = ["#675"]
 family = "instruction-drill"

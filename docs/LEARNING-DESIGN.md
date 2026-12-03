@@ -394,7 +394,7 @@ items. It is the first built with the long run's step 18 (#664); #663 is data.
   練習は不要». The learner hears an instruction in every exercise that uses it. The lesson that teaches it also drills it as a line to say: an
   introduction, a cloze, a recall in the closing, then the written review. That took 44–52 s in lessons 72–74, and 90 s for lesson 75's three
   sentences. The learner needs to understand an instruction, not to say it (O2). The owner chose #666's option 3 (2026-12-03): an introduction,
-  then a next-day check of what it means, with no drill (#674, site_update_notifier#267). On the replay of lesson 75's export, lessons 75–78 spend
+  then a next-day check of what it means, with no drill (#675, site_update_notifier#268). On the replay of lesson 75's export, lessons 75–78 spend
   18–28 s a lesson on instructions, not 63–73 s: the due ones are no longer reviewed in the lessons either.
 - **A long instruction (`instruction-drill`):** «今日の新出インストラクションはちょっと長すぎた。次回このくらい長かったら分割して欲しい». «Samtalið aftur. Þú kannt
   setningarnar þínar. Segðu þær þegar þú átt að tala.» is 14 words in three sentences, taught whole. On the replay of lesson 75's export, lessons 76–80
@@ -411,7 +411,7 @@ items. It is the first built with the long run's step 18 (#664); #663 is data.
   eight lessons.
 - **The other learner:** no new export since lesson 32 (2026-11-14).
 
-**This round:** the long run's step 19 (#668), and the long instruction answered by #669. The owner's choice on drilling an instruction (#666) is built by #674, merged after lesson 76 is generated. The bracket said aloud waits as a precision fix (#667).
+**This round:** the long run's step 19 (#668), and the long instruction answered by #669. The owner's choice on drilling an instruction (#666) is built by #675, merged after lesson 76 is generated. The bracket said aloud waits as a precision fix (#667).
 
 ---
 
@@ -680,7 +680,7 @@ lessons 21–23 (§5.18–§5.20) have had their three.
 | «Hvar á ruslið að fara?» is said «Where is the rubbish supposed to go?»; validate lists an «eiga að» the English has no word for (#662: #663, data) | not yet | – |
 | a catch's «He tells you:» in Icelandic once taught, «Hann svarar:» and «Hún svarar:» (#429 step 19: #668) | not yet | – |
 | a taught instruction is one sentence; one of several is said once the learner has each («Hlustaðu og segðu það.» once for the five needs) (lesson 75: #669) | not yet | – |
-| an instruction is introduced, then asked by the written review what it means, its Icelandic played: no cloze, no closing recall, no review in a later lesson (lesson 75: #674, site_update_notifier#267) | not yet | – |
+| an instruction is introduced, then asked by the written review what it means, its Icelandic played: no cloze, no closing recall, no review in a later lesson (lesson 75: #675, site_update_notifier#268) | not yet | – |
 
 Read from rows, not from remarks: the second half kept when an item counted toward the target is not taught (#294: #308);
 ease learned from long-gap recalls (#220: #298, with site_update_notifier#118, #128); the review backlog's breakdown
