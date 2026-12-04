@@ -713,9 +713,9 @@ class CommandTests(unittest.TestCase):
         self.assertTrue(all(g.speaker == COMMAND_VOICE for g in sc.segments if g.type == "speak"))
         self.assertEqual(said(75, "from_known", True)[0], [("speak", "Úr orðum sem þú kannt."), ("narrate", en.get("from_known"))])
         self.assertEqual(said(None, "from_known", True)[0], [("narrate", en.get("from_known"))], "before it is taught, as always")
-        self.assertEqual(said(60, "listening_intro_known", False)[0], [("speak", "Samtalið aftur. Þú kannt setningarnar þínar. Segðu þær þegar þú átt að tala.")])
-        self.assertEqual(said(75, "listening_intro_known", False)[0],
-                         [("speak", "Samtalið aftur. Þú kannt setningarnar þínar. Segðu þær þegar þú átt að tala."), ("narrate", en.get("listening_intro_known"))])
+        known = [("speak", "Samtalið aftur."), ("speak", "Þú kannt setningarnar þínar."), ("speak", "Segðu þær þegar þú átt að tala.")]
+        self.assertEqual(said(60, "listening_intro_known", False)[0], known, "each sentence a line of its own (lesson 76)")
+        self.assertEqual(said(75, "listening_intro_known", False)[0], known + [("narrate", en.get("listening_intro_known"))])
         self.assertEqual(said(None, "listening_intro_known", False)[0], [("narrate", en.get("listening_intro_known"))])
 
         # in place: a plain number made of known words opens on the Icelandic frame (``Builder._intro_from_known``)
@@ -759,11 +759,12 @@ class CommandTests(unittest.TestCase):
             segs = [(g.type, g.text) for g in sc.segments if g.type != "pause"]
             return segs[1 : next(k for k, s in enumerate(segs) if s[1] == line)]  # between the scene and the line
 
-        duration, price = items["pick_out_need_duration"].target, items["pick_out_need_price"].target
-        self.assertEqual(heard(60, "pick_out_duration"), [("speak", duration)], "from the third lesson, the Icelandic alone")
-        self.assertEqual(heard(80, "pick_out_duration"), [("speak", duration), ("narrate", en.get("pick_out_need_duration"))])
+        listen = ("speak", "Hlustaðu og segðu það.")
+        duration, price = [("speak", "Hvað tekur þetta langan tíma?"), listen], [("speak", "Hvað kostar þetta?"), listen]
+        self.assertEqual(heard(60, "pick_out_duration"), duration, "from the third lesson, the Icelandic alone, each sentence a line of its own")
+        self.assertEqual(heard(80, "pick_out_duration"), duration + [("narrate", en.get("pick_out_need_duration"))])
         self.assertEqual(heard(None, "pick_out_duration"), [("narrate", en.get("pick_out_need_duration"))], "before it is taught, as always")
-        self.assertEqual(heard(60, "pick_out_price", "þrjú þúsund krónur", "Það kostar þrjú þúsund krónur."), [("speak", price)])
+        self.assertEqual(heard(60, "pick_out_price", "þrjú þúsund krónur", "Það kostar þrjú þúsund krónur."), price)
         self.assertEqual(heard(60, "pick_out_time", "klukkan fimm", "Safnið lokar klukkan fimm."), [("narrate", en.get("pick_out_need_time"))],
                          "another need stays in English")
 
@@ -823,9 +824,11 @@ class CommandTests(unittest.TestCase):
         no_question.items.pop("hvad_kostar_thetta", None)
         self.assertEqual(heard(no_question), [("narrate", en.get("pick_out_need_price"))], "the question not had: as always")
         has = learner_with(("hvad_kostar_thetta",))
-        self.assertEqual(heard(has), [("speak", need.target)], "both sentences had: the Icelandic alone, the same words")
+        sentences = [("speak", "Hvað kostar þetta?"), ("speak", "Hlustaðu og segðu það.")]
+        self.assertEqual(" ".join(t for _, t in sentences), need.target)
+        self.assertEqual(heard(has), sentences, "both sentences had: the Icelandic alone, each sentence a line of its own (lesson 76)")
         has.items["hlustadu_og_segdu_command"].introduced_lesson = 80
-        self.assertEqual(heard(has), [("speak", need.target), ("narrate", en.get("pick_out_need_price"))], "its new sentence still has the English")
+        self.assertEqual(heard(has), sentences + [("narrate", en.get("pick_out_need_price"))], "its new sentence still has the English")
 
     def test_an_aside_says_its_own_lines_in_icelandic_once_taught(self):
         """#429 step 7 (lessons 64–71 on the replay of lesson 64's export, the form work's lines taught in lessons 67 and 68: «A quick aside.» and
