@@ -1800,7 +1800,7 @@ class Planner:
                     continue
                 if any(_norm_utterance(it.target) == _norm_utterance(other[0].target) for other in lines.values()):
                     continue  # «eldfjall» is the nominative and the accusative alike: no choice between them
-                whole = whole_for(self.cur, it, met, self.prompts)
+                whole = whole_for(self.cur, it, met, self.prompts, usual=self.allowed_line)
                 if whole is None or _norm_utterance(it.target) not in _norm_utterance(whole["answer"]).split():
                     continue
                 lines[case] = (it, case, whole["answer"], whole["prompt"], self.cur.by_id.get(whole["through"]))
@@ -1824,7 +1824,7 @@ class Planner:
                 like = self.cur.by_id.get(ln.like) if ln.like else None
                 text = None
                 if like is not None and ok(like.id):
-                    whole = whole_for(self.cur, like, met, self.prompts) if like.kind == "vocab" and like.word_count < 2 else None
+                    whole = whole_for(self.cur, like, met, self.prompts, usual=self.allowed_line) if like.kind == "vocab" and like.word_count < 2 else None
                     text = whole["answer"] if whole else (None if like.kind == "construction" else like.target)
                 likes.append(text if text and _norm_utterance(text) != _norm_utterance(ln.target) else None)
             out.append(("contrast", c, likes))
@@ -1873,6 +1873,8 @@ class Planner:
                 if counts:
                     # a part is said in the sentence it was taught in («Ég vil herbergi fyrir tvær nætur.»), never bare (G14)
                     whole = self.learner.learned_wholes.get(it.id) if it.kind == "vocab" else None
+                    if whole and whole.get("answer") and not self.usual_line(whole["answer"]):
+                        continue  # #631: a sentence taught before the trust check that it refuses is not said again, and the part is not said bare
                     sentence, meaning = (whole["answer"], whole.get("meaning") or it.spoken_meaning) if whole and whole.get("answer") else (it.target, it.spoken_meaning)
                     out.append((sentence, meaning, noun_gender(self.cur, counts), [it.id], None))
             elif it.kind == "construction" and it.counts and len(it.slots) == 1:
@@ -2098,7 +2100,7 @@ class Planner:
         """Phrases and words the learner can say (known, or introduced or practised earlier this lesson, not
         open) whose words contain ``item``'s words in order, the shortest first: a sentence the
         part can be practised in when no pattern takes it («Hvenær?» in «Hvenær leggjum við af
-        stað?»)."""
+        stað?»). Not one the trust check refuses (#631: «hvar» in «Hvar er rútustöðin?»)."""
         words = [w.lower() for w in _WORD_RE.findall(item.target)]
         if not words:
             return []
@@ -2106,7 +2108,7 @@ class Planner:
         for whole in self.cur.items:
             if whole.id == item.id or whole.kind not in ("phrase", "vocab") or whole.target_m:
                 continue
-            if not (self.builder._available(whole.id) or whole.id in self.exposures) or self.learner.is_open(whole.id):
+            if not (self.builder._available(whole.id) or whole.id in self.exposures) or self.learner.is_open(whole.id) or not self.usual_item(whole):
                 continue
             ww = [w.lower() for w in _WORD_RE.findall(whole.target)]
             if len(ww) > len(words) and any(ww[k : k + len(words)] == words for k in range(len(ww) - len(words) + 1)):
@@ -2464,10 +2466,10 @@ class Planner:
 
     def part_whole(self, b: Builder, item: Item) -> dict | None:
         """The sentence a noun is asked in: the one it was taught in today, else the one it was taught in before (``learned_wholes``), else a construction or
-        phrase the learner has that holds it (``review_wholes.whole_for``, the rule the written review uses)."""
+        phrase the learner has that holds it (``review_wholes.whole_for``, the rule the written review uses); each only if the trust check allows it (#631)."""
         met = {i for i in self.cur.by_id if self.learner.has_met(i) or i in b.in_lesson}
         taught = b.wholes_taught.get(item.id) or self.learner.learned_wholes.get(item.id)
-        return whole_for(self.cur, item, met, self.prompts, taught)
+        return whole_for(self.cur, item, met, self.prompts, taught, usual=self.allowed_line)
 
     @staticmethod
     def sentence_asks(sc: Script, text: str) -> int:
@@ -3455,6 +3457,8 @@ class Planner:
             for it in pool:
                 if it.id in seen or not b.situation_usable(it) or not _ready_for_situation(it):
                     continue
+                if not self.usual_item(it):
+                    continue  # #631: an item the trust check holds back is not said in a scene either («Hvenær er útritun?»)
                 if is_part(it) and bare_capped(it):
                     continue  # a part is not said alone in a scene either: its situation turn counts against the cap (#187)
                 if short_review(it) and self.holds_sentence(it):
@@ -4331,7 +4335,10 @@ class Planner:
                     if owed_id not in slow_done:
                         slow_done.add(owed_id)
                         owed = self.cur.by_id[owed_id]
-                        whole = (b.wholes_taught.get(owed_id) or self.learner.learned_wholes.get(owed_id) or self.part_whole(b, owed)) if owed.kind == "vocab" else None
+                        stored = b.wholes_taught.get(owed_id) or self.learner.learned_wholes.get(owed_id)
+                        if stored and not self.usual_line(stored.get("answer") or ""):
+                            stored = None  # #631: a sentence taught before the trust check that it refuses: the part's sentence now
+                        whole = (stored or self.part_whole(b, owed)) if owed.kind == "vocab" else None
                         if b.slow_word_exercise(sc, owed, whole) is not None:
                             slow_models.append(owed_id)
                             if owed_id in owed_hear and b.slow_model_plays_line(owed, whole):
