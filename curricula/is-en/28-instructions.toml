@@ -600,3 +600,34 @@ meaning_spoken_ja = "指示：女性が答えます"
 difficulty = 1
 topics = ["instructions"]
 command = "catch_told_she"
+
+# #429 step 20: the form work's lead in the lesson's goal, «Today's form work:», said in every lesson (7 of lessons 76–82 on the replay of lesson 76's
+# export, with the closing's line below the most frequent English instructions no phrase says). «Æfing dagsins:» ('the day's exercise:') builds on
+# «Markmið dagsins:» and «Æfingunni er lokið.», the form work's way back; what the form work is stays in the learner's language, as the goal does.
+# Candidates until native-checked (#209).
+[[items]]
+id = "aefing_dagsins_command"
+kind = "phrase"
+target = "Æfing dagsins:"
+meaning = "the instruction \"Today's form work\""
+meaning_ja = "指示の「今日の形の練習」"
+meaning_spoken = "An instruction: Today's form work"
+meaning_spoken_ja = "指示：今日の形の練習"
+difficulty = 1
+topics = ["instructions"]
+command = "lesson_goal_form_lead"
+
+# #429 step 20: the closing's question on the day's form work (7 of lessons 76–82), «Æfing dagsins aftur.» ('the day's exercise again'), built on
+# «Æfing dagsins:» as «Samtalið aftur.» is on «samtal»; the English line says the same words, «Today's form work again.». Candidates until
+# native-checked (#209).
+[[items]]
+id = "aefing_dagsins_aftur_command"
+kind = "phrase"
+target = "Æfing dagsins aftur."
+meaning = "the instruction \"Today's form work again\""
+meaning_ja = "指示の「今日の形の練習を、もう一度」"
+meaning_spoken = "An instruction: Today's form work again"
+meaning_spoken_ja = "指示：今日の形の練習を、もう一度"
+difficulty = 1
+topics = ["instructions"]
+command = "closing_form_work"

@@ -140,7 +140,8 @@ number_choice_say = "Say each sentence."
 subjects_intro = "One verb, other subjects: its form follows who does it. You say:"
 # #528 step 3: the goal names the day's form work, and the closing asks it once more
 lesson_goal_subjects = "Today's form work: One sentence you know, said of someone else."
-closing_form_work = "Today's form work, once more."
+lesson_goal_form_lead = "Today's form work:"  # the form work's lead, said as «Æfing dagsins:» once taught (#429 step 20); ``lesson_goal_subjects`` starts with it
+closing_form_work = "Today's form work again."  # #429 step 20: said as «Æfing dagsins aftur.» once taught, the same words
 subject_we = "With «við», we:"
 subject_she = "With «hún», she:"
 subject_he = "With «hann», he:"
