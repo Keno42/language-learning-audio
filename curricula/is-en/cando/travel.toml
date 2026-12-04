@@ -88,7 +88,7 @@ tier = "A"
 title = "Stay in the conversation"
 title_ja = "会話を続ける（わからない・ゆっくり・アイスランド語で続ける）"
 setting = "The partner speaks too fast, or switches to English."
-success = "Says it didn't understand, asks to slow down or repeat, says it's learning Icelandic and asks to keep going in Icelandic."
+success = "Says it didn't understand, asks to slow down or repeat, says it's learning Icelandic and asks to keep going in Icelandic, or carries on in English when the person doesn't speak Icelandic, and closes in Icelandic."
 items = ["eg_skil_ekki", "gaetirdu_talad_haegar", "gaetirdu_endurtekid_thetta", "hvad_thydir_thetta", "hvernig_segir_madur_thetta", "eg_tala_sma_islensku", "eg_er_ad_laera", "islensku", "augnablik", "ma_eg_reyna_ad_tala_islensku"]
 respect = ["stayed_icelandic"]
 

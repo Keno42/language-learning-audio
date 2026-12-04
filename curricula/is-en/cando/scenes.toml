@@ -287,6 +287,27 @@ partner_meaning_ja = "英語で話しましょうか？"
 replies = ["Ég er að læra íslensku. Má ég reyna að tala íslensku?"]
 items = ["eg_er_ad_laera", "islensku", "ma_eg_reyna_ad_tala_islensku"]
 
+# #671: a local's English reply goes in the situation, not in `partner`, which an Icelandic
+# voice reads aloud. The switch comes unoffered, on hearing an accent; with someone who
+# doesn't speak Icelandic, the respectful move is English with an Icelandic close.
+[[scenes]]
+id = "a7_answered_in_english"
+scenario = "A7"
+kind = "initiate"
+situation = "You greet the barista in Icelandic. She hears your accent and answers in English: 'Hi! What can I get you?' No one is waiting behind you. Say you're learning Icelandic and ask to keep going in it."
+situation_ja = "バリスタにアイスランド語であいさつすると、なまりに気づかれて、英語で「Hi! What can I get you?」と返されました。後ろには誰も並んでいません。アイスランド語を勉強していると言って、アイスランド語で続けたいと頼みます。"
+replies = ["Ég er að læra íslensku. Má ég reyna að tala íslensku?"]
+items = ["eg_er_ad_laera", "islensku", "ma_eg_reyna_ad_tala_islensku"]
+
+[[scenes]]
+id = "a7_close_in_icelandic"
+scenario = "A7"
+kind = "initiate"
+situation = "You greet the hotel receptionist in Icelandic. He answers in English: 'Sorry, I don't speak Icelandic.' You finish in English. As you leave, thank him and say goodbye in Icelandic."
+situation_ja = "ホテルの受付の人にアイスランド語であいさつすると、英語で「Sorry, I don't speak Icelandic.」と返されました。用件は英語で済ませます。去り際に、アイスランド語でお礼とさようならを言います。"
+replies = ["Takk. Bless!", "Takk kærlega. Bless!"]
+items = ["takk", "bless"]
+
 [[scenes]]
 id = "a7_what_means"
 scenario = "A7"

@@ -425,8 +425,8 @@ id = "enska"
 requires = ["eg_er_ad_laera"]
 items = ["talar_thu", "eg_tala_sma_islensku", "ma_eg_reyna_ad_tala_islensku"]
 topics = ["clarifying"]
-text = "Almost everyone under sixty speaks English well, and many switch the moment they hear an accent. Saying «ég er að læra íslensku» usually makes them switch back: people are pleased that anyone tries."
-text_ja = "60歳以下のほぼ全員が英語を上手に話し、訛りを聞くとすぐ英語に切り替える人も多いです。«ég er að læra íslensku»と言うと、たいてい戻してくれます。挑戦する人を喜んでくれるのです。"
+text = "Almost everyone under sixty speaks English well, and many switch the moment they hear an accent. Saying «ég er að læra íslensku» usually makes them switch back: people are pleased that anyone tries. But many who work in shops and hotels don't speak Icelandic: with them, English is the polite choice, and «Takk. Bless!» at the end is understood."
+text_ja = "60歳以下のほぼ全員が英語を上手に話し、訛りを聞くとすぐ英語に切り替える人も多いです。«ég er að læra íslensku»と言うと、たいてい戻してくれます。挑戦する人を喜んでくれるのです。ただ、お店やホテルで働く人にはアイスランド語を話さない人も多く、その相手には英語で話すのが礼儀です。最後の«Takk. Bless!»は通じます。"
 
 # Issue #80: replaces the "tolur" aside. Fires once the counting form, the clock and krónur
 # are all met — three frames, three forms of the same number — and ties them to the góður/góð/

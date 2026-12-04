@@ -1540,7 +1540,7 @@ class ScenarioCardTests(unittest.TestCase):
         summer = for_season(self.scenarios, None)
         self.assertEqual(available(self.scenes, summer, None, set()), [])
         shown = available(self.scenes, summer, None, {"godan_daginn", "takk", "bless"})
-        self.assertEqual({s.id for s in shown}, {"a1_enter", "a1_leave", "a2_change"})
+        self.assertEqual({s.id for s in shown}, {"a1_enter", "a1_leave", "a2_change", "a7_close_in_icelandic"})
         everything = {i.id for i in self.cur.items}
         self.assertNotIn("a1_holidays", [s.id for s in available(self.scenes, summer, None, everything)])
         winter = for_season(self.scenarios, "winter-holidays")
