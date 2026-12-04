@@ -11,28 +11,29 @@ makes it. Everything else is in LD: the long run and the table of built changes 
 ## Before the trip: work that needs no owner decision (owner, 2026-12-04)
 
 The owner: «tier C追加などこちらの判断がいらない作業はどんどん進めてほしい». Until the trip, a session takes the first open item below
-without waiting for the weekly round, opens its PR and goes on to the next; the owner approves each PR as before (LD §9 "Governance").
-A behaviour PR among them still counts against the change rate; a data PR, a packet or a check does not. An item leaves the list
-when its PR merges or its packet is handed over.
+without waiting for the weekly round, opens its PR, asks the owner for a review and turns on auto-merge, then goes on to the next;
+the owner's approval merges it (LD §9 "Governance"). A behaviour PR among them still counts against the change rate; a data PR, a
+packet or a check does not. An item leaves the list when its PR merges or its packet is handed over.
 
 1. **The trip ordering's traveller lines (#682, data).** The learner has met every Tier A and B item, so from lesson 77 the new
-   items followed the curriculum order (the home, then work and paperwork), and Tier C's lines and the tour desk's came after
-   lesson 97 on the replay of lesson 76's export. #682 puts 38 of them in the A or B scenario they are said in: lessons 77–80
-   teach them.
+   items followed the curriculum order (the home, then work and paperwork); on the replay of lesson 76's export, most of Tier C's
+   lines, the tour desk's questions and small talk's back-channels came after lesson 97. #682 puts 38 items a traveller says or
+   hears in the A or B scenario whose setting they are said in; lessons 77–80 teach most of them.
 2. **The native session's questions (#673).** The session is 50 minutes, and the teacher explains each point at length: about
    20 minutes of questions, ranked, the first five must-ask. First the learner's known lines the trust check
    flags: «Hvenær er útritun?» (B7) and «Hvar er rútustöðin?» (B4).
-3. **Scenes for the trip's moments that have none (#327, data).** On the replay of lesson 76's export, lessons 84–97 play the
-   supermarket's 3rd, the clothes shop's 3rd and the café's 5th level in turn. The public pool (A6) and the restaurant (C3)
+3. **Scenes for the trip's moments that have none (#327, data).** On the replay of lesson 76's export with #682, lessons 85–97
+   play the supermarket's 3rd, the clothes shop's 3rd and the café's 5th level in turn. The public pool (A6) and the restaurant (C3)
    first, then the bar (A5), the farewell (C5) and holiday small talk (C2); one PR a theme.
 4. **Theme levels the trust check holds back (#631, data).** A level with one line whose word pair no corpus has is passed over,
    as a new level and as one played again: smalltalk 7 («Saknarðu fjölskyldunnar?»), hotel 2 and 6 («Hvenær er útritun?»),
    hotel 4, town 5, tour 1 and 5, weather 1 and 3. Each line is reworded in attested words, or confirmed by the teacher (item 2).
 5. **When a local answers in English (#671, data):** two A7 cards and the second half of the `enska` note.
 
-**For the owner to decide:** the long run until the trip. #429's steps 18–20 are taught in lessons 87–90 on the replay, so a step
-built now reaches the learner only after them: keep building #429, or waive it until the trip with a reason in the ledger
-(`long_run_waived`), the rounds then spending their effort on the list above. Also #657's and #662's choices, and booking the
+**For the owner to decide:** the long run until the trip. On the replay of lesson 76's export, the instruction lines already built
+are taught one a lesson up to lesson 88 (step 18's in lessons 85 and 86, step 19's in 87 and 88), so a step built now reaches the
+learner from lesson 89: keep building #429, or waive it until the trip with a reason in the ledger (`long_run_waived`), the rounds
+then spending their effort on the list above. Also #657's and #662's choices, and booking the
 native session.
 
 ## The long run: one step every round
