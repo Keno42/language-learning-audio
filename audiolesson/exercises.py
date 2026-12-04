@@ -513,6 +513,14 @@ class Builder:
         lesson); None while they do not, and the instruction is said in their language."""
         return next((i for i in self.cur.items if i.command == key and (self._had(i.id) or (i.made_of and all(self._had(p) for p in i.made_of)))), None)
 
+    def command_sentences(self, item: Item) -> list[str]:
+        """The lines an instruction is said as: each of its sentences a clip of its own (``made_of``), else the phrase. Lesson 76: «Hvað kostar
+        þetta? Hlustaðu og segðu það.» said as one request to the instructions' voice came out acted, while its sentence «Hlustaðu og segðu
+        það.», taught alone, did not; said as its sentences, that one is the clip the learner was taught, and the question is one short line, as
+        every other instruction is."""
+        parts = [self.cur.by_id.get(ref) for ref in item.made_of]
+        return [p.target for p in parts] if parts and None not in parts else [item.target]
+
     def _had(self, item_id: str) -> bool:
         return self.learner.has_met(item_id) or item_id in self.in_lesson
 
@@ -544,7 +552,8 @@ class Builder:
             else:
                 self._narr(sc, ex, self.prompts.get(key))
             return
-        self._speak(sc, ex, item.target, speaker=COMMAND_VOICE, role=role or "command")
+        for sentence in self.command_sentences(item):
+            self._speak(sc, ex, sentence, speaker=COMMAND_VOICE, role=role or "command")
         if self.command_support(item):
             self._narr(sc, ex, self.prompts.get(key), role=role or "command_support")
             self._purpose(sc, ex, key)
@@ -617,7 +626,8 @@ class Builder:
         item = self.command_item(key)
         if item is None:
             return None
-        out = [Segment("speak", COMMAND_VOICE, item.target, self.tl, 1.0, self.timing.speech_estimate(item.target, self.tl), role or "command", ex_index)]
+        out = [Segment("speak", COMMAND_VOICE, t, self.tl, 1.0, self.timing.speech_estimate(t, self.tl), role or "command", ex_index)
+               for t in self.command_sentences(item)]
         if self.command_support(item):
             text = self.prompts.get(key)
             out.append(Segment("narrate", "instructor", text, self.kl, 1.0, self.timing.speech_estimate(text, self.kl), role or "command_support", ex_index))
