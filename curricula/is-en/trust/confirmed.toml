@@ -4,3 +4,7 @@
 # [[confirmed]]
 # line = "…"         # exactly as the course says it
 # source = "#673"    # the issue that records the confirmation
+
+[[confirmed]]
+line = "Hvar er rútustöðin?"
+source = "#566"
