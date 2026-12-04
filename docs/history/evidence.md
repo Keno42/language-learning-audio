@@ -1,6 +1,6 @@
 # Evidence of older lessons (archive of LEARNING-DESIGN §5)
 
-This file holds §5.1–§5.57 (lessons 1–68), moved from `docs/LEARNING-DESIGN.md` §5 since 2026-10-15 with only their
+This file holds §5.1–§5.62 (lessons 1–73), moved from `docs/LEARNING-DESIGN.md` §5 since 2026-10-15 with only their
 references fixed. Older subsections move here as new ones are written (LEARNING-DESIGN §10 "Documents"), under their
 own numbers, so a reference such as "§5.14" in any document finds it here. These are a dated record: a statement about what was built or open holds for its
 lesson. Where things stand now is in LEARNING-DESIGN §4, §7 and §8.
@@ -2553,3 +2553,40 @@ one behaviour PR, the long run's (#641); #644 and #645 leave the lessons as they
 owner (#648).
 
 ---
+
+### 5.62 Lesson 73: the first lesson built with #646 and #650
+
+Lesson 73 was generated with LLA `2fcc82c` (main with #646, #647 and #650), the bot at site_update_notifier `3c55a4d`, `--instructions gradual` and
+`--background ja`. Rebuilt from its export at its own revision it is the same lesson: 116 of 116 exercises, 30.3 minutes, the same new items; on
+main (`9b1a2fc`) it is 113 exercises, 30.1 minutes, with the same new items and theme (#651's taxi lines and #652/#656's forms, merged since). It is
+the first built with two behaviour PRs, the long run's (#646) and #650 (#648's two options); #647 is data.
+
+| | lesson 73 |
+|---|---|
+| length | 30.3 min, 116 exercises |
+| new items; new components, weighted (target) | 13; 8 (8), «Þetta orð er í setningunni:» taught on top |
+| theme (level) | visit (2), after dinner in a friend's kitchen; **4 of the 13 new items inside it** |
+| the last lesson's new items in the review | lesson 72's: **11 of 11 recalled** |
+| items reviewed / due | 32 reviewed; all 31 due at the start asked |
+| instruction lines in Icelandic | 142 (lesson 72: 134) |
+| feedback form: load; friction; note | right; other; one remark (below) |
+| «sooner» | none |
+
+- **The pace (H9):** lesson 72's new items, at a target of 7 and a «light» rating, were all recalled (11 of 11). Lesson 71's two failures at their
+  next ask: «Hvað gerir þú um helgar?» recalled, «Ég fer í ræktina.» not recalled again. Lesson 73 was «right» at a target of 8. Confirmed recall
+  after a gap: 92% at 3–6 days (54 of 59), 93% at 7–13 (71 of 76), 87% at 14+ (54 of 62).
+- **New material in its scene (H4, H5, #327):** the visit level's second play held 4 of the 13 new items as its turns. On the replay of lesson 73's
+  export the played level holds 3–4 new items a lesson to lesson 76, then 1, 0, 0 and 0 in lessons 77–80, where the pharmacy, the accident and the
+  bus play: the next batch (#327, the taxi and daily life) is due before lesson 77.
+- **`meaning-gloss`, its sixth lesson in seven (67–70, 72, 73):** «まだ go for a walk と言われる場面がある / out が抜けている». #647 gave «Ég fer út
+  að ganga.» its literal ('I go out to walk'), which the written review showed with the answer (4 of lesson 73's 48 questions carry one), but a
+  lesson says a literal only when it introduces an item (#640), and this one was met in lesson 71. Its English, «I go for a walk.», was said at
+  01:29 and in the daily-life level's cue, which the replay says in every lesson 73–80. #648's two answers played: «Byrjum á endanum.» said what it
+  is for («We build the sentence up from its last words.»), with no remark. The owner's rule on #624, align the English where it can say the words,
+  answers this line (#657, #659); for the other 21 items with a literal the options wait for the owner (#657).
+- **The long run, #429:** «Þetta orð er í setningunni:» was taught; a catch's replay said «Hlustaðu aftur.» (#646) and «Now listen again.» is
+  gone. On the replay of lesson 73's export the most frequent English instructions no phrase says are a part's way back, «That's enough of
+  that conversation.» (8 of lessons 73–80), and «Now answer.» (7): this round's step 17 (#660) says them «Nóg af þessu samtali.» and «Svaraðu núna.», taught in lessons 85 and 86 on the replay.
+- **The other learner:** no new export since lesson 32 (2026-11-14).
+
+**This round:** the long run's step 17 (#660); the remark's line aligned as data (#659); the other literal items wait for the owner (#657).

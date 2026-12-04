@@ -1268,6 +1268,20 @@ family = "note-by-ear"
 class = "precision"
 answered_by = []
 
+[[lesson]]
+n = 76
+form = true
+load = "right"
+built = ["#668", "#669", "#675", "#676"]
+long_run = ["#668"]
+
+[[lesson.remarks]]
+who = "main"
+text = "«Hvað kostar þetta? Hlustaðu og segðu það.» and «Klukkan hvað? Hlustaðu og segðu það.»: each is said in far too exuberant a voice, very strange. (The first lesson to say the pick-out needs in Icelandic, #669: each need is one request of two sentences, a question then a command, to the instructions' realtime voice; «Hlustaðu og segðu það.», taught alone as one sentence, and the lesson's other one-sentence instructions drew no remark. A take is checked for its words, not its tone: #678.)"
+family = "instruction-voice"
+class = "twenty"
+answered_by = ["#679"]
+
 # Built changes: the rows of the §8 table after lesson 50, in its order
 
 [[change]]
@@ -2452,6 +2466,8 @@ title = "«Ég fer út að ganga.» is said «I go out for a walk.» wherever a 
 issue = ["#657"]
 pr = ["#659"]
 family = "meaning-gloss"
+first_heard = 76
+heard = "«I go out for a walk.» twice in lesson 76, no gloss remark"
 
 [[change]]
 title = "the closing's «To finish: today's new material.» and «Today's goal:» in Icelandic once taught (#429 step 18: #664)"
@@ -2478,9 +2494,25 @@ title = "a taught instruction is one sentence; one of several is said once the l
 issue = ["#429"]
 pr = ["#669"]
 family = "instruction-drill"
+first_heard = 76
+heard = "«Hlustaðu og segðu það.» taught alone in lesson 76 (4 words), and four needs said in Icelandic; no remark that it was long, one on the needs' voice (#678)"
 
 [[change]]
 title = "an instruction is introduced, then asked by the written review what it means, its Icelandic played: no cloze, no closing recall, no review in a later lesson (lesson 75: #675, site_update_notifier#268)"
 issue = ["#666"]
 pr = ["#675"]
 family = "instruction-drill"
+first_heard = 76
+heard = "«Hlustaðu og segðu það.» introduced in 22 s in lesson 76, with no cloze or closing recall; no drill remark"
+
+[[change]]
+title = "the form work's «Today's form work:» and «Today's form work again.» in Icelandic once taught, «Æfing dagsins:» and «Æfing dagsins aftur.» (#429 step 20: #677)"
+issue = ["#429"]
+pr = ["#677"]
+family = "instruction-language"
+
+[[change]]
+title = "an instruction of several sentences said one sentence at a time, each a clip of its own; a need's «Hlustaðu og segðu það.» is the clip taught (lesson 76: #679)"
+issue = ["#678"]
+pr = ["#679"]
+family = "instruction-voice"
