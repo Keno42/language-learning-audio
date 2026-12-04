@@ -44,8 +44,8 @@ class TrustInLessonsTests(unittest.TestCase):
         cls.scenarios = load_cando(IS, cls.cur)
         cls.themes = load_themes(IS, cls.cur, cls.scenarios)
 
-    def table(self, pairs: dict[str, int]):
-        return dataclasses.replace(self.cur, trust=trust.Trust(pairs=pairs))
+    def table(self, pairs: dict[str, int], confirmed: dict[str, str] | None = None):
+        return dataclasses.replace(self.cur, trust=trust.Trust(pairs=pairs, confirmed=confirmed or {}))
 
     def planner(self, cur, trusted: bool = True) -> Planner:
         return Planner(cur, LearnerState("is", "en"), Prompts.load("en"), Timing(level="A1"), PlanConfig(minutes=30, trusted=trusted))
@@ -110,11 +110,14 @@ class TrustInLessonsTests(unittest.TestCase):
             learner, _ = course(cur, 3, trusted)
             self.assertEqual(learner.has_met("godan_daginn"), not trusted, trusted)
 
-    def test_a_theme_level_with_such_a_line_is_passed_over(self):
-        # supermarket 1 opens on «Afsakið, eruð þið með skyr?»: with «með skyr» in no text the scene goes on at its second level
-        for pairs, played in (({}, True), ({"með skyr": 0}, False)):
-            learner, _ = course(self.table(pairs), 4, themes=self.themes, scenarios=[s.id for s in self.scenarios])
-            self.assertEqual("supermarket:1" in learner.levels_last, played, pairs)
+    def test_a_theme_level_with_such_a_line_is_passed_over_until_a_native_speaker_confirms_it(self):
+        # supermarket 1 opens on «Afsakið, eruð þið með skyr?»: with «með skyr» in no text the scene goes on at its second level; a teacher's
+        # yes to the line (#631, ``trust/confirmed.toml``) plays it
+        line = self.themes[[t.id for t in self.themes].index("supermarket")].levels[0].turns[0].say
+        self.assertEqual(line, "Afsakið, eruð þið með skyr?")
+        for pairs, confirmed, played in (({}, {}, True), ({"með skyr": 0}, {}, False), ({"með skyr": 0}, {line: "#673"}, True)):
+            learner, _ = course(self.table(pairs, confirmed), 4, themes=self.themes, scenarios=[s.id for s in self.scenarios])
+            self.assertEqual("supermarket:1" in learner.levels_last, played, (pairs, confirmed))
 
     def test_the_setting_is_recorded_and_can_be_turned_off(self):
         for trusted in (True, False):

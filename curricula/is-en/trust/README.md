@@ -1,9 +1,17 @@
-# Word pairs looked up in Icelandic texts
+# Word pairs looked up in Icelandic texts, and lines a native speaker confirmed
 
 `pairs.json` says, for each pair of neighbouring words the course says (`pairs`) and each word that stands alone in a line (`words`),
-how many corpora of present-day Icelandic have it; 0 means none. It is made by `tools/attest_pairs.py` and read offline by
-`audiolesson/trust.py` (the trust check; the owner's rule of 2026-11-28: a line whose every pair is found in texts Icelanders wrote counts
-as checked).
+how many corpora of present-day Icelandic have it; 0 means none. It is made by `tools/attest_pairs.py`. `confirmed.toml` lists the lines a
+native speaker confirmed. Both are read offline by `audiolesson/trust.py` (the trust check; the owner's rule of 2026-11-28: a line whose
+every pair is found in texts Icelanders wrote counts as checked, and so does a line a native speaker confirmed, #631).
+
+## Lines a native speaker confirmed
+
+Travel phrases are rare in written texts, so a good line can have a pair no corpus has («Hvenær er útritun?»: «er útritun»). A teacher's
+yes to such a line goes in `confirmed.toml`, one `[[confirmed]]` table a line: `line`, exactly as the course says it, and `source`, the
+issue that records the confirmation («#673»). Nothing else goes in an entry: no name, no date. The yes is for that line as written, not
+for its pairs: another line with the same pair is still judged by the texts. `validate` fails on a confirmed line the course does not say,
+so a line reworded later needs its entry corrected or dropped.
 
 ## Where the counts come from
 

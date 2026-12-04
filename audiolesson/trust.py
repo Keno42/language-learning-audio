@@ -5,8 +5,9 @@ texts Icelanders wrote counts as checked. The pairs are looked up by ``tools/att
 Institute (Risamálheild and others: forums, blogs, subtitles, Wikipedia, news, books, parliament; about 2.5 billion words) and kept in
 ``<curriculum>/trust/pairs.json``, so ``validate``, the planner and the tests run offline.
 
-A line is **trusted** when every pair is found, **unusual** when one pair (or a word standing alone) is found in no text, and
-**unknown** while one is not looked up yet. Pairs are taken inside a stretch of words: punctuation and digits end a stretch, so «Takk.
+A line is **trusted** when every pair is found, or when a native speaker confirmed it (``<curriculum>/trust/confirmed.toml``, #631:
+travel phrases good Icelandic written texts lack, «Hvenær lokar safnið?»), **unusual** when one pair (or a word standing alone) is found in
+no text, and **unknown** while one is not looked up yet. Pairs are taken inside a stretch of words: punctuation and digits end a stretch, so «Takk.
 Þú …» and «klukkan 5 í dag» make no pair across them, and a word alone in its stretch («Vá!») is looked up as a word. A proper name (a
 capital letter not at the start of a sentence: «Hekla», the persona's «Yuki») is no evidence either way: it ends a stretch as punctuation
 does, so no pair with it is asked, and a word it leaves alone is looked up as a word. ``course_lines`` lists every line the course can say, the sentences its patterns make included, for the tool and the report.
@@ -16,15 +17,19 @@ from __future__ import annotations
 
 import json
 import re
+import tomllib
 from collections.abc import Iterable, Iterator
 from dataclasses import dataclass, field
 from itertools import product
 from pathlib import Path
 
+from .content import CurriculumError
 from .text import WORD
 
 FILE_NAME = "pairs.json"
+CONFIRMED_NAME = "confirmed.toml"
 TOOL_HINT = "python tools/attest_pairs.py <curriculum>"
+_SOURCE = re.compile(r"#\d+")  # the issue that records a confirmation («#673»): the record names no person and no date
 # a stretch of words ends at any character that is neither a letter nor white space: punctuation, a digit, a hyphen
 _BREAK = re.compile(r"[^\w\s]|[\d_]")
 _SENTENCE_END = re.compile(r"[.?!…:]\s*$")
@@ -88,12 +93,16 @@ class Verdict:
 
 @dataclass
 class Trust:
-    """The looked-up pairs and words: how many corpora have each (0: none)."""
+    """The looked-up pairs and words: how many corpora have each (0: none); and the lines a native speaker confirmed, each with the issue
+    that records it."""
 
     pairs: dict[str, int] = field(default_factory=dict)
     words: dict[str, int] = field(default_factory=dict)
+    confirmed: dict[str, str] = field(default_factory=dict)  # a line as the course says it → its issue («#673»)
 
     def verdict(self, text: str) -> Verdict:
+        if text.strip() in self.confirmed:
+            return Verdict("trusted")  # #631: a native speaker's yes counts for the line as written, whatever texts lack its pairs
         p = parts(text)
         absent: list[str] = []
         missing: list[str] = []
@@ -112,12 +121,46 @@ class Trust:
 
 
 def load(curriculum_dir: str | Path) -> Trust | None:
-    """The table beside the curriculum, or None when it has none (a curriculum file, or no lookup made yet)."""
+    """The table beside the curriculum with its record of confirmed lines, or None when it has no table (a curriculum file, or no lookup
+    made yet: nothing is held back, so there is nothing to confirm)."""
     path = table_path(curriculum_dir)
     if not path.exists():
         return None
     raw = json.loads(path.read_text(encoding="utf-8"))
-    return Trust(pairs=dict(raw.get("pairs", {})), words=dict(raw.get("words", {})))
+    return Trust(pairs=dict(raw.get("pairs", {})), words=dict(raw.get("words", {})), confirmed=load_confirmed(curriculum_dir))
+
+
+def confirmed_path(curriculum_dir: str | Path) -> Path:
+    return Path(curriculum_dir) / "trust" / CONFIRMED_NAME
+
+
+def load_confirmed(curriculum_dir: str | Path) -> dict[str, str]:
+    """The lines a native speaker confirmed (#631): ``[[confirmed]]`` tables of ``line``, as the course says it, and ``source``, the issue that
+    records the confirmation. Nothing else is allowed in an entry, so the record keeps no name and no date. ``validate`` checks that each line
+    is one the course says."""
+    path = confirmed_path(curriculum_dir)
+    if not path.exists():
+        return {}
+    try:
+        raw = tomllib.loads(path.read_text(encoding="utf-8"))
+    except tomllib.TOMLDecodeError as e:
+        raise CurriculumError(f"{path}: {e}") from None
+    entries = raw.get("confirmed", [])
+    if set(raw) - {"confirmed"} or not isinstance(entries, list):
+        raise CurriculumError(f"{path}: only [[confirmed]] tables, each a line and its source")
+    out: dict[str, str] = {}
+    for n, entry in enumerate(entries, 1):
+        if not isinstance(entry, dict) or set(entry) != {"line", "source"}:
+            keys = sorted(entry) if isinstance(entry, dict) else type(entry).__name__
+            raise CurriculumError(f"{path}: entry {n} has {keys}; an entry is its line and its source, nothing else (no name, no date)")
+        line, source = entry["line"], entry["source"]
+        if not isinstance(line, str) or not isinstance(source, str) or not line.strip() or not _SOURCE.fullmatch(source.strip()):
+            raise CurriculumError(f"{path}: entry {n} needs a line and the issue that records it as its source («#673»), got {line!r}, {source!r}")
+        line, source = line.strip(), source.strip()
+        if line in out:
+            raise CurriculumError(f"{path}: «{line}» is confirmed twice")
+        out[line] = source
+    return out
 
 
 def save(curriculum_dir: str | Path, trust: Trust, about: dict) -> None:
