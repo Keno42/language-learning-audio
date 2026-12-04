@@ -668,8 +668,9 @@ def _check_bin(cur, curriculum) -> list[str]:
 
 def _check_trust(cur, curriculum, themes) -> list[str]:
     """Warnings about the lines whose words Icelanders are not found writing side by side (the owner, 2026-11-28; ``trust``): the table
-    missing, each line with a pair or lone word no Icelandic text has, and how many lines still have one not looked up."""
-    from .trust import course_lines, load, table_path
+    missing, each line with a pair or lone word no Icelandic text has, and how many lines still have one not looked up. A line of the record
+    of native confirmations that the course does not say fails (#631): the yes would count for nothing, the line reworded or mistyped."""
+    from .trust import confirmed_path, course_lines, load, table_path
 
     if not Path(curriculum).is_dir():
         return []
@@ -678,6 +679,11 @@ def _check_trust(cur, curriculum, themes) -> list[str]:
     table = load(curriculum)
     if table is None:
         return [f"{len(lines)} lines are not checked against Icelandic texts yet; run `{hint}` (writes {table_path(curriculum)})"]
+    said = {text for text, _ in lines}
+    unsaid = [f"«{line}» ({source})" for line, source in table.confirmed.items() if line not in said]
+    if unsaid:
+        raise CurriculumError(f"{confirmed_path(curriculum)} confirms lines the course does not say (correct the line as the course says it, "
+                              f"or drop the entry): {'; '.join(unsaid)}")
     out, unknown = [], 0
     for text, where in lines:
         v = table.verdict(text)

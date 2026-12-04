@@ -40,9 +40,10 @@ summarises; if it and LD disagree, LD §9 (decisions) wins, and this file is wro
   change; the owner merges. No LLM partner or grader (#129).
 - **Content is checked by use (the owner, 2026-11-28).** A line counts as checked when every pair of neighbouring words in it is found in
   texts Icelanders wrote (the corpora of the Árni Magnússon Institute, about 2.5 billion words; `audiolesson/trust.py`,
-  `curricula/is-en/trust/`), and the lessons say only such lines: an item, a pattern's sentence, a theme level, a dialogue or a note with a
-  pair no text has is passed over (`PlanConfig.trusted`, on; `generate --untrusted`). The check does not reach glosses, situations or the
-  synthetic voices' pronunciation (G10, #631, #209); native corrections are applied when they come.
+  `curricula/is-en/trust/`), or when a native speaker confirmed it as written (`trust/confirmed.toml`, #631), and the lessons say only such
+  lines: any other item, pattern's sentence, theme level, dialogue or note with a pair no text has is passed over (`PlanConfig.trusted`, on;
+  `generate --untrusted`). The check does not reach glosses, situations or the synthetic voices' pronunciation (G10, #631, #209); native
+  corrections are applied when they come.
 
 ## The design in one page
 - **Scene first (H4, the main bet; owner decision 2026-10-03).** Every lesson after the first is built around a theme: one
