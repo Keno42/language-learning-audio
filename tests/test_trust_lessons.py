@@ -71,6 +71,36 @@ class TrustInLessonsTests(unittest.TestCase):
             from audiolesson.script import Script
             p2.builder.recall(Script(1, "t", "is", "en"), pattern, "meaning")
 
+    def test_a_part_whose_first_sentence_is_unusual_is_asked_in_the_next_one(self):
+        """#631: a part is asked in a sentence of a pattern the learner has (``review_wholes.whole_for``), and the trust check judges that sentence as
+        it judges a worked example's: one it refuses is passed over for the next, the sentence the part was taught in included; with none left the
+        part has no sentence. The written review asks the same one."""
+        from audiolesson.review_wholes import refine_review
+
+        has = {"hvad_kostar", "eg_aetla_ad_fa", "lambakjot"}
+        part = self.cur.by_id["lambakjot"]
+
+        def whole(pairs, trusted=True, taught=None):
+            p = self.planner(self.table(pairs), trusted)
+            p.builder.in_lesson.update(has)
+            if taught:
+                p.builder.wholes_taught["lambakjot"] = taught
+            w = p.part_whole(p.builder, part)
+            return w and w["answer"]
+
+        self.assertEqual(whole({}), "Hvað kostar lambakjöt?", "the first sentence, with no pair refused")
+        self.assertEqual(whole({"kostar lambakjöt": 0}), "Ég ætla að fá lambakjöt.", "the next one")
+        self.assertEqual(whole({"kostar lambakjöt": 0}, trusted=False), "Hvað kostar lambakjöt?", "the check off: as before")
+        self.assertIsNone(whole({"kostar lambakjöt": 0, "fá lambakjöt": 0}), "every sentence refused: none")
+        taught = {"through": "mig_langar_i", "answer": "Mig langar í lambakjöt.", "meaning": "I'd like lamb."}
+        self.assertEqual(whole({}, taught=taught), "Mig langar í lambakjöt.", "asked as taught while its pattern is not met (#262)")
+        self.assertEqual(whole({"í lambakjöt": 0}, taught=taught), "Hvað kostar lambakjöt?", "a taught sentence refused is passed over too")
+
+        cur = self.table({"kostar lambakjöt": 0})
+        review = [{"items": ["lambakjot"], "prompt": "How do you say: lamb.", "answer": "lambakjöt"}]
+        out, _ = refine_review(review, cur, has, Prompts.load("en"), usual=cur.trust.usual)
+        self.assertEqual(out[0]["answer"], "Ég ætla að fá lambakjöt.", "the written review asks the same sentence")
+
     def test_a_pattern_with_no_allowed_example_waits(self):
         """With every sentence of «Eruð þið með {thing}?» refused, the pattern is never introduced nor said: its turn goes to the next item."""
         fillers = [i for i in self.cur.items_with_tag(self.cur.by_id["erud_thid_med"].slots["thing"], self.cur.by_id["erud_thid_med"])]

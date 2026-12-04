@@ -1800,7 +1800,7 @@ class Planner:
                     continue
                 if any(_norm_utterance(it.target) == _norm_utterance(other[0].target) for other in lines.values()):
                     continue  # «eldfjall» is the nominative and the accusative alike: no choice between them
-                whole = whole_for(self.cur, it, met, self.prompts)
+                whole = whole_for(self.cur, it, met, self.prompts, usual=self.allowed_line)
                 if whole is None or _norm_utterance(it.target) not in _norm_utterance(whole["answer"]).split():
                     continue
                 lines[case] = (it, case, whole["answer"], whole["prompt"], self.cur.by_id.get(whole["through"]))
@@ -1824,7 +1824,7 @@ class Planner:
                 like = self.cur.by_id.get(ln.like) if ln.like else None
                 text = None
                 if like is not None and ok(like.id):
-                    whole = whole_for(self.cur, like, met, self.prompts) if like.kind == "vocab" and like.word_count < 2 else None
+                    whole = whole_for(self.cur, like, met, self.prompts, usual=self.allowed_line) if like.kind == "vocab" and like.word_count < 2 else None
                     text = whole["answer"] if whole else (None if like.kind == "construction" else like.target)
                 likes.append(text if text and _norm_utterance(text) != _norm_utterance(ln.target) else None)
             out.append(("contrast", c, likes))
@@ -2464,10 +2464,11 @@ class Planner:
 
     def part_whole(self, b: Builder, item: Item) -> dict | None:
         """The sentence a noun is asked in: the one it was taught in today, else the one it was taught in before (``learned_wholes``), else a construction or
-        phrase the learner has that holds it (``review_wholes.whole_for``, the rule the written review uses)."""
+        phrase the learner has that holds it (``review_wholes.whole_for``, the rule the written review uses); a sentence the trust check refuses is passed
+        over for the next one (#631)."""
         met = {i for i in self.cur.by_id if self.learner.has_met(i) or i in b.in_lesson}
         taught = b.wholes_taught.get(item.id) or self.learner.learned_wholes.get(item.id)
-        return whole_for(self.cur, item, met, self.prompts, taught)
+        return whole_for(self.cur, item, met, self.prompts, taught, self.allowed_line)
 
     @staticmethod
     def sentence_asks(sc: Script, text: str) -> int:
