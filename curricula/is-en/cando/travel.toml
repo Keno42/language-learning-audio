@@ -19,9 +19,9 @@ title = "Greet and take leave, incl. holiday-season greetings"
 title_ja = "挨拶と別れ（季節の挨拶を含む）"
 setting = "Walking into and out of any shop, café, pool or tour bus."
 success = "Greets by time of day and leaves with a farewell, unprompted; returns a seasonal greeting."
-items = ["godan_daginn", "gott_kvold", "goda_nott", "hae", "hallo", "bless", "sjaumst", "eigdu_godan_dag", "eigdu_godur", "somuleidis"]
+items = ["godan_daginn", "gott_kvold", "goda_nott", "hae", "hallo", "bless", "sjaumst", "eigdu_godan_dag", "eigdu_godur", "somuleidis", "goda_ferd"]
 # only for a trip in that season (the profile's `season`, #132)
-seasonal = { "winter-holidays" = ["gledileg_jol", "gledilega_hatid", "gledilegt_nytt_ar"] }
+seasonal = { "winter-holidays" = ["gledileg_jol", "gledilega_hatid", "gledilegt_nytt_ar", "gledilegt_nytt_ar_takk_fyrir_thad_lidna"] }
 respect = ["greet", "farewell"]
 
 [[scenarios]]
@@ -29,9 +29,9 @@ id = "A2"
 tier = "A"
 title = "Thank, and answer thanks"
 title_ja = "お礼を言う・お礼に応える"
-setting = "Being handed something, helped, or thanked."
-success = "Thanks in proportion (Takk / Takk kærlega / Takk fyrir …) and answers thanks."
-items = ["takk", "takk_kaerlega", "takk_fyrir", "ekkert_ad_thakka", "gjordu_svo_vel", "verdi_ther_ad_godu"]
+setting = "Being handed something, helped, served a meal, hosted, or thanked."
+success = "Thanks in proportion (Takk / Takk kærlega / Takk fyrir …), for a meal, a stay or an evening too, and answers thanks."
+items = ["takk", "takk_kaerlega", "takk_fyrir", "ekkert_ad_thakka", "gjordu_svo_vel", "verdi_ther_ad_godu", "takk_fyrir_matinn", "takk_fyrir_mig", "takk_fyrir_kvoldid"]
 respect = ["thanks"]
 
 [[scenarios]]
@@ -98,8 +98,8 @@ tier = "A"
 title = "Excuse me, sorry, the toilet"
 title_ja = "すみません・ごめんなさい・トイレ"
 setting = "Getting past someone, bumping into someone, finding the toilet."
-success = "Uses Afsakið / Fyrirgefðu appropriately and finds the toilet by asking or by the sign."
-items = ["afsakid", "fyrirgefdu", "thvi_midur", "hvar_er", "klosettid"]
+success = "Uses Afsakið / Fyrirgefðu appropriately, says Mér þykir það leitt when sorry for something, and finds the toilet by asking or by the sign."
+items = ["afsakid", "fyrirgefdu", "thvi_midur", "hvar_er", "klosettid", "mer_thykir_thad_leitt"]
 reading = ["Snyrting", "Salerni", "Karlar", "Konur"]
 respect = ["politeness"]
 
@@ -109,8 +109,8 @@ tier = "A"
 title = "Essential signs and opening hours"
 title_ja = "必須の看板と営業時間"
 setting = "Doors, shop windows, road and hazard signs, holiday opening hours."
-success = "Reads the sign and acts on it; asks when a place opens or closes."
-items = ["opid", "lokad", "er_opid", "thad_er_lokad", "hvenaer_opnar", "hvenaer_lokar", "haett"]
+success = "Reads the sign and acts on it; asks when a place opens or closes, and how long it is open."
+items = ["opid", "lokad", "er_opid", "thad_er_lokad", "hvenaer_opnar", "hvenaer_lokar", "haett", "hvad_er_klukkan_opnunartimi"]
 reading = ["Opið", "Lokað", "Opnunartími", "Lokað vegna veðurs", "Gamlársdagur", "Nýársdagur", "Inngangur", "Útgangur", "Ýta", "Toga", "Hætta", "Varúð", "Bannað", "Aðgangur bannaður", "Hálka", "Vegur lokaður"]
 
 [[scenarios]]
@@ -131,8 +131,8 @@ tier = "B"
 title = "Museum"
 title_ja = "博物館"
 setting = "The ticket desk and the exhibition."
-success = "Buys tickets, asks about photos and closing time."
-items = ["safnid", "fara_a_safnid", "kaupa_mida", "mida", "count_mida_takk", "einn_mida_takk", "thrja_mida", "ma_eg_taka_mynd", "hvenaer_lokar"]
+success = "Buys tickets, asks about photos and closing time, and whether a guide or a text is in English."
+items = ["safnid", "fara_a_safnid", "kaupa_mida", "mida", "count_mida_takk", "einn_mida_takk", "thrja_mida", "ma_eg_taka_mynd", "hvenaer_lokar", "er_thetta_a_ensku"]
 missing = ["the cloakroom"]
 respect = ["greet", "thanks"]
 
@@ -141,9 +141,9 @@ id = "B2"
 tier = "B"
 title = "Day tours"
 title_ja = "日帰りツアー"
-setting = "Pick-up, the guide's instructions, sights, the drive back."
-success = "Greets and thanks the guide and driver, confirms pick-up and departure, follows safety instructions, reacts to the sights."
-items = ["hvar_er_saekt", "hvenaer_leggjum_vid_af_stad", "klukkan_hvad", "varlega", "thad_er_halka", "farid_varlega_a_isnum", "ekki_fara_ut_af_stignum", "utsynid_er_fallegt", "vaa", "otrulegt", "nordurljosin", "eg_vil_sja_nordurljosin", "sjadu", "takk_kaerlega", "foss", "jokull", "strond", "hraun", "eldfjall", "thad_er_gos"]
+setting = "The tour desk, pick-up, the guide's instructions, sights, the drive back."
+success = "Chooses a tour at the desk (where to, what it costs, how long it takes, what it includes, what they recommend), greets and thanks the guide and driver, confirms pick-up and departure, follows safety instructions, reacts to the sights and asks someone to take a photo."
+items = ["hvar_er_saekt", "hvenaer_leggjum_vid_af_stad", "klukkan_hvad", "varlega", "thad_er_halka", "farid_varlega_a_isnum", "ekki_fara_ut_af_stignum", "utsynid_er_fallegt", "vaa", "otrulegt", "nordurljosin", "eg_vil_sja_nordurljosin", "sjadu", "takk_kaerlega", "foss", "jokull", "strond", "hraun", "eldfjall", "thad_er_gos", "fjall", "a_river", "eyja", "hvad_kostar_ferdin", "hvad_tekur_ferdin_langan_tima", "er_matur_innifalinn", "hvad_maelir_thu_med", "er_thetta_thess_virdi", "eg_vil_fara_i_blaa_lonid", "eg_vil_fara_gullna_hringinn", "eg_vil_fara_a_jokul", "eg_vil_fara_i_hvalaskodun", "geturdu_tekid_mynd_af_okkur", "ferdin_var_frabaer"]
 clerk_lines = ["Farið varlega.", "Ekki fara út af stígnum."]
 respect = ["greet", "thanks", "farewell"]
 
@@ -153,8 +153,8 @@ tier = "B"
 title = "Small talk"
 title_ja = "雑談"
 setting = "A clerk, a guide or someone in the hot tub asks where you're from."
-success = "Answers where from, first visit, how long, what it likes, and comments on the weather."
-items = ["hvad_segirdu_gott", "allt_gott", "en_thu", "gaman_ad_kynnast_ther", "hvadan_ert_thu", "eg_er_fra_japan", "eg_er_i_frii", "eg_er_her_i_fyrsta_sinn", "eg_er_her_i_viku", "mer_finnst_island_fallegt", "hvernig_er_vedrid", "thad_er_svo_kalt", "thad_er_dimmt_uti"]
+success = "Answers where from, first visit, how long, what it likes, and comments on the weather; talks about the day's tour and how it feels (tired, hungry, looking forward to it), keeps the other person talking (Einmitt. Er það? Í alvöru?), and says it will come back."
+items = ["hvad_segirdu_gott", "allt_gott", "en_thu", "gaman_ad_kynnast_ther", "hvadan_ert_thu", "eg_er_fra_japan", "eg_er_i_frii", "eg_er_her_i_fyrsta_sinn", "eg_er_her_i_viku", "mer_finnst_island_fallegt", "hvernig_er_vedrid", "thad_er_svo_kalt", "thad_er_dimmt_uti", "eg_fer_i_rutuferd", "hun_tekur_allan_daginn", "hvad_er_gott_ad_taka_med_i_nesti", "eg_aetla_ad_kikja_i_bonus", "eg_er_state", "threytt_state", "svong_state", "eg_hlakka_til", "thad_var_gaman", "einmitt", "er_thad", "i_alvoru", "eg_mun_koma_aftur"]
 respect = ["greet"]
 
 [[scenarios]]
@@ -191,9 +191,9 @@ id = "B7"
 tier = "B"
 title = "Hotel desk"
 title_ja = "ホテルのフロント"
-setting = "Checking in and out: the room, the floor, breakfast, the Wi-Fi password."
-success = "Checks in under a booking, catches the room number and breakfast hours, asks the check-out time and the Wi-Fi password, and takes the code down."
-items = ["eg_er_med_bokun", "a_nafninu_yuki", "get_eg_fengid_lykilinn", "hvenaer_er_utritun", "hvad_er_lykilordid", "herbergi_numer_tolf"]
+setting = "Checking in and out: the room, the floor, breakfast, the Wi-Fi password, a phone charger."
+success = "Checks in under a booking, catches the room number and breakfast hours, asks the check-out time and the Wi-Fi password, and takes the code down; asks for a charger when the phone is dead."
+items = ["eg_er_med_bokun", "a_nafninu_yuki", "get_eg_fengid_lykilinn", "hvenaer_er_utritun", "hvad_er_lykilordid", "herbergi_numer_tolf", "siminn_minn_er_daudur", "attu_hledslutaeki", "hvar_get_eg_hladid_simann"]
 clerk_lines = ["Á hvaða nafni?", "Herbergið er á annarri hæð.", "Útritun er klukkan ellefu."]
 respect = ["greet", "thanks"]
 
