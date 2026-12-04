@@ -15,26 +15,18 @@ without waiting for the weekly round, opens its PR, asks the owner for a review 
 the owner's approval merges it (LD §9 "Governance"). A behaviour PR among them still counts against the change rate; a data PR, a
 packet or a check does not. An item leaves the list when its PR merges or its packet is handed over.
 
-1. **The trip ordering's traveller lines (#682, data).** The learner has met every Tier A and B item, so from lesson 77 the new
-   items followed the curriculum order (the home, then work and paperwork); on the replay of lesson 76's export, most of Tier C's
-   lines, the tour desk's questions and small talk's back-channels came after lesson 97. #682 puts 38 items a traveller says or
-   hears in the A or B scenario whose setting they are said in; lessons 77–80 teach most of them.
-2. **The native session's questions (#673).** The session is 50 minutes, and the teacher explains each point at length: about
-   20 minutes of questions, ranked, the first five must-ask. First the learner's known lines the trust check
-   flags: «Hvenær er útritun?» (B7) and «Hvar er rútustöðin?» (B4).
-3. **Scenes for the trip's moments that have none (#327, data).** On the replay of lesson 76's export with #682, lessons 85–97
+1. **Scenes for the trip's moments that have none (#327, data).** On the replay of lesson 76's export with #682, lessons 85–97
    play the supermarket's 3rd, the clothes shop's 3rd and the café's 5th level in turn. The public pool (A6) and the restaurant (C3)
    first, then the bar (A5), the farewell (C5) and holiday small talk (C2); one PR a theme.
-4. **Theme levels the trust check holds back (#631, data).** A level with one line whose word pair no corpus has is passed over,
-   as a new level and as one played again: smalltalk 7 («Saknarðu fjölskyldunnar?»), hotel 2 and 6 («Hvenær er útritun?»),
-   hotel 4, town 5, tour 1 and 5, weather 1 and 3. Each line is reworded in attested words, or confirmed by the teacher (item 2).
-5. **When a local answers in English (#671, data):** two A7 cards and the second half of the `enska` note.
+2. **Theme levels the trust check holds back (#631).** A level with one line whose word pair no corpus has is passed over, as a
+   new level and as one played again: smalltalk 7 («Saknarðu fjölskyldunnar?»), hotel 2 and 6 («Hvenær er útritun?»), hotel 4,
+   town 5, tour 1 and 5, weather 1 and 3. The native session's questions (#673, handed over) cover every one: the hotel desk's
+   line is the first question, the others are on its paper list. A teacher's yes changes no lesson yet, because the trust check
+   keeps no record of a line a native speaker confirmed (#631's to-do). So that record comes first; it changes no lesson while it
+   is empty. Then each line the teacher confirms goes in it, and each line the teacher corrects is reworded (data).
 
-**For the owner to decide:** the long run until the trip. On the replay of lesson 76's export, the instruction lines already built
-are taught one a lesson up to lesson 88 (step 18's in lessons 85 and 86, step 19's in 87 and 88), so a step built now reaches the
-learner from lesson 89: keep building #429, or waive it until the trip with a reason in the ledger (`long_run_waived`), the rounds
-then spending their effort on the list above. Also #657's and #662's choices, and booking the
-native session.
+**The long run continues until the trip** (owner, 2026-12-04: «#429を続ける»): each round builds #429's next step, as lesson 76's
+round built step 20 (#677). **For the owner to decide:** #657's and #662's choices, and booking the native session.
 
 ## The long run: one step every round
 
