@@ -1037,7 +1037,9 @@ revised by the owner after lesson 20 to fit the concept (§3) and "Good enough o
       #451 and #339 never moved, while the ranking said 20% went to them;
     - the week's precision remarks are answered in one PR, after the weekly round (§1);
     - a request (a mechanism remark that asks for something new, such as #428 and #429) becomes an issue, ranked in the
-      weekly round and never built the same week;
+      weekly round and never built the same week. Until the trip (owner, 2026-12-04), work that needs no decision of the
+      owner's (a data PR, a packet, a check) does not wait for the round: it is built in the order «Before the trip» in
+      `docs/CURRENT-STATUS.md` gives;
     - one #281 step per weekly round.
   - **The end of the fix-up phase (owner, 2026-10-31; after lesson 41).** The phase ends after three
     settled lessons in a row: the settled run of `tools/ledger.py` reads 3 (`docs/feedback/ledger.toml`, §8). A settled
