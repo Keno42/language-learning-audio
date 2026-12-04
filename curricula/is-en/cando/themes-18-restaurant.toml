@@ -2,10 +2,11 @@
 # header and audiolesson/themes.py.
 
 # #327: the restaurant (C3, Tier C). A table for two and the menu, ordering as a vegetarian, the waiter's recommendation, and the bill
-# with thanks for the meal. Tier C ranks only when a trip profile boosts it (`scenario_order`); unranked, the theme never chooses new
-# material, and a level plays once the learner can say it (`play_unranked`). The first two levels are said with lines the learner
-# already has. The last two hold «Hverju mælir þú með?» and «Takk fyrir matinn.» in one of two learner turns, so each waits until its
-# line is taught rather than playing with it only heard (`theme_ready`). Candidates until native-checked (#209).
+# with thanks for the meal. The learner said in level 2 they're a vegetarian, so in level 3 they turn the lamb down and order the meatless
+# dish the waiter suggests instead (review of #686). Tier C ranks only when a trip profile boosts it (`scenario_order`); unranked, the theme
+# never chooses new material, and a level plays once the learner can say it (`play_unranked`): one of level 3's three learner turns may
+# be only heard (`theme_heard_one`), while level 4 holds «Takk fyrir matinn.» in one of two, so it waits until that line is taught
+# (`theme_ready`). Candidates until native-checked (#209).
 [[themes]]
 id = "restaurant"
 scenario = "C3"
@@ -53,8 +54,8 @@ turns = [
   { who = "you", cue = "Thank him.", cue_ja = "お礼を言ってください。", aim = "thank him", aim_ja = "お礼を言う", say = "Takk.", items = ["takk"] },
 ]
 [[themes.levels]]
-goal = "Ask the waiter what he recommends, and order it."
-goal_ja = "ウェイターにおすすめを聞いて、それを注文する。"
+goal = "Ask the waiter what he recommends, turn down the lamb, and order what he suggests instead."
+goal_ja = "ウェイターにおすすめを聞き、ラム肉を断って、代わりのおすすめを注文する。"
 turns = [
   { who = "partner", say = "Hvað má bjóða ykkur?", meaning = "What can I get you?", meaning_ja = "何になさいますか？", variants = [
       { say = "Eruð þið búin að ákveða ykkur?", meaning = "Have you decided?", meaning_ja = "お決まりですか？" },
@@ -63,7 +64,11 @@ turns = [
   { who = "partner", say = "Ég mæli með lambakjötinu. Það er mjög gott hjá okkur.", meaning = "I recommend the lamb. It's very good here.", meaning_ja = "ラム肉がおすすめです。うちのはとてもおいしいですよ。", word_glosses = { "mæli" = { en = "recommend", ja = "おすすめ" } }, variants = [
       { say = "Lambakjötið er mjög gott í dag.", meaning = "The lamb is very good today.", meaning_ja = "今日はラム肉がとてもおいしいですよ。" },
     ] },
-  { who = "you", cue = "Say yes, you'll have what he recommends.", cue_ja = "はい、おすすめのものにしますと言ってください。", aim = "order what he recommends", aim_ja = "おすすめを注文する", say = "Já, ég ætla að fá lambakjöt.", items = ["ja", "eg_aetla_ad_fa", "lambakjot"] },
+  { who = "you", cue = "You're a vegetarian. Turn it down politely: say you don't eat meat.", cue_ja = "あなたはベジタリアンです。肉は食べないと言って、丁寧に断ってください。", aim = "turn down the lamb", aim_ja = "ラム肉を断る", say = "Nei, takk. Ég borða ekki kjöt.", items = ["nei_takk", "eg_borda_ekki", "kjot"] },
+  { who = "partner", say = "Afsakið! Þá mæli ég með salatinu.", meaning = "Sorry! Then I recommend the salad.", meaning_ja = "失礼しました！それならサラダがおすすめです。", variants = [
+      { say = "Ekkert mál. Salatið er líka mjög gott.", meaning = "No problem. The salad is very good too.", meaning_ja = "大丈夫ですよ。サラダもとてもおいしいですよ。" },
+    ] },
+  { who = "you", cue = "Say yes, you'll have what he recommends now.", cue_ja = "はい、今度のおすすめにしますと言ってください。", aim = "order what he recommends instead", aim_ja = "代わりのおすすめを注文する", say = "Já, ég ætla að fá salat.", items = ["ja", "eg_aetla_ad_fa", "salat"] },
   { who = "partner", say = "Gott val!", meaning = "Good choice!", meaning_ja = "いい選択ですね！" },  # a reaction: no gloss, so no catch takes it out of the exchange
 ]
 [[themes.levels]]
