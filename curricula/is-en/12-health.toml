@@ -682,6 +682,8 @@ requires = ["eg_er_med", "hofudverk", "attu_eitthvad_vid_hofudverk", "hvad_kosta
   partner_meaning = "Bye bye!"
   partner_meaning_ja = "またね！"
 
+# the doctor's visit ends with what the doctor found and advises, and a doctor's goodbye (the owner: a visit with no diagnosis felt unfinished).
+# Candidates until native-checked (#209)
 [[dialogues]]
 id = "laeknir"
 setting = "At the health centre. The doctor comes in."
@@ -708,14 +710,14 @@ requires = ["mer_lidur_illa", "eg_er_med", "hita", "halsbolgu", "thad_er_sart_he
   expect_text = "Já. Mér er illt hérna."
   expect_meaning = "Yes. It hurts here."
   expect_meaning_ja = "はい。ここが痛いです。"
-  partner = "Ég skil."
-  partner_meaning = "I see."
-  partner_meaning_ja = "なるほど。"
+  partner = "Þú ert með flensu. Taktu þetta lyf og sofðu vel."
+  partner_meaning = "You have the flu. Take this medicine and sleep well."
+  partner_meaning_ja = "インフルエンザですね。この薬を飲んで、よく寝てください。"
 
   [[dialogues.turns]]
   cue = "Say you have health insurance."
   cue_ja = "健康保険に入っていると言ってください。"
   expect = "eg_er_med_sjukratryggingu"
-  partner = "Gott. Bless bless!"
-  partner_meaning = "Good. Bye bye!"
-  partner_meaning_ja = "結構です。またね！"
+  partner = "Gott. Farðu vel með þig!"
+  partner_meaning = "Good. Take care of yourself!"
+  partner_meaning_ja = "結構です。お大事に！"

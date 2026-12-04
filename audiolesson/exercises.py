@@ -787,16 +787,17 @@ class Builder:
         self._gap(sc, ex)
         return ex
 
-    def _say_goal(self, sc: Script, ex: Exercise, text: str) -> None:
+    def _say_goal(self, sc: Script, ex: Exercise, text: str, lead_key: str = "lesson_goal_lead") -> None:
         """The goal sentence by sentence, a beat between them, as a note's prose is (#259; lesson 48: «Today's goal: Ask about tomorrow's weather and
         say you need an umbrella. Listen for how to say the weather is good today.» in one breath was hard to follow). «Today's goal:» is a sentence
         of its own (``_SENTENCE_BREAK`` breaks at «: » before a capital); the Japanese goal breaks at «。». #429 step 18: the lead is said as
         «Markmið dagsins:» once the learner met it in an earlier lesson (the goal comes before the day's new instruction is taught), the goal
-        itself in their language, as a cue's frame is."""
-        lead = self.prompts.get("lesson_goal_lead")
-        item = self.command_item("lesson_goal_lead")
+        itself in their language, as a cue's frame is. ``lead_key``: the lead said so, «Today's goal:» or the form work's «Today's form work:»
+        («Æfing dagsins:», #429 step 20)."""
+        lead = self.prompts.get(lead_key)
+        item = self.command_item(lead_key)
         if item is not None and self.learner.has_met(item.id) and text.startswith(lead) and text[len(lead):].strip():
-            self._instruct(sc, ex, "lesson_goal_lead")
+            self._instruct(sc, ex, lead_key)
             if self.command_support(item):
                 self._beat(sc, ex)
             text = text[len(lead):].strip()
@@ -1470,22 +1471,23 @@ class Builder:
 
     def goal_form_work(self, sc: Script, ex: Exercise) -> None:
         """#528 step 3 (the owner, 2026-11-12: «a coach who applies the right load»; the intent is said, not only practised): the lesson's goal names
-        the form work of the day after the scene's («Today's form work: One sentence you know, said of someone else.»). Said in place once the
-        lesson is built and a subject choice has played, as ``goal_heard`` says the goal again: before the goal exercise's closing gap."""
+        the form work of the day after the scene's («Today's form work: One sentence you know, said of someone else.»; its lead «Æfing dagsins:»
+        once met, #429 step 20). Said in place once the lesson is built and a subject choice has played, as ``goal_heard`` says the goal again:
+        before the goal exercise's closing gap."""
         last = max(k for k, g in enumerate(sc.segments) if g.exercise == ex.index)
         start = len(sc.segments)
         self._beat(sc, ex)
-        self._say_goal(sc, ex, self.prompts.get("lesson_goal_subjects"))
+        self._say_goal(sc, ex, self.prompts.get("lesson_goal_subjects"), lead_key="lesson_goal_form_lead")
         said = sc.segments[start:]
         del sc.segments[start:]
         sc.segments[last:last] = said
 
     def subject_again(self, sc: Script, item: Item, key: str) -> Exercise:
         """#528 step 3: the closing asks the day's form work once more, as it asks the day's new lines: one of the sentences the subject choice
-        set, from its meaning. A recall of the closing block, which holds nothing but the day's material (#435); it names no item, so the
+        set, from its meaning, after «Today's form work again.» («Æfing dagsins aftur.» once taught, #429 step 20). A recall of the closing block, which holds nothing but the day's material (#435); it names no item, so the
         sentence's «ég» item is not counted as asked or reviewed by it."""
         ex = sc.new_exercise("recall", "subjects_again", [], "subjects: " + item.subjects[key])
-        self._frame(sc, ex, self.prompts.get("closing_form_work"))
+        self._instruct(sc, ex, "closing_form_work", frame=True)
         self._narr(sc, ex, self._meaning_prompt(item.subjects_meaning[key]))
         self._answer_pause(sc, ex, item.subjects[key], item, generative=False)
         self._answer(sc, ex, item.subjects[key])

@@ -909,6 +909,38 @@ class CommandTests(unittest.TestCase):
         self.assertEqual(said(80, goal), [("speak", "Markmið dagsins:"), ("narrate", "Today's goal:"), ("narrate", "Ask the way.")])
         self.assertEqual(said(None, goal), [("narrate", "Today's goal:"), ("narrate", "Ask the way.")], "before it is taught, as always")
 
+    def test_the_form_work_says_its_lead_and_its_closing_line_in_icelandic_once_taught(self):
+        """#429 step 20 (lessons 76–82 on the replay of lesson 76's export: the form work's «Today's form work:» in the goal and «Today's form work
+        again.» in the closing, in every lesson, the most frequent English instructions no phrase said): the goal's form work opens on «Æfing
+        dagsins:» from the lesson after the one that teaches it, what the form work is in the learner's language; the closing's question opens on
+        «Æfing dagsins aftur.», the English line the same words, with it in the lesson that teaches it and the next and alone from the third."""
+        en = Prompts.load("en")
+        ids = ("aefing_dagsins_command", "aefing_dagsins_aftur_command")
+        item = next(i for i in self.cur.items if i.subjects)
+        key = next(iter(item.subjects))
+
+        def said(introduced, call):
+            learner = LearnerState("is", "en", "A1")
+            learner.lessons_completed = 80
+            if introduced is not None:
+                for i in ids:
+                    learner.items[i] = ItemState(stage="meaning", successes=2, recalled=2, last_outcome="recalled", introduced_lesson=introduced)
+            b = builder(self.cur, learner=learner)
+            sc = Script(81, "t", "is", "en")
+            call(b, sc)
+            return [(g.type, g.text) for g in sc.segments if g.type != "pause"]
+
+        goal = lambda b, sc: b._say_goal(sc, sc.new_exercise("opening", None, [], "lesson goal"), en.get("lesson_goal_subjects"),  # noqa: E731
+                                         lead_key="lesson_goal_form_lead")
+        again = lambda b, sc: b.subject_again(sc, item, key)  # noqa: E731
+        what = "One sentence you know, said of someone else."
+        self.assertEqual(said(70, goal), [("speak", "Æfing dagsins:"), ("narrate", what)], "from the third lesson, the Icelandic alone")
+        self.assertEqual(said(80, goal), [("speak", "Æfing dagsins:"), ("narrate", "Today's form work:"), ("narrate", what)])
+        self.assertEqual(said(None, goal), [("narrate", "Today's form work:"), ("narrate", what)], "before it is taught, as always")
+        self.assertEqual(said(70, again)[0], ("speak", "Æfing dagsins aftur."))
+        self.assertEqual(said(80, again)[:2], [("speak", "Æfing dagsins aftur."), ("narrate", "Today's form work again.")])
+        self.assertEqual(said(None, again)[0], ("narrate", "Today's form work again."), "before it is taught, the same words")
+
     def test_an_instruction_is_asked_as_an_instruction_by_name(self):
         """#583: an instruction's meaning, the cue the lesson and the written review ask it by, names it an instruction, in every language: «Say:
         the instruction "How do you say".», never «Say: How do you say», read as two frames in a row. It gives the phrase's own words: where they
@@ -941,7 +973,8 @@ class CommandTests(unittest.TestCase):
                                  "hlustadu_og_segdu_command", "hvada_numer_command", "hvad_er_hitinn_command", "hlustadu_tima_command", "hlustadu_verd_command", "hlustadu_numer_command", "hlustadu_klukkan_command", "hlustadu_hiti_command",
                                  "fyrsta_ordid_command", "her_segir_madur_command", "notadu_thad_i_setningu_command",
                                  "hluti_af_samtali_command", "nog_af_samtali_command", "svaradu_nuna_command",
-                                 "ad_lokum_command", "markmid_dagsins_command", "hann_svarar_command", "hun_svarar_command"],
+                                 "ad_lokum_command", "markmid_dagsins_command", "hann_svarar_command", "hun_svarar_command",
+                                 "aefing_dagsins_command", "aefing_dagsins_aftur_command"],
                          "lesson 54's then lesson 57's, by how often the lessons say them")
         learner = LearnerState("is", "en", "A1")
         for i in ("endurtaktu", "hlustadu"):
