@@ -262,12 +262,12 @@ class CommandTests(unittest.TestCase):
     def test_a_conversation_opens_in_icelandic_once_taught(self):
         """#429 step 3: «Now a short conversation.» is the next line of #429's list by how often a lesson says it (lesson 57: 4 times). Once
         «Nú kemur stutt samtal.» is taught a conversation opens with it: with the English after it in the lesson that teaches it and the
-        next, then alone, a beat before the scene's setting. «Now another short conversation.» is not it, and stays as it was; a part's
-        «Now part of a conversation.» has its own phrase (#429 step 16)."""
+        next, then alone, a beat before the scene's setting. A part's «Now part of a conversation.» (#429 step 16) and «Now another short
+        conversation.» (#429 step 21) have their own phrases."""
         from audiolesson.transitions import unmarked_turns
 
         en = Prompts.load("en")
-        start, others = en.get("dialogue_start"), {en.get("dialogue_start_another")}
+        start = en.get("dialogue_start")
         item = next(i for i in self.cur.items if i.command == "dialogue_start")
         self.assertEqual(item.target, "Nú kemur stutt samtal.")
 
@@ -299,8 +299,6 @@ class CommandTests(unittest.TestCase):
                              "the lesson after the one that teaches it: the English after it")
         self.assertFalse(any(g.text == start and g.role != "command_support" for g in supported.segments))
 
-        for sc in (alone, supported):
-            self.assertFalse(any(g.type != "narrate" for g in sc.segments if g.text in others), "the other opening stays in the learner's language")
 
         learner = LearnerState("is", "en", "A1")
         learner.lessons_completed = 40
@@ -316,7 +314,6 @@ class CommandTests(unittest.TestCase):
 
         en = Prompts.load("en")
         self.assertIn("dialogue_start_part", OPENING_SAID)
-        self.assertNotIn("dialogue_start_another", OPENING_SAID, "«Now another short conversation.» has no phrase")
         item = next(i for i in self.cur.items if i.command == "dialogue_start_part")
         self.assertEqual(item.target, "Nú kemur hluti af samtali.")
         _, learner = self.themed_lesson()
@@ -335,6 +332,28 @@ class CommandTests(unittest.TestCase):
         untaught.lessons_completed = 40
         self.assertEqual(catch(untaught), ("narrate", en.get("catch_unknown_again")), "not taught: the English as it was")
         self.assertIsNone(Builder(self.cur, en, Timing(level="A1"), untaught).command_segments("dialogue_start_part", 0))
+
+    def test_a_conversation_right_after_another_opens_in_icelandic_once_taught(self):
+        """#429 step 21 (lessons 77–83 on the replay of lesson 77's export: «Now another short conversation.» in five of seven, the most frequent
+        opening still in English): a conversation right after another opens «Nú kemur annað stutt samtal.», written on the finished script as
+        «Nú kemur stutt samtal.» is, with the English after it in the lesson that teaches it and the next and alone from the third; before it is
+        taught, the English as it was."""
+        from audiolesson.transitions import OPENING_SAID
+
+        en = Prompts.load("en")
+        self.assertIn("dialogue_start_another", OPENING_SAID)
+        item = next(i for i in self.cur.items if i.command == "dialogue_start_another")
+        self.assertEqual(item.target, "Nú kemur annað stutt samtal.")
+        _, learner = self.themed_lesson()
+        b = Builder(self.cur, en, Timing(level="A1"), learner)
+        self.assertEqual([g.text for g in b.command_segments("dialogue_start_another", 0)], [item.target], "taught twenty lessons ago: alone")
+        _, learner = self.themed_lesson(taught_in=40)
+        b = Builder(self.cur, en, Timing(level="A1"), learner)
+        self.assertEqual([g.text for g in b.command_segments("dialogue_start_another", 0) if g.type != "pause"],
+                         [item.target, en.get("dialogue_start_another")], "the lesson after the one that teaches it: the English after it")
+        untaught = LearnerState("is", "en", "A1")
+        untaught.lessons_completed = 40
+        self.assertIsNone(Builder(self.cur, en, Timing(level="A1"), untaught).command_segments("dialogue_start_another", 0), "not taught: as it was")
 
     def test_a_part_s_way_back_and_a_contrast_s_answer_are_said_in_icelandic_once_taught(self):
         """#429 step 17 (lessons 73–80 on the replay of lesson 73's export: a part's way back in every lesson, a contrast's turn to the learner in
@@ -974,7 +993,7 @@ class CommandTests(unittest.TestCase):
                                  "fyrsta_ordid_command", "her_segir_madur_command", "notadu_thad_i_setningu_command",
                                  "hluti_af_samtali_command", "nog_af_samtali_command", "svaradu_nuna_command",
                                  "ad_lokum_command", "markmid_dagsins_command", "hann_svarar_command", "hun_svarar_command",
-                                 "aefing_dagsins_command", "aefing_dagsins_aftur_command"],
+                                 "aefing_dagsins_command", "aefing_dagsins_aftur_command", "annad_stutt_samtal_command"],
                          "lesson 54's then lesson 57's, by how often the lessons say them")
         learner = LearnerState("is", "en", "A1")
         for i in ("endurtaktu", "hlustadu"):

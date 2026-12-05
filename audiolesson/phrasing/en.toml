@@ -178,7 +178,7 @@ cloze_frame = "Complete the sentence:"  # #429 step 5: a cloze's frame («Comple
 new_frame = "Something new."  # #429 step 5: a new item's frame («Something new. …»), said as «Eitthvað nýtt.» once taught
 hint_frame = "The first word is:"  # #429 step 12: the end of a hinted cue, before its first word; said as «Fyrsta orðið er:» once taught
 dialogue_start_part = "Now part of a conversation."  # a short exchange cut from a scene that goes on after it (lesson 53)
-dialogue_start_another = "Now another short conversation."  # right after another conversation (owner, lesson 45)
+dialogue_start_another = "Now another short conversation."  # right after another conversation (owner, lesson 45); «Nú kemur annað stutt samtal.» once taught (#429 step 21)
 dialogue_replay = "Now the whole conversation, without pauses."
 # an authored exchange: one scene, with a partner line between the two answers
 connect_intro = "Let's put a couple of things together."
