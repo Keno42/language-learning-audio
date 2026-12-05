@@ -488,7 +488,7 @@ def _plan(script: Script, cur) -> dict:
     if "met_items" in meta:  # #239: each target expression once; a part only through the whole that holds it
         # #262: retain a part's taught line across lessons; today's teaching takes precedence.
         taught = {**(meta.get("learned_wholes") or {}), **(meta.get("wholes_taught") or {})}
-        usual = cur.trust.usual if cur.trust is not None and (meta.get("config") or {}).get("trusted") else None  # #631: the check, as the lesson had it
+        usual = cur.trust.usual if (meta.get("config") or {}).get("trusted") and cur.trust is not None else None  # #631: as the lesson judged its lines
         review, refined = refine_review(review, cur, set(meta["met_items"]), prompts, taught, usual)
     review = reword_review(review, prompts, cur.target_lang, cur)  # #312: the written review asks in its own words, not the lesson's cue
     review = with_also(cur, review)  # the other answers a question accepts, shown beside its answer
@@ -969,7 +969,7 @@ def cmd_refine_review(args) -> int:
         met |= {it.id for it in cur.items if learner.has_met(it.id)}
         taught = whole_meaning.localized(cur, learner.learned_wholes, stored_lang=learner.known_lang)  # #643: in the review's language
     prompts = Prompts.load(cur.known_lang)
-    usual = cur.trust.usual if cur.trust is not None else None  # #631: the trust check, on as `generate` has it by default
+    usual = cur.trust.usual if cur.trust is not None else None  # #631: the trust check, on as ``generate`` has it by default
     review, refined = refine_review(reword_review(list(data.get("review") or []), prompts, cur.target_lang, cur), cur, met, prompts, taught, usual)  # #312: the queue's old questions lose their lesson cues too
     review = ask_instructions_by_meaning(with_literal_words(cur, with_also(cur, review)), cur, prompts)  # #666: as plan.json asks an instruction
     print(json.dumps({"review": review, "refined": refined}, ensure_ascii=False))
