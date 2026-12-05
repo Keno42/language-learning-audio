@@ -1,6 +1,6 @@
 # Evidence of older lessons (archive of LEARNING-DESIGN §5)
 
-This file holds §5.1–§5.62 (lessons 1–73), moved from `docs/LEARNING-DESIGN.md` §5 since 2026-10-15 with only their
+This file holds §5.1–§5.63 (lessons 1–74), moved from `docs/LEARNING-DESIGN.md` §5 since 2026-10-15 with only their
 references fixed. Older subsections move here as new ones are written (LEARNING-DESIGN §10 "Documents"), under their
 own numbers, so a reference such as "§5.14" in any document finds it here. These are a dated record: a statement about what was built or open holds for its
 lesson. Where things stand now is in LEARNING-DESIGN §4, §7 and §8.
@@ -2590,3 +2590,42 @@ the first built with two behaviour PRs, the long run's (#646) and #650 (#648's t
 - **The other learner:** no new export since lesson 32 (2026-11-14).
 
 **This round:** the long run's step 17 (#660); the remark's line aligned as data (#659); the other literal items wait for the owner (#657).
+
+### 5.63 Lesson 74: the first lesson built with #660
+
+Lesson 74 was generated with LLA `f04673c` (main with #659, #660 and #661), the bot at site_update_notifier `ec8acb1`, `--instructions gradual` and
+`--background ja`. Rebuilt from its export on main, which is its own revision, it is the same lesson: 121 of 121 exercises, 30.6 minutes, the same new
+items. It is the first built with the long run's step 17 (#660); #659 is data.
+
+| | lesson 74 |
+|---|---|
+| length | 30.6 min, 121 exercises |
+| new items; new components, weighted (target) | 10; 9 (9), «Úr orðum sem þú kannt.» taught on top |
+| theme (level) | daily (3), a friend calls: busy this evening, free tomorrow; **3 of the 9 new items inside it** |
+| the last lesson's new items in the review | lesson 73's: **11 of 11 asked recalled** (the visit's dialogue line not asked yet) |
+| items reviewed / due | 49 reviewed of 50 due at the start; none left over |
+| instruction lines in Icelandic | 151 (lesson 73: 142) |
+| feedback form: load; friction; note | **light**; other; one remark (below) |
+| «sooner» | none marked (the reason «to remember» ticked) |
+
+- **The pace (H9):** lesson 73's new items, at a target of 8, were all recalled the next day (11 of 11). «Ég fer í ræktina.», lesson 71's failure,
+  was recalled at its third ask. Lesson 74 was «light» at a target of 9, after «right» for lesson 73. Confirmed recall after a gap: 92% at 3–6 days
+  (54 of 59), 93% at 7–13 (71 of 76), 87% at 14+ (54 of 62).
+- **New material in its scene (H4, H5, #327):** the daily level's third play held 3 of the 9 new items as its turns («Ég er upptekin.», «Ég er
+  laus.»). On the replay of lesson 74's export the played level holds 3–4 new items in lessons 75 and 76, 1 in lesson 77 and none in lessons 78–83
+  (the pharmacy, the accident, the bus). The next batch of #327 (the taxi, daily life) is due before lesson 77.
+- **`meaning-gloss`, its seventh lesson in eight (67–70, 72–74):** «下記の振り返り問題はアイスランド語からの直訳を添えてほしい。英語から直訳すると
+  Hvar fer ruslið? になってしまいそう» (the written review's "Where does the rubbish go?", answer «Hvar á ruslið að fara?»). The English has no word for
+  «á … að», so the learner builds the Icelandic from the English. The item has no literal, and #627's candidate rules (for «is», «my» and «not»)
+  did not find it. #624's rule answers it: "Where is the rubbish supposed to go?", as «Ég á að vinna á morgun.» says «supposed to» (#662: #663,
+  data). `validate` now lists an «eiga að» that the English has no word for. The learner asked for the literal **with the question**, and today
+  the bot shows it with the answer (#627). That choice waits for the owner (#662). #659's line, «I go out for a walk.», did not play: lesson 74's
+  level is the call, not the walk.
+- **The long run, #429:** «Úr orðum sem þú kannt.» was taught. #660's «Answer now.» was said in its new English words, and its phrase is taught
+  later. On the replay of lesson 74's export the closing's «To finish, let's go back over (some of) today's new material.» and «Today's goal:»
+  are the English instructions that no phrase says, in every lesson 74–81 (8 of 8). This round's step 18 (#664) says them «Að lokum: nýtt efni
+  dagsins.» and «Markmið dagsins:»: taught in lessons 87 and 88 on the replay, alone from lessons 89 and 90. «Good. And the Icelandic?», which
+  step 18 was to say, does not play on this path.
+- **The other learner:** no new export since lesson 32 (2026-11-14).
+
+**This round:** the long run's step 18 (#664). The remark's line is aligned as data (#663). Whether the literal shows with the question waits for the owner (#662).
