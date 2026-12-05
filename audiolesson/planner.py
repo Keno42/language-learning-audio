@@ -1349,7 +1349,7 @@ class Planner:
 
     def said_in_target(self, sc: Script, b: Builder) -> None:
         """#429: the way in («Listen.»), the ways back («Back to speaking.», «That's the end of the conversation.», «Enough of this conversation.»,
-        «The exercise is over.») and a conversation's opening («Now a short conversation.», «Now part of a conversation.»), written on the
+        «The exercise is over.») and a conversation's opening («Now a short conversation.», «Now part of a conversation.», «Now another short conversation.»), written on the
         finished script after ``close_tasks``, in the target language once taught; a way back keeps its role, which ``unmarked_turns`` reads."""
         openings = {self.prompts.get(k): k for k in OPENING_SAID}
         backs = {self.prompts.get(k): k for k in WAYS_BACK_SAID}
