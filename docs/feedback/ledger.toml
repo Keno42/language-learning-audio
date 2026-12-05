@@ -1282,6 +1282,20 @@ family = "instruction-voice"
 class = "twenty"
 answered_by = ["#679"]
 
+[[lesson]]
+n = 77
+form = true
+load = "right"
+built = ["#677", "#679"]
+long_run = ["#677"]
+
+[[lesson.remarks]]
+who = "main"
+text = "The new Icelandic instruction again felt a little over the top. (The new instruction was «Hvaða númer?», a bare question, taught and said twice as a one-sentence request to the instructions' realtime voice; the needs were said one sentence at a time (#679), and «Hlustaðu og segðu það.» drew no remark. Every line remarked in lessons 76 and 77 is a question: the model performs a question as one asked, and a take is checked for its words, not its tone. The owner's choice on #678: a retake by ear, or a prompt of its own for question lines.)"
+family = "instruction-voice"
+class = "twenty"
+answered_by = []
+
 # Built changes: the rows of the §8 table after lesson 50, in its order
 
 [[change]]
@@ -2516,3 +2530,11 @@ title = "an instruction of several sentences said one sentence at a time, each a
 issue = ["#678"]
 pr = ["#679"]
 family = "instruction-voice"
+first_heard = 77
+heard = "«Hvað kostar þetta?» and «Hvað tekur þetta langan tíma?» each said before the taught clip «Hlustaðu og segðu það.» in lesson 77; the remark came back on a bare question, «Hvaða númer?» («a little», after «far too»)"
+
+[[change]]
+title = "a conversation right after another opens «Nú kemur annað stutt samtal.» once taught (#429 step 21: #692)"
+issue = ["#429"]
+pr = ["#692"]
+family = "instruction-language"
