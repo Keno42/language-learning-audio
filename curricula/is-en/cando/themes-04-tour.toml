@@ -16,7 +16,7 @@ partner_speaker = "native_a"  # the partner is a woman
 goal = "Greet the guide and find out when the coach leaves."
 goal_ja = "ガイドにあいさつし、バスの出発時刻を確かめる。"
 turns = [
-  { who = "partner", say = "Góðan daginn öll! Ég heiti Anna og ég er leiðsögumaðurinn ykkar í dag.", meaning = "Good morning, everyone! I'm Anna, and I'm your guide today.", meaning_ja = "皆さんおはようございます！今日のガイドのアンナです。" },
+  { who = "partner", say = "Góðan daginn öll! Ég heiti Anna og ég er leiðsögumaðurinn.", meaning = "Good morning, everyone! I'm Anna, and I'm the guide.", meaning_ja = "皆さんおはようございます！ガイドのアンナです。" },
   { who = "you", cue = "Greet her back.", cue_ja = "あいさつを返してください。", aim = "greet the guide", aim_ja = "ガイドにあいさつを返す", say = "Góðan daginn.", items = ["godan_daginn"] },
   { who = "partner", say = "Við stoppum hérna í tuttugu mínútur.", meaning = "We'll stop here for twenty minutes.", meaning_ja = "ここで20分休憩します。", probes = [{ kind = "duration", answer = "tuttugu mínútur", meanings = { en = "twenty minutes", ja = "20分" } }], variants = [
       { say = "Við verðum hérna í tuttugu mínútur.", meaning = "We'll be here for twenty minutes.", meaning_ja = "ここに20分います。", probes = [{ kind = "duration", answer = "tuttugu mínútur", meanings = { en = "twenty minutes", ja = "20分" } }] },
@@ -102,11 +102,11 @@ turns = [
   { who = "you", cue = "Say you're here for a week.", cue_ja = "1週間いると言ってください。", aim = "say how long you're staying", aim_ja = "滞在期間を言う", say = "Ég er hér í viku.", items = ["eg_er_her_i_viku"] },
   { who = "partner", say = "Gaman! Ef þú villist, hringdu í mig.", meaning = "Nice! If you get lost, call me.", meaning_ja = "いいですね！迷ったら電話してください。" },
   { who = "you", cue = "Ask her what her phone number is.", cue_ja = "電話番号を聞いてください。", aim = "ask her phone number", aim_ja = "電話番号を聞く", say = "Hvað er símanúmerið þitt?", items = ["hvad_er_simanumerid_thitt"] },
-  { who = "partner", say = "Síminn minn er átta, sex, sjö, tveir, þrír, níu, einn. Í neyð hringirðu í einn, einn, tveir.", meaning = "My phone is eight, six, seven, two, three, nine, one. In an emergency, you call one, one, two.", meaning_ja = "私の電話は8、6、7、2、3、9、1です。緊急時は1、1、2に電話してください。", probes = [
+  { who = "partner", say = "Síminn minn er átta, sex, sjö, tveir, þrír, níu, einn. Ef þú ert í neyð, hringdu í einn, einn, tveir.", meaning = "My phone is eight, six, seven, two, three, nine, one. If you're in an emergency, call one, one, two.", meaning_ja = "私の電話は8、6、7、2、3、9、1です。緊急時は1、1、2に電話してください。", probes = [
       { kind = "number", answer = "átta, sex, sjö, tveir, þrír, níu, einn", meanings = { en = "eight, six, seven, two, three, nine, one", ja = "8、6、7、2、3、9、1" }, ask = { en = "What's her phone number?", ja = "ガイドの電話番号は？" } },
       { kind = "number", answer = "einn, einn, tveir", meanings = { en = "one, one, two", ja = "1、1、2" }, ask = { en = "What do you call in an emergency?", ja = "緊急時は何番に電話しますか？" } },
     ], variants = [
-      { say = "Síminn minn er sjö, sjö, átta, fjórir, einn, sex, tveir. Í neyð hringirðu í einn, einn, tveir.", meaning = "My phone is seven, seven, eight, four, one, six, two. In an emergency, you call one, one, two.", meaning_ja = "私の電話は7、7、8、4、1、6、2です。緊急時は1、1、2に電話してください。", probes = [{ kind = "number", answer = "sjö, sjö, átta, fjórir, einn, sex, tveir", meanings = { en = "seven, seven, eight, four, one, six, two", ja = "7、7、8、4、1、6、2" }, ask = { en = "What's her phone number?", ja = "ガイドの電話番号は？" } }, { kind = "number", answer = "einn, einn, tveir", meanings = { en = "one, one, two", ja = "1、1、2" }, ask = { en = "What do you call in an emergency?", ja = "緊急時は何番に電話しますか？" } }] },
+      { say = "Síminn minn er sjö, sjö, átta, fjórir, einn, sex, tveir. Ef þú ert í neyð, hringdu í einn, einn, tveir.", meaning = "My phone is seven, seven, eight, four, one, six, two. If you're in an emergency, call one, one, two.", meaning_ja = "私の電話は7、7、8、4、1、6、2です。緊急時は1、1、2に電話してください。", probes = [{ kind = "number", answer = "sjö, sjö, átta, fjórir, einn, sex, tveir", meanings = { en = "seven, seven, eight, four, one, six, two", ja = "7、7、8、4、1、6、2" }, ask = { en = "What's her phone number?", ja = "ガイドの電話番号は？" } }, { kind = "number", answer = "einn, einn, tveir", meanings = { en = "one, one, two", ja = "1、1、2" }, ask = { en = "What do you call in an emergency?", ja = "緊急時は何番に電話しますか？" } }] },
     ] },
   { who = "you", cue = "Thank her.", cue_ja = "お礼を言ってください。", aim = "thank her", aim_ja = "お礼を言う", say = "Takk fyrir.", items = ["takk_fyrir"] },
 ]

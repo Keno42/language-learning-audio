@@ -1,6 +1,7 @@
 """The trust check in the lessons (the owner, 2026-11-28; G10, #631): the planner says only lines none of whose pairs of neighbouring words is
 missing from every Icelandic text (``PlanConfig.trusted``, on by default; ``generate --untrusted`` turns it off). An item, a pattern's
-sentence, a theme level, a dialogue or a note with such a pair is passed over; a pair not looked up yet holds nothing back."""
+sentence, the sentence a part is asked in, a theme level, a dialogue or a note with such a pair is passed over, a line the learner met before
+the check came included; a pair not looked up yet holds nothing back."""
 
 from __future__ import annotations
 
@@ -22,10 +23,11 @@ from audiolesson.timing import Timing
 IS = Path(__file__).resolve().parent.parent / "curricula" / "is-en"
 
 
-def course(cur, lessons: int, trusted: bool = True, themes=(), scenarios=()) -> tuple[LearnerState, list]:
+def course(cur, lessons: int, trusted: bool = True, themes=(), scenarios=(), priority=(), untrusted_first: int = 0) -> tuple[LearnerState, list]:
+    """``untrusted_first``: lessons built with the check off before it is on, as for a learner taught before the table came."""
     learner, day, scripts = LearnerState("is", "en"), date(2026, 1, 5), []
-    for _ in range(lessons):
-        cfg = PlanConfig(minutes=30, trusted=trusted, themes=list(themes), theme_scenarios=list(scenarios))
+    for n in range(lessons):
+        cfg = PlanConfig(minutes=30, trusted=trusted and n >= untrusted_first, themes=list(themes), theme_scenarios=list(scenarios), priority=list(priority))
         sc = Planner(cur, learner, Prompts.load("en"), Timing(level="A1"), cfg, today=day).build()
         apply_to_learner(sc, learner, day)
         day += timedelta(days=1)
@@ -155,6 +157,42 @@ class TrustInLessonsTests(unittest.TestCase):
             self.assertEqual(scripts[0].meta["config"]["trusted"], trusted)
         _, scripts = course(dataclasses.replace(self.cur, trust=None), 1)
         self.assertFalse(scripts[0].meta["config"]["trusted"])  # a course without the table says everything
+
+    def test_a_part_is_asked_only_in_a_sentence_the_check_allows(self):
+        """A part's sentence (``review_wholes.whole_for``, the lesson's and the written review's) is one the check allows, the one it was taught
+        in included: the next, or none (#631: on the replay of lesson 76's export, lessons 85–89 asked «banana» in «Ég þarf banana.»)."""
+        from audiolesson.review_wholes import refine_review, whole_for
+
+        cur, en = self.table({"þarf regnhlíf": 0}), Prompts.load("en")
+        part, usual, met = cur.by_id["regnhlif"], cur.trust.usual, {"eg_tharf", "attu", "regnhlif"}
+        self.assertEqual(whole_for(cur, part, met, en)["answer"], "Ég þarf regnhlíf.", "without the check")
+        self.assertEqual(whole_for(cur, part, met, en, usual=usual)["answer"], "Áttu regnhlíf?")
+        taught = {"answer": "Ég þarf regnhlíf.", "through": "eg_tharf", "meaning": "I need an umbrella."}
+        self.assertEqual(whole_for(cur, part, {"attu", "regnhlif"}, en, taught)["answer"], "Ég þarf regnhlíf.", "its pattern not met: as taught")
+        self.assertEqual(whole_for(cur, part, {"attu", "regnhlif"}, en, taught, usual)["answer"], "Áttu regnhlíf?")
+        self.assertIsNone(whole_for(cur, part, {"eg_tharf", "regnhlif"}, en, taught, usual), "no sentence the check allows")
+        question = {"items": ["regnhlif"], "prompt": "How do you say: An umbrella.", "answer": "regnhlíf"}
+        self.assertEqual(refine_review([dict(question)], cur, met, en)[0][0]["answer"], "Ég þarf regnhlíf.")
+        self.assertEqual(refine_review([dict(question)], cur, met, en, usual=usual)[0][0]["answer"], "Áttu regnhlíf?")
+
+    def test_a_short_item_is_not_practised_inside_a_line_the_check_refuses(self):
+        """#631: on the replay of lesson 76's export, lesson 92 practised «Hvar?» inside «Hvar er rútustöðin?» (``Planner.containing_items``)."""
+        for pairs, holds in (({}, True), ({"er rútustöðin": 0}, False)):
+            p = self.planner(self.table(pairs))
+            p.builder.in_lesson.update({"hvar", "hvar_er_strætóstöðin"})
+            self.assertEqual("hvar_er_strætóstöðin" in [w.id for w in p.containing_items(self.cur.by_id["hvar"])], holds, pairs)
+
+    def test_no_line_the_learner_met_before_the_check_is_said_once_it_is_on(self):
+        """#631: the learner met lines the check refuses before the table came: «Hvenær er útritun?» and its bridge, «regnhlíf» in «Ég þarf
+        regnhlíf.». Once it is on, no lesson says one: not a part's sentence, not a short item's longer line, not the connect exchange (lesson
+        90 on the replay of lesson 76's export with the other paths closed: «Hvenær er útritun?» → «Get ég geymt töskuna hérna?»)."""
+        if self.cur.trust is None:
+            self.skipTest("curricula/is-en/trust/pairs.json is not built yet: python tools/attest_pairs.py curricula/is-en")
+        bridge = ["hvenaer", "hvenaer_er_utritun", "get_eg_geymt_toskuna_herna", "sundlaugin", "hvar_er", "hvar", "hvar_er_strætóstöðin"]
+        for lessons, before, priority in ((14, 4, bridge), (22, 12, ())):
+            learner, scripts = course(self.cur, lessons, priority=priority, untrusted_first=before)
+            self.assertTrue(all(learner.has_met(i) for i in priority), "taught while the check was off")
+            self.assertEqual(sorted({t for t in said(scripts[before:]) if not self.cur.trust.usual(t)}), [], (lessons, before))
 
     def test_the_lessons_say_no_line_the_courses_table_calls_unusual(self):
         if self.cur.trust is None:
