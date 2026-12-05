@@ -2466,10 +2466,11 @@ class Planner:
 
     def part_whole(self, b: Builder, item: Item) -> dict | None:
         """The sentence a noun is asked in: the one it was taught in today, else the one it was taught in before (``learned_wholes``), else a construction or
-        phrase the learner has that holds it (``review_wholes.whole_for``, the rule the written review uses); each only if the trust check allows it (#631)."""
+        phrase the learner has that holds it (``review_wholes.whole_for``, the rule the written review uses); a sentence the trust check refuses is passed
+        over for the next one (#631)."""
         met = {i for i in self.cur.by_id if self.learner.has_met(i) or i in b.in_lesson}
         taught = b.wholes_taught.get(item.id) or self.learner.learned_wholes.get(item.id)
-        return whole_for(self.cur, item, met, self.prompts, taught, usual=self.allowed_line)
+        return whole_for(self.cur, item, met, self.prompts, taught, self.allowed_line)
 
     @staticmethod
     def sentence_asks(sc: Script, text: str) -> int:

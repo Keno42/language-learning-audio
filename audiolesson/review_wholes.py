@@ -5,10 +5,11 @@ The lesson-21 review asked «hjálpina» ("for the help") bare, a part next to t
 ``plan.json`` ``review`` and does three things, in this order:
 
 1. A part's question whose part sits inside the answer of another question is dropped, and the part is credited to that question.
-2. A part asked bare, with a whole the learner knows (a construction filled with the part, or a phrase that holds it) that the trust check allows
-   (#631), is asked through that whole: the sentence's meaning is the cue and the sentence the answer. A part that has no home at all in the
-   curriculum (#215: no slot takes it, no construction lists it as a prerequisite, no phrase holds its words) can't be asked as one: it comes out
-   of the review and is reported. A part whose homes are all unmet or refused stays bare, the fallback when no sentence exists.
+2. A part asked bare, with a whole the learner knows (a construction filled with the part, or a phrase that holds it), is asked through
+   that whole: the sentence's meaning is the cue and the sentence the answer. A part that has no home at all in the curriculum (#215: no slot takes
+   it, no construction lists it as a prerequisite, no phrase holds its words) can't be asked as one: it comes out of the review and is
+   reported. A part whose homes are all unmet, or whose every sentence the trust check refuses (#631), stays bare, the fallback when no
+   sentence exists.
    A part whose cue is its own answer (a name, «krónur») and has no whole is a trivial question (#277) and comes out as well.
 3. No two questions share an answer: the later one's items are credited to the first.
 
@@ -18,7 +19,7 @@ A *part* is a vocab item; a construction, a phrase or a transform is a complete 
 from __future__ import annotations
 
 import re
-from collections.abc import Callable
+from typing import Callable
 
 from .exercises import _norm_utterance, answer_gender, cue_is_answer, meaning_prompts, speak_as
 from .prompts import Prompts
@@ -62,12 +63,10 @@ def whole_for(cur, part, met: set[str], prompts: Prompts, taught: dict | None = 
     fills the learner has met for its other slots) comes first, the one whose authored situation or example names the part before the rest;
     then the shortest phrase that holds the part's words. ``taught`` is the sentence the part came in with today (``Builder.wholes_taught``): when its
     pattern is not met yet it is asked exactly as taught, never rebuilt with other words (#262 review); and when nothing else holds the part (a line
-    such as «þúsund krónur» is neither a pattern nor a phrase), it is asked as taught too. ``usual`` is the trust check (None: off): a sentence it
-    refuses is none of these, the taught one included, so the part takes the next or none (#631: «Ég þarf banana.», a pair no text has). A sentence
-    whose words follow the speaker's gender names the form it expects («As a woman: …»), as the lesson does."""
-    allowed = usual or (lambda _text: True)
-    if taught and not allowed(taught["answer"]):
-        taught = None
+    such as «þúsund krónur» is neither a pattern nor a phrase), it is asked as taught too. ``usual`` is the trust check (#631, ``Planner.allowed_line``;
+    None: off): a sentence it refuses, the taught one included, is passed over for the next one, as a worked example's filling is; with none left there
+    is no sentence. A sentence whose words follow the speaker's gender names the form it expects («As a woman: …»), as the lesson does."""
+    allowed = usual or (lambda text: True)
 
     def ask(meaning: str, answer: str, *made_of) -> str:
         prompt = meaning_prompts(Prompts(prompts.data, prompts.lang), cur.known_lang, cur.target_lang, meaning)[0]
@@ -78,7 +77,8 @@ def whole_for(cur, part, met: set[str], prompts: Prompts, taught: dict | None = 
         "answer": taught["answer"],
         "through": taught["through"],
     }
-    if taught and taught["through"] not in met:
+    taught_allowed = bool(taught) and allowed(taught["answer"])
+    if taught_allowed and taught["through"] not in met:
         return as_taught()
     options: list[tuple] = []
     for c in cur.items:
@@ -89,16 +89,15 @@ def whole_for(cur, part, met: set[str], prompts: Prompts, taught: dict | None = 
             continue
         rank = 0 if part.id in c.situation_fill.values() else 1 if part.id in c.example.values() else 2
         target, meaning = cur.resolve_slots(c, fills)
-        if not allowed(target):
-            continue
-        options.append(((rank, c.difficulty, c.order), target, meaning, c.id, [c, *fills.values()]))
+        if allowed(target):
+            options.append(((rank, c.difficulty, c.order), target, meaning, c.id, [c, *fills.values()]))
     if options:
         _, target, meaning, through, made_of = min(options, key=lambda o: o[0])
     else:
         part_words = _words(part.target)
         phrases = [p for p in cur.items if p.kind == "phrase" and p.id in met and _phrase_holds(_words(p.target), part_words) and allowed(p.target)]
         if not phrases:
-            return as_taught() if taught else None
+            return as_taught() if taught_allowed else None
         phrase = min(phrases, key=lambda p: (len(_words(p.target)), p.order))
         target, meaning, through, made_of = phrase.target, phrase.spoken_meaning, phrase.id, [phrase]
     return {"prompt": ask(meaning, target, *made_of), "answer": target, "through": through}
@@ -107,7 +106,7 @@ def whole_for(cur, part, met: set[str], prompts: Prompts, taught: dict | None = 
 def refine_review(review: list[dict], cur, met: set[str], prompts: Prompts, wholes_taught: dict[str, dict] | None = None,
                   usual: Callable[[str], bool] | None = None) -> tuple[list[dict], list[dict]]:
     """The review with every part asked through its whole, no part beside its whole and no two questions with one answer; and a report of
-    what was changed. Bonus questions are left alone. See the module docstring for the rules."""
+    what was changed. Bonus questions are left alone. See the module docstring for the rules. ``usual`` is the trust check ``whole_for`` takes."""
     out, report = restore_transform_sources(review, cur, prompts)
 
     # 0. a sentence to the person spoken to in the form its meaning names: «Ertu þreyttur?», made before #385's review as «As a man: To a woman: …»,

@@ -1,0 +1,87 @@
+# Lesson themes: one file a theme, read in file-name order (`load_records`). The format and its rules: themes-01-cafe.toml's
+# header and audiolesson/themes.py.
+
+# #327: the restaurant (C3, Tier C). A table for two and the menu, ordering as a vegetarian, the waiter's recommendation, and the bill
+# with thanks for the meal. The learner said in level 2 they're a vegetarian, so in level 3 they turn the lamb down and order the meatless
+# dish the waiter suggests instead (review of #686). Tier C ranks only when a trip profile boosts it (`scenario_order`); unranked, the theme
+# never chooses new material, and a level plays once the learner can say it (`play_unranked`): one of level 3's three learner turns may
+# be only heard (`theme_heard_one`), while level 4 holds «Takk fyrir matinn.» in one of two, so it waits until that line is taught
+# (`theme_ready`). Candidates until native-checked (#209).
+[[themes]]
+id = "restaurant"
+scenario = "C3"
+title = "Restaurant"
+title_ja = "レストラン"
+setting = "Dinner at a restaurant: a table for two, the menu, the waiter's recommendation, the bill."
+setting_ja = "レストランでの夕食。二人用の席、メニュー、ウェイターのおすすめ、お会計。"
+scene_line = "You're at a restaurant for dinner."
+scene_line_ja = "夕食にレストランに来ています。"
+topics = ["food"]
+[[themes.levels]]
+goal = "Ask for a table for two and the menu, and order a drink."
+goal_ja = "二人用の席とメニューを頼み、飲み物を注文する。"
+turns = [
+  { who = "partner", say = "Gott kvöld. Velkomin!", meaning = "Good evening. Welcome!", meaning_ja = "こんばんは。いらっしゃいませ！" },
+  { who = "you", cue = "Greet the waiter, and ask for a table for two.", cue_ja = "ウェイターにあいさつして、二人用の席を頼んでください。", aim = "ask for a table for two", aim_ja = "二人用の席を頼む", say = "Gott kvöld. Borð fyrir tvo, takk.", items = ["gott_kvold", "bord_fyrir_tvo"] },
+  { who = "partner", say = "Já, gjörðu svo vel.", meaning = "Yes, please have a seat.", meaning_ja = "はい、どうぞおかけください。", variants = [
+      { say = "Já, komið með mér.", meaning = "Yes, come with me.", meaning_ja = "はい、こちらへどうぞ。" },
+    ] },
+  { who = "you", cue = "Ask for the menu.", cue_ja = "メニューを頼んでください。", aim = "ask for the menu", aim_ja = "メニューを頼む", say = "Get ég fengið matseðilinn?", items = ["get_eg_fengid", "matsedilinn"] },
+  { who = "partner", say = "Já, auðvitað. Og að drekka?", meaning = "Yes, of course. And to drink?", meaning_ja = "はい、もちろん。お飲み物は？", variants = [
+      { say = "Hér er hann. Eitthvað að drekka?", meaning = "Here it is. Anything to drink?", meaning_ja = "こちらです。何かお飲みになりますか？" },
+    ] },
+  { who = "you", cue = "Order a red wine.", cue_ja = "赤ワインを注文してください。", aim = "order a drink", aim_ja = "飲み物を注文する", say = "Ég ætla að fá rauðvín.", items = ["eg_aetla_ad_fa", "raudvin"] },
+  { who = "partner", say = "Ég kem strax.", meaning = "I'll be right back.", meaning_ja = "すぐお持ちします。" },  # a reaction: no gloss, so no catch takes it out of the exchange
+]
+[[themes.levels]]
+goal = "Say you're a vegetarian, order the soup, and catch how long it takes."
+goal_ja = "ベジタリアンだと伝えてスープを注文し、どのくらいかかるか聞き取る。"
+turns = [
+  { who = "partner", say = "Eruð þið tilbúin að panta?", meaning = "Are you ready to order?", meaning_ja = "ご注文はお決まりですか？", word_glosses = { panta = { en = "order", ja = "注文" } }, variants = [
+      { say = "Viljið þið panta núna?", meaning = "Would you like to order now?", meaning_ja = "今ご注文なさいますか？", word_glosses = { panta = { en = "order", ja = "注文" } } },
+    ] },
+  { who = "you", cue = "Say yes, and tell him you're a vegetarian.", cue_ja = "はいと言って、ベジタリアンだと伝えてください。", aim = "say you're a vegetarian", aim_ja = "ベジタリアンだと伝える", say = "Já. Ég er grænmetisæta.", items = ["ja", "eg_er_graenmetisaeta"] },
+  { who = "partner", say = "Ekkert mál. Súpa dagsins er grænmetissúpa.", meaning = "No problem. The soup of the day is vegetable soup.", meaning_ja = "大丈夫ですよ。本日のスープは野菜スープです。", word_glosses = { "grænmetissúpa" = { en = "vegetable soup", ja = "野菜スープ" } }, variants = [
+      { say = "Ekkert mál. Í dag er grænmetissúpa.", meaning = "No problem. Today there's vegetable soup.", meaning_ja = "大丈夫ですよ。今日は野菜スープがあります。", word_glosses = { "grænmetissúpa" = { en = "vegetable soup", ja = "野菜スープ" } } },
+    ] },
+  { who = "you", cue = "Order the soup.", cue_ja = "スープを注文してください。", aim = "order the soup", aim_ja = "スープを注文する", say = "Ég ætla að fá súpu.", items = ["eg_aetla_ad_fa", "supu"] },
+  { who = "partner", say = "Súpan kemur eftir tíu mínútur.", meaning = "The soup will be ready in ten minutes.", meaning_ja = "スープは10分ほどでお持ちします。", probes = [
+      { kind = "duration", answer = "tíu mínútur", meanings = { en = "ten minutes", ja = "10分" } },
+    ], variants = [
+      { say = "Súpan kemur eftir fimm mínútur.", meaning = "The soup will be ready in five minutes.", meaning_ja = "スープは5分ほどでお持ちします。", probes = [{ kind = "duration", answer = "fimm mínútur", meanings = { en = "five minutes", ja = "5分" } }] },
+      { say = "Súpan kemur eftir fimmtán mínútur.", meaning = "The soup will be ready in fifteen minutes.", meaning_ja = "スープは15分ほどでお持ちします。", probes = [{ kind = "duration", answer = "fimmtán mínútur", meanings = { en = "fifteen minutes", ja = "15分" } }] },
+    ] },
+  { who = "you", cue = "Thank him.", cue_ja = "お礼を言ってください。", aim = "thank him", aim_ja = "お礼を言う", say = "Takk.", items = ["takk"] },
+]
+[[themes.levels]]
+goal = "Ask the waiter what he recommends, turn down the lamb, and order what he suggests instead."
+goal_ja = "ウェイターにおすすめを聞き、ラム肉を断って、代わりのおすすめを注文する。"
+turns = [
+  { who = "partner", say = "Hvað má bjóða ykkur?", meaning = "What can I get you?", meaning_ja = "何になさいますか？", variants = [
+      { say = "Eruð þið búin að ákveða ykkur?", meaning = "Have you decided?", meaning_ja = "お決まりですか？" },
+    ] },
+  { who = "you", cue = "Ask him what he recommends.", cue_ja = "おすすめは何か聞いてください。", aim = "ask what he recommends", aim_ja = "おすすめを聞く", say = "Hverju mælir þú með?", items = ["hvad_maelir_thu_med"] },
+  { who = "partner", say = "Ég mæli með lambakjötinu. Það er mjög gott hjá okkur.", meaning = "I recommend the lamb. It's very good here.", meaning_ja = "ラム肉がおすすめです。うちのはとてもおいしいですよ。", word_glosses = { "mæli" = { en = "recommend", ja = "おすすめ" } }, variants = [
+      { say = "Lambakjötið er mjög gott í dag.", meaning = "The lamb is very good today.", meaning_ja = "今日はラム肉がとてもおいしいですよ。" },
+    ] },
+  { who = "you", cue = "You're a vegetarian. Turn it down politely: say you don't eat meat.", cue_ja = "あなたはベジタリアンです。肉は食べないと言って、丁寧に断ってください。", aim = "turn down the lamb", aim_ja = "ラム肉を断る", say = "Nei, takk. Ég borða ekki kjöt.", items = ["nei_takk", "eg_borda_ekki", "kjot"] },
+  { who = "partner", say = "Afsakið! Þá mæli ég með salatinu.", meaning = "Sorry! Then I recommend the salad.", meaning_ja = "失礼しました！それならサラダがおすすめです。", variants = [
+      { say = "Ekkert mál. Salatið er líka mjög gott.", meaning = "No problem. The salad is very good too.", meaning_ja = "大丈夫ですよ。サラダもとてもおいしいですよ。" },
+    ] },
+  { who = "you", cue = "Say yes, you'll have what he recommends now.", cue_ja = "はい、今度のおすすめにしますと言ってください。", aim = "order what he recommends instead", aim_ja = "代わりのおすすめを注文する", say = "Já, ég ætla að fá salat.", items = ["ja", "eg_aetla_ad_fa", "salat"] },
+  { who = "partner", say = "Gott val!", meaning = "Good choice!", meaning_ja = "いい選択ですね！" },  # a reaction: no gloss, so no catch takes it out of the exchange
+]
+[[themes.levels]]
+goal = "Ask for the bill, catch the price, and thank him for the meal."
+goal_ja = "お会計を頼み、金額を聞き取って、ごちそうさまと言う。"
+turns = [
+  { who = "you", cue = "You've finished. Ask for the bill.", cue_ja = "食べ終わりました。お会計を頼んでください。", aim = "ask for the bill", aim_ja = "お会計を頼む", say = "Get ég fengið reikninginn?", items = ["get_eg_fengid_reikninginn"] },
+  { who = "partner", say = "Já, auðvitað. Það eru átján þúsund krónur.", meaning = "Yes, of course. That's eighteen thousand krónur.", meaning_ja = "はい、もちろん。18000クローナです。", probes = [
+      { kind = "price", answer = "átján þúsund krónur", meanings = { en = "eighteen thousand krónur", ja = "18000クローナ" } },
+    ], variants = [
+      { say = "Já, auðvitað. Það eru sextán þúsund krónur.", meaning = "Yes, of course. That's sixteen thousand krónur.", meaning_ja = "はい、もちろん。16000クローナです。", probes = [{ kind = "price", answer = "sextán þúsund krónur", meanings = { en = "sixteen thousand krónur", ja = "16000クローナ" } }] },
+      { say = "Já, auðvitað. Það eru tuttugu þúsund krónur.", meaning = "Yes, of course. That's twenty thousand krónur.", meaning_ja = "はい、もちろん。20000クローナです。", probes = [{ kind = "price", answer = "tuttugu þúsund krónur", meanings = { en = "twenty thousand krónur", ja = "20000クローナ" } }] },
+    ] },
+  { who = "you", cue = "You've paid. Say it was good, and thank him for the meal.", cue_ja = "支払いを済ませました。おいしかったと言って、ごちそうさまと伝えてください。", aim = "thank him for the meal", aim_ja = "ごちそうさまと言う", say = "Þetta var gott. Takk fyrir matinn.", items = ["thetta_var_gott", "takk_fyrir_matinn"] },
+  { who = "partner", say = "Verði þér að góðu! Takk fyrir komuna.", meaning = "You're welcome! Thanks for coming.", meaning_ja = "どういたしまして！ご来店ありがとうございました。" },  # a reaction: no gloss, so no catch takes it out of the exchange
+]
