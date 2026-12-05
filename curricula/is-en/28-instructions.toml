@@ -631,3 +631,18 @@ meaning_spoken_ja = "指示：今日の形の練習を、もう一度"
 difficulty = 1
 topics = ["instructions"]
 command = "closing_form_work"
+
+# #429 step 21: a conversation right after another one, «Now another short conversation.» (5 of lessons 77–83 on the replay of lesson 77's export, the
+# most frequent opening still in English), said «Nú kemur annað stutt samtal.» ('now comes another short conversation'), «Nú kemur stutt samtal.» with
+# «annað»; the English line says the same words. Candidates until native-checked (#209).
+[[items]]
+id = "annad_stutt_samtal_command"
+kind = "phrase"
+target = "Nú kemur annað stutt samtal."
+meaning = "the instruction \"Now another short conversation\""
+meaning_ja = "指示の「続けて、もう一つ短い会話です」"
+meaning_spoken = "An instruction: Now another short conversation"
+meaning_spoken_ja = "指示：続けて、もう一つ短い会話です"
+difficulty = 1
+topics = ["instructions"]
+command = "dialogue_start_another"
