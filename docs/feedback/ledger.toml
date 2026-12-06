@@ -1296,6 +1296,13 @@ family = "instruction-voice"
 class = "twenty"
 answered_by = []
 
+[[lesson]]
+n = 78
+form = true
+load = "right"
+built = ["#689", "#692"]
+long_run = ["#692"]
+
 # Built changes: the rows of the §8 table after lesson 50, in its order
 
 [[change]]
@@ -2538,3 +2545,19 @@ title = "a conversation right after another opens «Nú kemur annað stutt samta
 issue = ["#429"]
 pr = ["#692"]
 family = "instruction-language"
+
+[[change]]
+title = "a part's sentence the trust check refuses is passed over for the next one (#631: #688)"
+issue = ["#631"]
+pr = ["#688"]
+family = "scene-plausibility"
+first_heard = 78
+heard = "no line the trust check refuses said in lesson 78"
+
+[[change]]
+title = "a part is asked only in a sentence the trust check allows, and an item it holds back is not practised (#631: #689, merged with #690)"
+issue = ["#631"]
+pr = ["#689"]
+family = "scene-plausibility"
+first_heard = 78
+heard = "no line the trust check refuses said in lesson 78; the tour's first and fifth levels, held back before #690, played"
