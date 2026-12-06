@@ -1,6 +1,6 @@
 # Evidence of older lessons (archive of LEARNING-DESIGN §5)
 
-This file holds §5.1–§5.63 (lessons 1–74), moved from `docs/LEARNING-DESIGN.md` §5 since 2026-10-15 with only their
+This file holds §5.1–§5.64 (lessons 1–75), moved from `docs/LEARNING-DESIGN.md` §5 since 2026-10-15 with only their
 references fixed. Older subsections move here as new ones are written (LEARNING-DESIGN §10 "Documents"), under their
 own numbers, so a reference such as "§5.14" in any document finds it here. These are a dated record: a statement about what was built or open holds for its
 lesson. Where things stand now is in LEARNING-DESIGN §4, §7 and §8.
@@ -2629,3 +2629,49 @@ items. It is the first built with the long run's step 17 (#660); #659 is data.
 - **The other learner:** no new export since lesson 32 (2026-11-14).
 
 **This round:** the long run's step 18 (#664). The remark's line is aligned as data (#663). Whether the literal shows with the question waits for the owner (#662).
+
+### 5.64 Lesson 75: the first lesson built with #664
+
+Lesson 75 was generated with LLA `1ac55a5` (main with #663, #664 and #665), the bot at site_update_notifier `d07b750`, `--instructions gradual` and
+`--background ja`. Rebuilt from its export on main, which is its own revision, it is the same lesson: 122 of 122 exercises, 30.4 minutes, the same new
+items. It is the first built with the long run's step 18 (#664); #663 is data.
+
+| | lesson 75 |
+|---|---|
+| length | 30.4 min, 122 exercises |
+| new items; new components, weighted (target) | 8; 8 (8), «Samtalið aftur. Þú kannt setningarnar þínar. Segðu þær þegar þú átt að tala.» taught on top |
+| theme (level) | likes (3), a friend asks what you're doing; **3 of the 8 new items inside it** |
+| the last lesson's new items in the review | lesson 74's: **10 of 10 recalled**, «Úr orðum sem þú kannt.» among them |
+| items reviewed / due | 56 reviewed of 57 due at the start; none left over |
+| instruction lines in Icelandic | 136 (lesson 74: 151) |
+| feedback form: load; friction; note | **light**; other; three remarks (below) |
+| «sooner» | «Samtalið aftur. …» (the day's instruction) and «Ég sakna fjölskyldunnar.» (the reason «to remember») |
+
+- **The pace (H9):** lesson 74's new items, at a target of 9, were all recalled the next day (10 of 10), after lesson 73's 11 of 11. Lesson 75 was «light»
+  at a target of 8, the fourth «light» in six. Confirmed recall after a gap: 92% at 3–6 days (54 of 59), 94% at 7–13 (72 of 77), 87% at 14+ (59 of 68).
+  «Ég sakna fjölskyldunnar.», lesson 70's hesitation, is marked «sooner».
+- **New material in its scene (H4, H5, #327):** the likes level's third play held 3 of the 8 new items as its turns («Ekkert sérstakt.», «Ég er að
+  lesa góða bók.», «sundi»). On the replay of lesson 75's export the played level holds 4 new items in lesson 76, 1 in lesson 77 and none in lessons
+  78–82 (the pharmacy, the accident, the bus). #327's next batch (the taxi, daily life) is due before lesson 77.
+- **The instruction taught as material (`instruction-drill`, new):** «インストラクションのアイスランド語はインストラクションを通して何度も聞くので他の表現同様の
+  練習は不要». The learner hears an instruction in every exercise that uses it. The lesson that teaches it also drills it as a line to say: an
+  introduction, a cloze, a recall in the closing, then the written review. That took 44–52 s in lessons 72–74, and 90 s for lesson 75's three
+  sentences. The learner needs to understand an instruction, not to say it (O2). The owner chose #666's option 3 (2026-12-03): an introduction,
+  then a next-day check of what it means, with no drill (#675, site_update_notifier#268). On the replay of lesson 75's export, lessons 75–78 spend
+  18–28 s a lesson on instructions, not 63–73 s: the due ones are no longer reviewed in the lessons either.
+- **A long instruction (`instruction-drill`):** «今日の新出インストラクションはちょっと長すぎた。次回このくらい長かったら分割して欲しい». «Samtalið aftur. Þú kannt
+  setningarnar þínar. Segðu þær þegar þú átt að tala.» is 14 words in three sentences, taught whole. On the replay of lesson 75's export, lessons 76–80
+  teach the five pick-out needs, each of two sentences («Hvað tekur þetta langan tíma? Hlustaðu og segðu það.»). Answered by #669: a taught
+  instruction is one sentence. An instruction of several sentences is said once the learner has each of its sentences. «Hlustaðu og segðu það.» is
+  taught once for all five needs: on the replay lessons 76–78 teach «Hlustaðu og segðu það.», «Hvaða númer?» and «Hvað er hitinn?» (4, 2 and 3 words; before,
+  9, 7 and 6), and the price and time needs are said in Icelandic from lesson 76, not 77 and 79.
+- **«This is my friend (male).» (`note-by-ear`, precision):** «Friend (male) は読むには良いけど聞くと不自然». A recall disambiguator written for the eye
+  was said in a pattern sentence, 12 times in lesson 75. `validate` checks an item said alone for brackets, but not a sentence's slot filled from
+  `meaning` (#667). On the replay it comes back in lessons 77 and 80, twice each.
+- **The long run, #429:** «Samtalið aftur. …» (#588, #641) was taught. On the replay of lesson 75's export, the catch's «He tells you:» is the most
+  frequent English instruction that no phrase says (7 of lessons 75–82). This round's step 19 (#668) says it «Hann svarar:» («Hún svarar:» for
+  her), taught in lessons 89 and 90 on the replay; the English line says «He answers:» from lesson 75. «Put it together yourself.» played in only one of the
+  eight lessons.
+- **The other learner:** no new export since lesson 32 (2026-11-14).
+
+**This round:** the long run's step 19 (#668), and the long instruction answered by #669. The owner's choice on drilling an instruction (#666) is built by #675, merged after lesson 76 is generated. The bracket said aloud waits as a precision fix (#667).
