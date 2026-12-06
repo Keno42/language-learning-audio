@@ -159,8 +159,9 @@ class NoAllowedSentence(Exception):
 # #429 step 4: the exercises whose cue may open with a frame said in Icelandic («Say:», «How do you say:»; step 5: a cloze's «Complete the sentence
 # to say:», a new item's «Something new.»); not a note, whose prose stays as written
 CUE_FRAME_KINDS = frozenset({"recall", "generative", "intro", "model", "embed", "connect"})
-# #429 step 14: a cue's lead with a phrase of its own (``Builder.lead_line``), the most frequent English instruction left on the replay of lesson 70's export
-LEAD_COMMANDS = ("recombine_vocab_again_lead",)
+# #429: a cue's lead with a phrase of its own (``Builder.lead_line``): «Use it in a sentence.» (step 14) and «Your turn.» (step 22), each the most
+# frequent English cue lead left on the replay when it was chosen
+LEAD_COMMANDS = ("recombine_vocab_again_lead", "recombine_turn_lead")
 
 
 def cue_frames(prompts: Prompts, known_lang: str, target_lang: str) -> list[tuple[str, "re.Pattern"]]:

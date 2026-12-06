@@ -646,3 +646,17 @@ meaning_spoken_ja = "指示：続けて、もう一つ短い会話です"
 difficulty = 1
 topics = ["instructions"]
 command = "dialogue_start_another"
+
+# #429 step 22: a cue's lead «Your turn.» («Your turn. Say: …», a recombine cue), said «Nú er komið að þér.» ('now it has come to you', the everyday way
+# to say whose turn it is) before «Segðu:»; the English line stays «Your turn.». Candidates until native-checked (#209).
+[[items]]
+id = "komid_ad_ther_command"
+kind = "phrase"
+target = "Nú er komið að þér."
+meaning = "the instruction \"Your turn\""
+meaning_ja = "指示の「あなたの番です」"
+meaning_spoken = "An instruction: Your turn"
+meaning_spoken_ja = "指示：あなたの番です"
+difficulty = 1
+topics = ["instructions"]
+command = "recombine_turn_lead"

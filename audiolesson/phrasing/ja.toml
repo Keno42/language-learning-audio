@@ -68,6 +68,7 @@ recombine_vocab_again = "文の中で使ってください。「{meaning}」。"
 recombine_new_lead = "まだ聞いたことのない文です。"
 recombine_again_lead = "同じパターンでもう一度。"
 recombine_vocab_again_lead = "文の中で使ってください。"
+recombine_turn_lead = "あなたの番です。"  # #429 step 22: 「あなたの番です。「…」と言ってください。」(recombine) の前置き。教えた後は «Nú er komið að þér.»
 also = "こうも言えます。"
 
 construction_intro = "よく使う言い方です。「{meaning}」は、こう言います。"
