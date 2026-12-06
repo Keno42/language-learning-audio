@@ -941,7 +941,7 @@ def _slot_names(text: str) -> list[str]:
 # (``Builder.final_block_announce``), and the goal's lead, «Today's goal:» (``Builder._say_goal``); step 19: a catch's «He answers:» / «She answers:», the
 # partner's answer to the learner's question (``listening_tasks._build``); step 20: the form work's lead in the goal, «Today's form work:»
 # (``Builder.goal_form_work``), and the closing's «Today's form work again.» (``Builder.subject_again``); step 21: a conversation right after another,
-# «Now another short conversation.» (``transitions.OPENING_SAID``)
+# «Now another short conversation.» (``transitions.OPENING_SAID``); step 22: a cue's lead «Your turn.» (``Builder.lead_line``)
 COMMAND_KEYS = ("repeat", "listen", "slowly", "pick_out_again", "natural", "pick_out_answer", "listening_back", "conversation_back", "dialogue_start",
                 "say_frame", "how_say_frame", "cloze_frame", "new_frame", "number_choice_say", "form_back", "aside", "aside_end",
                 "embed_part_words", "build_up_lead", "embed_part", "from_known", "listening_intro_known",
@@ -949,7 +949,7 @@ COMMAND_KEYS = ("repeat", "listen", "slowly", "pick_out_again", "natural", "pick
                 "hint_frame", "listening_line", "recombine_vocab_again_lead", "dialogue_start_part", "conversation_part_back", "contrast_answer",
                 "final_block", "lesson_goal_lead", "known_dialogue_again", "known_dialogue_lines", "known_dialogue_say", "pick_out_need_listen",
                 "need_question_number", "need_question_temperature", "catch_told_he", "catch_told_she",
-                "lesson_goal_form_lead", "closing_form_work", "dialogue_start_another")
+                "lesson_goal_form_lead", "closing_form_work", "dialogue_start_another", "recombine_turn_lead")
 PROBE_KINDS = ("price", "time", "count", "place", "duration", "number", "temperature")  # what an information probe asks to listen for (#248); "number": a number used as a name, a room, a bus, a code (#451 step 2c); "temperature" (#451 step 2d)
 # #548 step 2: the anchor frames a form points to (``Item.like``), as a native teacher gave the cases: one noun, the small word in front changed
 CASE_FRAMES = ("um", "frá", "til")
