@@ -1,6 +1,6 @@
 # Evidence of older lessons (archive of LEARNING-DESIGN §5)
 
-This file holds §5.1–§5.64 (lessons 1–75), moved from `docs/LEARNING-DESIGN.md` §5 since 2026-10-15 with only their
+This file holds §5.1–§5.65 (lessons 1–76), moved from `docs/LEARNING-DESIGN.md` §5 since 2026-10-15 with only their
 references fixed. Older subsections move here as new ones are written (LEARNING-DESIGN §10 "Documents"), under their
 own numbers, so a reference such as "§5.14" in any document finds it here. These are a dated record: a statement about what was built or open holds for its
 lesson. Where things stand now is in LEARNING-DESIGN §4, §7 and §8.
@@ -2675,3 +2675,43 @@ items. It is the first built with the long run's step 18 (#664); #663 is data.
 - **The other learner:** no new export since lesson 32 (2026-11-14).
 
 **This round:** the long run's step 19 (#668), and the long instruction answered by #669. The owner's choice on drilling an instruction (#666) is built by #675, merged after lesson 76 is generated. The bracket said aloud waits as a precision fix (#667).
+
+### 5.65 Lesson 76: the first lesson built with #668, #669, #675 and #676
+
+Lesson 76 was generated with LLA `e9464f1` (main with #668, #669, #675 and #676), the bot at site_update_notifier `c3f7595`, `--instructions gradual` and
+`--background ja`. Rebuilt from its export on main, which is its own revision, it is the same lesson: 103 of 103 exercises, 30.6 minutes, the same new
+items. It is the first built with the long run's step 19 (#668), the split of a long instruction (#669), the instruction's next-day check in place of its
+drill (#675, the owner's choice on #666) and the breath kept after a final «ð» (#676, audio only).
+
+| | lesson 76 |
+|---|---|
+| length | 30.6 min, 103 exercises |
+| new items; new components, weighted (target) | 6; 9 (9), «Hlustaðu og segðu það.» taught on top |
+| theme (level) | visit (3), a friend comes in: shoes off, coffee, make yourself at home; **4 of the 6 new items inside it** |
+| the last lesson's new items in the review | lesson 75's: **7 of 8 recalled**, «Ekkert sérstakt.» hesitated |
+| items reviewed / due | 44 reviewed; all 37 askable due at the start asked (49 due by date) |
+| instruction lines in Icelandic | 123 (lesson 75: 136) |
+| feedback form: load; friction; note | **right**; other; one remark (below) |
+| «sooner» | «Farðu úr skónum.» (the reason «to hear») |
+
+- **The pace (H9):** lesson 75's new items, at a target of 8 and a «light» rating, were recalled 7 of 8 the next day, «Ekkert sérstakt.» hesitated; «Samtalið
+  aftur. …» was recalled. Lesson 76 was «right» at a target of 9, after four «light» in six. Confirmed recall after a gap: 92% at 3–6 days (54 of 59), 94%
+  at 7–13 (72 of 77), 88% at 14+ (67 of 76).
+- **New material in its scene (H4, H5, #327):** the visit level's third play held 4 of the 6 new items as its turns («Komdu inn.», «Farðu úr skónum.»,
+  «Viltu kaffi?», «Láttu eins og þú sért heima hjá þér.»), the most since lesson 67. On the replay of lesson 76's export the played level holds 1 new
+  item in lesson 77 and none in lessons 78–82 (the pharmacy, the accident, the bus): #327's next batch (the taxi, daily life) is still due.
+- **The instruction (#669, #675):** «Hlustaðu og segðu það.» was taught alone, 4 words, in 22 s: an introduction and one retrieval, no cloze and no
+  closing recall. The price, time and duration needs were said in Icelandic, four lines. No remark on the instruction's length or drill.
+- **A need's voice (`instruction-voice`, recurring after lesson 64):** «Hvað kostar þetta? Hlustaðu og segðu það.» and «Klukkan hvað? Hlustaðu og segðu
+  það.»: «それぞれ声がはっちゃけすぎていてとても変». Each need is one request of two sentences, a question then a command, to the instructions' realtime voice
+  (#563); «Hlustaðu og segðu það.» alone, and the lesson's other one-sentence instructions, drew no remark. A take is checked for its words, not its tone
+  (#678). Answered by #679: an instruction of several sentences is said one sentence at a time, each a clip of its own, so a need's «Hlustaðu og segðu
+  það.» is the clip the learner was taught. On the replay the needs play 24 times in lessons 76–82. The tone of the bare questions is for the ear (#678's
+  option 2).
+- **The long run, #429:** «He answers:» (#668) did not play: the lesson had no catch. On the replay of lesson 76's export the form work's «Today's form
+  work:» and «Today's form work, once more.» are the most frequent English instructions no phrase says (7 of lessons 76–82 each). This round's step 20
+  (#677) says them «Æfing dagsins:» and «Æfing dagsins aftur.», taught in lessons 89 and 90 on the replay, after the phrases already queued.
+- **`meaning-gloss`:** none, the second lesson in a row. #659's «I go out for a walk.» played twice.
+- **The other learner:** no new export since lesson 32 (2026-11-14).
+
+**This round:** the long run's step 20 (#677), and the needs' voice answered by #679 (#678).

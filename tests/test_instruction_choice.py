@@ -17,13 +17,13 @@ ROOT = Path(__file__).resolve().parent.parent
 COMMANDS = ["endurtaktu", "hlustadu", "haegt_command", "hlustadu_aftur", "edlilegum_hrada_command", "svarid_command", "aftur_ad_tala_command",
             "samtalinu_lokid_command", "stutt_samtal_command", "segdu_command", "hvernig_segir_madur_command",
             "klaradu_setninguna_command", "eitthvad_nytt_command", "segdu_hverja_setningu_command", "aefingunni_lokid_command", "sma_utudur_command", "aftur_ad_efninu_command",
-            "thessi_ord_command", "byrjum_a_endanum_command", "thetta_ord_command", "ur_ordum_command", "samtalid_aftur_part", "thu_kannt_setningarnar_part", "segdu_thaer_part", "samtalid_aftur_command",
+            "thessi_ord_command", "byrjum_a_endanum_command", "thetta_ord_command", "ur_ordum_command", "samtalid_aftur_command",
             "hlustadu_og_segdu_command", "hvada_numer_command", "hvad_er_hitinn_command", "hlustadu_tima_command", "hlustadu_verd_command", "hlustadu_numer_command", "hlustadu_klukkan_command", "hlustadu_hiti_command",
             "fyrsta_ordid_command", "her_segir_madur_command", "notadu_thad_i_setningu_command",
             "hluti_af_samtali_command", "nog_af_samtali_command", "svaradu_nuna_command",
             "ad_lokum_command", "markmid_dagsins_command", "hann_svarar_command", "hun_svarar_command",
             "aefing_dagsins_command", "aefing_dagsins_aftur_command", "annad_stutt_samtal_command",
-            "komid_ad_ther_command"]
+            "komid_ad_ther_command", "bua_til_setninguna_command"]
 
 
 class InstructionChoiceTests(unittest.TestCase):

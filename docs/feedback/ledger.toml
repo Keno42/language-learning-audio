@@ -1303,6 +1303,20 @@ load = "right"
 built = ["#689", "#692"]
 long_run = ["#692"]
 
+[[lesson]]
+n = 79
+form = true
+load = "right"
+built = ["#694"]
+long_run = ["#694"]
+
+[[lesson.remarks]]
+who = "main"
+text = "Some instructions still have an over-the-top voice: «Hvað kostar þetta?» or similar sentences. (The needs' questions, «Hvað tekur þetta langan tíma?» once and «Hvað kostar þetta?» twice, each said as one short clip before the taught «Hlustaðu og segðu það.» (#679); the lesson's 135 instruction lines in Icelandic are otherwise statements and commands, with no remark. The fourth remark of the family, the third in a row on a question: the realtime voice performs a question as one it asks. The owner's choice on #678: a retake by ear, or a prompt of its own for question lines.)"
+family = "instruction-voice"
+class = "twenty"
+answered_by = []
+
 # Built changes: the rows of the §8 table after lesson 50, in its order
 
 [[change]]
@@ -2544,6 +2558,12 @@ heard = "«Hvað kostar þetta?» and «Hvað tekur þetta langan tíma?» each 
 title = "a conversation right after another opens «Nú kemur annað stutt samtal.» once taught (#429 step 21: #692)"
 issue = ["#429"]
 pr = ["#692"]
+family = "instruction-language"
+
+[[change]]
+title = "a recombine cue's «Your turn.» in Icelandic once taught, «Nú er komið að þér.» (#429 step 22: #694)"
+issue = ["#429"]
+pr = ["#694"]
 family = "instruction-language"
 
 [[change]]

@@ -936,20 +936,22 @@ def _slot_names(text: str) -> list[str]:
 # exercise is over.»; step 7: an aside's own lines, «A quick aside.» and «Back to the topic.» (``Builder.note``); step 8: a part's frame
 # inside its sentence, «These words are in the sentence:» and «This word is in the sentence:», and a build-up's lead, «Let's begin at the end.»
 # (``Builder._lead_instruct``); step 9: a line asked as a use of known words, «From words you know.» (``Builder._intro_from_known``), and a known
-# conversation's opening, «The conversation again. You know your sentences. Say them when you are to speak.» (``Builder.dialogue``); step 10: a pick-out's
+# conversation's opening, «The conversation again.» (``Builder.dialogue``); step 10: a pick-out's
 # need, «Listen, then answer: How long does this take?» and «Listen, then answer: How much does this cost?» (``listening_tasks._build``); step 11: the next needs, «Listen, then answer: Which number? / At what time? / What is the temperature?»; step 12: a hinted cue's «The first word is:» (``Builder._framed_cue``); step 13: a heard learner line's «Here you say:» (``Builder.dialogue``); step 14: a part's sentence right after its practice, «Use it in a sentence.» (``Builder.lead_line``); step 16: a part of a conversation's opening, «Now part of a conversation.» (``transitions.OPENING_SAID``); step 17: a part's way back, «Enough of this conversation.» (``transitions.WAYS_BACK_SAID``), and a contrast's «Answer now.» (``Builder.contrast_choice``); step 18: the closing's announcement, «To finish: today's new material.»
 # (``Builder.final_block_announce``), and the goal's lead, «Today's goal:» (``Builder._say_goal``); step 19: a catch's «He answers:» / «She answers:», the
 # partner's answer to the learner's question (``listening_tasks._build``); step 20: the form work's lead in the goal, «Today's form work:»
 # (``Builder.goal_form_work``), and the closing's «Today's form work again.» (``Builder.subject_again``); step 21: a conversation right after another,
-# «Now another short conversation.» (``transitions.OPENING_SAID``); step 22: a cue's lead «Your turn.» (``Builder.lead_line``)
+# «Now another short conversation.» (``transitions.OPENING_SAID``); step 22: a cue's lead «Your turn.» (``Builder.lead_line``); step 23: the same cue's
+# other lead, «Put it together yourself.» (``Builder.lead_line``)
 COMMAND_KEYS = ("repeat", "listen", "slowly", "pick_out_again", "natural", "pick_out_answer", "listening_back", "conversation_back", "dialogue_start",
                 "say_frame", "how_say_frame", "cloze_frame", "new_frame", "number_choice_say", "form_back", "aside", "aside_end",
                 "embed_part_words", "build_up_lead", "embed_part", "from_known", "listening_intro_known",
                 "pick_out_need_duration", "pick_out_need_price", "pick_out_need_number", "pick_out_need_time", "pick_out_need_temperature",
                 "hint_frame", "listening_line", "recombine_vocab_again_lead", "dialogue_start_part", "conversation_part_back", "contrast_answer",
-                "final_block", "lesson_goal_lead", "known_dialogue_again", "known_dialogue_lines", "known_dialogue_say", "pick_out_need_listen",
+                "final_block", "lesson_goal_lead", "pick_out_need_listen",
                 "need_question_number", "need_question_temperature", "catch_told_he", "catch_told_she",
-                "lesson_goal_form_lead", "closing_form_work", "dialogue_start_another", "recombine_turn_lead")
+                "lesson_goal_form_lead", "closing_form_work", "dialogue_start_another", "recombine_turn_lead",
+                "recombine_build_lead")
 PROBE_KINDS = ("price", "time", "count", "place", "duration", "number", "temperature")  # what an information probe asks to listen for (#248); "number": a number used as a name, a room, a bus, a code (#451 step 2c); "temperature" (#451 step 2d)
 # #548 step 2: the anchor frames a form points to (``Item.like``), as a native teacher gave the cases: one noun, the small word in front changed
 CASE_FRAMES = ("um", "frá", "til")

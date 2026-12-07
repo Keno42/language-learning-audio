@@ -69,6 +69,7 @@ recombine_new_lead = "まだ聞いたことのない文です。"
 recombine_again_lead = "同じパターンでもう一度。"
 recombine_vocab_again_lead = "文の中で使ってください。"
 recombine_turn_lead = "あなたの番です。"  # #429 step 22: 「あなたの番です。「…」と言ってください。」(recombine) の前置き。教えた後は «Nú er komið að þér.»
+recombine_build_lead = "自分で組み立ててください。"  # #429 step 23: 「自分で組み立ててください。「…」。」(recombine) の前置き。教えた後は «Búðu til setninguna.»
 also = "こうも言えます。"
 
 construction_intro = "よく使う言い方です。「{meaning}」は、こう言います。"
@@ -161,7 +162,7 @@ listening_intro = "聞くための会話です。新しい表現が少し出て�
 # the same, when some of the learner's lines in it are ones they know and will be asked for (#240)
 listening_intro_some_asked = "聞くための会話です。新しい表現が少し出てきますが、それは聞くだけで、覚えなくて大丈夫です。知っている表現の番が来たら、言ってください。"
 # a scene played again, every line of the learner's one they can say (#263)
-listening_intro_known = "もう一度、会話です。あなたの文は知っています。話す番になったら言ってください。"
+listening_intro_known = "もう一度、会話です。"  # 学習者の番にはそれぞれ「…と言ってください」がある (オーナー、lesson 79 の後)
 # the same, with the learner's short set replies played in the model voice (#416)
 listening_intro_known_voiced = "もう一度、同じ会話です。言うことの指示が出たら、答えてください。「はい」「いいえ」「ありがとう」などの短い返事は、音声で流れます。"
 # #438: a scene heard again once the lesson has said that short replies are played
@@ -204,9 +205,6 @@ pick_out_need_number = "聞いて、答えてください：何番ですか？"
 pick_out_need_temperature = "聞いて、答えてください：気温は何度ですか？"
 pick_out_need_ask = "聞いて、答えてください：{ask}"
 # #429, lesson 75: 複数の文からなる指示を、一文ずつ教える部分 (``Item.made_of``)。レッスンが言うのは全体の行
-known_dialogue_again = "もう一度、会話です。"
-known_dialogue_lines = "あなたの文は知っています。"
-known_dialogue_say = "話す番になったら言ってください。"
 pick_out_need_listen = "聞いて、言ってください。"
 need_question_number = "何番ですか？"
 need_question_temperature = "気温は何度ですか？"

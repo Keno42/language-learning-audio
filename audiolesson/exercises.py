@@ -159,9 +159,9 @@ class NoAllowedSentence(Exception):
 # #429 step 4: the exercises whose cue may open with a frame said in Icelandic («Say:», «How do you say:»; step 5: a cloze's «Complete the sentence
 # to say:», a new item's «Something new.»); not a note, whose prose stays as written
 CUE_FRAME_KINDS = frozenset({"recall", "generative", "intro", "model", "embed", "connect"})
-# #429: a cue's lead with a phrase of its own (``Builder.lead_line``): «Use it in a sentence.» (step 14) and «Your turn.» (step 22), each the most
-# frequent English cue lead left on the replay when it was chosen
-LEAD_COMMANDS = ("recombine_vocab_again_lead", "recombine_turn_lead")
+# #429: a cue's lead with a phrase of its own (``Builder.lead_line``): «Use it in a sentence.» (step 14), «Your turn.» (step 22) and «Put it
+# together yourself.» (step 23), each the most frequent English cue lead left on the replay when it was chosen
+LEAD_COMMANDS = ("recombine_vocab_again_lead", "recombine_turn_lead", "recombine_build_lead")
 
 
 def cue_frames(prompts: Prompts, known_lang: str, target_lang: str) -> list[tuple[str, "re.Pattern"]]:
@@ -2688,7 +2688,7 @@ class Builder:
             else:
                 key = "listening_intro_some_asked" if any(not t.expect or t.expect not in listening for t in turns) else "listening_intro"
             if key == "listening_intro_known":
-                self._instruct(sc, ex, key)  # #429 step 9: «Samtalið aftur. Þú kannt setningarnar þínar. Segðu þær þegar þú átt að tala.» once taught
+                self._instruct(sc, ex, key)  # #429 step 9: «Samtalið aftur.» once taught
             else:
                 self._narr(sc, ex, self.prompts.get(key))
         if not heard_play:
