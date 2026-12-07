@@ -748,26 +748,22 @@ class CommandTests(unittest.TestCase):
 
     def test_every_instruction_phrase_passes_the_trust_check(self):
         """#631: the lessons say no line with a pair of words that no Icelandic text has, and an instruction phrase held back is never taught,
-        so its English stays («Samtalið aftur. Þú kannt setningarnar þínar. …», #429 step 15: «kannt þínar» is in no text)."""
+        so its English stays."""
         self.assertIsNotNone(self.cur.trust)
         held = [it.id for it in self.cur.items if it.command and not self.cur.trust.usual(it.target)]
         self.assertEqual(held, [], "an instruction phrase the trust check holds back")
 
     def test_a_use_of_known_words_and_a_known_conversation_say_their_lines_in_icelandic_once_taught(self):
         """#429 step 9 (lessons 66–73 on the replay of lesson 66's export, a part's frames and a build-up's lead taught in lessons 71–73: «Made of
-        words you know.» 15 times and «The conversation again. You know your lines: say them when it's your turn.» 14, the most frequent English
-        instructions left that an authored phrase can say): the first is «Úr orðum sem þú kannt.», a framing line with a beat after it, the
-        second «Samtalið aftur. Þú kannt setningarnar þínar. Segðu þær þegar þú átt að tala.»; the English after each in the lesson that teaches it and the next, alone from the
+        words you know.» 15 times and a known conversation's opening 14, the most frequent English instructions left that an authored phrase can
+        say): the first is «Úr orðum sem þú kannt.», a framing line with a beat after it, the second «Samtalið aftur.» alone (the owner, after lesson
+        79: each of the learner's turns has its own «Say …» cue); the English after each in the lesson that teaches it and the next, alone from the
         third; before, as always."""
         en = Prompts.load("en")
         items = {k: next(i for i in self.cur.items if i.command == k) for k in ("from_known", "listening_intro_known")}
         self.assertEqual([items[k].target for k in ("from_known", "listening_intro_known")],
-                         ["Úr orðum sem þú kannt.", "Samtalið aftur. Þú kannt setningarnar þínar. Segðu þær þegar þú átt að tala."])
-        # review of #588: the English says three things, the last the learner's action («say them when it's your turn»); once the English fades,
-        # the Icelandic alone says all three, the action as «Segðu …»
-        known = items["listening_intro_known"].target
-        self.assertEqual(known.count("."), 3)
-        self.assertIn("Segðu þær þegar þú átt að tala.", known)
+                         ["Úr orðum sem þú kannt.", "Samtalið aftur."])
+        self.assertEqual(en.get("listening_intro_known"), "The conversation again.")
 
         def said(introduced, key, frame):
             learner = LearnerState("is", "en", "A1")
@@ -786,7 +782,7 @@ class CommandTests(unittest.TestCase):
         self.assertTrue(all(g.speaker == COMMAND_VOICE for g in sc.segments if g.type == "speak"))
         self.assertEqual(said(75, "from_known", True)[0], [("speak", "Úr orðum sem þú kannt."), ("narrate", en.get("from_known"))])
         self.assertEqual(said(None, "from_known", True)[0], [("narrate", en.get("from_known"))], "before it is taught, as always")
-        known = [("speak", "Samtalið aftur."), ("speak", "Þú kannt setningarnar þínar."), ("speak", "Segðu þær þegar þú átt að tala.")]
+        known = [("speak", "Samtalið aftur.")]
         self.assertEqual(said(60, "listening_intro_known", False)[0], known, "each sentence a line of its own (lesson 76)")
         self.assertEqual(said(75, "listening_intro_known", False)[0], known + [("narrate", en.get("listening_intro_known"))])
         self.assertEqual(said(None, "listening_intro_known", False)[0], [("narrate", en.get("listening_intro_known"))])
@@ -849,12 +845,12 @@ class CommandTests(unittest.TestCase):
         from audiolesson.listening_tasks import ListeningTask, _build
 
         whole = [i for i in self.cur.items if i.command and i.made_of]
-        self.assertEqual({i.command for i in whole}, {"listening_intro_known", "pick_out_need_duration", "pick_out_need_price",
-                                                     "pick_out_need_number", "pick_out_need_time", "pick_out_need_temperature"})
+        self.assertEqual({i.command for i in whole}, {"pick_out_need_duration", "pick_out_need_price", "pick_out_need_number", "pick_out_need_time",
+                                                     "pick_out_need_temperature"})
         for i in self.cur.items:
             if i.command and not i.made_of:
                 self.assertLessEqual(len(re.findall(r"[^.?!]+[.?!]", i.target)), 1, i.id)
-        bad = replace(self.cur.by_id["samtalid_aftur_command"], made_of=[])
+        bad = replace(self.cur.by_id["hlustadu_verd_command"], made_of=[])
         with self.assertRaisesRegex(CurriculumError, "one sentence"):
             validate(replace(self.cur, items=[bad if i.id == bad.id else i for i in self.cur.items]))
 
@@ -871,16 +867,15 @@ class CommandTests(unittest.TestCase):
         def taught_next(learner):
             return Planner(self.cur, learner, Prompts.load("en"), Timing(level="A1"), PlanConfig(minutes=30, seed=1), today=TODAY).next_command()
 
-        parts = ("samtalid_aftur_part", "thu_kannt_setningarnar_part", "segdu_thaer_part", "hlustadu_og_segdu_command", "hvada_numer_command",
-                 "hvad_er_hitinn_command")
+        parts = ("hlustadu_og_segdu_command", "hvada_numer_command", "hvad_er_hitinn_command")
         fresh = learner_with(())
-        for k in parts + ("samtalid_aftur_command", "hlustadu_tima_command"):
+        for k in parts + ("hlustadu_tima_command",):
             fresh.items.pop(k, None)
-        self.assertEqual(taught_next(fresh).id, "samtalid_aftur_part", "a sentence alone, never the whole")
-        had_whole = learner_with(("samtalid_aftur_command",))
+        self.assertEqual(taught_next(fresh).id, "hlustadu_og_segdu_command", "a sentence alone, never the whole")
+        had_whole = learner_with(("hlustadu_tima_command",))
         for k in parts:
             had_whole.items.pop(k, None)
-        self.assertEqual(taught_next(had_whole).id, "hlustadu_og_segdu_command", "lesson 75's learner: the conversation's parts not again")
+        self.assertEqual(taught_next(had_whole).id, "hvada_numer_command", "a sentence of a whole the learner met is not taught again")
 
         en = Prompts.load("en")
         need = self.cur.by_id["hlustadu_verd_command"]
@@ -1042,7 +1037,7 @@ class CommandTests(unittest.TestCase):
                                  "aftur_ad_tala_command", "samtalinu_lokid_command", "stutt_samtal_command", "segdu_command", "hvernig_segir_madur_command",
                                  "klaradu_setninguna_command", "eitthvad_nytt_command", "segdu_hverja_setningu_command", "aefingunni_lokid_command",
                                  "sma_utudur_command", "aftur_ad_efninu_command",
-                                 "thessi_ord_command", "byrjum_a_endanum_command", "thetta_ord_command", "ur_ordum_command", "samtalid_aftur_part", "thu_kannt_setningarnar_part", "segdu_thaer_part", "samtalid_aftur_command",
+                                 "thessi_ord_command", "byrjum_a_endanum_command", "thetta_ord_command", "ur_ordum_command", "samtalid_aftur_command",
                                  "hlustadu_og_segdu_command", "hvada_numer_command", "hvad_er_hitinn_command", "hlustadu_tima_command", "hlustadu_verd_command", "hlustadu_numer_command", "hlustadu_klukkan_command", "hlustadu_hiti_command",
                                  "fyrsta_ordid_command", "her_segir_madur_command", "notadu_thad_i_setningu_command",
                                  "hluti_af_samtali_command", "nog_af_samtali_command", "svaradu_nuna_command",
