@@ -69,6 +69,7 @@ recombine_new_lead = "まだ聞いたことのない文です。"
 recombine_again_lead = "同じパターンでもう一度。"
 recombine_vocab_again_lead = "文の中で使ってください。"
 recombine_turn_lead = "あなたの番です。"  # #429 step 22: 「あなたの番です。「…」と言ってください。」(recombine) の前置き。教えた後は «Nú er komið að þér.»
+recombine_build_lead = "自分で組み立ててください。"  # #429 step 23: 「自分で組み立ててください。「…」。」(recombine) の前置き。教えた後は «Settu setninguna saman.»
 also = "こうも言えます。"
 
 construction_intro = "よく使う言い方です。「{meaning}」は、こう言います。"

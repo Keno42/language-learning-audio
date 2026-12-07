@@ -72,6 +72,7 @@ recombine_new_lead = "Now something you haven't heard yet."
 recombine_again_lead = "Use the pattern again."
 recombine_vocab_again_lead = "Use it in a sentence."
 recombine_turn_lead = "Your turn."  # #429 step 22: the lead of «Your turn. Say: …» (``recombine``), said as «Nú er komið að þér.» once taught
+recombine_build_lead = "Put it together yourself."  # #429 step 23: the lead of «Put it together yourself. Say: …» (``recombine``), said as «Settu setninguna saman.» once taught
 also = "You could also say:"
 
 construction_intro = "Here is a useful pattern. {meaning}"

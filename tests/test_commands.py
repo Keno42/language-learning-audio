@@ -543,8 +543,7 @@ class CommandTests(unittest.TestCase):
 
     def test_a_recombine_cue_s_your_turn_is_said_in_icelandic_once_taught(self):
         """#429 step 22 (lessons 78–83 on the replay of lesson 78's export: the recombine cue's leads, the most frequent cue lead left in English):
-        «Your turn.» opens «Nú er komið að þér.» before «Segðu:», with the English after it in the lesson that teaches it and the next; the cue's
-        other lead, «Put it together yourself.», stays in the learner's language."""
+        «Your turn.» opens «Nú er komið að þér.» before «Segðu:», with the English after it in the lesson that teaches it and the next."""
         def framed(lang, text, taught=("segdu_command", "komid_ad_ther_command"), introduced=50):
             cur = load_curriculum(ROOT / "curricula" / "is-en", known_lang=lang)
             learner = LearnerState("is", lang, "A1")
@@ -568,8 +567,33 @@ class CommandTests(unittest.TestCase):
                          "the lesson after the one that teaches it: the English follows")
         self.assertEqual(framed("en", "Your turn. Say: I need a taxi.", taught=("segdu_command",))[0],
                          ("narrate", "Your turn."), "not taught: the English as before")
-        self.assertEqual(framed("en", "Put it together yourself. Say: I need a taxi.")[0],
-                         ("narrate", "Put it together yourself."), "the other lead has no phrase of its own yet")
+
+    def test_a_recombine_cue_s_put_it_together_is_said_in_icelandic_once_taught(self):
+        """#429 step 23: the recombine cue's other lead, «Put it together yourself.», opens «Settu setninguna saman.» ('put the sentence together',
+        words that name no listener's gender) before «Segðu:», with the English after it in the lesson that teaches it and the next."""
+        def framed(lang, text, taught=("segdu_command", "settu_setninguna_saman_command"), introduced=50):
+            cur = load_curriculum(ROOT / "curricula" / "is-en", known_lang=lang)
+            learner = LearnerState("is", lang, "A1")
+            learner.lessons_completed = 60
+            for i in taught:
+                learner.items[i] = ItemState(stage="meaning", successes=2, recalled=2, last_outcome="recalled",
+                                             introduced_lesson=introduced if i == "settu_setninguna_saman_command" else 50)
+            sc = Script(1, "t", "is", lang)
+            builder(cur, lang, learner)._narr(sc, sc.new_exercise("generative", "recombine", [], "x"), text)
+            return [(g.type, g.text) for g in sc.segments]
+
+        en, ja = Prompts.load("en"), Prompts.load("ja")
+        self.assertIn(en.get("recombine_build_lead") + " Say: {meaning}", en.data["recombine"], "the lead is the cue's own words")
+        self.assertIn(ja.get("recombine_build_lead") + "「{meaning}」。", ja.data["recombine"])
+        self.assertEqual(framed("en", "Put it together yourself. Say: I need a taxi."),
+                         [("speak", "Settu setninguna saman."), ("speak", "Segðu:"), ("narrate", "I need a taxi.")])
+        self.assertEqual(framed("en", "Put it together yourself. Say: I need a taxi.", introduced=61),
+                         [("speak", "Settu setninguna saman."), ("narrate", "Put it together yourself."), ("speak", "Segðu:"),
+                          ("narrate", "I need a taxi.")], "the lesson after the one that teaches it: the English follows")
+        self.assertEqual(framed("en", "Put it together yourself. Say: I need a taxi.", taught=("segdu_command",))[0],
+                         ("narrate", "Put it together yourself."), "not taught: the English as before")
+        self.assertEqual(framed("en", "Your turn. Say: I need a taxi.")[0],
+                         ("narrate", "Your turn."), "each lead is its own phrase: «Your turn.» waits for «Nú er komið að þér.»")
 
     def test_a_framed_cue_keeps_its_claim_about_the_sentence(self):
         """Review of #557: once «Segðu:» had played, «Now something you haven't heard yet.» «Segðu:» «I need a taxi.» failed the novelty check,
@@ -1024,7 +1048,7 @@ class CommandTests(unittest.TestCase):
                                  "hluti_af_samtali_command", "nog_af_samtali_command", "svaradu_nuna_command",
                                  "ad_lokum_command", "markmid_dagsins_command", "hann_svarar_command", "hun_svarar_command",
                                  "aefing_dagsins_command", "aefing_dagsins_aftur_command", "annad_stutt_samtal_command",
-                                 "komid_ad_ther_command"],
+                                 "komid_ad_ther_command", "settu_setninguna_saman_command"],
                          "lesson 54's then lesson 57's, by how often the lessons say them")
         learner = LearnerState("is", "en", "A1")
         for i in ("endurtaktu", "hlustadu"):

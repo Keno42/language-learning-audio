@@ -660,3 +660,18 @@ meaning_spoken_ja = "指示：あなたの番です"
 difficulty = 1
 topics = ["instructions"]
 command = "recombine_turn_lead"
+
+# #429 step 23: the same cue's other lead «Put it together yourself.» («Put it together yourself. Say: …», a recombine cue), said «Settu setninguna
+# saman.» ('put the sentence together') before «Segðu:»: the words name no listener's gender, as «sjálf» / «sjálfur» ('yourself') would; the English
+# line stays «Put it together yourself.». Candidates until native-checked (#209).
+[[items]]
+id = "settu_setninguna_saman_command"
+kind = "phrase"
+target = "Settu setninguna saman."
+meaning = "the instruction \"Put it together yourself\""
+meaning_ja = "指示の「自分で組み立ててください」"
+meaning_spoken = "An instruction: Put it together yourself"
+meaning_spoken_ja = "指示：自分で組み立ててください"
+difficulty = 1
+topics = ["instructions"]
+command = "recombine_build_lead"
