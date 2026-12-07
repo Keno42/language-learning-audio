@@ -26,7 +26,8 @@ packet or a check does not. An item leaves the list when its PR merges or its pa
    line is the first question, the others are on its paper list. The record of lines a native speaker confirmed is built (#687),
    and holds its first line (#691); each line the teacher confirms goes in it, and each line the teacher corrects is reworded
    (data). #689's paths and #690's rewording of the tour's lines are merged (`db73961`): lesson 78 said no line the check refuses and played
-   tour 1 and 5.
+   tour 1 and 5. The owner's lookup of 2026-12-07 (#698) found no text with «kannt setningarnar», in the known conversation's
+   opening taught since lesson 75: the owner chooses between the native session's confirmation (recommended) and a rewording.
 
 **The long run continues until the trip** (owner, 2026-12-04: «#429を続ける»): each round builds #429's next step, as lesson 77's
 round builds step 21 (#692). **For the owner to decide:** #678's choice for the question instructions' voice, #657's and #662's
@@ -102,7 +103,7 @@ In order:
    `db73961`) taught «Hvað er hitinn?» and said 150 instructor lines in Icelandic, with no remark. **Built, step 22 (#694):** a recombine cue's lead
    «Your turn.», said «Nú er komið að þér.» once taught, before «Segðu:» (lesson 92 on the replay). Lesson 79 (LLA `f5ad261`) taught «Fyrsta orðið er:» and
    said 135 instructor lines in Icelandic; its remark was on a question's voice (#678). **This round (step 23, #696):** the same cue's other lead, «Put it
-   together yourself.», said «Settu setninguna saman.» ('put the sentence together', no listener's gender named) once taught; taught in lesson 93 on the
+   together yourself.», said «Búðu til setninguna.» ('make the sentence', no listener's gender named) once taught; taught in lesson 93 on the
    replay of lesson 79's export and said 8 times in lessons 94–103. **Then (step 24):** the form work's lead «One sentence you know, said of someone
    else.», once a lesson in lessons 79–84.
 2. **Forms as choices (#528, owner 2026-11-12).** «New material should not be more numbers, colours and words to memorise; I want to feel a

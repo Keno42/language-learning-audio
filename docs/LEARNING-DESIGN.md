@@ -400,8 +400,11 @@ It is the first built with the long run's step 22 (#694).
   partly»). The third remark in a row on a question: lesson 78's quiet lesson was not a settlement. The cause is how the realtime voice performs a
   question; #678's options (a retake by ear, or a prompt of its own for question lines) wait for the owner.
 - **The long run, #429:** step 22 (#694) did not play: «Nú er komið að þér.» is taught in lesson 92 on the replay, after the phrases already queued. This
-  round's step 23 (#696) says the cue's other lead, «Put it together yourself.», «Settu setninguna saman.» ('put the sentence together', no listener's
+  round's step 23 (#696) says the cue's other lead, «Put it together yourself.», «Búðu til setninguna.» ('make the sentence', no listener's
   gender named): taught in lesson 93 on the replay of lesson 79's export, and said 8 times before «Segðu:» in lessons 94–103.
+- **The trust check (#631):** the owner's lookup of 2026-12-07 found 4 of step 22's pairs and 5 new pairs in no text: «setninguna saman» (step 23's
+  first wording, reworded in #696), three partner lines of smalltalk:8, the level lesson 79's new lines were taught for (reworded in #698, so lesson 88
+  still plays it), and «kannt setningarnar», in the known conversation's opening taught since lesson 75, which waits for the owner (#698).
 - **`meaning-gloss`:** none, the fifth lesson in a row.
 - **The other learner:** no new export since lesson 32 (2026-11-14).
 
