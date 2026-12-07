@@ -35,5 +35,23 @@ class ExerciseItemsTests(unittest.TestCase):
         self.assertTrue(outside, "learned items asked outside reviewed_items exist: the field is what lets the form name them")
 
 
+class FactsTests(unittest.TestCase):
+    """The bot's explanations build on what the course says of an item, not on what an LLM makes up (an explanation had «nágranni minn» in
+    English word order and «Mér er gaman» as an idiom): ``facts`` carries the item's literal words, its form's reason, the anchor frame its
+    word is like and its situation, only those it has."""
+
+    def test_an_item_carries_what_the_course_says_of_it(self):
+        from audiolesson.cli import _facts
+        cur = load_curriculum(ROOT / "curricula" / "is-en")
+        self.assertEqual(_facts(cur, cur.by_id["eg_hef_thad_gott"])["literal"], "I have it good.")
+        self.assertIn("«mér»", _facts(cur, cur.by_id["mer_lidur_illa"])["why"])
+        self.assertEqual(_facts(cur, cur.by_id["get_eg_fengid_reikninginn"])["like"], {"reikninginn": "um bankann"})
+        self.assertIn("bill", _facts(cur, cur.by_id["get_eg_fengid_reikninginn"])["situation"])
+        ja = load_curriculum(ROOT / "curricula" / "is-en", known_lang="ja")
+        self.assertNotRegex(_facts(ja, ja.by_id["get_eg_fengid_reikninginn"])["situation"], r"^[ -~]+$", "in the course's known language")
+        bare = next(i for i in cur.items if not (i.literal or i.form_why or i.like or i.situation or i.situations))
+        self.assertEqual(_facts(cur, bare), {}, "nothing to say: no field")
+
+
 if __name__ == "__main__":
     unittest.main()
