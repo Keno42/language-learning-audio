@@ -165,7 +165,7 @@ listening_intro = "A conversation to listen to. It has a few new expressions in 
 # the same, when some of the learner's lines in it are ones they know and will be asked for (#240)
 listening_intro_some_asked = "A conversation to listen to. It has a few new expressions in it: just hear those. You don't need to remember them. When a line you know comes, say it."
 # a scene played again, every line of the learner's one they can say (#263): nothing new, nothing only heard
-listening_intro_known = "The conversation again. Use your sentences. Say them when you are to speak."
+listening_intro_known = "The conversation again."  # each of the learner's turns has its own «Say …» cue (the owner, after lesson 79)
 # the same, with the learner's short set replies played in the model voice (#416): what is asked and what is played
 listening_intro_known_voiced = "The conversation again. Answer when you're told what to say. Short replies like yes, no and thanks are played for you."
 # #438: a scene heard again once the lesson has said that short replies are played
@@ -212,9 +212,6 @@ pick_out_need_number = "Listen, then answer: Which number?"
 pick_out_need_temperature = "Listen, then answer: What is the temperature?"
 pick_out_need_ask = "Listen, then answer: {ask}"
 # #429, lesson 75: the sentences an instruction of several is said from, each taught alone (``Item.made_of``); the lessons say the whole line
-known_dialogue_again = "The conversation again."
-known_dialogue_lines = "Use your sentences."
-known_dialogue_say = "Say them when you are to speak."
 pick_out_need_listen = "Listen and say it."
 need_question_number = "Which number?"
 need_question_temperature = "What is the temperature?"

@@ -511,10 +511,8 @@ class Builder:
 
     def command_item(self, key: str) -> Item | None:
         """#429: the phrase that says the instruction ``key`` in the target language, once the learner has it (met before, or taught in this
-        lesson); None while they do not, and the instruction is said in their language. One of several sentences (``made_of``) waits for a
-        sentence reworded since the learner met it (``Item.was``) until that sentence is taught (the owner, after lesson 79)."""
-        return next((i for i in self.cur.items if i.command == key and (self._had(i.id) or (i.made_of and all(self._had(p) for p in i.made_of)))
-                     and not any(self.cur.by_id[p].was and not self._had(p) for p in i.made_of)), None)
+        lesson); None while they do not, and the instruction is said in their language."""
+        return next((i for i in self.cur.items if i.command == key and (self._had(i.id) or (i.made_of and all(self._had(p) for p in i.made_of)))), None)
 
     def command_sentences(self, item: Item) -> list[str]:
         """The lines an instruction is said as: each of its sentences a clip of its own (``made_of``), else the phrase. Lesson 76: «Hvað kostar
@@ -2690,7 +2688,7 @@ class Builder:
             else:
                 key = "listening_intro_some_asked" if any(not t.expect or t.expect not in listening for t in turns) else "listening_intro"
             if key == "listening_intro_known":
-                self._instruct(sc, ex, key)  # #429 step 9: «Samtalið aftur. Notaðu setningarnar þínar. Segðu þær þegar þú átt að tala.» once taught
+                self._instruct(sc, ex, key)  # #429 step 9: «Samtalið aftur.» once taught
             else:
                 self._narr(sc, ex, self.prompts.get(key))
         if not heard_play:
