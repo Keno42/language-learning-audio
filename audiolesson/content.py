@@ -176,6 +176,9 @@ class Item:
     # (items: an instruction taught alone, or a line the learner has, such as the question «Hvað kostar þetta?»); it is never taught whole and is
     # said once the learner has each of them (``Planner.next_command``, ``Builder.command_item``). Its target is its parts' targets joined.
     made_of: list[str] = field(default_factory=list)
+    # A sentence of such an instruction reworded since learners met the whole names its earlier words here (the owner, after lesson 79: «You know
+    # your sentences.», how would the lesson know?): it is taught to a learner who met the whole, and the whole waits for it.
+    was: str = ""
     said_of_meaning: dict[str, str] = field(default_factory=dict)
     # #528 step 1 (the owner, 2026-11-12: «I want to feel a coach who makes me choose the right verb form»): a sentence the learner says with
     # «ég», said with other subjects. ``subjects_base`` is the «ég» sentence («Ég fer á morgun.»; for a pattern, one of its sentences),
@@ -936,7 +939,7 @@ def _slot_names(text: str) -> list[str]:
 # exercise is over.»; step 7: an aside's own lines, «A quick aside.» and «Back to the topic.» (``Builder.note``); step 8: a part's frame
 # inside its sentence, «These words are in the sentence:» and «This word is in the sentence:», and a build-up's lead, «Let's begin at the end.»
 # (``Builder._lead_instruct``); step 9: a line asked as a use of known words, «From words you know.» (``Builder._intro_from_known``), and a known
-# conversation's opening, «The conversation again. You know your sentences. Say them when you are to speak.» (``Builder.dialogue``); step 10: a pick-out's
+# conversation's opening, «The conversation again. Use your sentences. Say them when you are to speak.» (``Builder.dialogue``); step 10: a pick-out's
 # need, «Listen, then answer: How long does this take?» and «Listen, then answer: How much does this cost?» (``listening_tasks._build``); step 11: the next needs, «Listen, then answer: Which number? / At what time? / What is the temperature?»; step 12: a hinted cue's «The first word is:» (``Builder._framed_cue``); step 13: a heard learner line's «Here you say:» (``Builder.dialogue``); step 14: a part's sentence right after its practice, «Use it in a sentence.» (``Builder.lead_line``); step 16: a part of a conversation's opening, «Now part of a conversation.» (``transitions.OPENING_SAID``); step 17: a part's way back, «Enough of this conversation.» (``transitions.WAYS_BACK_SAID``), and a contrast's «Answer now.» (``Builder.contrast_choice``); step 18: the closing's announcement, «To finish: today's new material.»
 # (``Builder.final_block_announce``), and the goal's lead, «Today's goal:» (``Builder._say_goal``); step 19: a catch's «He answers:» / «She answers:», the
 # partner's answer to the learner's question (``listening_tasks._build``); step 20: the form work's lead in the goal, «Today's form work:»
@@ -1456,6 +1459,8 @@ def validate(cur: Curriculum) -> None:
                 raise CurriculumError(f"item {it.id!r}: its target is its made_of parts' targets joined by a space (#429, lesson 75)")
         elif it.command and len(_INSTRUCTION_SENTENCE.findall(it.target)) > 1:
             raise CurriculumError(f"item {it.id!r}: a taught instruction is one sentence; one of several names them in made_of (#429, lesson 75)")
+        if it.was and (it.was == it.target or not it.command):
+            raise CurriculumError(f"item {it.id!r}: was gives the earlier words of an instruction's sentence, reworded since")
         if it.instance_of or it.instance_fill or it.instance_form:
             c = cur.by_id.get(it.instance_of)
             if it.kind != "phrase" or c is None or c.kind != "construction":

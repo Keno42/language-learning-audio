@@ -748,7 +748,7 @@ class CommandTests(unittest.TestCase):
 
     def test_every_instruction_phrase_passes_the_trust_check(self):
         """#631: the lessons say no line with a pair of words that no Icelandic text has, and an instruction phrase held back is never taught,
-        so its English stays («Samtalið aftur. Þú kannt setningarnar þínar. …», #429 step 15: «kannt þínar» is in no text)."""
+        so its English stays (#429: «kannt þínar» and «kannt setningarnar» are in no text)."""
         self.assertIsNotNone(self.cur.trust)
         held = [it.id for it in self.cur.items if it.command and not self.cur.trust.usual(it.target)]
         self.assertEqual(held, [], "an instruction phrase the trust check holds back")
@@ -757,12 +757,12 @@ class CommandTests(unittest.TestCase):
         """#429 step 9 (lessons 66–73 on the replay of lesson 66's export, a part's frames and a build-up's lead taught in lessons 71–73: «Made of
         words you know.» 15 times and «The conversation again. You know your lines: say them when it's your turn.» 14, the most frequent English
         instructions left that an authored phrase can say): the first is «Úr orðum sem þú kannt.», a framing line with a beat after it, the
-        second «Samtalið aftur. Þú kannt setningarnar þínar. Segðu þær þegar þú átt að tala.»; the English after each in the lesson that teaches it and the next, alone from the
+        second «Samtalið aftur. Notaðu setningarnar þínar. Segðu þær þegar þú átt að tala.»; the English after each in the lesson that teaches it and the next, alone from the
         third; before, as always."""
         en = Prompts.load("en")
         items = {k: next(i for i in self.cur.items if i.command == k) for k in ("from_known", "listening_intro_known")}
         self.assertEqual([items[k].target for k in ("from_known", "listening_intro_known")],
-                         ["Úr orðum sem þú kannt.", "Samtalið aftur. Þú kannt setningarnar þínar. Segðu þær þegar þú átt að tala."])
+                         ["Úr orðum sem þú kannt.", "Samtalið aftur. Notaðu setningarnar þínar. Segðu þær þegar þú átt að tala."])
         # review of #588: the English says three things, the last the learner's action («say them when it's your turn»); once the English fades,
         # the Icelandic alone says all three, the action as «Segðu …»
         known = items["listening_intro_known"].target
@@ -773,7 +773,8 @@ class CommandTests(unittest.TestCase):
             learner = LearnerState("is", "en", "A1")
             learner.lessons_completed = 75
             if introduced is not None:
-                learner.items[items[key].id] = ItemState(stage="meaning", successes=2, recalled=2, last_outcome="recalled", introduced_lesson=introduced)
+                for k in (items[key].id, *items[key].made_of):  # the whole met, and its reworded sentence taught (``Item.was``)
+                    learner.items[k] = ItemState(stage="meaning", successes=2, recalled=2, last_outcome="recalled", introduced_lesson=introduced)
             b = builder(self.cur, learner=learner)
             sc = Script(76, "t", "is", "en")
             ex = sc.new_exercise("intro", "intro", [], "t")
@@ -786,7 +787,7 @@ class CommandTests(unittest.TestCase):
         self.assertTrue(all(g.speaker == COMMAND_VOICE for g in sc.segments if g.type == "speak"))
         self.assertEqual(said(75, "from_known", True)[0], [("speak", "Úr orðum sem þú kannt."), ("narrate", en.get("from_known"))])
         self.assertEqual(said(None, "from_known", True)[0], [("narrate", en.get("from_known"))], "before it is taught, as always")
-        known = [("speak", "Samtalið aftur."), ("speak", "Þú kannt setningarnar þínar."), ("speak", "Segðu þær þegar þú átt að tala.")]
+        known = [("speak", "Samtalið aftur."), ("speak", "Notaðu setningarnar þínar."), ("speak", "Segðu þær þegar þú átt að tala.")]
         self.assertEqual(said(60, "listening_intro_known", False)[0], known, "each sentence a line of its own (lesson 76)")
         self.assertEqual(said(75, "listening_intro_known", False)[0], known + [("narrate", en.get("listening_intro_known"))])
         self.assertEqual(said(None, "listening_intro_known", False)[0], [("narrate", en.get("listening_intro_known"))])
@@ -871,7 +872,7 @@ class CommandTests(unittest.TestCase):
         def taught_next(learner):
             return Planner(self.cur, learner, Prompts.load("en"), Timing(level="A1"), PlanConfig(minutes=30, seed=1), today=TODAY).next_command()
 
-        parts = ("samtalid_aftur_part", "thu_kannt_setningarnar_part", "segdu_thaer_part", "hlustadu_og_segdu_command", "hvada_numer_command",
+        parts = ("samtalid_aftur_part", "notadu_setningarnar_part", "segdu_thaer_part", "hlustadu_og_segdu_command", "hvada_numer_command",
                  "hvad_er_hitinn_command")
         fresh = learner_with(())
         for k in parts + ("samtalid_aftur_command", "hlustadu_tima_command"):
@@ -880,7 +881,15 @@ class CommandTests(unittest.TestCase):
         had_whole = learner_with(("samtalid_aftur_command",))
         for k in parts:
             had_whole.items.pop(k, None)
-        self.assertEqual(taught_next(had_whole).id, "hlustadu_og_segdu_command", "lesson 75's learner: the conversation's parts not again")
+        # the owner, after lesson 79: «You know your sentences.» became «Use your sentences.» (``was``): lesson 75's learner is
+        # taught the reworded sentence, not the two that stayed, and the line waits for it
+        self.assertEqual(self.cur.by_id["notadu_setningarnar_part"].was, "Þú kannt setningarnar þínar.")
+        self.assertEqual(taught_next(had_whole).id, "notadu_setningarnar_part", "only the sentence whose words changed")
+        reworded = had_whole
+        self.assertIsNone(builder(self.cur, learner=reworded).command_item("listening_intro_known"), "the line waits for its new sentence")
+        reworded.items["notadu_setningarnar_part"] = ItemState(stage="meaning", successes=2, recalled=2, last_outcome="recalled", introduced_lesson=60)
+        self.assertEqual(builder(self.cur, learner=reworded).command_item("listening_intro_known").id, "samtalid_aftur_command")
+        self.assertEqual(taught_next(reworded).id, "hlustadu_og_segdu_command", "then the conversation's parts not again")
 
         en = Prompts.load("en")
         need = self.cur.by_id["hlustadu_verd_command"]
@@ -1042,7 +1051,7 @@ class CommandTests(unittest.TestCase):
                                  "aftur_ad_tala_command", "samtalinu_lokid_command", "stutt_samtal_command", "segdu_command", "hvernig_segir_madur_command",
                                  "klaradu_setninguna_command", "eitthvad_nytt_command", "segdu_hverja_setningu_command", "aefingunni_lokid_command",
                                  "sma_utudur_command", "aftur_ad_efninu_command",
-                                 "thessi_ord_command", "byrjum_a_endanum_command", "thetta_ord_command", "ur_ordum_command", "samtalid_aftur_part", "thu_kannt_setningarnar_part", "segdu_thaer_part", "samtalid_aftur_command",
+                                 "thessi_ord_command", "byrjum_a_endanum_command", "thetta_ord_command", "ur_ordum_command", "samtalid_aftur_part", "notadu_setningarnar_part", "segdu_thaer_part", "samtalid_aftur_command",
                                  "hlustadu_og_segdu_command", "hvada_numer_command", "hvad_er_hitinn_command", "hlustadu_tima_command", "hlustadu_verd_command", "hlustadu_numer_command", "hlustadu_klukkan_command", "hlustadu_hiti_command",
                                  "fyrsta_ordid_command", "her_segir_madur_command", "notadu_thad_i_setningu_command",
                                  "hluti_af_samtali_command", "nog_af_samtali_command", "svaradu_nuna_command",

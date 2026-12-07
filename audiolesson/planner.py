@@ -1737,8 +1737,8 @@ class Planner:
         if self.learner.lessons_completed < self.cfg.commands_from:
             return None
         # #429, lesson 75's remark: an instruction of several sentences (``made_of``) is never taught whole, and a part of one the learner met
-        # whole (taught before the split) is not taught again
-        had_whole = {p for i in self.cur.items if i.made_of and self.learner.has_met(i.id) for p in i.made_of}
+        # whole (taught before the split) is not taught again, unless it was reworded since (``Item.was``, the owner after lesson 79)
+        had_whole = {p for i in self.cur.items if i.made_of and self.learner.has_met(i.id) for p in i.made_of if not self.cur.by_id[p].was}
         return next((i for i in self.cur.items if i.command and not i.made_of and i.id not in had_whole and not self.learner.has_met(i.id)
                      and i.id not in self.learner.embedded and self.usual_item(i)), None)
 

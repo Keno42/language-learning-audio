@@ -20,7 +20,7 @@
 # «Kláraðu setninguna:», and a build-up's lead, «Byrjum á endanum.» («Let's build it up from the end.»: 13), said before «Endurtaktu.».
 # Lessons 66–73 on the replay of lesson 66's export (a part's frames and a build-up's lead taught in lessons 71–73) for «Úr orðum sem þú
 # kannt.» («Made of words you know.»: 15 times in eight lessons), a framing line before a line asked as a use of known words, and a known
-# conversation's opening, «Samtalið aftur. Þú kannt setningarnar þínar. Segðu þær þegar þú átt að tala.» («The conversation again. You know your
+# conversation's opening, «Samtalið aftur. Notaðu setningarnar þínar. Segðu þær þegar þú átt að tala.» («The conversation again. You know your
 # lines: say them when it's your turn.»: 14), each of the English line's three parts said, the last the learner's action; it builds on
 # «setninguna», «Segðu hverja setningu.» and «Aftur að tala.» (review of #588: without «Segðu þær …», the action went with the English;
 # the owner chose «þegar þú átt að tala», words the learner has, over «þegar röðin kemur að þér», which brings a new word).
@@ -295,7 +295,9 @@ command = "from_known"
 
 # #429, lesson 75's remark («the new instruction was too long; split one this long»): a taught instruction is one sentence. A known
 # conversation's opening is said from its three, each taught alone; a learner who was taught it whole is not taught them again
-# (``Planner.next_command``). Candidates until native-checked (#209).
+# (``Planner.next_command``), unless reworded since (``was``): the owner, after lesson 79, did not want «You know your sentences.» (how would the
+# lesson know?) and asked for a short line about using them, so «Notaðu setningarnar þínar.» ('use your sentences') is taught to a learner who met
+# the line before, and the line waits for it. Candidates until native-checked (#209).
 [[items]]
 id = "samtalid_aftur_part"
 kind = "phrase"
@@ -309,16 +311,17 @@ topics = ["instructions"]
 command = "known_dialogue_again"
 
 [[items]]
-id = "thu_kannt_setningarnar_part"
+id = "notadu_setningarnar_part"
 kind = "phrase"
-target = "Þú kannt setningarnar þínar."
-meaning = "the instruction \"You know your sentences\""
-meaning_ja = "指示の「あなたの文は知っています」"
-meaning_spoken = "An instruction: You know your sentences"
-meaning_spoken_ja = "指示：あなたの文は知っています"
+target = "Notaðu setningarnar þínar."
+meaning = "the instruction \"Use your sentences\""
+meaning_ja = "指示の「自分の文を使ってください」"
+meaning_spoken = "An instruction: Use your sentences"
+meaning_spoken_ja = "指示：自分の文を使ってください"
 difficulty = 1
 topics = ["instructions"]
 command = "known_dialogue_lines"
+was = "Þú kannt setningarnar þínar."
 
 [[items]]
 id = "segdu_thaer_part"
@@ -335,15 +338,15 @@ command = "known_dialogue_say"
 [[items]]
 id = "samtalid_aftur_command"
 kind = "phrase"
-target = "Samtalið aftur. Þú kannt setningarnar þínar. Segðu þær þegar þú átt að tala."
-meaning = "the instruction \"The conversation again. You know your sentences. Say them when you are to speak\""
-meaning_ja = "指示の「もう一度、会話です。あなたの文は知っています。話す番になったら言ってください」"
-meaning_spoken = "An instruction: The conversation again. You know your sentences. Say them when you are to speak"
-meaning_spoken_ja = "指示：もう一度、会話です。あなたの文は知っています。話す番になったら言ってください"
+target = "Samtalið aftur. Notaðu setningarnar þínar. Segðu þær þegar þú átt að tala."
+meaning = "the instruction \"The conversation again. Use your sentences. Say them when you are to speak\""
+meaning_ja = "指示の「もう一度、会話です。自分の文を使ってください。話す番になったら言ってください」"
+meaning_spoken = "An instruction: The conversation again. Use your sentences. Say them when you are to speak"
+meaning_spoken_ja = "指示：もう一度、会話です。自分の文を使ってください。話す番になったら言ってください"
 difficulty = 1
 topics = ["instructions"]
 command = "listening_intro_known"
-made_of = ["samtalid_aftur_part", "thu_kannt_setningarnar_part", "segdu_thaer_part"]
+made_of = ["samtalid_aftur_part", "notadu_setningarnar_part", "segdu_thaer_part"]
 
 # #429, lesson 75: a pick-out's need is the question the learner asks for that information, then «Hlustaðu og segðu það.», taught once
 # for every need; «Hvaða númer?» and «Hvað er hitinn?», questions the course has no item for, are taught alone, the others are lines the learner
