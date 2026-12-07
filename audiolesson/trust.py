@@ -28,6 +28,8 @@ from .text import WORD
 
 FILE_NAME = "pairs.json"
 CONFIRMED_NAME = "confirmed.toml"
+ATTESTED_NAME = "attested.toml"
+ATTESTED_BY = ("native", "learner")
 TOOL_HINT = "python tools/attest_pairs.py <curriculum>"
 _SOURCE = re.compile(r"#\d+")  # the issue that records a confirmation («#673»): the record names no person and no date
 # a stretch of words ends at any character that is neither a letter nor white space: punctuation, a digit, a hyphen
@@ -99,6 +101,9 @@ class Trust:
     pairs: dict[str, int] = field(default_factory=dict)
     words: dict[str, int] = field(default_factory=dict)
     confirmed: dict[str, str] = field(default_factory=dict)  # a line as the course says it → its issue («#673»)
+    # #700: the pairs and lone words of the patterns Icelanders used in conversation (``attested.toml``), each counted as found
+    attested_pairs: frozenset[str] = frozenset()
+    attested_words: frozenset[str] = frozenset()
 
     def verdict(self, text: str) -> Verdict:
         if text.strip() in self.confirmed:
@@ -106,7 +111,9 @@ class Trust:
         p = parts(text)
         absent: list[str] = []
         missing: list[str] = []
-        for key, table in [(k, self.pairs) for k in p.pairs] + [(k, self.words) for k in p.words]:
+        for key, table, heard in [(k, self.pairs, self.attested_pairs) for k in p.pairs] + [(k, self.words, self.attested_words) for k in p.words]:
+            if key in heard:
+                continue  # #700: used in conversation by a native speaker, or understood by one: found
             n = table.get(key)
             if n is None:
                 missing.append(key)
@@ -127,7 +134,9 @@ def load(curriculum_dir: str | Path) -> Trust | None:
     if not path.exists():
         return None
     raw = json.loads(path.read_text(encoding="utf-8"))
-    return Trust(pairs=dict(raw.get("pairs", {})), words=dict(raw.get("words", {})), confirmed=load_confirmed(curriculum_dir))
+    pairs, words = attested_parts(load_attested(curriculum_dir))
+    return Trust(pairs=dict(raw.get("pairs", {})), words=dict(raw.get("words", {})), confirmed=load_confirmed(curriculum_dir),
+                 attested_pairs=pairs, attested_words=words)
 
 
 def confirmed_path(curriculum_dir: str | Path) -> Path:
@@ -161,6 +170,56 @@ def load_confirmed(curriculum_dir: str | Path) -> dict[str, str]:
             raise CurriculumError(f"{path}: «{line}» is confirmed twice")
         out[line] = source
     return out
+
+
+def attested_path(curriculum_dir: str | Path) -> Path:
+    return Path(curriculum_dir) / "trust" / ATTESTED_NAME
+
+
+_PATTERN_WORDS = re.compile(r"^[^\W\d_]+(?:[ ’'][^\W\d_]+)*$")
+
+
+def load_attested(curriculum_dir: str | Path) -> list[dict]:
+    """#700: the patterns and idioms Icelanders used in the owner's conversations, ``[[attested]]`` tables of ``pattern``, ``by`` and ``source``.
+    A pattern is a fragment in lower case, «…» where its words vary («komdu með …», «fara illa í mig»): never a sentence (no capital, no
+    sentence-final punctuation), no name, no digit, so the record keeps the phrase and nothing of the conversation. ``by`` is «native» (a
+    native speaker wrote it) or «learner» (the learner wrote it and a native speaker understood it); ``source`` the issue that records it."""
+    path = attested_path(curriculum_dir)
+    if not path.exists():
+        return []
+    try:
+        raw = tomllib.loads(path.read_text(encoding="utf-8"))
+    except tomllib.TOMLDecodeError as e:
+        raise CurriculumError(f"{path}: {e}") from None
+    entries = raw.get("attested", [])
+    if set(raw) - {"attested"} or not isinstance(entries, list):
+        raise CurriculumError(f"{path}: only [[attested]] tables, each a pattern, by and source")
+    seen: set[str] = set()
+    for n, entry in enumerate(entries, 1):
+        if not isinstance(entry, dict) or set(entry) != {"pattern", "by", "source"}:
+            keys = sorted(entry) if isinstance(entry, dict) else type(entry).__name__
+            raise CurriculumError(f"{path}: entry {n} has {keys}; an entry is its pattern, by and source, nothing else")
+        pattern, by, source = entry["pattern"], entry["by"], entry["source"]
+        if by not in ATTESTED_BY or not isinstance(source, str) or not _SOURCE.fullmatch(source.strip()):
+            raise CurriculumError(f"{path}: entry {n} needs by in {ATTESTED_BY} and the issue that records it as its source («#700»)")
+        pieces = [p.strip() for p in str(pattern).split("…")]
+        if not isinstance(pattern, str) or pattern != pattern.lower() or not any(pieces) or not all(not p or _PATTERN_WORDS.match(p) for p in pieces):
+            raise CurriculumError(f"{path}: entry {n}, {pattern!r}: a pattern is lower-case words, «…» where they vary; no sentence, name, digit or punctuation")
+        if pattern in seen:
+            raise CurriculumError(f"{path}: «{pattern}» is recorded twice")
+        seen.add(pattern)
+    return entries
+
+
+def attested_parts(entries: list[dict]) -> tuple[frozenset[str], frozenset[str]]:
+    """The pairs and lone words of the patterns' fixed words (``parts``: «…» ends a stretch, so no pair crosses a slot)."""
+    pairs: set[str] = set()
+    words: set[str] = set()
+    for entry in entries:
+        p = parts(entry["pattern"])
+        pairs.update(p.pairs)
+        words.update(p.words)
+    return frozenset(pairs), frozenset(words)
 
 
 def save(curriculum_dir: str | Path, trust: Trust, about: dict) -> None:
