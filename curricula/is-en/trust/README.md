@@ -2,7 +2,7 @@
 
 `pairs.json` says, for each pair of neighbouring words the course says (`pairs`) and each word that stands alone in a line (`words`),
 how many corpora of present-day Icelandic have it; 0 means none. It is made by `tools/attest_pairs.py`. `confirmed.toml` lists the lines a
-native speaker confirmed. Both are read offline by `audiolesson/trust.py` (the trust check; the owner's rule of 2026-11-28: a line whose
+native speaker confirmed, and `attested.toml` the patterns Icelanders used in conversation. Both are read offline by `audiolesson/trust.py` (the trust check; the owner's rule of 2026-11-28: a line whose
 every pair is found in texts Icelanders wrote counts as checked, and so does a line a native speaker confirmed, #631).
 
 ## Lines a native speaker confirmed
@@ -12,6 +12,14 @@ yes to such a line goes in `confirmed.toml`, one `[[confirmed]]` table a line: `
 issue that records the confirmation («#673»). Nothing else goes in an entry: no name, no date. The yes is for that line as written, not
 for its pairs: another line with the same pair is still judged by the texts. `validate` fails on a confirmed line the course does not say,
 so a line reworded later needs its entry corrected or dropped.
+
+## Patterns heard in conversation
+
+`attested.toml` records the patterns and idioms Icelanders used in the owner's conversations with a native speaker (#700). Each entry is a
+fragment, never a sentence: lower case, «…» where its words vary («komdu með …», «kaupa í matinn»), with no name, no number and no date,
+and `by`, «native» (a native speaker wrote it) or «learner» (the learner wrote it and a native speaker understood it), and `source`, the
+issue. The pairs and lone words of a pattern's fixed words count as found: the trust check does not flag them, whatever the corpora say.
+Nothing else reads the file.
 
 ## Where the counts come from
 

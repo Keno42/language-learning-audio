@@ -1,0 +1,224 @@
+# #700: patterns and idioms Icelanders used in the owner's conversations with a native speaker. Fragments, never sentences: lower case,
+# «…» where the words vary, no name, no number, no date (`trust.load_attested` enforces it). The pairs of neighbouring words and the
+# lone words of each pattern's fixed words count as found in the trust check (#631); nothing else reads this file.
+# by: «native» (a native speaker wrote it) or «learner» (the learner wrote it and a native speaker understood it).
+
+[[attested]]
+pattern = "hvaða … ertu að fara í"
+by = "native"
+source = "#700"
+
+[[attested]]
+pattern = "ef þú þarft að …"
+by = "native"
+source = "#700"
+
+[[attested]]
+pattern = "þá mæli ég með …"
+by = "native"
+source = "#700"
+
+[[attested]]
+pattern = "það er ódýrasta …"
+by = "native"
+source = "#700"
+
+[[attested]]
+pattern = "frábært"
+by = "native"
+source = "#700"
+
+[[attested]]
+pattern = "ég hef séð … oft"
+by = "native"
+source = "#700"
+
+[[attested]]
+pattern = "það þarf að vera nógu …"
+by = "native"
+source = "#700"
+
+[[attested]]
+pattern = "komdu með …"
+by = "native"
+source = "#700"
+
+[[attested]]
+pattern = "hlý föt"
+by = "native"
+source = "#700"
+
+[[attested]]
+pattern = "rétt hjá …"
+by = "native"
+source = "#700"
+
+[[attested]]
+pattern = "ég labba þangað oft"
+by = "native"
+source = "#700"
+
+[[attested]]
+pattern = "það er fallegur …"
+by = "native"
+source = "#700"
+
+[[attested]]
+pattern = "þú ættir að geta …"
+by = "native"
+source = "#700"
+
+[[attested]]
+pattern = "geta labbað undir …"
+by = "native"
+source = "#700"
+
+[[attested]]
+pattern = "ef það er ekki of …"
+by = "native"
+source = "#700"
+
+[[attested]]
+pattern = "of hált"
+by = "native"
+source = "#700"
+
+[[attested]]
+pattern = "þetta var í …"
+by = "native"
+source = "#700"
+
+[[attested]]
+pattern = "… er frábært"
+by = "native"
+source = "#700"
+
+[[attested]]
+pattern = "þú getur keypt …"
+by = "native"
+source = "#700"
+
+[[attested]]
+pattern = "með nokkrum brögðum"
+by = "native"
+source = "#700"
+
+[[attested]]
+pattern = "ég er byrjuð að …"
+by = "native"
+source = "#700"
+
+[[attested]]
+pattern = "kaupa í matinn"
+by = "native"
+source = "#700"
+
+[[attested]]
+pattern = "út vikuna"
+by = "native"
+source = "#700"
+
+[[attested]]
+pattern = "á sunnudögum"
+by = "native"
+source = "#700"
+
+[[attested]]
+pattern = "þá þarf ég ekki að …"
+by = "native"
+source = "#700"
+
+[[attested]]
+pattern = "fara í búðina"
+by = "native"
+source = "#700"
+
+[[attested]]
+pattern = "alla daga"
+by = "native"
+source = "#700"
+
+[[attested]]
+pattern = "eiginlega ekki"
+by = "native"
+source = "#700"
+
+[[attested]]
+pattern = "fara illa í mig"
+by = "native"
+source = "#700"
+
+[[attested]]
+pattern = "en ég myndi velja …"
+by = "native"
+source = "#700"
+
+[[attested]]
+pattern = "það eru samt til mörg …"
+by = "native"
+source = "#700"
+
+[[attested]]
+pattern = "hreint skyr"
+by = "native"
+source = "#700"
+
+[[attested]]
+pattern = "ekkert mál"
+by = "native"
+source = "#700"
+
+[[attested]]
+pattern = "hvað verðuru lengi á …"
+by = "native"
+source = "#700"
+
+[[attested]]
+pattern = "það er byrjað að vera mjög …"
+by = "native"
+source = "#700"
+
+[[attested]]
+pattern = "vonandi sérðu …"
+by = "native"
+source = "#700"
+
+[[attested]]
+pattern = "takk fyrir upplýsingarnar og meðmælin"
+by = "learner"
+source = "#700"
+
+[[attested]]
+pattern = "þær taka allan daginn"
+by = "learner"
+source = "#700"
+
+[[attested]]
+pattern = "sérðu oft …"
+by = "learner"
+source = "#700"
+
+[[attested]]
+pattern = "verslarðu líka í …"
+by = "learner"
+source = "#700"
+
+[[attested]]
+pattern = "borðarðu oft …"
+by = "learner"
+source = "#700"
+
+[[attested]]
+pattern = "… er í uppáhaldi hjá þér"
+by = "learner"
+source = "#700"
+
+[[attested]]
+pattern = "til að búa til …"
+by = "learner"
+source = "#700"
+
+[[attested]]
+pattern = "brauð ost og skinku"
+by = "learner"
+source = "#700"
