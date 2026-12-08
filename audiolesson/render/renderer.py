@@ -26,11 +26,14 @@ from ..timing import Timing
 from .audio import PROVIDER_TAIL_MS, AudioClip, concat, loudness, read_wav, scaled, silence, to_mp3, write_wav
 from .tts import PROVIDERS, Provider, cache_family, get_provider
 
-# Spelling substitutions applied only to target-language text sent to the TTS engine; the
-# curriculum, transcript and cues keep the real spelling. "Halló" the greeting is a loanword
-# with a plain l ([ˈhal(ː)ou]), but TTS pre-aspirates the native geminate ([ˈhatlou]).
+# Spelling substitutions applied only to the text sent to the TTS engine, by the segment's language; the curriculum, transcript, cues and
+# review keep the real spelling. "Halló" the greeting is a loanword with a plain l ([ˈhal(ː)ou]), but TTS pre-aspirates the native geminate
+# ([ˈhatlou]). English "read" in the present, alone or with nothing that tells the tense, is said as the past [rɛd] (#704, lesson 80: «I read.»,
+# the meaning of «Ég les.», heard as the past): each line the course says it in the present is sent as "reed". A past «read» stays as written.
 RESPELL_FOR_SPEECH: dict[str, list[tuple[str, str]]] = {
     "is": [("Halló", "Haló")],
+    "en": [("I read.", "I reed."), ("Say you read.", "Say you reed."), ("You read the board.", "You reed the board."),
+           ("schoolchildren read ", "schoolchildren reed ")],
 }
 
 
