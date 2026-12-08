@@ -3,8 +3,9 @@
 
 # #327: the bar (A5, Tier A). A beer ordered and its price caught, a free seat at the counter, a toast and where you're from, then
 # the price of a red wine, another beer and thanks for the evening. One evening: the beer's price is said once (level 1), and level 3
-# asks another drink's, so no play gives the same beer two prices (review of #708). Every learner line is said with items the course
-# already has, so each level can play once those are taught. Candidates until native-checked (#209).
+# asks another drink's, dearer than any beer price (2500–3000 kr against 1600–2000), so no play gives the same beer two prices or
+# makes the wine as cheap as the beer (review of #708). Every learner line is said with items the course already has, so each level
+# can play once those are taught. Candidates until native-checked (#209).
 [[themes]]
 id = "bar"
 scenario = "A5"
@@ -54,8 +55,8 @@ turns = [
   { who = "partner", say = "Tvö þúsund og fimm hundruð krónur.", meaning = "Two thousand five hundred krónur.", meaning_ja = "2500クローナです。", probes = [
       { kind = "price", answer = "tvö þúsund og fimm hundruð krónur", meanings = { en = "two thousand five hundred krónur", ja = "2500クローナ" } },
     ], variants = [
-      { say = "Tvö þúsund og tvö hundruð krónur.", meaning = "Two thousand two hundred krónur.", meaning_ja = "2200クローナです。", probes = [{ kind = "price", answer = "tvö þúsund og tvö hundruð krónur", meanings = { en = "two thousand two hundred krónur", ja = "2200クローナ" } }] },
-      { say = "Tvö þúsund krónur.", meaning = "Two thousand krónur.", meaning_ja = "2000クローナです。", probes = [{ kind = "price", answer = "tvö þúsund krónur", meanings = { en = "two thousand krónur", ja = "2000クローナ" } }] },
+      { say = "Tvö þúsund og átta hundruð krónur.", meaning = "Two thousand eight hundred krónur.", meaning_ja = "2800クローナです。", probes = [{ kind = "price", answer = "tvö þúsund og átta hundruð krónur", meanings = { en = "two thousand eight hundred krónur", ja = "2800クローナ" } }] },
+      { say = "Þrjú þúsund krónur.", meaning = "Three thousand krónur.", meaning_ja = "3000クローナです。", probes = [{ kind = "price", answer = "þrjú þúsund krónur", meanings = { en = "three thousand krónur", ja = "3000クローナ" } }] },
     ] },
   { who = "you", cue = "That's more than a beer. Order another beer instead.", cue_ja = "ビールより高いですね。やっぱりビールをもう一杯頼んでください。", aim = "order another beer", aim_ja = "もう一杯頼む", say = "Annan bjór, takk.", items = ["annan_bjor_takk"] },
   { who = "partner", say = "Gjörðu svo vel.", meaning = "Here you are.", meaning_ja = "どうぞ。" },
