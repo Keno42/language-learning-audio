@@ -1,0 +1,63 @@
+# Lesson themes: one file a theme, read in file-name order (`load_records`). The format and its rules: themes-01-cafe.toml's
+# header and audiolesson/themes.py.
+
+# #327: the bar (A5, Tier A). A beer ordered and its price caught, a free seat at the counter, a toast and where you're from, then
+# another beer and thanks for the evening. Every learner line is said with items the scenario already has, so each level can play once
+# those are taught. Candidates until native-checked (#209).
+[[themes]]
+id = "bar"
+scenario = "A5"
+title = "Bar"
+title_ja = "バー"
+setting = "An evening at a bar: a beer at the counter, a seat next to a local, a toast, another round."
+setting_ja = "夜のバー。カウンターでビールを頼み、地元の人の隣に座って乾杯し、もう一杯頼む。"
+scene_line = "You're at a bar in the evening."
+scene_line_ja = "夜、バーに来ています。"
+topics = ["food"]
+[[themes.levels]]
+goal = "Order a beer and catch the price."
+goal_ja = "ビールを注文し、値段を聞き取る。"
+turns = [
+  { who = "partner", say = "Gott kvöld! Hvað má bjóða þér?", meaning = "Good evening! What can I get you?", meaning_ja = "こんばんは！何にしますか？", variants = [
+      { say = "Hæ! Hvað má bjóða þér?", meaning = "Hi! What can I get you?", meaning_ja = "こんにちは！何にしますか？" },
+    ] },
+  { who = "you", cue = "Greet the bartender, and order a beer.", cue_ja = "バーテンダーにあいさつして、ビールを注文してください。", aim = "order a beer", aim_ja = "ビールを注文する", say = "Gott kvöld. Ég ætla að fá bjór.", items = ["gott_kvold", "eg_aetla_ad_fa", "bjor"] },
+  { who = "partner", say = "Gjörðu svo vel. Það eru átján hundruð krónur.", meaning = "Here you are. That's eighteen hundred krónur.", meaning_ja = "どうぞ。1800クローナです。", probes = [
+      { kind = "price", answer = "átján hundruð krónur", meanings = { en = "eighteen hundred krónur", ja = "1800クローナ" } },
+    ], variants = [
+      { say = "Gjörðu svo vel. Það eru sextán hundruð krónur.", meaning = "Here you are. That's sixteen hundred krónur.", meaning_ja = "どうぞ。1600クローナです。", probes = [{ kind = "price", answer = "sextán hundruð krónur", meanings = { en = "sixteen hundred krónur", ja = "1600クローナ" } }] },
+      { say = "Gjörðu svo vel. Það eru tvö þúsund krónur.", meaning = "Here you are. That's two thousand krónur.", meaning_ja = "どうぞ。2000クローナです。", probes = [{ kind = "price", answer = "tvö þúsund krónur", meanings = { en = "two thousand krónur", ja = "2000クローナ" } }] },
+    ] },
+  { who = "you", cue = "Thank him.", cue_ja = "お礼を言ってください。", aim = "thank him", aim_ja = "お礼を言う", say = "Takk.", items = ["takk"] },
+]
+[[themes.levels]]
+goal = "Ask for the free seat, toast, and say where you're from and why you're here."
+goal_ja = "空いている席を聞き、乾杯して、どこから来たか、何で来ているかを言う。"
+turns = [
+  { who = "you", cue = "The bar is full. Ask the man at the counter if the seat next to him is free.", cue_ja = "バーは満席です。カウンターの男性に、隣の席が空いているか聞いてください。", aim = "ask if a seat is free", aim_ja = "席が空いているか聞く", say = "Er þetta sæti laust?", items = ["er_thetta_saeti_laust"] },
+  { who = "partner", say = "Já, gjörðu svo vel.", meaning = "Yes, go ahead.", meaning_ja = "ええ、どうぞ。", variants = [
+      { say = "Já, endilega.", meaning = "Yes, by all means.", meaning_ja = "ええ、ぜひどうぞ。" },
+    ] },
+  { who = "you", cue = "He raises his glass to you. Say cheers.", cue_ja = "彼がグラスを上げました。乾杯と言ってください。", aim = "toast", aim_ja = "乾杯する", say = "Skál!", items = ["skal"] },
+  { who = "partner", say = "Skál! Hvaðan ert þú?", meaning = "Cheers! Where are you from?", meaning_ja = "乾杯！どちらから？" },
+  { who = "you", cue = "Say you're from Japan.", cue_ja = "日本から来たと言ってください。", aim = "say where you're from", aim_ja = "どこから来たか言う", say = "Ég er frá Japan.", items = ["eg_er_fra_japan"] },
+  { who = "partner", say = "Vá! Ertu hér í fríi?", meaning = "Wow! Are you here on holiday?", meaning_ja = "へえ！休暇で来てるの？" },
+  { who = "you", cue = "Say yes, you're on holiday.", cue_ja = "はい、休暇中ですと言ってください。", aim = "say you're on holiday", aim_ja = "休暇中だと言う", say = "Já, ég er í fríi.", items = ["ja", "eg_er_i_frii"] },
+  { who = "partner", say = "Gaman að heyra.", meaning = "Nice to hear.", meaning_ja = "それはいいね。" },  # a reaction: no gloss, so no catch takes it out of the exchange
+]
+[[themes.levels]]
+goal = "Ask what a beer costs, order another, and thank your new friend for the evening."
+goal_ja = "ビールの値段を聞いてもう一杯頼み、新しい友だちに今夜のお礼を言う。"
+turns = [
+  { who = "you", cue = "Your glass is empty. Ask the bartender how much a beer is.", cue_ja = "グラスが空になりました。バーテンダーにビールはいくらか聞いてください。", aim = "ask what a beer costs", aim_ja = "ビールの値段を聞く", say = "Hvað kostar bjór?", items = ["hvad_kostar", "bjor"] },
+  { who = "partner", say = "Sextán hundruð krónur.", meaning = "Sixteen hundred krónur.", meaning_ja = "1600クローナです。", probes = [
+      { kind = "price", answer = "sextán hundruð krónur", meanings = { en = "sixteen hundred krónur", ja = "1600クローナ" } },
+    ], variants = [
+      { say = "Tólf hundruð krónur.", meaning = "Twelve hundred krónur.", meaning_ja = "1200クローナです。", probes = [{ kind = "price", answer = "tólf hundruð krónur", meanings = { en = "twelve hundred krónur", ja = "1200クローナ" } }] },
+      { say = "Fjórtán hundruð krónur.", meaning = "Fourteen hundred krónur.", meaning_ja = "1400クローナです。", probes = [{ kind = "price", answer = "fjórtán hundruð krónur", meanings = { en = "fourteen hundred krónur", ja = "1400クローナ" } }] },
+    ] },
+  { who = "you", cue = "Order another beer.", cue_ja = "ビールをもう一杯頼んでください。", aim = "order another beer", aim_ja = "もう一杯頼む", say = "Annan bjór, takk.", items = ["annan_bjor_takk"] },
+  { who = "partner", say = "Gjörðu svo vel.", meaning = "Here you are.", meaning_ja = "どうぞ。" },
+  { who = "you", cue = "Later, you leave. Thank the man next to you for the evening.", cue_ja = "しばらくして帰ります。隣の男性に今夜のお礼を言ってください。", aim = "thank him for the evening", aim_ja = "今夜のお礼を言う", say = "Takk fyrir kvöldið.", items = ["takk_fyrir_kvoldid"] },
+  { who = "partner", say = "Sömuleiðis. Góða nótt!", meaning = "Likewise. Good night!", meaning_ja = "こちらこそ。おやすみ！" },  # a reaction: no gloss, so no catch takes it out of the exchange
+]
