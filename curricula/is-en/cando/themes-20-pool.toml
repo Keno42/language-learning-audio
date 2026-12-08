@@ -1,0 +1,52 @@
+# Lesson themes: one file a theme, read in file-name order (`load_records`). The format and its rules: themes-01-cafe.toml's
+# header and audiolesson/themes.py.
+
+# #327: the public pool (A6, Tier A). An adult entry bought and its price caught, the shower before the pool (the rule every pool's
+# signs state) and where the hot tub is, then a few lines with a local in the hot tub. Every learner line is said with items the
+# scenario already has, so each level can play once those are taught. Candidates until native-checked (#209).
+[[themes]]
+id = "pool"
+scenario = "A6"
+title = "Public pool"
+title_ja = "公共の温泉プール"
+setting = "A public swimming pool: an entry at the desk, a shower first, the hot tub outside."
+setting_ja = "公共の温泉プール。受付で入場券を買い、まずシャワーを浴び、屋外のホットタブへ。"
+scene_line = "You're at a public swimming pool."
+scene_line_ja = "公共の温泉プールに来ています。"
+topics = ["town"]
+[[themes.levels]]
+goal = "Buy one adult entry and catch the price."
+goal_ja = "大人一人分の入場券を買い、値段を聞き取る。"
+turns = [
+  { who = "partner", say = "Góðan daginn!", meaning = "Good day!", meaning_ja = "こんにちは！", variants = [
+      { say = "Hæ!", meaning = "Hi!", meaning_ja = "こんにちは！" },
+    ] },
+  { who = "you", cue = "Greet the cashier, and ask for one adult entry.", cue_ja = "受付の人にあいさつして、大人一人と伝えてください。", aim = "buy one adult entry", aim_ja = "大人一人分の入場券を買う", say = "Góðan daginn. Einn fullorðinn, takk.", items = ["godan_daginn", "einn_fullordinn_takk"] },
+  { who = "partner", say = "Það eru tólf hundruð krónur.", meaning = "That's twelve hundred krónur.", meaning_ja = "1200クローナです。", probes = [
+      { kind = "price", answer = "tólf hundruð krónur", meanings = { en = "twelve hundred krónur", ja = "1200クローナ" } },
+    ], variants = [
+      { say = "Það eru sextán hundruð krónur.", meaning = "That's sixteen hundred krónur.", meaning_ja = "1600クローナです。", probes = [{ kind = "price", answer = "sextán hundruð krónur", meanings = { en = "sixteen hundred krónur", ja = "1600クローナ" } }] },
+      { say = "Það eru átján hundruð krónur.", meaning = "That's eighteen hundred krónur.", meaning_ja = "1800クローナです。", probes = [{ kind = "price", answer = "átján hundruð krónur", meanings = { en = "eighteen hundred krónur", ja = "1800クローナ" } }] },
+    ] },
+  { who = "you", cue = "Thank her.", cue_ja = "お礼を言ってください。", aim = "thank her", aim_ja = "お礼を言う", say = "Takk.", items = ["takk"] },
+]
+[[themes.levels]]
+goal = "Ask where the shower is, catch that you shower first, and ask if there's a hot tub."
+goal_ja = "シャワーの場所を聞き、先にシャワーを浴びると聞き取って、ホットタブがあるか聞く。"
+turns = [
+  { who = "you", cue = "In the changing room, ask the attendant where the shower is.", cue_ja = "更衣室で、係の人にシャワーはどこか聞いてください。", aim = "ask where the shower is", aim_ja = "シャワーの場所を聞く", say = "Hvar er sturtan?", items = ["hvar_er", "sturtan"] },
+  { who = "partner", say = "Þarna. Þú þarft að fara í sturtu.", meaning = "Over there. You need to take a shower.", meaning_ja = "あそこです。シャワーを浴びてくださいね。" },
+  { who = "you", cue = "Thank him, and ask if there's a hot tub here.", cue_ja = "お礼を言って、ホットタブがあるか聞いてください。", aim = "ask if there's a hot tub", aim_ja = "ホットタブがあるか聞く", say = "Takk. Er heitur pottur hérna?", items = ["takk", "er_heitur_pottur_herna"] },
+  { who = "partner", say = "Já, við sundlaugina.", meaning = "Yes, by the pool.", meaning_ja = "ええ、プールのそばです。" },  # a reaction: no gloss, so no catch takes it out of the exchange
+]
+[[themes.levels]]
+goal = "In the hot tub, say how cold it is, ask a local where she's from, and say where you're from."
+goal_ja = "ホットタブで寒いと言い、地元の人にどこの人か聞いて、自分がどこから来たか言う。"
+turns = [
+  { who = "you", cue = "You step outside into the cold and get into the hot tub. Say it's so cold.", cue_ja = "寒い外に出てホットタブに入りました。とても寒いと言ってください。", aim = "say it's so cold", aim_ja = "とても寒いと言う", say = "Það er svo kalt!", items = ["thad_er_svo_kalt"] },
+  { who = "partner", say = "Já, en það er heitt hérna.", meaning = "Yes, but it's warm in here.", meaning_ja = "ええ、でもここは温かいですよ。" },
+  { who = "you", cue = "Ask her where she's from.", cue_ja = "どこの人か聞いてください。", aim = "ask where she's from", aim_ja = "どこの人か聞く", say = "Hvaðan ert þú?", items = ["hvadan_ert_thu"] },
+  { who = "partner", say = "Ég er frá Akureyri. En þú?", meaning = "I'm from Akureyri. And you?", meaning_ja = "アークレイリから。あなたは？" },
+  { who = "you", cue = "Say you're from Japan.", cue_ja = "日本から来たと言ってください。", aim = "say where you're from", aim_ja = "どこから来たか言う", say = "Ég er frá Japan.", items = ["eg_er_fra_japan"] },
+  { who = "partner", say = "Vá! Velkomin.", meaning = "Wow! Welcome.", meaning_ja = "へえ！ようこそ。" },  # a reaction: no gloss, so no catch takes it out of the exchange
+]
