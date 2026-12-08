@@ -2,8 +2,9 @@
 # header and audiolesson/themes.py.
 
 # #327: the public pool (A6, Tier A). An adult entry bought and its price caught, the shower before the pool (the rule every pool's
-# signs state) and where the hot tub is, then a few lines with a local in the hot tub. Every learner line is said with items the
-# scenario already has, so each level can play once those are taught. Candidates until native-checked (#209).
+# signs state; the attendant says it: «Þú þarft að fara í sturtu fyrst.», review of #709) and where the hot tub is, then a few lines
+# with a local in the hot tub. Every learner line is said with items the course already has, so each level can play once those are
+# taught. Candidates until native-checked (#209).
 [[themes]]
 id = "pool"
 scenario = "A6"
@@ -35,9 +36,9 @@ goal = "Ask where the shower is, catch that you shower first, and ask if there's
 goal_ja = "シャワーの場所を聞き、先にシャワーを浴びると聞き取って、ホットタブがあるか聞く。"
 turns = [
   { who = "you", cue = "In the changing room, ask the attendant where the shower is.", cue_ja = "更衣室で、係の人にシャワーはどこか聞いてください。", aim = "ask where the shower is", aim_ja = "シャワーの場所を聞く", say = "Hvar er sturtan?", items = ["hvar_er", "sturtan"] },
-  { who = "partner", say = "Þarna. Þú þarft að fara í sturtu.", meaning = "Over there. You need to take a shower.", meaning_ja = "あそこです。シャワーを浴びてくださいね。", variants = [
-      { say = "Þarna til hægri. Þú þarft að fara í sturtu.", meaning = "Over there on the right. You need to take a shower.", meaning_ja = "あそこの右です。シャワーを浴びてくださいね。" },
-      { say = "Þarna til vinstri. Þú þarft að fara í sturtu.", meaning = "Over there on the left. You need to take a shower.", meaning_ja = "あそこの左です。シャワーを浴びてくださいね。" },
+  { who = "partner", say = "Þarna. Þú þarft að fara í sturtu fyrst.", meaning = "Over there. You need to take a shower first.", meaning_ja = "あそこです。先にシャワーを浴びてくださいね。", variants = [
+      { say = "Þarna til hægri. Þú þarft að fara í sturtu fyrst.", meaning = "Over there on the right. You need to take a shower first.", meaning_ja = "あそこの右です。先にシャワーを浴びてくださいね。" },
+      { say = "Þarna til vinstri. Þú þarft að fara í sturtu fyrst.", meaning = "Over there on the left. You need to take a shower first.", meaning_ja = "あそこの左です。先にシャワーを浴びてくださいね。" },
     ] },
   { who = "you", cue = "Thank him, and ask if there's a hot tub here.", cue_ja = "お礼を言って、ホットタブがあるか聞いてください。", aim = "ask if there's a hot tub", aim_ja = "ホットタブがあるか聞く", say = "Takk. Er heitur pottur hérna?", items = ["takk", "er_heitur_pottur_herna"] },
   { who = "partner", say = "Já, við sundlaugina.", meaning = "Yes, by the pool.", meaning_ja = "ええ、プールのそばです。" },  # a reaction: no gloss, so no catch takes it out of the exchange
