@@ -16,8 +16,8 @@ the owner's approval merges it (LD §9 "Governance"). A behaviour PR among them 
 packet or a check does not. An item leaves the list when its PR merges or its packet is handed over.
 
 1. **Scenes for the trip's moments that have none (#327, data).** The restaurant (C3) is written (#686): its first level played in lesson
-   78, and on the replay of its export the next levels play in lessons 81 and 83. The public pool (A6) next, then the bar (A5), the farewell (C5)
-   and holiday small talk (C2); one PR a theme. Lesson 77's 12 new items were the tour desk's lines (#682), 11 of lesson 78's 12 thanks and
+   78, and on the replay of its export the next levels play in lessons 81 and 83. The bar (A5) is written: on the replay of lesson 80's export its levels play in lessons
+   80, 81 and 84. The public pool (A6) next, then the farewell (C5) and holiday small talk (C2); one PR a theme. Lesson 77's 12 new items were the tour desk's lines (#682), 11 of lesson 78's 12 thanks and
    farewells, lesson 79's 9 a charger, small talk's reactions («Einmitt.», «Í alvöru?») and a coach tour, and lesson 80's 16 daily life and the family
    («Ég les.», «Ég sef illa.», «nágranni minn»): no level plays them. Lesson 79's two next-day failures were its reactions, which nothing practises
    in a scene. The farewell (C5) and holiday small talk (C2) would hold most of them.
