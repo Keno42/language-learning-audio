@@ -1317,6 +1317,27 @@ family = "instruction-voice"
 class = "twenty"
 answered_by = []
 
+[[lesson]]
+n = 80
+form = true
+load = "right"
+built = ["#696", "#699"]
+long_run = ["#696"]
+
+[[lesson.remarks]]
+who = "main"
+text = "«Hvað tekur …» and «Nú kemur …» are in the over-the-top voice: please calm it down. (A need's question, «Hvað tekur þetta langan tíma?», twice, and a conversation's opening, «Nú kemur stutt samtal.», three times, each one short clip; the opening is a statement, taught in lesson 62 and said in most lessons since, with no remark before. The fifth remark of the family, and the first since lesson 64 to name a statement: the realtime voice performs short lines in general, not only questions. The owner's choice on #678, revised: a calmer prompt for every instruction line (recommended), or a retake by ear of each named clip.)"
+family = "instruction-voice"
+class = "twenty"
+answered_by = []
+
+[[lesson.remarks]]
+who = "main"
+text = "The English «I read» is read aloud as the past tense. («I read.», the meaning of «Ég les.», said three times as a line alone: the English voice gets nothing to tell the tense from and said [rɛd]. The text is right and the cue's sound says another tense than its answer (#704).)"
+family = "meaning-gloss"
+class = "precision"
+answered_by = ["#705"]
+
 # Built changes: the rows of the §8 table after lesson 50, in its order
 
 [[change]]
@@ -2581,3 +2602,17 @@ pr = ["#689"]
 family = "scene-plausibility"
 first_heard = 78
 heard = "no line the trust check refuses said in lesson 78; the tour's first and fifth levels, held back before #690, played"
+
+[[change]]
+title = "a recombine cue's «Put it together yourself.» in Icelandic once taught, «Búðu til setninguna.» (#429 step 23: #696)"
+issue = ["#429"]
+pr = ["#696"]
+family = "instruction-language"
+
+[[change]]
+title = "a known conversation's opening is «Samtalið aftur.» alone: the cues say each turn, and the lesson cannot know the learner knows the lines (the owner, after lesson 79: #699)"
+issue = ["#429"]
+pr = ["#699"]
+family = "instruction-language"
+first_heard = 80
+heard = "«Samtalið aftur.» alone before two known conversations in lesson 80, each going straight to the scene; no remark on it"
