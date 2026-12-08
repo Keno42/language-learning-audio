@@ -328,7 +328,8 @@ fengið mjólk?» are; «Áttu plokkfisk?» and «Get ég fengið humar?» are n
   its slot; the planner pulls one extra fill along automatically.
 - Give every phrase a `situation` — it is the stage that makes recall
   communicative instead of translational.
-- Keep `meaning` short and natural; it is read aloud as the prompt.
+- Keep `meaning` short and natural; it is read aloud as the prompt. The English voice guesses a word spelt the same in two tenses
+  («I read.» came out as the past, #704): a line that says «read» in the present has an English entry in `RESPELL_FOR_SPEECH`.
 - Add `chunks` by hand for phrases with liaison or elision where a naive
   word split would sound wrong.
 - Before writing `pronunciation_notes` or a `RESPELL_FOR_SPEECH` override

@@ -987,6 +987,26 @@ class RenderTests(unittest.TestCase):
         self.assertEqual(_respell("Shall we?", "is"), "Shall we?")  # substring collision guarded elsewhere by lang, not here
         self.assertEqual(_respell("fjall", "is"), "fjall")  # only the one overridden word, not every 'll'
 
+    def test_read_in_the_present_reaches_the_english_voice_as_reed(self):
+        """#704 (lesson 80: «I read.», the meaning of «Ég les.», was said as the past): each English line the course says «read» in the present
+        in reaches the voice as «reed», which has one sound; the record keeps «read», and a past «read» is left to the voice."""
+        from audiolesson.content import load_curriculum
+        from audiolesson.render.renderer import _respell
+
+        self.assertEqual(_respell("I read.", "en"), "I reed.")
+        self.assertEqual(_respell("I read.", "en-US"), "I reed.")
+        self.assertEqual(_respell("Your friend asks what you do on the long bus ride. Say you read.", "en"),
+                         "Your friend asks what you do on the long bus ride. Say you reed.")
+        self.assertEqual(_respell("You read the board. What does it say about the flight?", "en"),
+                         "You reed the board. What does it say about the flight?")
+        self.assertEqual(_respell("The traditional gift on Christmas Eve is a book, read that same night in bed.", "en"),
+                         "The traditional gift on Christmas Eve is a book, read that same night in bed.", "the past participle is [rɛd]")
+        self.assertEqual(_respell("I read.", "is"), "I read.", "only the English voice")
+        cur = load_curriculum(ROOT / "curricula" / "is-en", known_lang="en")
+        les = cur.by_id["eg_les"]
+        self.assertEqual((les.spoken_meaning, _respell(les.spoken_meaning, "en")), ("I read.", "I reed."), "the item the remark named")
+        self.assertIn("Say you reed.", _respell(les.situation, "en"))
+
     def test_halló_reaches_the_tts_respelled_but_the_record_keeps_the_real_spelling(self):
         """The owner asked for 'halló' specifically not to get Icelandic ll pre-aspiration.
         Only the audio should change — transcript/cues keep the correct native spelling."""
