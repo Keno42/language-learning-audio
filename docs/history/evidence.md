@@ -1,6 +1,6 @@
 # Evidence of older lessons (archive of LEARNING-DESIGN §5)
 
-This file holds §5.1–§5.65 (lessons 1–76), moved from `docs/LEARNING-DESIGN.md` §5 since 2026-10-15 with only their
+This file holds §5.1–§5.66 (lessons 1–77), moved from `docs/LEARNING-DESIGN.md` §5 since 2026-10-15 with only their
 references fixed. Older subsections move here as new ones are written (LEARNING-DESIGN §10 "Documents"), under their
 own numbers, so a reference such as "§5.14" in any document finds it here. These are a dated record: a statement about what was built or open holds for its
 lesson. Where things stand now is in LEARNING-DESIGN §4, §7 and §8.
@@ -2715,3 +2715,45 @@ drill (#675, the owner's choice on #666) and the breath kept after a final «ð�
 - **The other learner:** no new export since lesson 32 (2026-11-14).
 
 **This round:** the long run's step 20 (#677), and the needs' voice answered by #679 (#678).
+
+---
+
+### 5.66 Lesson 77: the first lesson built with #677 and #679
+
+Lesson 77 was generated with LLA `5018292` (main with #677 and #679), the bot at site_update_notifier `31d9233`, `--instructions gradual` and
+`--background ja`. Rebuilt from its export at its own revision, it is the same lesson: 105 of 105 exercises, 30.2 minutes against 30.3, the same new
+items; on main (`37fbb9e`, with #686–#688 and #691 since) it
+rebuilds to 105 exercises and 30.1 minutes. It is the first built with the long run's step 20 (#677) and with an
+instruction of several sentences said one sentence at a time (#679).
+
+| | lesson 77 |
+|---|---|
+| length | 30.3 min, 105 exercises |
+| new items; new components, weighted (target) | 12; 11 (10), «Hvaða númer?» taught on top |
+| theme (level) | pharmacy (1), C4; **none of the 12 new items inside it**: they were the tour desk's lines (#682: «Hvað kostar ferðin?», «Ég vil fara á jökul.», «Er þetta þess virði?» …) |
+| the last lesson's new items in the review | lesson 76's: **5 of 6 recalled**, «Láttu eins og þú sért heima hjá þér.» hesitated |
+| items reviewed / due | 30 reviewed; 31 of the 38 askable due at the start asked, 7 not fitted (49 due by date) |
+| instruction lines in Icelandic | 150 (lesson 76: 123; #679 says a need as two lines) |
+| feedback form: load; friction; note | **right**; none; one remark (below) |
+| «sooner» | «Ég vil fara í hvalaskoðun.» and «Er þetta þess virði?» (the reason «to remember»), both already at the heavy dose |
+
+- **The pace (H9):** lesson 76's new items, at a target of 9 and a «right» rating, were recalled 5 of 6 the next day; the instruction «Hlustaðu og segðu
+  það.» was recalled from its meaning (#675), and the «sooner» mark «Farðu úr skónum.» was recalled. Lesson 77 was «right» at 10, the second in a row; 7 of its 38 askable due items did not fit. Confirmed recall after a gap: 92% at 3–6
+  days (58 of 63), 94% at 7–13 (74 of 79), 89% at 14+ (74 of 83).
+- **New material in its scene (H4, H5, #327):** the pharmacy's first level played with none of the day's new items; they were the tour desk's lines that
+  #682 added to the can-do scenarios, a scene no level plays yet. On the replay of lesson 77's export the played level holds at most 1 new item in each
+  of lessons 78–83 (the restaurant's levels, #686, play in 78, 81 and 83). #327's next batch is still due.
+- **The instruction's voice (`instruction-voice`, lessons 64, 76 and 77):** «あたらしいアイスランド語のインストラクションがまた少しはっちゃけていた気がする»
+  (the new Icelandic instruction again felt a little over the top). The new instruction was «Hvaða númer?», a bare question, said twice as a
+  one-sentence request. The needs were said one sentence at a time (#679), and «Hlustaðu og segðu það.», the taught clip, drew no remark. «A little»
+  after lesson 76's «far too» says #679 helped, but #678's «wrong if» happened: every line remarked in lessons 76 and 77 is a question, and no statement
+  or command has been since lesson 64. The realtime model performs a question as one it asks; a take is checked for its words, not its tone. Lesson 78
+  teaches «Hvað er hitinn?» on the replay. The owner's choice on #678: a retake by ear, or a prompt of its own for question lines.
+- **The long run, #429:** step 20 (#677) did not play: «Æfing dagsins:» is taught in lesson 89 on the replay, after the phrases already queued. On the
+  replay of lesson 77's export «Now another short conversation.» is the most frequent conversation opening left in English (6 times in 5 of lessons
+  77–83). This round's step 21 (#692) says it «Nú kemur annað stutt samtal.», taught in lesson 91 on the replay.
+- **`meaning-gloss`:** none, the third lesson in a row.
+- **The other learner:** no new export since lesson 32 (2026-11-14).
+
+**This round:** the long run's step 21 (#692). The voice remark waits for the owner's choice on #678; #689 (#631) is the other behaviour PR open before
+lesson 78.
