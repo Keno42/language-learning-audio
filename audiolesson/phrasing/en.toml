@@ -141,8 +141,9 @@ number_choice_say = "Say each sentence."
 # #528 step 1: a sentence the learner says with «ég», said with other subjects; the verb's form is the subject's choice
 subjects_intro = "One verb, other subjects: its form follows who does it. You say:"
 # #528 step 3: the goal names the day's form work, and the closing asks it once more
-lesson_goal_subjects = "Today's form work: One sentence you know, said of someone else."
+lesson_goal_subjects = "Today's form work: A sentence you know, about someone else."
 lesson_goal_form_lead = "Today's form work:"  # the form work's lead, said as «Æfing dagsins:» once taught (#429 step 20); ``lesson_goal_subjects`` starts with it
+form_work_subjects = "A sentence you know, about someone else."  # #429 step 24: what the form work is, said as «Setning sem þú kannt, um einhvern annan.» once taught, the same words; ``lesson_goal_subjects`` ends with it
 closing_form_work = "Today's form work again."  # #429 step 20: said as «Æfing dagsins aftur.» once taught, the same words
 subject_we = "With «við», we:"
 subject_she = "With «hún», she:"

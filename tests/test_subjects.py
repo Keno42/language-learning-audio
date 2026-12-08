@@ -104,7 +104,7 @@ class SubjectTests(unittest.TestCase):
         (choice,) = [e for e in sc.exercises if e.stage == "subjects"]
         goal = next(e for e in sc.exercises if e.label == "lesson goal")
         said = [g.text for g in sc.segments if g.exercise == goal.index and g.type == "narrate"]
-        self.assertEqual(said[-2:], ["Today's form work:", "One sentence you know, said of someone else."], said)
+        self.assertEqual(said[-2:], ["Today's form work:", "A sentence you know, about someone else."], said)
         self.assertEqual(sc.segments[max(k for k, g in enumerate(sc.segments) if g.exercise == goal.index)].type, "pause", "the goal still ends on its gap")
         (again,) = [e for e in sc.exercises if e.stage == "subjects_again"]
         self.assertGreater(again.index, choice.index)
