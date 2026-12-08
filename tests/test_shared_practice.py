@@ -12,7 +12,9 @@ FAMILY = {"eg_fer", "a_morgun", "i_kvold"}
 class SharedPracticeTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.lessons = [(cur, sc) for cur, _, sc in cls._course(9)]
+        """The lesson that introduces the family: the themes ahead of it in the course order decide which one (lesson 9 or later)."""
+        course = [(cur, sc) for cur, _, sc in cls._course(14)]
+        cls.lessons = [next((cur, sc) for cur, sc in course if FAMILY <= set(sc.meta["new_items"]))]
 
     @staticmethod
     def _course(lessons):
@@ -43,7 +45,7 @@ class SharedPracticeTests(unittest.TestCase):
         return out
 
     def test_a_substitution_family_is_not_asked_item_by_item(self):
-        """The course's lesson 9 introduces «á morgun», «í kvöld» and «Ég fer {time}.»: 14 of its exercises asked their sentences before #439."""
+        """The lesson that introduces «á morgun», «í kvöld» and «Ég fer {time}.» asks their sentences at most 10 times, not item by item (#439)."""
         cur, sc = self.lessons[-1]
         family = [e for e in sc.exercises if FAMILY & set(e.item_ids) and e.kind in ("intro", "recall", "generative")]
         self.assertLessEqual(len(family), 10, [e.label for e in family])
