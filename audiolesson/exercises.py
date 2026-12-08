@@ -788,16 +788,22 @@ class Builder:
         self._gap(sc, ex)
         return ex
 
-    def _say_goal(self, sc: Script, ex: Exercise, text: str, lead_key: str = "lesson_goal_lead") -> None:
+    def _say_goal(self, sc: Script, ex: Exercise, text: str, lead_key: str = "lesson_goal_lead", body_key: str | None = None) -> None:
         """The goal sentence by sentence, a beat between them, as a note's prose is (#259; lesson 48: «Today's goal: Ask about tomorrow's weather and
         say you need an umbrella. Listen for how to say the weather is good today.» in one breath was hard to follow). «Today's goal:» is a sentence
         of its own (``_SENTENCE_BREAK`` breaks at «: » before a capital); the Japanese goal breaks at «。». #429 step 18: the lead is said as
         «Markmið dagsins:» once the learner met it in an earlier lesson (the goal comes before the day's new instruction is taught), the goal
         itself in their language, as a cue's frame is. ``lead_key``: the lead said so, «Today's goal:» or the form work's «Today's form work:»
-        («Æfing dagsins:», #429 step 20)."""
+        («Æfing dagsins:», #429 step 20). ``body_key``: what follows the lead, said so once met, as the lead is («A sentence you know, about
+        someone else.» as «Setning sem þú kannt, um einhvern annan.», #429 step 24)."""
+        body = self.prompts.get(body_key) if body_key else ""
+        body_item = self.command_item(body_key) if body_key else None
+        said_body = bool(body_item is not None and self.learner.has_met(body_item.id) and text.endswith(body) and text[:-len(body)].strip())
+        if said_body:
+            text = text[:-len(body)].strip()
         lead = self.prompts.get(lead_key)
         item = self.command_item(lead_key)
-        if item is not None and self.learner.has_met(item.id) and text.startswith(lead) and text[len(lead):].strip():
+        if item is not None and self.learner.has_met(item.id) and text.startswith(lead) and (said_body or text[len(lead):].strip()):
             self._instruct(sc, ex, lead_key)
             if self.command_support(item):
                 self._beat(sc, ex)
@@ -806,6 +812,10 @@ class Builder:
             if k:
                 self._beat(sc, ex)
             self._narr(sc, ex, sentence)
+        if said_body:
+            if text:
+                self._beat(sc, ex)
+            self._instruct(sc, ex, body_key)
 
     def goal_heard(self, sc: Script, ex: Exercise, you: list, heard: set[int]) -> str:
         """#327: the goal said after the opening names the whole exchange, but the learner's turns ``heard`` (indices into ``you``) are only heard in its
@@ -1472,13 +1482,14 @@ class Builder:
 
     def goal_form_work(self, sc: Script, ex: Exercise) -> None:
         """#528 step 3 (the owner, 2026-11-12: «a coach who applies the right load»; the intent is said, not only practised): the lesson's goal names
-        the form work of the day after the scene's («Today's form work: One sentence you know, said of someone else.»; its lead «Æfing dagsins:»
-        once met, #429 step 20). Said in place once the lesson is built and a subject choice has played, as ``goal_heard`` says the goal again:
+        the form work of the day after the scene's («Today's form work: A sentence you know, about someone else.»; its lead «Æfing dagsins:»
+        once met, #429 step 20, the rest «Setning sem þú kannt, um einhvern annan.», step 24). Said in place once the lesson is built and a subject choice has played, as ``goal_heard`` says the goal again:
         before the goal exercise's closing gap."""
         last = max(k for k, g in enumerate(sc.segments) if g.exercise == ex.index)
         start = len(sc.segments)
         self._beat(sc, ex)
-        self._say_goal(sc, ex, self.prompts.get("lesson_goal_subjects"), lead_key="lesson_goal_form_lead")
+        self._say_goal(sc, ex, self.prompts.get("lesson_goal_subjects"), lead_key="lesson_goal_form_lead",
+                       body_key="form_work_subjects")
         said = sc.segments[start:]
         del sc.segments[start:]
         sc.segments[last:last] = said

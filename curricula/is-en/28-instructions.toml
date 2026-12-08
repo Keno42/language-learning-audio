@@ -633,3 +633,17 @@ meaning_spoken_ja = "指示：自分で組み立ててください"
 difficulty = 1
 topics = ["instructions"]
 command = "recombine_build_lead"
+
+# #429 step 24: what the form work is, said in the goal after its lead («Today's form work: A sentence you know, about someone else.»), said «Setning sem
+# þú kannt, um einhvern annan.» ('a sentence you know, about someone else'); the English line says the same words. Candidates until native-checked (#209).
+[[items]]
+id = "setning_sem_thu_kannt_command"
+kind = "phrase"
+target = "Setning sem þú kannt, um einhvern annan."
+meaning = "the instruction \"A sentence you know, about someone else\""
+meaning_ja = "指示の「知っている文を、ほかの人のこととして」"
+meaning_spoken = "An instruction: A sentence you know, about someone else"
+meaning_spoken_ja = "指示：知っている文を、ほかの人のこととして"
+difficulty = 1
+topics = ["instructions"]
+command = "form_work_subjects"
