@@ -466,12 +466,34 @@ def _case_frames(cur, ids: list[str]) -> dict:
     return {"anchors": cur.case_anchors, "items": items} if items else {}
 
 
+def _facts(cur, it) -> dict:
+    """What the course itself says of an item, for the bot's explanations to build on rather than make up (site_update_notifier: the
+    LLM's notes had a word order and an idiom wrong): its literal words (#627), the line that says why its form is what it is (#548
+    ``form_why``), the anchor frame each word's form is like («um bankann», ``like``), and the situation it is asked in. Only what the
+    item has; {} for an item with none of them."""
+    out: dict = {}
+    if it.literal:
+        out["literal"] = it.literal
+    if it.form_why:
+        out["why"] = it.form_why
+    lines = {f["frame"]: f["line"] for f in (getattr(cur, "case_anchors", None) or {}).get("frames", [])}
+    like = {word: lines[frame] for word, frame in (it.like or {}).items() if frame in lines}
+    if like:
+        out["like"] = like
+    if situation := (it.situation_for(0) if it.kind != "construction" else None) or it.situation:
+        out["situation"] = situation
+    return out
+
+
 def _plan(script: Script, cur) -> dict:
     meta = script.meta
 
     def describe(i: str) -> dict:
         it = cur.by_id.get(i)
-        return {"id": i, "target": it.target if it else None, "meaning": it.meaning if it else None, "kind": it.kind if it else None}
+        out = {"id": i, "target": it.target if it else None, "meaning": it.meaning if it else None, "kind": it.kind if it else None}
+        if it is not None and (facts := _facts(cur, it)):
+            out["facts"] = facts
+        return out
 
     review = script.review_questions() + list(meta.get("bonus_review", []))
     # #199: an open item practised only through a cloze, a hint or a dialogue has no written question, so the review
