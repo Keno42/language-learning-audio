@@ -32,7 +32,7 @@ packet or a check does not. An item leaves the list when its PR merges or its pa
    check's flags (#701).
 
 **The long run continues until the trip** (owner, 2026-12-04: «#429を続ける»): each round builds #429's next step, as lesson 77's
-round builds step 21 (#692). **For the owner to decide:** #678's choice for the instructions' voice (lesson 80 named a statement too), #657's and #662's
+round builds step 21 (#692). **For the owner to decide:** #657's and #662's
 choices, and booking the native session.
 
 ## The long run: one step every round
@@ -160,8 +160,9 @@ what a fix costs. The latest export is lesson 80's; the next lesson is 81. Lesso
 1. **The instructions' voice (`instruction-voice`, lessons 64, 76, 77, 79 and 80).** Each instruction line is one request to the realtime voice
    (#563), and a take is checked for its words, not its tone. **Built (#679):** a line of several sentences is said one sentence at a time. Lesson 80 named
    «Hvað tekur …» and, for the first time since lesson 64, a statement, «Nú kemur stutt samtal.», said in most lessons since 62: not only questions, and
-   «calm it down» asks for the voice as a whole. **Next:** the owner's choice on #678 (recommended: a calmer prompt for every instruction line; a retake
-   by ear of each named clip, `tools/takes.py`, as the stopgap).
+   «calm it down» asks for the voice as a whole. **The owner's choice (2026-12-08): a retake by ear** of each named clip (`tools/takes.py`), installed in
+   the bot's cache: «Nú kemur stutt samtal.», «Hvað tekur þetta langan tíma?» and «Hvað kostar þetta?» (the profiles' `retake`), as «Samtalinu er
+   lokið.» after lesson 64. **Next:** the next remark on a line not retaken gets the same; a calmer prompt for every line if they keep coming.
 2. **New material ahead of its scene (#579, #327, H4, H5).** Lessons 77–80 played a level with at most 1 of the day's new items inside it: the tour desk's
    lines (#682), thanks and farewells, small talk's reactions, then daily life and the family, which no level plays. Lesson 79's two next-day failures were
    its reactions («Einmitt.», «Í alvöru?»). On the replay of lesson 80's export the played level holds at most 1 new item in lessons 81–84. **Next:** the

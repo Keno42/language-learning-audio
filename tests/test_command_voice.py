@@ -284,9 +284,11 @@ class RetakeTests(unittest.TestCase):
     PROFILE = CommandVoiceTests.PROFILE.replace('command = { provider = "realtime", voice = "cedar" }',
                                                 'command = { provider = "realtime", voice = "cedar", retake = { "Samtalinu er lokið." = 1 } }')
 
-    def test_the_icelandic_profiles_retake_the_line_the_learner_heard_high(self):
+    def test_the_icelandic_profiles_retake_the_lines_the_learner_heard_high(self):
+        """#678: each line the learner heard over the top is said as the take the owner chose by ear (lesson 64; lessons 79 and 80)."""
+        chosen = {"Samtalinu er lokið.": 1, "Nú kemur stutt samtal.": 1, "Hvað tekur þetta langan tíma?": 1, "Hvað kostar þetta?": 1}
         for name in ("edge-is-en.toml", "edge-is-ja.toml"):
-            self.assertEqual(load_profile(ROOT / "profiles" / name).speakers["command"].retake, {"Samtalinu er lokið.": 1}, name)
+            self.assertEqual(load_profile(ROOT / "profiles" / name).speakers["command"].retake, chosen, name)
 
     def test_a_take_is_its_own_clip_and_take_0_keeps_the_old_key(self):
         from audiolesson.render.renderer import _cache_path
