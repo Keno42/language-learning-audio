@@ -165,7 +165,10 @@ class SetReplyTests(unittest.TestCase):
             if narrated & GUIDES:
                 guided.append(e)
             if e in voicing:
-                self.assertNotIn(PROMPTS.get("listening_intro_known"), narrated, "«say them when it's your turn» is not said when some are played")
+                # the known conversation's opening promises the learner says every line only when it says more than a scene heard again does
+                # («The conversation again.», #699: the two are one wording now)
+                if PROMPTS.get("listening_intro_known") != PROMPTS.get("listening_intro_again"):
+                    self.assertNotIn(PROMPTS.get("listening_intro_known"), narrated, "«say them when it's your turn» is not said when some are played")
                 self.assertTrue(any(how == "asked" for _, how, _ in self.lines(sc, e)), "a play that voices replies still asks")
         self.assertEqual(guided, voicing[:1], "the guide once a lesson, at the first play that voices a reply")
         later = [e for e in voicing[1:] if e.label.startswith("heard: ")]

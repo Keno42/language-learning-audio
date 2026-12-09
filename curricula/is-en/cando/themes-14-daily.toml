@@ -4,14 +4,15 @@
 # #327, the batch after lesson 67: the scenes for the material of lessons 68–80 on the replay of lesson 67's export. Module 14's day
 # (getting up, work, lunch, the evening, the weekend, busy and free), module 15's likes and module 16's home were taught with no scene:
 # from lesson 68 the played level held 0–2 of the day's new items. Small talk (B3) is where a traveller says them: a hot tub, a party, a
-# friend's flat. Candidates until native-checked (#209).
+# friend's flat. Levels 4 and 5 hold lesson 80's day and people («Ég sef illa.», «Ég les.», «fjölskyldan mín», «nágranni minn»), taught
+# with no scene. Candidates until native-checked (#209).
 [[themes]]
 id = "daily"
 scenario = "B3"
 title = "Your day"
 title_ja = "毎日の暮らし"
-setting = "The hot tub at the swimming pool, then a phone call from a friend: what you do on a normal day and at weekends, and when you're free."
-setting_ja = "プールの露天風呂、それから友達からの電話。ふだんの一日と週末の過ごし方、空いている時間。"
+setting = "The hot tub at the swimming pool, then a friend: what you do on a normal day and at weekends, when you're free, how you slept, and photos of your people."
+setting_ja = "プールの露天風呂、それから友達と。ふだんの一日と週末の過ごし方、空いている時間、よく眠れたか、身近な人の写真。"
 scene_line = "In the hot tub at the pool, the man next to you asks about your life at home."
 scene_line_ja = "プールの露天風呂で、隣の男性があなたのふだんの暮らしについて聞いてきます。"
 topics = ["daily"]
@@ -57,4 +58,33 @@ turns = [
   { who = "you", cue = "Say yes, you're free tomorrow.", cue_ja = "はい、明日は空いていると言ってください。", aim = "say you're free tomorrow", aim_ja = "明日は空いていると言う", say = "Já, ég er laus á morgun.", items = ["ja", "eg_er_laus", "a_morgun"] },
   { who = "partner", say = "Frábært! Sjáumst á morgun.", meaning = "Great! See you tomorrow.", meaning_ja = "よかった！じゃあ明日ね。", word_glosses = { "frábært" = { en = "great", ja = "よかった" } } },
   { who = "you", cue = "Say see you.", cue_ja = "またねと言ってください。", aim = "say see you", aim_ja = "またねと言う", say = "Sjáumst!", items = ["sjaumst"] },
+]
+[[themes.levels]]
+goal = "Your friend asks how you are: say you're tired and sleep badly, and what you do today and this evening."
+goal_ja = "友達に調子を聞かれて、疲れていてよく眠れないと言い、今日と今夜の予定を言う。"
+scene_line = "In the morning, your Icelandic friend calls you."
+scene_line_ja = "朝、アイスランド人の友達から電話がかかってきます。"
+turns = [
+  { who = "partner", say = "Góðan daginn! Hvernig hefurðu það?", meaning = "Good morning! How are you?", meaning_ja = "おはよう！調子はどう？", variants = [
+      { say = "Hæ! Hvernig hefurðu það?", meaning = "Hi! How are you?", meaning_ja = "やあ！調子はどう？" },
+    ] },
+  { who = "you", cue = "Say you're tired, and you sleep badly.", cue_ja = "疲れていて、よく眠れないと言ってください。", aim = "say you're tired and sleep badly", aim_ja = "疲れていてよく眠れないと言う", say = "Ég er þreytt. Ég sef illa.", say_m = "Ég er þreyttur. Ég sef illa.", items = ["eg_er_state", "threytt_state", "eg_sef_illa"] },
+  { who = "partner", say = "Æ, leiðinlegt! Hvað ætlarðu að gera í dag?", meaning = "Oh, too bad! What are you going to do today?", meaning_ja = "あら、残念！今日は何するの？" },
+  { who = "you", cue = "Say you do the shopping, and you do the laundry.", cue_ja = "買い物をして、洗濯をすると言ってください。", aim = "say what you do today", aim_ja = "今日の予定を言う", say = "Ég versla. Ég þvæ þvott.", items = ["eg_versla", "eg_thvae_thvott"] },
+  { who = "partner", say = "En í kvöld?", meaning = "And this evening?", meaning_ja = "じゃあ今夜は？" },
+  { who = "you", cue = "Say you read.", cue_ja = "本を読むと言ってください。", aim = "say what you do this evening", aim_ja = "今夜の予定を言う", say = "Ég les.", items = ["eg_les"] },
+  { who = "partner", say = "Gott. Sofðu vel!", meaning = "Good. Sleep well!", meaning_ja = "いいね。よく眠ってね！" },  # a reaction: no gloss, so no catch takes it out of the exchange
+]
+[[themes.levels]]
+goal = "Show your friend photos: say this is your family, and this is your neighbour."
+goal_ja = "友達に写真を見せて、家族と、隣の人を紹介する。"
+scene_line = "You're at your Icelandic friend's flat, with photos on your phone."
+scene_line_ja = "アイスランド人の友達の家で、スマホの写真を見せています。"
+turns = [
+  { who = "you", cue = "Show your friend a photo, and say this is your family.", cue_ja = "友達に写真を見せて、これは私の家族ですと言ってください。", aim = "show your family", aim_ja = "家族を紹介する", say = "Þetta er fjölskyldan mín.", items = ["thetta_er_person", "fjolskyldan_min"] },
+  { who = "partner", say = "Vá, fallegt! En hver er þetta?", meaning = "Wow, lovely! And who is this?", meaning_ja = "わあ、すてき！じゃあこの人は？", variants = [
+      { say = "Já, fallegt! En hver er þetta?", meaning = "Yes, lovely! And who is this?", meaning_ja = "うん、すてき！じゃあこの人は？" },
+    ] },
+  { who = "you", cue = "Say this is your neighbour.", cue_ja = "これは隣の人ですと言ってください。", aim = "show your neighbour", aim_ja = "隣の人を紹介する", say = "Þetta er nágranni minn.", items = ["thetta_er_person", "nagranni_minn"] },
+  { who = "partner", say = "Gaman að heyra!", meaning = "Nice!", meaning_ja = "いいね！" },  # a reaction: no gloss, so no catch takes it out of the exchange
 ]
