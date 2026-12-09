@@ -806,7 +806,9 @@ class Planner:
         from a level in ``levels_played`` (``theme:level``: the level the lesson plays, whose plays are the item's scene already, and a level a line
         was cut from this lesson: the hotel desk was heard three times, the clothes shop twice). The partner's line before the lead-in opens the
         exchange only when it asks something or is the level's first line: «Æ, leiðinlegt.» opened one, a reaction to a line no one had said; the
-        lead-in then opens it, with its cue. And
+        lead-in then opens it, with its cue. The partner's line after the learner's closes the exchange, unless it is only a question that the
+        learner's next turn answers («En í kvöld?»: it answers nothing, and no one would answer it); then the learner's line does. A reply that
+        ends in a question («Því miður. Viltu frekar skyr?») still closes it. And
         an exchange that stops before its level ends is a part (``Dialogue.part``): it is announced and closed as one."""
         rank = set(self.cfg.theme_scenarios)
         for theme in self.cfg.themes:
@@ -829,11 +831,17 @@ class Planner:
                             # and the partner's line that learner's line answers (lesson 45: «Já, ég hef verið hér áður.» opened with no question):
                             # a question, or the level's opening; a reaction to what came before it opens nothing (lesson 53)
                             start -= 1
-                    turns = level.turns[start : k + 2]
+                    end = k + 2
+                    after = level.turns[k + 1] if k + 1 < len(level.turns) else None
+                    if after is not None and after.who == "partner" and end < len(level.turns) and level.turns[end].who == "you" and all(
+                        x.rstrip().endswith("?") for x in re.findall(r"[^.?!]+[.?!]", after.say)
+                    ):
+                        end = k + 1  # the partner's next line only asks the learner the next thing: the cut-out ends on the learner's line, not on an unanswered question
+                    turns = level.turns[start:end]
                     sub = dataclasses.replace(level, turns=list(turns))  # the level's own fields kept, its scene line included (review of #458)
                     dlg = level_dialogue(dataclasses.replace(theme, levels=[sub]), 0, self.cur.known_lang, self.scene_picks(sub))
                     dlg.id = f"theme:{theme.id}:{n + 1}"  # the level the line is from, not the cut-out's own number: the label, and the scene the daily read counts
-                    dlg.part = k + 2 < len(level.turns)  # the level goes on after the cut-out
+                    dlg.part = end < len(level.turns)  # the level goes on after the cut-out
                     mine = [x for x in turns if x.who == "you"]  # the learner's lines, in the cut-out's turn order
                     if len(mine) == 1:
                         return dlg, {0: list(t.items)}, key, asked, {}
