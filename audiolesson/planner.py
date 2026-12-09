@@ -310,6 +310,15 @@ class _BuildState:
     recent_topics: deque[str] = field(default_factory=lambda: deque(maxlen=2))  # their first topics
     sentence_used: dict[str, set[str]] = field(default_factory=dict)  # per short item, the sentences practised this lesson
 
+    introduced: list[Item] = field(default_factory=list)
+    own_practice: dict[str, int] = field(default_factory=dict)  # #439: the exercise index of each of today's items' own last practice (its introduction, its rungs)
+    first_timed: dict[str, int] = field(default_factory=dict)  # #439: each of today's items' first timed recall (its sequence number)
+    first_rung: dict[str, int] = field(default_factory=dict)  # #287: part id → the sequence number of its first timed recall, which becomes a recombine where a known pattern takes the part
+    doses: dict[str, str] = field(default_factory=dict)  # #518: each new item's dose (light / middle / heavy)
+    intro_timeline: list[tuple[float, int, Item, str]] = field(default_factory=list)  # today's items' recalls, by time
+    capped_backlog: list[tuple[float, int, Item, str]] = field(default_factory=list)  # recalls dropped for want of a sentence
+    shared_recalls: list[str] = field(default_factory=list)  # #439: today's items whose timed recall another recall's sentence stood for
+
     def touch(self, item: Item) -> None:
         """``item`` was just practised: the last exercises' items and topics, which the next pick steers away from."""
         self.recent.append(item.id)
@@ -2579,13 +2588,13 @@ class Planner:
         reviews = deque(i for i in self.select_reviews() if i.id not in open_today)
         pending: list[_Pending] = []
         seq = 0
-        introduced: list[Item] = []
+        state = _BuildState(bare_cap=cfg.max_bare_uses)  # #281 finding 3: what the build loop's steps change and read back, in one place
         intro_skipped: list[str] = []  # items do_intro refused as already taught: should stay empty (the selections exclude them)
 
         deferred: set[str] = set()  # patterns the trust check gave no worked example: not taught this lesson, never selected again in it
 
         def taught() -> set[str]:
-            return {i.id for i in introduced} | set(self.embedded)  # one set of what this lesson taught, for every select_new exclude (with ``deferred``)
+            return {i.id for i in state.introduced} | set(self.embedded)  # one set of what this lesson taught, for every select_new exclude (with ``deferred``)
         def arc_size(capped: bool = True) -> int:
             """Items a later arc may take. Counting items, a share of the pace; counting components (#218 b3), what the new-item
             ceiling leaves: the target itself stops the arc."""
@@ -2623,7 +2632,7 @@ class Planner:
             return new_first and bool(new_queue)
 
         def is_today(item_id: str) -> bool:
-            return item_id in self.embedded or any(i.id == item_id for i in introduced)
+            return item_id in self.embedded or any(i.id == item_id for i in state.introduced)
 
         need_for_new = min(cfg.min_time_for_new_item, budget * 0.6)  # short lessons still get something new
         reviews_used: list[str] = []
@@ -2645,13 +2654,7 @@ class Planner:
         open_timeline: list[tuple[float, int, Item, str]] = []
         refresh_timeline: list[tuple[float, int, Item]] = []  # a known construction's light review sentences (#171)
         refresh_done: dict[str, int] = {}
-        intro_timeline: list[tuple[float, int, Item, str]] = []  # today's items' recalls, by time
-        shared_recalls: list[str] = []  # #439: today's items whose timed recall another recall's sentence stood for
-        first_timed: dict[str, int] = {}  # #439: each of today's items' first timed recall (its sequence number)
-        own_practice: dict[str, int] = {}  # #439: the exercise index of each of today's items' own last practice (its introduction, its rungs)
         self.step2_parts = []  # #287: the parts whose first reactivation was made a recombine
-        first_rung: dict[str, int] = {}  # #287: part id → the sequence number of its first timed recall, which becomes a recombine where a known pattern takes the part
-        capped_backlog: list[tuple[float, int, Item, str]] = []  # recalls dropped for want of a sentence
         # #439 (lesson 45: 19 of 48 due reviews asked, the rest carried over, while today's new sentences came back four or five times and the
         # load was «light»): when the reviews due cannot fit beside today's new items, each new item gives up its second rung (1/10 of the lesson),
         # so its rungs still widen (1/30, 4/15, 1/2) and the time goes to the reviews; the slots are the pace rule's estimate (``_pace_rules``)
@@ -2659,9 +2662,7 @@ class Planner:
         review_slots = max(0, int(cfg.minutes * 60 / 16) - len(new_queue) * 6)
         reviews_starved_skip = {cfg.starved_skip_rung} if cfg.starved_skip_rung is not None and due_now > review_slots else set()
         self.reviews_starved = bool(reviews_starved_skip)
-        doses: dict[str, str] = {}  # #518: each new item's dose (light / middle / heavy)
-        self.doses_given = doses
-        state = _BuildState(bare_cap=cfg.max_bare_uses)  # #281 finding 3: what the build loop's steps change and read back, in one place
+        self.doses_given = state.doses
 
         def schedule_open(item: Item, k: int) -> None:
             """An open item (#149): practices at fractions of the lesson's time, each a step
@@ -2723,7 +2724,7 @@ class Planner:
 
         def _do_intro(item: Item, worked_fills: dict[str, Item] | None = None) -> None:
             nonlocal last_intro, last_intro_at, seq, closing_reserve
-            if item.id in self.embedded or any(i.id == item.id for i in introduced) or not self.usual_item(item):
+            if item.id in self.embedded or any(i.id == item.id for i in state.introduced) or not self.usual_item(item):
                 # taught already this lesson (embedded, then queued again: «miða» in lesson 19, #217): its turn goes to the
                 # next item. Checked here because every path to an introduction ends here, whatever queue it came from
                 intro_skipped.append(item.id)
@@ -2795,7 +2796,7 @@ class Planner:
                 if phrase in new_queue:
                     new_queue.remove(phrase)
                 do_intro(phrase)
-                closing_reserve = min(budget * cfg.closing_share, closing_cost(len(introduced) + len(new_queue)))
+                closing_reserve = min(budget * cfg.closing_share, closing_cost(len(state.introduced) + len(new_queue)))
             if (given := self.frame_first(item, new_queue)) is not None:
                 # #262: a part is taken out of an utterance the learner is given now: the pattern it goes in comes first, its worked example made of the part
                 frame, slot = given
@@ -2804,14 +2805,14 @@ class Planner:
                     # new items come back to back
                     last = set(sc.exercises[-1].item_ids)
                     # another item's recall where there is one, so no item comes twice in a row; else that introduction's own first recall
-                    prev = min((e for e in intro_timeline if e[2].id not in last), default=None) or min((e for e in intro_timeline if e[2].id in last), default=None)
+                    prev = min((e for e in state.intro_timeline if e[2].id not in last), default=None) or min((e for e in state.intro_timeline if e[2].id in last), default=None)
                     if prev is not None:
                         play_timed(prev, force=True)
                 if self.components_mode and frame.id not in self.component_by_item:
                     self._charge(frame)
                 new_queue.remove(frame)
                 do_intro(frame, {slot: item})
-                closing_reserve = min(budget * cfg.closing_share, closing_cost(len(introduced) + len(new_queue)))
+                closing_reserve = min(budget * cfg.closing_share, closing_cost(len(state.introduced) + len(new_queue)))
             source = self.embed_source(item)
             if source is not None and b.embed(sc, item, source) is None:
                 # #262: no known pattern makes a new sentence of the part, but the learner knows a line that holds it («krónur» in «þúsund krónur»):
@@ -2865,27 +2866,27 @@ class Planner:
                 ex = b.intro(sc, item, worked_fills)
             for part in [item, *b.joint_parts.pop(item.id, [])]:  # #280: parts of one line taken out together are each introduced by this one exercise
                 b.in_lesson.add(part.id)
-                introduced.append(part)
+                state.introduced.append(part)
                 arc_items.setdefault(current_arc_id, []).append(part)
                 self._record([part.id], "intro", ex.item_ids)
-                own_practice[part.id] = len(sc.exercises) - 1
+                state.own_practice[part.id] = len(sc.exercises) - 1
                 state.touch(part)
                 ladder = self.ladder(part)
                 if part.command:
                     # #666 (the owner's choice of 2026-12-03): an instruction is to be understood when heard, never said. Its introduction is
                     # all the lesson asks of it; it is heard in every exercise that says it, and the next day's written review asks what it means
-                    doses[part.id] = "intro"
+                    state.doses[part.id] = "intro"
                     continue
                 if part.id in b.plain:
-                    doses[part.id] = "light"
+                    state.doses[part.id] = "light"
                     # #439 step 1a (lesson 49: «sextán», «tvö þúsund krónur» each recalled four times, «use it in another sentence» included): a plain number
                     # is asked once more, from its meaning, after a real gap; it comes back as it is used, in its expression and in the scene's pick-outs
                     seq += 1
-                    first_timed[part.id] = seq
-                    intro_timeline.append((sc.total_duration + cfg.plain_recall_time * (budget - closing_reserve), seq, part, ladder[min(1, len(ladder) - 1)]))
+                    state.first_timed[part.id] = seq
+                    state.intro_timeline.append((sc.total_duration + cfg.plain_recall_time * (budget - closing_reserve), seq, part, ladder[min(1, len(ladder) - 1)]))
                     continue
                 level = "heavy" if self.dose(part) == "heavy" else "middle"  # light is the one recall above; a part taught inside it has the ladder
-                doses[part.id] = level
+                state.doses[part.id] = level
                 for k, after in enumerate(cfg.intro_recall_times):
                     if k in reviews_starved_skip and level != "heavy":
                         # #439 (lesson 45): the due reviews cannot fit, so a new item gives up a middle rung to them. #518: not an item of a
@@ -2893,10 +2894,10 @@ class Planner:
                         continue
                     seq += 1
                     if k == 0:
-                        first_timed[part.id] = seq  # #439: the first rung of every item is asked, shared practice or not
+                        state.first_timed[part.id] = seq  # #439: the first rung of every item is asked, shared practice or not
                     if k == 0 and part.kind == "vocab":
-                        first_rung[part.id] = seq
-                    intro_timeline.append((sc.total_duration + after * (budget - closing_reserve), seq, part, ladder[min(k + 1, len(ladder) - 1)]))
+                        state.first_rung[part.id] = seq
+                    state.intro_timeline.append((sc.total_duration + after * (budget - closing_reserve), seq, part, ladder[min(k + 1, len(ladder) - 1)]))
             for unit in [u for u in self.covered_units(item) if u.id not in introducing]:
                 # #336 (the review): a unit that is only the filler of a linked phrase just introduced («á flugvöllinn» in «Á flugvöllinn, takk.») is part of it: met
                 # inside its whole, not introduced again out of it. Its next-day question asks the phrase; once it is known the pattern has its fillers
@@ -2920,7 +2921,7 @@ class Planner:
             nonlocal closing_reserve
             if idx - last_intro < 1:
                 return False
-            taken = {i.id for i in introduced} | set(self.embedded) | {i.id for i in new_queue}
+            taken = {i.id for i in state.introduced} | set(self.embedded) | {i.id for i in new_queue}
             while planned_left and (planned_left[0] in taken or planned_left[0] not in self.cur.by_id):
                 planned_left.pop(0)
             if not planned_left and remaining_time() < need_for_new * 0.5:
@@ -2931,7 +2932,7 @@ class Planner:
                     cheap_used.append(item.id)
                 do_intro(item)
                 self._extras_taken.append(item.id)
-                closing_reserve = min(budget * cfg.closing_share, closing_cost(len(introduced) + len(new_queue)))
+                closing_reserve = min(budget * cfg.closing_share, closing_cost(len(state.introduced) + len(new_queue)))
                 return True
             if self.components_mode and self.components_total >= cfg.new_target:
                 return False  # it is new material: it counts against the target like any other path (#218 b3)
@@ -2942,7 +2943,7 @@ class Planner:
                 self._charge(cand)
             do_intro(cand)
             self._extras_taken.append(cand.id)
-            closing_reserve = min(budget * cfg.closing_share, closing_cost(len(introduced) + len(new_queue)))
+            closing_reserve = min(budget * cfg.closing_share, closing_cost(len(state.introduced) + len(new_queue)))
             return True
 
         def remaining_time() -> float:
@@ -2981,7 +2982,7 @@ class Planner:
             nonlocal since_dialogue
             done = hard_calls[item.id]
             hard_calls[item.id] += 1
-            if any(i.id == item.id for i in introduced):
+            if any(i.id == item.id for i in state.introduced):
                 return "ladder"
             if done == 0:
                 return "ladder"
@@ -3065,7 +3066,7 @@ class Planner:
             if stage == "dialogue":
                 # An item introduced this lesson always tries its dialogue (its arc's connected
                 # use); older review items keep the spacing between dialogues.
-                fresh_arc_item = any(i.id == item.id for i in introduced)
+                fresh_arc_item = any(i.id == item.id for i in state.introduced)
                 dlg = self.eligible_dialogue(prefer_item=item) if (fresh_arc_item or since_dialogue >= cfg.dialogue_every // 2) else None
                 if dlg is not None:
                     self._play_dialogue(sc, dlg)
@@ -3076,7 +3077,7 @@ class Planner:
             if stage == "recombine":
                 stage = self.recombine_or_instead(item)
             if over_utterance_cap(item):
-                if sentence_practice(item, review=not any(i.id == item.id for i in introduced)):  # the same line again is ten identical drills: another sentence that holds it
+                if sentence_practice(item, review=not any(i.id == item.id for i in state.introduced)):  # the same line again is ten identical drills: another sentence that holds it
                     return True
             if allow_cap and over_hard_cap(item):
                 return False  # no other sentence holds it and it has been said as often as a lesson allows (#192, the owner's rule: never ten)
@@ -3170,7 +3171,7 @@ class Planner:
         def said_since_own(item: Item) -> bool:
             """#439 (lesson 41: «Ég fer/kem á morgun/í kvöld.», four new items, 20 asks of four sentences): the learner said ``item`` in a recall of
             another of today's items since its own last practice: «Ég kem á morgun.» asked for «Ég kem {time}.» is a retrieval of «á morgun» too."""
-            since = own_practice.get(item.id, -1)
+            since = state.own_practice.get(item.id, -1)
             return any(
                 item.id in e.item_ids and e.item_ids[0] != item.id
                 for e in sc.exercises[since + 1 :]
@@ -3182,25 +3183,25 @@ class Planner:
             waits in ``capped_backlog`` for the cap to lapse. A rung whose item was said in another item's recall since its own last practice is
             that practice (#439), and so is one whose sentences were said enough (``saturated``): it is not asked again, its later rungs keep
             their times; never an item's first rung (a part's is #287's too), nor an item reported hard (#326)."""
-            intro_timeline.remove(entry)
+            state.intro_timeline.remove(entry)
             item = entry[2]
-            if not force and first_timed.get(item.id) != entry[1] and item.id not in self.hard_items() and (said_since_own(item) or saturated(item)):
-                own_practice[item.id] = len(sc.exercises) - 1
-                shared_recalls.append(item.id)
+            if not force and state.first_timed.get(item.id) != entry[1] and item.id not in self.hard_items() and (said_since_own(item) or saturated(item)):
+                state.own_practice[item.id] = len(sc.exercises) - 1
+                state.shared_recalls.append(item.id)
                 return False
             if not force and sentence_lately(entry[2]) and spacing_deferrals[entry[2].id] < 2:
                 # #273: the sentence this recall would ask was asked within the last minute: it waits a minute (twice at most), so the same words are spaced, not massed
                 spacing_deferrals[entry[2].id] += 1
                 seq_later = 10**6 + sum(spacing_deferrals.values())  # unique, after every introduction's own sequence number
-                intro_timeline.append((sc.total_duration + self.cfg.spacing_report, seq_later, entry[2], entry[3]))
-                if first_rung.get(entry[2].id) == entry[1]:
-                    first_rung[entry[2].id] = seq_later  # the deferred entry keeps being the part's first rung (#287)
-                if first_timed.get(entry[2].id) == entry[1]:
-                    first_timed[entry[2].id] = seq_later  # and the item's first rung (#439)
+                state.intro_timeline.append((sc.total_duration + self.cfg.spacing_report, seq_later, entry[2], entry[3]))
+                if state.first_rung.get(entry[2].id) == entry[1]:
+                    state.first_rung[entry[2].id] = seq_later  # the deferred entry keeps being the part's first rung (#287)
+                if state.first_timed.get(entry[2].id) == entry[1]:
+                    state.first_timed[entry[2].id] = seq_later  # and the item's first rung (#439)
                 return False
-            first = first_rung.get(entry[2].id) == entry[1]
+            first = state.first_rung.get(entry[2].id) == entry[1]
             if do_recall(entry[2], entry[3]):
-                own_practice[entry[2].id] = len(sc.exercises) - 1
+                state.own_practice[entry[2].id] = len(sc.exercises) - 1
                 if first and b.recombine_status(entry[2]) == "novel":
                     # #287 step 2: right after the retrieval, "use it in a sentence" (H6: chunk, then pattern, then transfer). The exercise just before practised the part, so the cue's
                     # promise is true. Once per part; the rungs and their spacing are as before
@@ -3208,7 +3209,7 @@ class Planner:
                     if do_recall(entry[2], "recombine") and len(sc.exercises) > before and sc.exercises[-1].kind == "generative":
                         self.step2_parts.append(entry[2].id)
                 return True
-            capped_backlog.append(entry)
+            state.capped_backlog.append(entry)
             return False
 
         def is_part(item: Item) -> bool:
@@ -3231,7 +3232,7 @@ class Planner:
 
         def bare_short(item: Item) -> bool:
             """An item the cap concerns, introduced today, while the cap is on (§9 "Repetition")."""
-            return state.bare_cap > 0 and cap_concerns(item) and any(i.id == item.id for i in introduced)
+            return state.bare_cap > 0 and cap_concerns(item) and any(i.id == item.id for i in state.introduced)
 
         def bare_uses(item: Item) -> int:
             return sum(1 for st in self.exposures.get(item.id, []) if counts_alone(item, st))
@@ -3242,11 +3243,11 @@ class Planner:
 
         def short_today(item: Item) -> bool:
             """An item the cap concerns, introduced today, whatever the cap says (#179)."""
-            return cap_concerns(item) and any(i.id == item.id for i in introduced)
+            return cap_concerns(item) and any(i.id == item.id for i in state.introduced)
 
         def short_review(item: Item) -> bool:
             """A part or short utterance due for review (not introduced today, not open): said alone only when no sentence holds it (#187)."""
-            return cap_concerns(item) and not any(i.id == item.id for i in introduced) and not self.learner.is_open(item.id)
+            return cap_concerns(item) and not any(i.id == item.id for i in state.introduced) and not self.learner.is_open(item.id)
 
         def over_utterance_cap(item: Item) -> bool:
             """``item``'s own sentence has been said as often as a lesson allows (#192), while the caps are on."""
@@ -3258,7 +3259,7 @@ class Planner:
             item keeps one place for its closing recall, so everything before the closing stops one short of the cap."""
             if item.kind != "phrase" or cfg.max_sentence_hard <= 0 or state.bare_cap <= 0:
                 return False
-            reserve = 0 if closing or not any(i.id == item.id for i in introduced) else 1
+            reserve = 0 if closing or not any(i.id == item.id for i in state.introduced) else 1
             limit = cfg.max_sentence_hard
             if item.instance_of and item.instance_of in self.cur.by_id and b._frame_available(item.instance_of):
                 limit = min(limit, cfg.max_sentence_utterances + 1)  # a linked phrase hands the rest to its pattern's other instances (#192)
@@ -3304,7 +3305,7 @@ class Planner:
             """A part introduced today that no sentence but its own can hold (one frame, no phrase containing it), whose sentence was not asked within the
             last minute: ``ask_part`` then plays the sentence again. One asked within the minute would be credited without taking time, and a caller that
             fills the lesson until its time is up would ask it for ever."""
-            if not any(i.id == item.id for i in introduced) or len(self.homes_of(item)) > 1 or self.candidate_wholes(item):
+            if not any(i.id == item.id for i in state.introduced) or len(self.homes_of(item)) > 1 or self.candidate_wholes(item):
                 return False
             whole = self.part_whole(b, item)
             return whole is not None and asked_lately_as(whole["answer"]) is None
@@ -3550,7 +3551,7 @@ class Planner:
             """Issue #151: today's new item least practised so far (then the earliest
             introduced), not just exercised, under ``consolidations_per_item`` extra recalls."""
             cands = [
-                it for it in introduced
+                it for it in state.introduced
                 if it.id not in state.recent and consolidations.get(it.id, 0) < cfg.consolidations_per_item and not bare_capped(it)
             ]
             return min(cands, key=lambda it: len(self.exposures.get(it.id, [])), default=None)
@@ -3585,7 +3586,7 @@ class Planner:
             restrict = scene_cons if scene_only else None
             if (c := continue_substitution()) is not None and (restrict is None or c.id in restrict):
                 return c
-            today_topics = {t for it in introduced for t in it.topics}
+            today_topics = {t for it in state.introduced for t in it.topics}
             best: tuple | None = None
             for c in self.cur.items:
                 if c.kind != "construction" or c.id in state.recent:
@@ -3616,8 +3617,8 @@ class Planner:
             anchored in that scope comes first, then a pair from the scope alone, then a wider
             pair; for an arc, the wider pair must still include one of its items."""
             just_touched = state.recent[-1] if state.recent else None
-            preferred = prefer if prefer is not None else introduced
-            rest = [it for it in introduced if it not in preferred] + [self.cur.by_id[i] for i in self.learner.items if i in self.cur.by_id and not self.reviewed_today(i)]
+            preferred = prefer if prefer is not None else state.introduced
+            rest = [it for it in state.introduced if it not in preferred] + [self.cur.by_id[i] for i in self.learner.items if i in self.cur.by_id and not self.reviewed_today(i)]
             scope = {it.id for it in preferred}
             candidates = _connect_pair(list(preferred) + rest, just_touched, scope, exchange_only=True) if scope else None
             exchanged = self.dialogues_played or any(e.kind == "connect" and e.stage == "exchange" for e in sc.exercises)
@@ -3886,7 +3887,7 @@ class Planner:
                 passes += 1
                 reviews.extend(self._second_pass(reviews_used, state.recent))
             # the closing block recalls every introduced item: reserve for the new ones too
-            closing_reserve = min(budget * cfg.closing_share, closing_cost(len(introduced) + len(new_queue)))
+            closing_reserve = min(budget * cfg.closing_share, closing_cost(len(state.introduced) + len(new_queue)))
 
         # ---- #248: once the lesson has delivered what it set out to teach, the second half goes round a rotation (hear the scene,
         # pick out information x2, catch an unknown word, use one of today's expressions) instead of saying known sentences again
@@ -4184,7 +4185,7 @@ class Planner:
                 if play_number_choice():
                     return True
             if (kind == "today" and not said_of_choices and remaining_time() >= 60 and last_kinds_same() not in ("recall", "generative")
-                    and any(i.id not in state.recent and not saturated(i) and i.id not in b.plain for i in introduced) and (said_of := self.said_of_candidates())):
+                    and any(i.id not in state.recent and not saturated(i) and i.id not in b.plain for i in state.introduced) and (said_of := self.said_of_candidates())):
                 # #439 step 2: once a lesson, a gendered word the learner knows said of him and of her, in a today's-items turn the number choice
                 # did not take (it comes first: the owner asked for the forms of 1–4 first). Only where a drill of today's items would play: a turn
                 # that has none passes to the listening (a simulated course lost 4 of its 80 listening tasks to it)
@@ -4194,7 +4195,7 @@ class Planner:
             if kind == "today" and last_kinds_same() not in ("recall", "generative"):
                 # #273: an item whose sentence was asked in the last minute goes last. A plain number has had its one recall and waits for the closing
                 # (#439 step 1a, lesson 49 as reviewed: «sextán» asked again here as «It costs sixteen thousand krónur.» and «Are you sixteen years old?»)
-                for it in sorted((i for i in introduced if i.id not in state.recent and not saturated(i) and i.id not in b.plain), key=lambda i: (sentence_lately(i), len(self.exposures.get(i.id, [])))):
+                for it in sorted((i for i in state.introduced if i.id not in state.recent and not saturated(i) and i.id not in b.plain), key=lambda i: (sentence_lately(i), len(self.exposures.get(i.id, [])))):
                     stage = self._harder_than_today(it)
                     if stage == "dialogue":
                         stage = self.below_dialogue(it)
@@ -4266,11 +4267,11 @@ class Planner:
             if (not number_choices and sc.total_duration >= cfg.number_choice_by * budget and remaining >= 75 and not in_new_block()
                     and last_kinds_same(1) != "model" and play_number_choice()):
                 continue  # #548 step 1: no today's-items turn has played it by ``number_choice_by``
-            if self.components_mode and state.delivered_at is not None and introduced and remaining <= 24 * ((len(introduced) - 1) // 3):
+            if self.components_mode and state.delivered_at is not None and state.introduced and remaining <= 24 * ((len(state.introduced) - 1) // 3):
                 # the listening the closing's run of recalls used to hold (#248: one after every third), now in the last stretch before it (#421,
                 # lesson 38: inside the closing it felt nested); with nothing to hear, the lesson goes on as before
                 if state.pre_closing_listening is None:
-                    state.pre_closing_listening = (len(introduced) - 1) // 3
+                    state.pre_closing_listening = (len(state.introduced) - 1) // 3
                 if state.pre_closing_listening > 0 and last_kinds_same(1) not in LISTENING_TASK_KINDS:
                     state.pre_closing_listening -= 1
                     if any(emit_listening_task(t) for t in pick_out_tasks()) or any(emit_listening_task(t) for t in catch_unknown_tasks()):
@@ -4328,7 +4329,7 @@ class Planner:
                     acted = True
                 if not acted and remaining >= 40:
                     # a sentence for one of today's short items breaks it as well (and is the practice it lacks)
-                    for it in sorted(introduced, key=lambda i: len(self.exposures.get(i.id, []))):
+                    for it in sorted(state.introduced, key=lambda i: len(self.exposures.get(i.id, []))):
                         if it.id not in state.recent and len(state.sentence_used.get(it.id, ())) < cfg.max_sentence_uses and sentence_practice(it):
                             acted = True
                             break
@@ -4363,7 +4364,7 @@ class Planner:
             # 0b''. #273: a scene unit at least every ``scene_unit_interval`` seconds, before the target is delivered too: a pick-out or a catch task in a
             #       scene already played, or a scene heard again; it comes from the rotation the second half has, so the variety rule holds
             if (
-                not acted and introduced and remaining >= 90 and idx - last_intro >= 1
+                not acted and state.introduced and remaining >= 90 and idx - last_intro >= 1
                 and sc.total_duration - last_scene_end() >= cfg.scene_unit_interval
             ):
                 at = sc.total_duration
@@ -4433,7 +4434,7 @@ class Planner:
             if not acted and drill_streak < cfg.drill_streak_limit - 1:
                 lately = asked_lately()
                 for spaced_only in (True, False):  # #273: one not asked in the last minute first; else as before (a soft preference, nothing is starved)
-                    for entry in sorted(intro_timeline):
+                    for entry in sorted(state.intro_timeline):
                         if entry[0] > sc.total_duration:
                             break
                         if entry[2].id in state.recent or (spaced_only and entry[2].id in lately):
@@ -4465,7 +4466,7 @@ class Planner:
                 and new_queue
                 and idx - last_intro >= intro_gap
                 and remaining >= need_for_new
-                and sc.total_duration >= (len(introduced) + len(self.embedded)) * intro_spacing
+                and sc.total_duration >= (len(state.introduced) + len(self.embedded)) * intro_spacing
             ):
                 do_intro(new_queue.popleft())
                 acted = True
@@ -4478,7 +4479,7 @@ class Planner:
                 and reviews_used
                 and current_arc_id + 1 < cfg.max_arcs
                 and remaining >= need_for_new
-                and sc.total_duration >= (len(introduced) + len(self.embedded)) * intro_spacing
+                and sc.total_duration >= (len(state.introduced) + len(self.embedded)) * intro_spacing
                 and (more := self.select_new(arc_size(), exclude=taught() | deferred))
             ):
                 start_arc(more)
@@ -4548,15 +4549,15 @@ class Planner:
                 )
                 pulled = None  # today's item whose time has not come, taken early when nothing else fits
                 if candidate is None:
-                    pulled = next((e for e in sorted(intro_timeline) if e[2].id not in state.recent and not sentence_lately(e[2])), None)  # #273: not one whose sentence was just asked
+                    pulled = next((e for e in sorted(state.intro_timeline) if e[2].id not in state.recent and not sentence_lately(e[2])), None)  # #273: not one whose sentence was just asked
                 if candidate is None and pulled is None and [e.kind for e in sc.exercises[-2:]] == ["intro", "intro"]:
                     # never a third introduction in a row (lesson 1 has nothing else to offer):
                     # recall the earlier of the two instead, only the very last item is off limits
                     candidate = next((p for p in sorted(pending) if p.item.id != state.recent[-1]), None)
-                    pulled = next((e for e in sorted(intro_timeline) if e[2].id != state.recent[-1] and not sentence_lately(e[2])), None)
+                    pulled = next((e for e in sorted(state.intro_timeline) if e[2].id != state.recent[-1] and not sentence_lately(e[2])), None)
                 # #429: an instruction in Icelandic is on top of the day's new material, never counted against its cap
-                n_introduced = (sum(1 for i in introduced if self.component_by_item.get(i.id, 1.0) > 0) if self.components_mode
-                                else sum(1 for i in introduced if not i.command))
+                n_introduced = (sum(1 for i in state.introduced if self.component_by_item.get(i.id, 1.0) > 0) if self.components_mode
+                                else sum(1 for i in state.introduced if not i.command))
                 can_intro = idx - last_intro >= 1 and n_introduced < cfg.resolved_max_new_items()
                 # a later arc was admitted whole (_may_start_arc): its queued items may fill a gap too,
                 # though not as a third introduction in a row
@@ -4581,7 +4582,7 @@ class Planner:
                     p = heapq.heappop(pending)  # a repeat, but not of the very last exercise
                     do_recall(p.item, p.stage)
                 elif (
-                    repeat := next((e for e in sorted(intro_timeline) if (e[2].id != (state.recent[-1] if state.recent else None) or e[3] == "dialogue") and not sentence_lately(e[2])), None)
+                    repeat := next((e for e in sorted(state.intro_timeline) if (e[2].id != (state.recent[-1] if state.recent else None) or e[3] == "dialogue") and not sentence_lately(e[2])), None)
                 ) is not None:
                     # likewise a today's item whose time has not come (its dialogue rung is no repeat
                     # of the last exercise, whatever that was)
@@ -4643,20 +4644,20 @@ class Planner:
                 elif reviews_used and generated_run() < cfg.generated_run_max and (sub := pick_substitution(scene_only=False)) is not None:
                     do_substitution(sub)  # the very last resort (#238): a known pattern outside the scene, rather than bare words again or a short lesson
                 elif (
-                    late := next((e for e in sorted(intro_timeline) if e[2].id != (state.recent[-1] if state.recent else None) or e[3] == "dialogue"), None)
+                    late := next((e for e in sorted(state.intro_timeline) if e[2].id != (state.recent[-1] if state.recent else None) or e[3] == "dialogue"), None)
                 ) is not None and open_run() < 3:
                     # #273: every other filler is spent; a today's entry whose sentence was asked within the last minute comes now rather than the lesson ending short
                     play_timed(late, force=True)
-                elif state.hard_cap_held and state.bare_cap > 0 and remaining < cfg.hard_cap_short_max and (capped_backlog or intro_timeline):
+                elif state.hard_cap_held and state.bare_cap > 0 and remaining < cfg.hard_cap_short_max and (state.capped_backlog or state.intro_timeline):
                     break  # the hard cap freed this time: the two caps conflict, so the lesson ends a little short, not bare words again (#206)
-                elif state.bare_cap > 0 and (capped_backlog or intro_timeline):
+                elif state.bare_cap > 0 and (state.capped_backlog or state.intro_timeline):
                     # nothing else is left, and the lesson would end short: today's short items may be
                     # said alone again, the dropped recalls first, rather than losing the time (§9 "daily dose")
                     state.lapse_short = round(remaining)
                     state.lapse_at = len(sc.exercises)
                     state.bare_cap = 0
-                    intro_timeline.extend(capped_backlog)
-                    capped_backlog.clear()
+                    state.intro_timeline.extend(state.capped_backlog)
+                    state.capped_backlog.clear()
                     continue
                 elif (early_open := next((e for e in open_timeline if e[2].id not in state.recent), None)) is not None:
                     open_timeline.remove(early_open)  # the last resort: open practices back to back rather than a short lesson
@@ -4691,7 +4692,7 @@ class Planner:
         # ---- closing block: end on success with today's new material -----
         closing_left: list[str] = []
         # #666: an instruction is never asked to be said, so the closing neither asks it nor counts it as material it left out
-        closing_new = [i for i in introduced if not i.command]
+        closing_new = [i for i in state.introduced if not i.command]
         if closing_new:
             announce = b.final_block_announce(sc)
             # any reactivation that never came due is folded into the closing recall
@@ -4778,7 +4779,7 @@ class Planner:
         self.said_in_target(sc, b)
         switches = sc.separate_switches(b.timing.switch_gap, b.timing.switch_gap_same, b.timing.switch_gap_sentence)  # #301: the last pass over the finished script
         sc.retime()
-        spare = self._spare_time(sc, introduced, theme_pick, early_ids, state.delivered_at)
+        spare = self._spare_time(sc, state.introduced, theme_pick, early_ids, state.delivered_at)
         # #294: the lesson is built; what was charged and not taught is given back, so ``new_components`` (plan.json, the CLI's «X of a target Y»,
         # the replay's row) says what this lesson taught, as mark_delivered_target counts it
         given_back = self._give_back_untaught(taught())
@@ -4796,15 +4797,15 @@ class Planner:
                 "level": self.timing.level,
             },
             "curriculum": self.cur.name,
-            "new_items": list(dict.fromkeys([i.id for i in introduced] + list(self.embedded))),
+            "new_items": list(dict.fromkeys([i.id for i in state.introduced] + list(self.embedded))),
             "embedded_items": list(self.embedded),
             "pattern_instances": list(self.pattern_instances),
             "intro_skipped": list(intro_skipped),
             "trust_deferred": sorted(deferred),  # patterns with no worked example the trust check allows: they wait for a later lesson
             "rotation_guard": state.guard_used and state.delivered_at is None,  # #294: the second half started because nothing more could be selected, the target not counted as taught
-            "repeated_new_sentences": self._repeated_new_sentences(sc, introduced),  # #311: a new phrase asked as the same sentence in more than 3 exercises ({} expected)
+            "repeated_new_sentences": self._repeated_new_sentences(sc, state.introduced),  # #311: a new phrase asked as the same sentence in more than 3 exercises ({} expected)
             "closing_left": closing_left,
-            "shared_recalls": shared_recalls,  # #439: today's items whose timed recall another recall's sentence stood for  # today's new items (`new_items`, the embedded ones included) the closing did not ask; the announcement then says «some of» (lesson 35)
+            "shared_recalls": state.shared_recalls,  # #439: today's items whose timed recall another recall's sentence stood for  # today's new items (`new_items`, the embedded ones included) the closing did not ask; the announcement then says «some of» (lesson 35)
             "listening_closed": listening_closed,  # pick-outs and catches followed by a drill, closed with «Back to speaking.» (lesson 34)
             "conversations_closed": conversations_closed,  # conversations followed by a drill, closed with «That's the end of the conversation.» (#415)
             "switch_pauses": switches,  # #301: pauses put where two speech segments touched; "touching_switches" is what still touches (0)
@@ -4816,10 +4817,10 @@ class Planner:
             "noun_choices": list(noun_choices),  # #528 step 2: a noun said in the frames of its forms this lesson
             "slow_models_reported": list(slow_models),  # #337: reported-hard items given the slow model of their hard word
             "hear_supports_reported": list(hear_supports) + list(hear_settled),  # #444: reported-hard-to-hear items given listening support
-            "phrase_hard_words": {i.id: [w for w, _ in hard_words_of(i)] for i in introduced if i.kind == "phrase" and hard_words_of(i)},  # #337: authored hard words of today's new phrases (modelled at the introduction)
-            "hard_words": [i.id for i in introduced if hard_sounds(i)],  # #212: today's new words that got the slow, split model
+            "phrase_hard_words": {i.id: [w for w, _ in hard_words_of(i)] for i in state.introduced if i.kind == "phrase" and hard_words_of(i)},  # #337: authored hard words of today's new phrases (modelled at the introduction)
+            "hard_words": [i.id for i in state.introduced if hard_sounds(i)],  # #212: today's new words that got the slow, split model
             "stranded_frames": list(self.stranded_placed),  # #270: frames brought forward for a known noun whose only frame was unmet
-            "variant_items": [i.id for i in [*introduced, *(self.cur.by_id[e] for e in self.embedded)] if i.variant_of],  # a form comes with a purpose (#218 b1)
+            "variant_items": [i.id for i in [*state.introduced, *(self.cur.by_id[e] for e in self.embedded)] if i.variant_of],  # a form comes with a purpose (#218 b1)
             "scene_units_placed": list(scene_units_placed),  # #273: the lesson times at which the interleave step began a scene unit
             "refresh_sentences": dict(refresh_done),
             # #149 1b-ii: the lesson's theme and level (1-based) and how often its exchange played; None: no theme was ready
@@ -4831,7 +4832,7 @@ class Planner:
             ),
             # #149 step 2: the theme new material was chosen for, and the items its next level lacked at the start
             # #327: how many of today's new items belong to the scene the lesson plays (a topic of the theme, or an item of the level); None: no theme
-            "new_in_scene": self._new_in_scene(theme_pick, introduced, theme_asked),
+            "new_in_scene": self._new_in_scene(theme_pick, state.introduced, theme_asked),
             "day_topic": self.day_topic,
             "theme_target": {"id": target[0].id, "level": target[1] + 1, "wanted": wanted_at_start} if target else None,
             "cheap_constructions": list(self.cheap_placed) + list(cheap_used),  # #171 B: taken in a new-item place / beyond the limit
