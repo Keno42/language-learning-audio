@@ -1,6 +1,6 @@
 # Evidence of older lessons (archive of LEARNING-DESIGN §5)
 
-This file holds §5.1–§5.66 (lessons 1–77), moved from `docs/LEARNING-DESIGN.md` §5 since 2026-10-15 with only their
+This file holds §5.1–§5.67 (lessons 1–78), moved from `docs/LEARNING-DESIGN.md` §5 since 2026-10-15 with only their
 references fixed. Older subsections move here as new ones are written (LEARNING-DESIGN §10 "Documents"), under their
 own numbers, so a reference such as "§5.14" in any document finds it here. These are a dated record: a statement about what was built or open holds for its
 lesson. Where things stand now is in LEARNING-DESIGN §4, §7 and §8.
@@ -2757,3 +2757,44 @@ instruction of several sentences said one sentence at a time (#679).
 
 **This round:** the long run's step 21 (#692). The voice remark waits for the owner's choice on #678; #689 (#631) is the other behaviour PR open before
 lesson 78.
+
+---
+
+### 5.67 Lesson 78: the first lesson built with #689 and #692
+
+Lesson 78 was generated with LLA `db73961` (main with #686–#692), the bot at site_update_notifier `be5fead`, `--instructions gradual` and
+`--background ja`. Rebuilt from its export on main, the same revision, it is the same lesson: 119 of 119 exercises, 30.3 minutes. It is the first
+built with the long run's step 21 (#692), with a part asked only in a sentence the trust check allows (#688, #689), with the restaurant's levels
+(#686) and with the tour's first and fifth levels released by rewording (#690).
+
+| | lesson 78 |
+|---|---|
+| length | 30.3 min, 119 exercises |
+| new items; new components, weighted (target) | 13; 10 (10), «Hvað er hitinn?» taught among them |
+| theme (level) | restaurant (1), C3, the first play of #686's scene; **1 of the 12 new items inside it** («Takk fyrir matinn.»): the others were thanks, farewells and a photo request («Takk fyrir kvöldið.», «Góða ferð!», «Ég kem aftur.», «Geturðu tekið mynd af okkur?» …) |
+| the last lesson's new items in the review | lesson 77's: **10 of 11 recalled**, «Ég vil fara í Bláa lónið.» hesitated; both «sooner» marks recalled |
+| items reviewed / due | 46 reviewed; 46 of the 51 askable due at the start asked, 5 not fitted (71 due by date) |
+| instruction lines in Icelandic | 150 (lesson 77: 150) |
+| lines the trust check refuses | 0 said; the tour's first and fifth levels played again (#690) |
+| feedback form: load; friction; note | **right**; none; no note |
+| «sooner» | «samstarfsmaður minn», «Mér er illt í höfðinu.», «Mér þykir það leitt.» (new today, at the heavy dose) and «vettlinga» (in «Eruð þið með vettlinga?», hesitated at its last review), the reason «to remember» |
+
+- **The pace (H9):** lesson 77's new items, at a target of 10 and a «right» rating, were recalled 10 of 11 the next day, and its «sooner» marks
+  «Ég vil fara í hvalaskoðun.» and «Er þetta þess virði?» were both recalled. Lesson 78 was «right» at 10, the third in a row; 5 of its 51 askable due
+  items did not fit. Confirmed recall after a gap: 92% at 3–6 days (59 of 64), 94% at 7–13 (74 of 79), 89% at 14+ (75 of 84).
+- **New material in its scene (H4, H5, #327):** the restaurant's first level played with 1 of the 12 new items inside it. The others are the lines of
+  thanks and leave-taking that a farewell (C5) would hold, and a request for a photo; no level plays them yet. On the replay of lesson 78's export the
+  played level holds at most 1 new item in lessons 79–83 (the pharmacy, the accident, the restaurant and the bus).
+- **The instruction's voice (`instruction-voice`, lessons 64, 76 and 77):** no remark. Lesson 78 taught «Hvað er hitinn?», another bare question, said
+  as one short clip (#679); the needs' questions played. One quiet lesson after two remarks is a lead, not a settlement; #678's options stand.
+- **An instruction taught as a line to say (`instruction-drill`):** no remark, the third feedback in a row since #669 and #675 (lessons 76–78): both
+  are done by §8's rule.
+- **The trust check (#631):** no line it refuses was said, the first lesson built with #689's paths; the tour's levels 1 and 5 played.
+- **The long run, #429:** step 21 (#692) did not play: «Nú kemur annað stutt samtal.» is taught in lesson 91 on the replay, after the phrases already
+  queued. On the replay of lesson 78's export «Your turn.», a recombine cue's lead before «Segðu:», is said 4 times in lessons 78–83 and the cue's
+  other lead, «Put it together yourself.», 8 times. This round's step 22 (#694) says «Your turn.» «Nú er komið að þér.» once taught: taught in lesson 92 on
+  the replay, said 5 times in lessons 92–97 in place of the English.
+- **`meaning-gloss`:** none, the fourth lesson in a row.
+- **The other learner:** no new export since lesson 32 (2026-11-14).
+
+**This round:** the long run's step 22 (#694). No remark to answer; the voice remark waits for the owner's choice on #678.

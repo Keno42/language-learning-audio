@@ -1338,6 +1338,13 @@ family = "meaning-gloss"
 class = "precision"
 answered_by = ["#705"]
 
+[[lesson]]
+n = 81
+form = true
+load = "right"
+built = ["#703", "#705"]
+long_run = ["#703"]
+
 # Built changes: the rows of the §8 table after lesson 50, in its order
 
 [[change]]
@@ -2616,3 +2623,23 @@ pr = ["#699"]
 family = "instruction-language"
 first_heard = 80
 heard = "«Samtalið aftur.» alone before two known conversations in lesson 80, each going straight to the scene; no remark on it"
+
+[[change]]
+title = "what the form work is, «A sentence you know, about someone else.», in Icelandic once taught, «Setning sem þú kannt, um einhvern annan.» (#429 step 24: #703)"
+issue = ["#429"]
+pr = ["#703"]
+family = "instruction-language"
+
+[[change]]
+title = "an English cue that says «read» in the present reaches the voice as «reed» (lesson 80: #705)"
+issue = ["#704"]
+pr = ["#705"]
+family = "meaning-gloss"
+
+[[change]]
+title = "the owner's takes by ear of «Nú kemur stutt samtal.», «Hvað tekur þetta langan tíma?» and «Hvað kostar þetta?» (#678: #707)"
+issue = ["#678"]
+pr = ["#707"]
+family = "instruction-voice"
+first_heard = 81
+heard = "«Hvað tekur þetta langan tíma?» and «Nú kemur stutt samtal.» once each in lesson 81, the owner's takes; no voice remark"
