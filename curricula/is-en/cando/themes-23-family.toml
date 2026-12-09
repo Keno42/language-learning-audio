@@ -1,0 +1,72 @@
+# Lesson themes: one file a theme, read in file-name order (`load_records`). The format and its rules: themes-01-cafe.toml's
+# header and audiolesson/themes.py.
+
+# #327: family small talk (B3). Lessons 69–75 taught the family («Áttu systkini?», «Ég á einn bróður.», «Áttu börn?», «mamma mín»,
+# «Ég sakna fjölskyldunnar.») with no scene. A local you've got talking to asks about your siblings, tells you about her son, and looks
+# at your photos; level 4 is her news, where the learner says lesson 78's «Mér þykir það leitt.». The learner's family is the course
+# persona's, never the owner's. Every learner line is said with items the course already has. Candidates until native-checked (#209).
+[[themes]]
+id = "family"
+scenario = "B3"
+title = "Family"
+title_ja = "家族の話"
+setting = "Small talk with a local about family: siblings, children, a photo from home."
+setting_ja = "地元の人と家族の話。きょうだい、子ども、家族の写真。"
+scene_line = "You're chatting with a local over coffee."
+scene_line_ja = "地元の人とコーヒーを飲みながら話しています。"
+topics = ["family"]
+[[themes.levels]]
+partner_speaker = "native_a"  # the partner is a woman, as the cues say
+goal = "Say you have a brother, and ask her if she has brothers and sisters."
+goal_ja = "兄弟が一人いると言い、相手にきょうだいがいるか聞く。"
+turns = [
+  { who = "partner", say = "Áttu systkini?", meaning = "Do you have brothers and sisters?", meaning_ja = "きょうだいはいますか？" },
+  { who = "you", cue = "Say yes, you have one brother, and ask her the same.", cue_ja = "はい、兄弟が一人いますと言って、同じことを聞き返してください。", aim = "say you have a brother and ask back", aim_ja = "兄弟がいると言って聞き返す", say = "Já, ég á einn bróður. Áttu systkini?", items = ["ja", "eg_a_einn_brodur", "attu_systkini"] },
+  { who = "partner", say = "Já, ég á tvær systur.", meaning = "Yes, I have two sisters.", meaning_ja = "ええ、姉妹が二人います。", variants = [
+      { say = "Nei, ég á engin systkini.", meaning = "No, I have no brothers or sisters.", meaning_ja = "いいえ、きょうだいはいません。" },
+    ] },
+]
+[[themes.levels]]
+partner_speaker = "native_a"
+goal = "Ask her if she has children, catch her son's age, and ask his name."
+goal_ja = "子どもがいるか聞き、息子の年齢を聞き取って、名前を聞く。"
+turns = [
+  { who = "you", cue = "Ask her if she has children.", cue_ja = "子どもがいるか聞いてください。", aim = "ask about children", aim_ja = "子どもがいるか聞く", say = "Áttu börn?", items = ["attu_born"] },
+  { who = "partner", say = "Já, einn son. Hann er fimm ára.", meaning = "Yes, one son. He's five.", meaning_ja = "ええ、息子が一人。5歳です。", probes = [
+      { kind = "count", answer = "fimm ára", meanings = { en = "five years old", ja = "5歳" } },
+    ], variants = [
+      { say = "Já, einn son. Hann er sjö ára.", meaning = "Yes, one son. He's seven.", meaning_ja = "ええ、息子が一人。7歳です。", probes = [{ kind = "count", answer = "sjö ára", meanings = { en = "seven years old", ja = "7歳" } }] },
+      { say = "Já, einn son. Hann er níu ára.", meaning = "Yes, one son. He's nine.", meaning_ja = "ええ、息子が一人。9歳です。", probes = [{ kind = "count", answer = "níu ára", meanings = { en = "nine years old", ja = "9歳" } }] },
+    ] },
+  { who = "you", cue = "Ask her what her son's name is.", cue_ja = "息子さんの名前を聞いてください。", aim = "ask his name", aim_ja = "名前を聞く", say = "Hvað heitir hann?", items = ["hvad_heitir_hann"] },
+  { who = "partner", say = "Hann heitir Jón.", meaning = "His name is Jón.", meaning_ja = "ヨウンといいます。", variants = [
+      { say = "Hann heitir Óli.", meaning = "His name is Óli.", meaning_ja = "オウリといいます。" },
+    ] },
+]
+[[themes.levels]]
+partner_speaker = "native_a"
+goal = "Show her a photo of your mother and your sister, and say you miss your family."
+goal_ja = "母と姉妹の写真を見せて、家族が恋しいと言う。"
+turns = [
+  { who = "you", cue = "Show her a photo, and say this is your mother.", cue_ja = "写真を見せて、これは母ですと言ってください。", aim = "show your mother", aim_ja = "母を紹介する", say = "Þetta er mamma mín.", items = ["thetta_er_person", "mamma_min"] },
+  { who = "partner", say = "En hver er þetta?", meaning = "And who is this?", meaning_ja = "じゃあ、この人は？", variants = [
+      { say = "Og hver er þetta?", meaning = "And who's this?", meaning_ja = "それで、この人は？" },
+    ] },
+  { who = "you", cue = "Say this is your sister.", cue_ja = "これは姉妹ですと言ってください。", aim = "show your sister", aim_ja = "姉妹を紹介する", say = "Þetta er systir mín.", items = ["thetta_er_person", "systir_min"] },
+  { who = "partner", say = "Fallegt!", meaning = "Lovely!", meaning_ja = "すてき！" },
+  { who = "you", cue = "Say you miss your family.", cue_ja = "家族が恋しいと言ってください。", aim = "say you miss your family", aim_ja = "家族が恋しいと言う", say = "Ég sakna fjölskyldunnar.", items = ["eg_sakna_fjolskyldunnar"] },
+  { who = "partner", say = "Já, ég skil það vel.", meaning = "Yes, I understand that well.", meaning_ja = "ええ、よくわかります。" },  # a reaction: no gloss, so no catch takes it out of the exchange
+]
+[[themes.levels]]
+# #327: lesson 78's «Mér þykir það leitt.» (I'm sorry to hear that), taught with no scene: a friend's news about her family.
+partner_speaker = "native_a"
+goal = "Ask how she is, and say you're sorry to hear her grandparent is ill."
+goal_ja = "調子を聞き、祖父母が病気だと聞いてお見舞いの言葉を言う。"
+turns = [
+  { who = "you", cue = "Ask her how she is.", cue_ja = "調子はどうか聞いてください。", aim = "ask how she is", aim_ja = "調子を聞く", say = "Hvernig hefurðu það?", items = ["hvernig_hefurdu_thad"] },
+  { who = "partner", say = "Ekki vel. Amma mín er veik.", meaning = "Not well. My grandmother is ill.", meaning_ja = "あまりよくないの。祖母が病気で。", variants = [
+      { say = "Ekki vel. Afi minn er veikur.", meaning = "Not well. My grandfather is ill.", meaning_ja = "あまりよくないの。祖父が病気で。" },
+    ] },
+  { who = "you", cue = "Say you're sorry to hear that.", cue_ja = "それはお気の毒にと言ってください。", aim = "say you're sorry to hear it", aim_ja = "お見舞いの言葉を言う", say = "Mér þykir það leitt.", items = ["mer_thykir_thad_leitt"] },
+  { who = "partner", say = "Takk, þetta er allt í lagi.", meaning = "Thanks, it's all right.", meaning_ja = "ありがとう、大丈夫よ。" },  # a reaction: no gloss, so no catch takes it out of the exchange
+]

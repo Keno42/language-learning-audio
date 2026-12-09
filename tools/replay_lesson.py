@@ -47,7 +47,7 @@ from audiolesson.cando import for_season, load_cando, priority_items  # noqa: E4
 from audiolesson.content import for_background, for_instructions, load_curriculum, said_scene_rows, scene_sheet  # noqa: E402
 from audiolesson.learner import LearnerState  # noqa: E402
 from audiolesson.planner import PlanConfig, Planner, apply_to_learner, semantic_set_tags  # noqa: E402
-from audiolesson.themes import load_themes, scenario_order  # noqa: E402
+from audiolesson.themes import in_season, load_themes, scenario_order  # noqa: E402
 from audiolesson.prompts import Prompts  # noqa: E402
 from audiolesson.timing import Timing  # noqa: E402
 from audiolesson.transitions import unmarked_turns  # noqa: E402
@@ -303,7 +303,7 @@ def main(argv: list[str] | None = None) -> int:
     if trip is not None:
         priority = priority_items(cur, for_season(scenarios, trip.season), trip.boost)
     # the lesson's theme exchange (#149 1b-ii), loaded as `generate` does
-    themes = load_themes(args.curriculum, cur, scenarios) if scenarios else []
+    themes = in_season(load_themes(args.curriculum, cur, scenarios), scenarios, trip.season if trip else None) if scenarios else []
     theme_scenarios = scenario_order(for_season(scenarios, trip.season) if trip else scenarios, trip.boost if trip else ()) if themes else []
     prompts = Prompts.load(cur.known_lang)
     day = date.fromisoformat(manifest["created_at"][:10])

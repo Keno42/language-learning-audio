@@ -136,3 +136,76 @@ turns = [
   { who = "you", cue = "Say you understand.", cue_ja = "わかりましたと言ってください。", aim = "say you understand", aim_ja = "理解したと伝える", say = "Ég skil.", items = ["eg_skil"] },
   { who = "partner", say = "Gott. Þá förum við af stað.", meaning = "Good. Then off we go.", meaning_ja = "よし。では出発しましょう。", variants = [{ say = "Gott. Þá leggjum við af stað.", meaning = "Good. Then we set off.", meaning_ja = "よし。では出発します。" }] },
 ]
+[[themes.levels]]
+# #327: lesson 77's tour desk questions, taught with no scene: what a tour costs, how long it takes, whether food is included. Candidates
+# until native-checked (#209).
+partner_speaker = "native_a"  # the partner is a woman, as the cues say
+goal = "At the tour desk, ask what the Golden Circle costs and how long it takes, and whether food is included."
+goal_ja = "ツアーデスクでゴールデンサークルの料金と所要時間を聞き、食事が含まれるか確かめる。"
+scene_line = "You're at the tour desk in town."
+scene_line_ja = "町のツアーデスクにいます。"
+turns = [
+  { who = "partner", say = "Góðan daginn! Get ég aðstoðað?", meaning = "Good morning! Can I help?", meaning_ja = "おはようございます！何かお手伝いしましょうか？" },
+  { who = "you", cue = "Say you want to do the Golden Circle, and ask how much the tour is.", cue_ja = "ゴールデンサークルに行きたいと言って、ツアーの料金を聞いてください。", aim = "ask what the tour costs", aim_ja = "ツアーの料金を聞く", say = "Ég vil fara Gullna hringinn. Hvað kostar ferðin?", items = ["eg_vil_fara_gullna_hringinn", "hvad_kostar_ferdin"] },
+  { who = "partner", say = "Hún kostar fimmtán þúsund krónur.", meaning = "It costs fifteen thousand krónur.", meaning_ja = "15000クローナです。", probes = [
+      { kind = "price", answer = "fimmtán þúsund krónur", meanings = { en = "fifteen thousand krónur", ja = "15000クローナ" } },
+    ], variants = [
+      { say = "Hún kostar tólf þúsund krónur.", meaning = "It costs twelve thousand krónur.", meaning_ja = "12000クローナです。", probes = [{ kind = "price", answer = "tólf þúsund krónur", meanings = { en = "twelve thousand krónur", ja = "12000クローナ" } }] },
+      { say = "Hún kostar átján þúsund krónur.", meaning = "It costs eighteen thousand krónur.", meaning_ja = "18000クローナです。", probes = [{ kind = "price", answer = "átján þúsund krónur", meanings = { en = "eighteen thousand krónur", ja = "18000クローナ" } }] },
+    ] },
+  { who = "you", cue = "Ask how long the tour takes.", cue_ja = "ツアーの所要時間を聞いてください。", aim = "ask how long the tour takes", aim_ja = "所要時間を聞く", say = "Hvað tekur ferðin langan tíma?", items = ["hvad_tekur_ferdin_langan_tima"] },
+  { who = "partner", say = "Hún tekur átta klukkutíma.", meaning = "It takes eight hours.", meaning_ja = "8時間かかります。", probes = [
+      { kind = "duration", answer = "átta klukkutíma", meanings = { en = "eight hours", ja = "8時間" } },
+    ], variants = [
+      { say = "Hún tekur sex klukkutíma.", meaning = "It takes six hours.", meaning_ja = "6時間かかります。", probes = [{ kind = "duration", answer = "sex klukkutíma", meanings = { en = "six hours", ja = "6時間" } }] },
+      { say = "Hún tekur tíu klukkutíma.", meaning = "It takes ten hours.", meaning_ja = "10時間かかります。", probes = [{ kind = "duration", answer = "tíu klukkutíma", meanings = { en = "ten hours", ja = "10時間" } }] },
+    ] },
+  { who = "you", cue = "Ask if food is included.", cue_ja = "食事が含まれているか聞いてください。", aim = "ask if food is included", aim_ja = "食事込みか聞く", say = "Er matur innifalinn?", items = ["er_matur_innifalinn"] },
+  { who = "partner", say = "Nei, en þú getur keypt mat.", meaning = "No, but you can buy food.", meaning_ja = "いいえ、でも食事は買えますよ。", variants = [
+      { say = "Nei, því miður. En þú getur keypt mat.", meaning = "No, I'm afraid not. But you can buy food.", meaning_ja = "いいえ、残念ながら。でも食事は買えますよ。" },
+    ] },
+]
+[[themes.levels]]
+# #327: lesson 77's questions for choosing a tour: what the clerk recommends, whether it's worth it, a brochure in English. Candidates
+# until native-checked (#209).
+partner_speaker = "native_a"  # the partner is a woman, as the cues say
+goal = "Ask what the clerk recommends and whether it's worth it, choose the whale watching, and ask for the brochure in English."
+goal_ja = "おすすめと、それが行く価値があるかを聞き、ホエールウォッチングに決めて、英語のパンフレットがあるか聞く。"
+scene_line = "You're at the tour desk in town."
+scene_line_ja = "町のツアーデスクにいます。"
+turns = [
+  { who = "you", cue = "Ask her what she recommends.", cue_ja = "おすすめは何か聞いてください。", aim = "ask what she recommends", aim_ja = "おすすめを聞く", say = "Hverju mælir þú með?", items = ["hvad_maelir_thu_med"] },
+  { who = "partner", say = "Ég mæli með hvalaskoðun.", meaning = "I recommend whale watching.", meaning_ja = "ホエールウォッチングがおすすめです。", word_glosses = { "hvalaskoðun" = { en = "whale watching", ja = "ホエールウォッチング" } } },
+  { who = "you", cue = "Ask if it's worth it.", cue_ja = "行く価値があるか聞いてください。", aim = "ask if it's worth it", aim_ja = "行く価値があるか聞く", say = "Er þetta þess virði?", items = ["er_thetta_thess_virdi"] },
+  { who = "partner", say = "Já, alveg! Hún er frábær.", meaning = "Yes, absolutely! It's great.", meaning_ja = "ええ、もちろん！最高ですよ。", variants = [
+      { say = "Já, alveg! Hún er mjög góð.", meaning = "Yes, absolutely! It's very good.", meaning_ja = "ええ、もちろん！とてもいいですよ。" },
+    ] },
+  { who = "you", cue = "Say you want to go whale watching.", cue_ja = "ホエールウォッチングに行きたいと言ってください。", aim = "choose the tour", aim_ja = "ツアーを決める", say = "Ég vil fara í hvalaskoðun.", items = ["eg_vil_fara_i_hvalaskodun"] },
+  { who = "partner", say = "Frábært! Hér er bæklingur.", meaning = "Great! Here's a brochure.", meaning_ja = "よかった！こちらがパンフレットです。", word_glosses = { "bæklingur" = { en = "a brochure", ja = "パンフレット" } } },
+  { who = "you", cue = "Ask if it's available in English.", cue_ja = "英語版があるか聞いてください。", aim = "ask for it in English", aim_ja = "英語版があるか聞く", say = "Er þetta til á ensku?", items = ["er_thetta_a_ensku"] },
+  { who = "partner", say = "Já, gjörðu svo vel.", meaning = "Yes, here you are.", meaning_ja = "はい、どうぞ。" },  # a reaction: no gloss, so no catch takes it out of the exchange
+]
+[[themes.levels]]
+# #327: lesson 78's photo request and the landscape words it taught («fjall», «á», «eyja»), with no scene: the guide stops the coach at a
+# view, a word of the landscape to catch, and the learner asks the guide to take a photo. Candidates until native-checked (#209).
+goal = "At a stop, catch how long you stop and what the guide points at, react to the view, and ask the guide to take a photo of you."
+goal_ja = "休憩の長さとガイドが指すものを聞き取り、景色に反応して、写真を撮ってもらうよう頼む。"
+scene_line = "The coach stops at a view, and the guide speaks to the group."
+scene_line_ja = "バスが景色のいい場所で止まり、ガイドがみんなに話します。"
+turns = [
+  { who = "partner", say = "Hér stoppum við í tíu mínútur.", meaning = "We stop here for ten minutes.", meaning_ja = "ここで10分止まります。", probes = [
+      { kind = "duration", answer = "tíu mínútur", meanings = { en = "ten minutes", ja = "10分" } },
+    ], variants = [
+      { say = "Hér stoppum við í fimmtán mínútur.", meaning = "We stop here for fifteen minutes.", meaning_ja = "ここで15分止まります。", probes = [{ kind = "duration", answer = "fimmtán mínútur", meanings = { en = "fifteen minutes", ja = "15分" } }] },
+      { say = "Hér stoppum við í tuttugu mínútur.", meaning = "We stop here for twenty minutes.", meaning_ja = "ここで20分止まります。", probes = [{ kind = "duration", answer = "tuttugu mínútur", meanings = { en = "twenty minutes", ja = "20分" } }] },
+    ] },
+  { who = "partner", say = "Sjáðu, þarna er eyja.", meaning = "Look, there's an island.", meaning_ja = "見て、あそこに島があります。", variants = [
+      { say = "Sjáðu, þarna er fjall.", meaning = "Look, there's a mountain.", meaning_ja = "見て、あそこに山があります。" },
+      { say = "Sjáðu, þarna er á.", meaning = "Look, there's a river.", meaning_ja = "見て、あそこに川があります。" },
+    ] },
+  { who = "you", cue = "React to the view: wow!", cue_ja = "景色に「わあ！」と反応してください。", aim = "react to the view", aim_ja = "景色に反応する", say = "Vá!", items = ["vaa"] },
+  { who = "partner", say = "Já, það er fallegt hér.", meaning = "Yes, it's beautiful here.", meaning_ja = "ええ、ここはきれいですね。" },
+  { who = "you", cue = "Ask the guide if he can take a photo of you and your friend.", cue_ja = "ガイドに、あなたと友達の写真を撮ってもらえるか聞いてください。", aim = "ask for a photo", aim_ja = "写真を頼む", say = "Geturðu tekið mynd af okkur?", items = ["geturdu_tekid_mynd_af_okkur"] },
+  { who = "partner", say = "Já, auðvitað!", meaning = "Yes, of course!", meaning_ja = "ええ、もちろん！" },
+  { who = "you", cue = "Thank him very much.", cue_ja = "丁寧にお礼を言ってください。", aim = "thank him", aim_ja = "お礼を言う", say = "Takk kærlega!", items = ["takk_kaerlega"] },
+]
