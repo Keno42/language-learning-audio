@@ -128,6 +128,19 @@ class HardConnectionTests(unittest.TestCase):
         self.assertEqual([t.expect_text for t in dlg.turns], ["Já, ég hef verið hér áður.", "Hvar býrð þú?"])
         self.assertEqual(set(lead), {0})
 
+    def test_a_cut_out_ends_on_the_learner_s_line_when_the_partner_asks_the_next_thing(self):
+        """The partner's line after the learner's closes a cut-out unless it is only a question the next turn answers: daily 4's «Ég versla. Ég þvæ
+        þvott.» is followed by «En í kvöld?», which the learner answers in the next turn, so the part ends on the learner's line (the replay of
+        lesson 81's export: «En í kvöld?», then «Enough of this conversation.»)."""
+        p, used = self.planner(LearnerState("is", "en", "A1")), set()
+        while (found := p.scene_line_of(self.cur.by_id["eg_thvae_thvott"], used)) is not None and found[0].id != "theme:daily:4":
+            used.add(found[2])
+        self.assertIsNotNone(found)
+        dlg = found[0]
+        self.assertEqual(dlg.turns[-1].expect_text, "Ég versla. Ég þvæ þvott.")
+        self.assertFalse(any("En í kvöld?" in (t.partner or "") for t in dlg.turns), "no question left unanswered")
+        self.assertTrue(dlg.part, "the level goes on after it")
+
     def test_a_scene_line_is_asked_as_line_role_decides_on_its_other_items(self):
         """#265: one rule decides every learner line. «Ég ætla að fá kaffi.» for an open «kaffi»: the pattern met but not yet known is enough
         to ask it, as the theme's own play does (#263); never met, the line is heard with its meaning (#240)."""
