@@ -222,3 +222,43 @@ source = "#700"
 pattern = "brauð ost og skinku"
 by = "learner"
 source = "#700"
+
+[[attested]]
+pattern = "en spennandi"
+by = "native"
+source = "#700"
+
+[[attested]]
+pattern = "ég vona að …"
+by = "native"
+source = "#700"
+
+[[attested]]
+pattern = "það er búið að vera að …"
+by = "native"
+source = "#700"
+
+[[attested]]
+pattern = "rigna mjög mikið"
+by = "native"
+source = "#700"
+
+[[attested]]
+pattern = "ég elska …"
+by = "native"
+source = "#700"
+
+[[attested]]
+pattern = "það eru mörg …"
+by = "native"
+source = "#700"
+
+[[attested]]
+pattern = "ég fer stundum á …"
+by = "native"
+source = "#700"
+
+[[attested]]
+pattern = "þeir eru með … líka"
+by = "native"
+source = "#700"
