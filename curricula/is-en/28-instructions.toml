@@ -647,3 +647,30 @@ meaning_spoken_ja = "指示：知っている文を、ほかの人のことと�
 difficulty = 1
 topics = ["instructions"]
 command = "form_work_subjects"
+
+# #429 step 25: the speaker's form a cue names before what to say («As a man: Say: I'm tired.», «As a woman: Complete the sentence to say: …»), said
+# «Sem karlmaður:» and «Sem kona:» ('as a man', 'as a woman') before «Segðu:»: the words the answer takes follow the speaker's gender (`target_m`), so
+# the phrase names the learner's own form, as the English does. Candidates until native-checked (#209).
+[[items]]
+id = "sem_karlmadur_command"
+kind = "phrase"
+target = "Sem karlmaður:"
+meaning = "the instruction \"As a man\""
+meaning_ja = "指示の「男性として」"
+meaning_spoken = "An instruction: As a man"
+meaning_spoken_ja = "指示：男性として"
+difficulty = 1
+topics = ["instructions"]
+command = "speak_as_m_lead"
+
+[[items]]
+id = "sem_kona_command"
+kind = "phrase"
+target = "Sem kona:"
+meaning = "the instruction \"As a woman\""
+meaning_ja = "指示の「女性として」"
+meaning_spoken = "An instruction: As a woman"
+meaning_spoken_ja = "指示：女性として"
+difficulty = 1
+topics = ["instructions"]
+command = "speak_as_f_lead"

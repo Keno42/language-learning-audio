@@ -159,9 +159,12 @@ class NoAllowedSentence(Exception):
 # #429 step 4: the exercises whose cue may open with a frame said in Icelandic («Say:», «How do you say:»; step 5: a cloze's «Complete the sentence
 # to say:», a new item's «Something new.»); not a note, whose prose stays as written
 CUE_FRAME_KINDS = frozenset({"recall", "generative", "intro", "model", "embed", "connect"})
-# #429: a cue's lead with a phrase of its own (``Builder.lead_line``): «Use it in a sentence.» (step 14), «Your turn.» (step 22) and «Put it
-# together yourself.» (step 23), each the most frequent English cue lead left on the replay when it was chosen
-LEAD_COMMANDS = ("recombine_vocab_again_lead", "recombine_turn_lead", "recombine_build_lead")
+# #429: a cue's lead with a phrase of its own (``Builder.lead_line``): «Use it in a sentence.» (step 14), «Your turn.» (step 22), «Put it
+# together yourself.» (step 23) and the speaker's form, «As a man:» / «As a woman:» (step 25), each the most frequent English cue lead left on the
+# replay when it was chosen
+LEAD_COMMANDS = ("recombine_vocab_again_lead", "recombine_turn_lead", "recombine_build_lead", "speak_as_m_lead", "speak_as_f_lead")
+# #429 step 25: the speaker's form that can open another lead («As a woman: Put it together yourself.»), each said as a phrase of its own once taught
+SPEAKER_LEADS = ("speak_as_m_lead", "speak_as_f_lead")
 
 
 def cue_frames(prompts: Prompts, known_lang: str, target_lang: str) -> list[tuple[str, "re.Pattern"]]:
@@ -489,7 +492,16 @@ class Builder:
     def lead_line(self, sc: Script, ex: Exercise, lead: str, alone: bool = False) -> None:
         """A cue's lead before what to say: in the target language once taught when it is a lead with its own phrase (``LEAD_COMMANDS``: «Use it
         in a sentence.» as «Notaðu það í setningu.», #429 step 14), with the learner's own after it while ``command_support`` holds; else as
-        written. ``alone``: no frame follows in the target language (a scene's cue does), so a beat keeps the phrase apart, as ``_instruct``."""
+        written. ``alone``: no frame follows in the target language (a scene's cue does), so a beat keeps the phrase apart, as ``_instruct``.
+        A lead that opens on the speaker's form («As a woman: Put it together yourself.») says that form's phrase, once taught, and then the rest
+        as a lead of its own (#429 step 25: «Sem kona:» names the form the answer takes, the other lead what to do)."""
+        for head_key in SPEAKER_LEADS:
+            head = self.prompts.get(head_key)
+            head_item = self.command_item(head_key)
+            if lead.startswith(head + " ") and head_item is not None and head_item.id not in ex.item_ids:
+                self.lead_line(sc, ex, head)
+                self.lead_line(sc, ex, lead[len(head):].strip(), alone=alone)
+                return
         key = next((k for k in LEAD_COMMANDS if self.prompts.get(k) == lead), None)
         item = self.command_item(key) if key else None
         if item is None or item.id in ex.item_ids:
