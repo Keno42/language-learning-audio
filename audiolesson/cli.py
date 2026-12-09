@@ -11,7 +11,7 @@ from pathlib import Path
 
 from . import whole_meaning
 from . import __version__
-from .themes import load_themes, scenario_coverage, scenario_order, unranked_themes
+from .themes import in_season, load_themes, scenario_coverage, scenario_order, unranked_themes
 from .cando import check_horizon, coverage, for_season, format_coverage, load_cando, priority_items, simulate_reach
 from .exercises import meaning_prompt, meaning_prompts, speak_as
 from .content import INSTRUCTION_MODES, PATTERN_SCENE, CurriculumError, for_background, for_instructions, ask_without_addressee, cue_texts, same_meaning_answers, subject_unnamed, scene_covered, scene_sheet, dialogue_sequencing_report, frame_gap_report, load_curriculum, notes_cutting_sentences, part_before_whole_report, phrase_frames, pronoun_cues, unlinked_instances
@@ -316,8 +316,8 @@ def cmd_generate(args) -> int:
         if not scenarios:
             print("warning: --trip given but the curriculum has no can-do scenarios (cando/*.toml)", file=sys.stderr)
         priority = priority_items(cur, for_season(scenarios, trip.season), trip.boost)
-    # #149 1b-ii: the lesson's theme exchange, from the trip profile's boosted scenarios first, else Tier A
-    themes = load_themes(args.curriculum, cur, scenarios) if scenarios else []
+    # #149 1b-ii: the lesson's theme exchange, from the trip profile's boosted scenarios first, else Tier A; a seasonal one only in its season
+    themes = in_season(load_themes(args.curriculum, cur, scenarios), scenarios, trip.season if trip else None) if scenarios else []
     if args.own_name or args.own_age is not None:  # #428: the learner's own name and age in their own lines
         try:
             cur, themes, own = personalize(cur, themes, args.own_name, args.own_age)

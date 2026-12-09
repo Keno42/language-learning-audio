@@ -46,12 +46,19 @@ from audiolesson.learner import LearnerState
 from audiolesson.planner import PlanConfig, Planner, apply_to_learner
 from audiolesson.prompts import Prompts
 from audiolesson.themes import load_themes, scenario_order
+
+try:
+    from audiolesson.themes import in_season
+except ImportError:  # a revision without seasonal themes: every theme applies
+    def in_season(themes, scenarios, season):
+        return themes
+
 from audiolesson.timing import Timing
 
 path = "curricula/is-en"
 cur = load_curriculum(path)
 scenarios = load_cando(path, cur)
-themes = load_themes(path, cur, scenarios)
+themes = in_season(load_themes(path, cur, scenarios), scenarios, None)  # as `generate` without a trip profile
 learner = LearnerState(cur.target_lang, cur.known_lang, cur.level)
 prompts = Prompts.load(cur.known_lang)
 day = date(2026, 9, 1)
