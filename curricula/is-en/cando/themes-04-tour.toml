@@ -185,3 +185,27 @@ turns = [
   { who = "you", cue = "Ask if it's available in English.", cue_ja = "英語版があるか聞いてください。", aim = "ask for it in English", aim_ja = "英語版があるか聞く", say = "Er þetta til á ensku?", items = ["er_thetta_a_ensku"] },
   { who = "partner", say = "Já, gjörðu svo vel.", meaning = "Yes, here you are.", meaning_ja = "はい、どうぞ。" },  # a reaction: no gloss, so no catch takes it out of the exchange
 ]
+[[themes.levels]]
+# #327: lesson 78's photo request and the landscape words it taught («fjall», «á», «eyja»), with no scene: the guide stops the coach at a
+# view, a word of the landscape to catch, and the learner asks the guide to take a photo. Candidates until native-checked (#209).
+goal = "At a stop, catch how long you stop and what the guide points at, react to the view, and ask the guide to take a photo of you."
+goal_ja = "休憩の長さとガイドが指すものを聞き取り、景色に反応して、写真を撮ってもらうよう頼む。"
+scene_line = "The coach stops at a view, and the guide speaks to the group."
+scene_line_ja = "バスが景色のいい場所で止まり、ガイドがみんなに話します。"
+turns = [
+  { who = "partner", say = "Hér stoppum við í tíu mínútur.", meaning = "We stop here for ten minutes.", meaning_ja = "ここで10分止まります。", probes = [
+      { kind = "duration", answer = "tíu mínútur", meanings = { en = "ten minutes", ja = "10分" } },
+    ], variants = [
+      { say = "Hér stoppum við í fimmtán mínútur.", meaning = "We stop here for fifteen minutes.", meaning_ja = "ここで15分止まります。", probes = [{ kind = "duration", answer = "fimmtán mínútur", meanings = { en = "fifteen minutes", ja = "15分" } }] },
+      { say = "Hér stoppum við í tuttugu mínútur.", meaning = "We stop here for twenty minutes.", meaning_ja = "ここで20分止まります。", probes = [{ kind = "duration", answer = "tuttugu mínútur", meanings = { en = "twenty minutes", ja = "20分" } }] },
+    ] },
+  { who = "partner", say = "Sjáðu, þarna er eyja.", meaning = "Look, there's an island.", meaning_ja = "見て、あそこに島があります。", variants = [
+      { say = "Sjáðu, þarna er fjall.", meaning = "Look, there's a mountain.", meaning_ja = "見て、あそこに山があります。" },
+      { say = "Sjáðu, þarna er á.", meaning = "Look, there's a river.", meaning_ja = "見て、あそこに川があります。" },
+    ] },
+  { who = "you", cue = "React to the view: wow!", cue_ja = "景色に「わあ！」と反応してください。", aim = "react to the view", aim_ja = "景色に反応する", say = "Vá!", items = ["vaa"] },
+  { who = "partner", say = "Já, það er fallegt hér.", meaning = "Yes, it's beautiful here.", meaning_ja = "ええ、ここはきれいですね。" },
+  { who = "you", cue = "Ask the guide if he can take a photo of you and your friend.", cue_ja = "ガイドに、あなたと友達の写真を撮ってもらえるか聞いてください。", aim = "ask for a photo", aim_ja = "写真を頼む", say = "Geturðu tekið mynd af okkur?", items = ["geturdu_tekid_mynd_af_okkur"] },
+  { who = "partner", say = "Já, auðvitað!", meaning = "Yes, of course!", meaning_ja = "ええ、もちろん！" },
+  { who = "you", cue = "Thank him very much.", cue_ja = "丁寧にお礼を言ってください。", aim = "thank him", aim_ja = "お礼を言う", say = "Takk kærlega!", items = ["takk_kaerlega"] },
+]
