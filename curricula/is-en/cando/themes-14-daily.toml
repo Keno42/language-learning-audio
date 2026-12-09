@@ -88,3 +88,21 @@ turns = [
   { who = "you", cue = "Say this is your neighbour.", cue_ja = "これは隣の人ですと言ってください。", aim = "show your neighbour", aim_ja = "隣の人を紹介する", say = "Þetta er nágranni minn.", items = ["thetta_er_person", "nagranni_minn"] },
   { who = "partner", say = "Gaman að heyra!", meaning = "Nice!", meaning_ja = "いいね！" },  # a reaction: no gloss, so no catch takes it out of the exchange
 ]
+[[themes.levels]]
+# #327: lesson 81's «Hvað gerir þú á daginn?», «Ég hringi í mömmu.» and «Sofðu vel.», taught with no scene. Candidates until
+# native-checked (#209).
+partner_speaker = "native_a"  # the partner is a woman
+goal = "Ask your friend what she does during the day, say you call your mum on Sundays, and wish her a good night's sleep."
+goal_ja = "友達に昼間何をしているか聞き、日曜はお母さんに電話すると言って、おやすみと言う。"
+scene_line = "In the evening, you're at your Icelandic friend's flat."
+scene_line_ja = "夜、アイスランド人の友達の家にいます。"
+turns = [
+  { who = "you", cue = "Ask her what she does during the day.", cue_ja = "昼間は何をしているか聞いてください。", aim = "ask what she does during the day", aim_ja = "昼間何をしているか聞く", say = "Hvað gerir þú á daginn?", items = ["hvad_gerir_thu_a_daginn"] },
+  { who = "partner", say = "Ég vinn heima. En á sunnudögum?", meaning = "I work from home. And on Sundays?", meaning_ja = "家で仕事してるの。日曜日は？", variants = [
+      { say = "Ég vinn heima. En þú, á sunnudögum?", meaning = "I work from home. And you, on Sundays?", meaning_ja = "家で仕事してるの。あなたは日曜日は？" },
+    ] },
+  { who = "you", cue = "Say you call your mum.", cue_ja = "お母さんに電話すると言ってください。", aim = "say you call your mum", aim_ja = "お母さんに電話すると言う", say = "Ég hringi í mömmu.", items = ["eg_hringi_i_mommu"] },
+  { who = "partner", say = "Fallegt. Jæja, góða nótt!", meaning = "Lovely. Well, good night!", meaning_ja = "すてき。じゃあ、おやすみ！" },
+  { who = "you", cue = "Wish her a good night's sleep.", cue_ja = "よく眠ってねと言ってください。", aim = "wish her a good sleep", aim_ja = "おやすみを言う", say = "Sofðu vel.", items = ["sofdu_vel"] },
+  { who = "partner", say = "Takk, sömuleiðis!", meaning = "Thanks, you too!", meaning_ja = "ありがとう、あなたもね！" },  # a reaction: no gloss, so no catch takes it out of the exchange
+]
