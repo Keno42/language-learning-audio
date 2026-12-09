@@ -3679,6 +3679,7 @@ class Planner:
         # #327: the lesson's second new level, another theme's, played once in the first spare-time scene slot (``second_new_level``)
         second_pick = self.ready_level(exclude={theme_pick[0].id}) if cfg.second_new_level and theme_pick and not theme_replay else None
         second_played: list[str] = []
+        second_heard: list[str] = []  # "turn:line" wordings the second level's play said with their meaning: a later replay of it says only those (#196)
         theme_plays = 0
         theme_asked: set[str] = set()  # the items the lesson's exchange asked, over its plays (#327)
         theme_heard: list[str] = []  # "turn:line" partner wordings the translated play spoke with their meaning (#196)
@@ -3824,6 +3825,7 @@ class Planner:
             level = theme.levels[n]
             picks = pick_variants(level, self.rng, tired=line_tired(), allowed=self.allowed_line)
             log_numbers(level, picks)
+            second_heard.extend(f"{k}:{i}" for k, i in picks.items())
             dlg = level_dialogue(theme, n, self.cur.known_lang, picks)
             you = [t for t in level.turns if t.who == "you"]
             hear = {k for k in second_pick[2] if self.line_role(you[k].items, text=you[k].say) == "hear"}
@@ -4877,6 +4879,7 @@ class Planner:
             "recombinations": sum(1 for e in sc.exercises if e.kind == "connect" and e.stage != "exchange"),
             "heard_themes": [k for k in heard_plays if k not in second_played],  # levels heard again as spare time (#218 b1)
             "second_theme": second_played[0] if second_played else None,  # #327: the lesson's second new level («theme:level»), played once
+            "second_theme_heard": second_heard,  # its wordings said with their meaning, saved as the lesson's own level's are (#196)
             "voiced_replies": list(self.voiced_lines),  # #416: known set replies said in the model voice in an exchange played again
             "heard_utterances": sorted(self.builder.heard),
             "think_time_boosted": sorted(self.builder.boosted),
@@ -4969,6 +4972,8 @@ def apply_to_learner(sc: Script, learner: LearnerState, today: date, presume_suc
         learner.themes_done[theme_id] = max(learner.themes_done.get(theme_id, 0), int(level))
         learner.themes_last[theme_id] = sc.lesson_number
         learner.levels_last[second] = sc.lesson_number
+        if heard := sc.meta.get("second_theme_heard"):
+            learner.themes_heard[second] = sorted(set(learner.themes_heard.get(second, [])) | set(heard))  # a later replay says only these (#196)
     if theme and theme.get("plays"):
         learner.themes_done[theme["id"]] = max(learner.themes_done.get(theme["id"], 0), theme["level"])
         learner.themes_last[theme["id"]] = sc.lesson_number
