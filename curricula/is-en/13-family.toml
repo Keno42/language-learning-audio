@@ -142,6 +142,8 @@ meaning = "my friend (male)"
 meaning_ja = "私の友人（男性）"
 meaning_spoken = "my friend, a man"
 meaning_spoken_ja = "私の男友達"
+meaning_forms = { in_sentence = "my male friend" }  # #667: «This is my male friend.», not the bracket or «my friend, a man»
+meaning_forms_ja = { in_sentence = "私の男友達" }
 difficulty = 2
 tags = ["person"]
 topics = ["family", "social"]
@@ -154,6 +156,8 @@ meaning = "my friend (female)"
 meaning_ja = "私の友人（女性）"
 meaning_spoken = "my friend, a woman"
 meaning_spoken_ja = "私の女友達"
+meaning_forms = { in_sentence = "my female friend" }  # #667: «This is my female friend.»
+meaning_forms_ja = { in_sentence = "私の女友達" }
 difficulty = 2
 tags = ["person"]
 topics = ["family", "social"]
