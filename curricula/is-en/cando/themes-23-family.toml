@@ -3,8 +3,8 @@
 
 # #327: family small talk (B3). Lessons 69–75 taught the family («Áttu systkini?», «Ég á einn bróður.», «Áttu börn?», «mamma mín»,
 # «Ég sakna fjölskyldunnar.») with no scene. A local you've got talking to asks about your siblings, tells you about her son, and looks
-# at your photos. The learner's family is the course persona's, never the owner's. Every learner line is said with items the course
-# already has. Candidates until native-checked (#209).
+# at your photos; level 4 is her news, where the learner says lesson 78's «Mér þykir það leitt.». The learner's family is the course
+# persona's, never the owner's. Every learner line is said with items the course already has. Candidates until native-checked (#209).
 [[themes]]
 id = "family"
 scenario = "B3"
@@ -56,4 +56,17 @@ turns = [
   { who = "partner", say = "Fallegt!", meaning = "Lovely!", meaning_ja = "すてき！" },
   { who = "you", cue = "Say you miss your family.", cue_ja = "家族が恋しいと言ってください。", aim = "say you miss your family", aim_ja = "家族が恋しいと言う", say = "Ég sakna fjölskyldunnar.", items = ["eg_sakna_fjolskyldunnar"] },
   { who = "partner", say = "Já, ég skil það vel.", meaning = "Yes, I understand that well.", meaning_ja = "ええ、よくわかります。" },  # a reaction: no gloss, so no catch takes it out of the exchange
+]
+[[themes.levels]]
+# #327: lesson 78's «Mér þykir það leitt.» (I'm sorry to hear that), taught with no scene: a friend's news about her family.
+partner_speaker = "native_a"
+goal = "Ask how she is, and say you're sorry to hear her grandparent is ill."
+goal_ja = "調子を聞き、祖父母が病気だと聞いてお見舞いの言葉を言う。"
+turns = [
+  { who = "you", cue = "Ask her how she is.", cue_ja = "調子はどうか聞いてください。", aim = "ask how she is", aim_ja = "調子を聞く", say = "Hvernig hefurðu það?", items = ["hvernig_hefurdu_thad"] },
+  { who = "partner", say = "Ekki vel. Amma mín er veik.", meaning = "Not well. My grandmother is ill.", meaning_ja = "あまりよくないの。祖母が病気で。", variants = [
+      { say = "Ekki vel. Afi minn er veikur.", meaning = "Not well. My grandfather is ill.", meaning_ja = "あまりよくないの。祖父が病気で。" },
+    ] },
+  { who = "you", cue = "Say you're sorry to hear that.", cue_ja = "それはお気の毒にと言ってください。", aim = "say you're sorry to hear it", aim_ja = "お見舞いの言葉を言う", say = "Mér þykir það leitt.", items = ["mer_thykir_thad_leitt"] },
+  { who = "partner", say = "Takk, þetta er allt í lagi.", meaning = "Thanks, it's all right.", meaning_ja = "ありがとう、大丈夫よ。" },  # a reaction: no gloss, so no catch takes it out of the exchange
 ]
