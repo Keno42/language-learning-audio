@@ -1,0 +1,53 @@
+# Lesson themes: one file a theme, read in file-name order (`load_records`). The format and its rules: themes-01-cafe.toml's
+# header and audiolesson/themes.py.
+
+# #327: holiday small talk (C2, Tier C, winter holidays only: `themes.in_season` keeps it to a trip in that season). The season's
+# greetings returned, the New Year's wish with thanks for the year gone by, and two traditions heard from a local: the fireworks and
+# the Yule Lads who leave gifts in children's shoes. Unranked: a level plays once the learner can say it; every learner line
+# is said with items the course already has. Candidates until native-checked (#209).
+[[themes]]
+id = "holidays"
+scenario = "C2"
+title = "Holiday small talk"
+title_ja = "年末年始の雑談"
+setting = "Small talk with a local over the winter holidays: greetings, New Year's Eve, the Yule Lads."
+setting_ja = "年末年始に地元の人と雑談する。季節の挨拶、大晦日、ユールラッズ。"
+scene_line = "It's the holidays, and you meet a local."
+scene_line_ja = "年末年始、地元の人に会いました。"
+topics = ["holidays"]
+[[themes.levels]]
+goal = "Return the season's greeting, and say you're on holiday."
+goal_ja = "季節の挨拶を返し、休暇で来ていると言う。"
+turns = [
+  { who = "partner", say = "Gleðileg jól!", meaning = "Merry Christmas!", meaning_ja = "メリークリスマス！", variants = [
+      { say = "Gleðilega hátíð!", meaning = "Happy holidays!", meaning_ja = "よい休日を！" },
+    ] },
+  { who = "you", cue = "Wish her happy holidays.", cue_ja = "よい休日をと返してください。", aim = "return the season's greeting", aim_ja = "季節の挨拶を返す", say = "Gleðilega hátíð!", items = ["gledilega_hatid"] },
+  { who = "partner", say = "Takk! Ertu á Íslandi um jólin?", meaning = "Thanks! Are you in Iceland over Christmas?", meaning_ja = "ありがとう！クリスマスはアイスランドで過ごすの？" },
+  { who = "you", cue = "Say yes, you're on holiday.", cue_ja = "はい、休暇中ですと言ってください。", aim = "say you're on holiday", aim_ja = "休暇中だと言う", say = "Já, ég er í fríi.", items = ["ja", "eg_er_i_frii"] },
+  { who = "partner", say = "Gaman! Velkomin.", meaning = "How nice! Welcome.", meaning_ja = "いいですね！ようこそ。" },  # a reaction: no gloss, so no catch takes it out of the exchange
+]
+[[themes.levels]]
+goal = "Wish a happy New Year with thanks for the year gone by, and say the fireworks were fun."
+goal_ja = "新年の挨拶を「昨年はありがとう」と合わせて言い、花火が楽しかったと言う。"
+turns = [
+  { who = "partner", say = "Gleðilegt nýtt ár!", meaning = "Happy New Year!", meaning_ja = "あけましておめでとう！" },
+  { who = "you", cue = "Wish her a happy New Year, and thank her for the year gone by.", cue_ja = "新年の挨拶をして、昨年のお礼も言ってください。", aim = "wish a happy New Year", aim_ja = "新年の挨拶をする", say = "Gleðilegt nýtt ár og takk fyrir það liðna.", items = ["gledilegt_nytt_ar_takk_fyrir_thad_lidna"] },
+  { who = "partner", say = "Takk sömuleiðis! Sástu flugeldana?", meaning = "Thanks, same to you! Did you see the fireworks?", meaning_ja = "こちらこそ！花火は見た？", word_glosses = { flugeldana = { en = "the fireworks", ja = "花火" } }, variants = [
+      { say = "Sömuleiðis! Sástu flugeldana?", meaning = "Same to you! Did you see the fireworks?", meaning_ja = "こちらこそ！花火は見た？", word_glosses = { flugeldana = { en = "the fireworks", ja = "花火" } } },
+    ] },
+  { who = "you", cue = "Say yes, it was fun.", cue_ja = "はい、楽しかったと言ってください。", aim = "say the fireworks were fun", aim_ja = "花火が楽しかったと言う", say = "Já, það var gaman.", items = ["ja", "thad_var_gaman"] },
+  { who = "partner", say = "Já, það er alltaf gaman.", meaning = "Yes, it's always fun.", meaning_ja = "うん、いつも楽しいよね。" },  # a reaction: no gloss, so no catch takes it out of the exchange
+]
+[[themes.levels]]
+goal = "Say you don't know the Yule Lads, and react to what she tells you about them."
+goal_ja = "ユールラッズを知らないと言い、その話に反応する。"
+turns = [
+  { who = "partner", say = "Þekkirðu jólasveinana?", meaning = "Do you know the Yule Lads?", meaning_ja = "ユールラッズって知ってる？", word_glosses = { "jólasveinana" = { en = "the Yule Lads", ja = "ユールラッズ" } } },
+  { who = "you", cue = "Say no, you don't know.", cue_ja = "いいえ、知りませんと言ってください。", aim = "say you don't know", aim_ja = "知らないと言う", say = "Nei, ég veit ekki.", items = ["nei", "eg_veit_ekki"] },
+  { who = "partner", say = "Þeir gefa börnum í skóinn fyrir jólin.", meaning = "They leave gifts in children's shoes before Christmas.", meaning_ja = "クリスマスの前に、子どもの靴にプレゼントを入れていくの。", variants = [
+      { say = "Jólasveinarnir gefa börnum í skóinn fyrir jólin.", meaning = "The Yule Lads leave gifts in children's shoes before Christmas.", meaning_ja = "ユールラッズはクリスマスの前に、子どもの靴にプレゼントを入れていくの。" },
+    ] },
+  { who = "you", cue = "React with surprise: seriously?", cue_ja = "「本当に？」と驚いてください。", aim = "react with surprise", aim_ja = "驚いて反応する", say = "Í alvöru?", items = ["i_alvoru"] },
+  { who = "partner", say = "Já! Þetta er gömul hefð.", meaning = "Yes! It's an old tradition.", meaning_ja = "うん！古い伝統なの。" },  # a reaction: no gloss, so no catch takes it out of the exchange
+]

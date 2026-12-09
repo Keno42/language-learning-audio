@@ -68,7 +68,7 @@ from collections.abc import Callable
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from .cando import Scenario
+from .cando import Scenario, for_season
 from .content import PROBE_KINDS, SPEAKERS, Curriculum, CurriculumError, Dialogue, DialogueTurn, unmarked_japanese
 from .records import check_items, load_records
 from .listening_cues import unknown_cue
@@ -196,6 +196,13 @@ def load_themes(curriculum_dir: str | Path, cur: Curriculum | None = None, scena
             raise CurriculumError(f"themes name unknown can-do scenarios: {bad}")
     return out
 
+
+
+def in_season(themes: list[Theme], scenarios: list[Scenario], season: str | None) -> list[Theme]:
+    """The themes whose scenario applies in ``season`` (``cando.for_season``, #327): a holiday scene plays only on a trip in its season, and
+    not without a trip profile, as its items are not taught then either."""
+    applies = {s.id for s in for_season(scenarios, season)}
+    return [t for t in themes if t.scenario in applies]
 
 
 def check_gendered_lines(themes: list[Theme], cur: Curriculum) -> None:
