@@ -5,6 +5,141 @@ What was built and what was closed, moved here from `docs/CURRENT-STATUS.md` onc
 are a dated record: a statement holds for its date. Where things stand now is in `docs/CURRENT-STATUS.md` and
 LEARNING-DESIGN §8 (the table of built changes waiting for feedback).
 
+## Scenes for the new material, batch by batch (moved from the brief, 2026-12-09)
+
+**The long run alongside:** #327, one scene at a time for the new material the path brings, each a data PR of authored
+Icelandic (candidates until native-checked). The town (asking the way), small talk (getting to know someone) and the
+clothes shop (what you need, the price, trying it on) are written: on the replay of the lesson-30 export the day's new
+lines are said in the played exchange in lessons 30–35 (17; before the town, 0 in nine lessons). The goal of the played
+level is said after the opening, and the closing ends on the level's lines in the order of its turns. The town has a third
+level for the way itself, and small talk a third and fourth; the batch for lessons 41–50 (#432) added arranging to meet and
+the weather, and more levels for the town, small talk and the clothes shop (item 3). #451 step 2 added the bus, the hotel desk and the
+weather's second and third levels (#511, #512). **The batch after lesson 58:** on the replay of its export the learner had three levels
+left (lessons 59–61), and from lesson 62 the lesson's exchange was one already played (the supermarket's third level in 18 of the lessons
+62–96). Written: the hotel's levels 3–6 (a room for a night, breakfast and Wi-Fi, a lost key and a cold room, the last morning), a missed
+bus (the town's sixth), the path's ice and early dark (the tour's sixth, with #142's lines), the family (small talk's sixth and seventh),
+and two themes of Tier C's emergency basics, the pharmacy and an accident, played for a learner whose trip profile boosts C4. A new level
+plays in every lesson to 69 (to 73 with C4 boosted). The day's new items are turns of it in two to four of those lessons only: what a
+later level wants is taught before its lesson, as the rest of a day's pace. On the replay of lesson 66's export the ranked levels run out
+after lesson 69, and the pharmacy and the accident (C4) never play on this path. A waiting level's items kept for its lesson was built and
+checked (lesson 66) and is not merged: it reached only small talk's seventh level, and on a 15-minute course it brought back levels heard again
+lesson after lesson (#579). The owner chose to play the C4 scenes once their lines are taught (#592). **Next:** the next batch from
+the next export (a taxi, daily life).
+
+## The long run, step by step (moved from the brief, 2026-12-09)
+
+The long run's list as the brief kept it after lesson 81: each step's PR, the lesson that first played it and what it showed.
+
+In order:
+1. **Instructions in Icelandic (#429, O2, H8).** The learner's choice, asked once by the bot around the tenth lesson: replace them gradually, or not
+   at all (owner, 2026-11-14; #543, `generate --instructions`). The pilot of two commands, «Endurtaktu.» (repeat) and «Hlustaðu.» (listen), is built
+   (#507): taught as material, said in an Icelandic voice with the English after them. The English follows it in the lesson that teaches it and the next, and is gone from the third (owner, after lesson 56: «no complaint should be treated as understood», and feedback comes only after a lesson; #542), where it waited for two recalls in the written review.
+   Lessons 52 and 53 taught them; each was recalled the next day. Lesson 54 taught none, and the learner wrote that the instructions did not
+   increase: waiting for the fade held the item still. **Built (#524):** «Hægt.» for «Slowly.» and «Hlustaðu aftur.» for a
+   pick-out's «Listen again.», one a lesson, with no wait for the fade; lesson 55 taught «Hægt.» and said it before «Slowly.» in five
+   slow models, with no remark. Lesson 57 taught none: the four authored phrases were all taught in lessons 52–56, and the learner wrote that
+   without one a lesson the switch will not progress (LD §5.47). **Built, step 1 (#546):** the next four, in order of how often a lesson
+   says them: «Og á eðlilegum hraða.» (And at natural speed.), «Svarið:» (The answer:), «Aftur að tala.» (Back to speaking.) and «Samtalinu
+   er lokið.» (That's the end of the conversation.); lesson 58 taught the first and said it 11 times, 29 instructor lines in Icelandic in all,
+   with no remark (LD §5.48). **Built, step 2 (#551):** a taught instruction inside a longer English line said as a line of its own («Let's
+   build it up from the end.» «Endurtaktu.»); lesson 59 left no «Listen, then repeat.» or «Repeat each part.» (LD §5.49). **Built, step 3
+   (#554, #555):** «Nú kemur stutt samtal.» for a conversation's opening, taught after «Aftur að tala.» and «Samtalinu er lokið.» (lesson 62 on the
+   replay of lesson 59's export); the authored phrases then run out. **Built, step 4 (#557):** a cue's frame, «Segðu:» for «Say:» and «In
+   Icelandic, say:» and «Hvernig segir maður:» for «How do you say:», said between the cue's lead and what to say, which stays in the
+   learner's language. **Built, step 5 (#560):** «Kláraðu setninguna:» for a cloze's «Complete the sentence to say:» (5–13 a lesson) and
+   «Eitthvað nýtt.» for «Something new.» (2–6); from lesson 67 on the replay of lesson 60's export about 111 instructor lines a lesson are in
+   Icelandic (90 without them). Lesson 62 was the first built with both (LLA `f5dc903`), and taught «Nú kemur stutt samtal.». **Built, step 6 (#572):** the form work's own
+   lines, «Segðu hverja setningu.» for «Now say each one.» and «Æfingunni er lokið.» for «That's the end of the form work.», said as «Samtalinu er
+   lokið.» is. Lessons 63 and 64 (LLA `e01e55d`) taught «Segðu:» and «Hvernig segir maður:» and said 82 and 116 instructor lines in Icelandic,
+   in a voice of their own since #575–#578 (OpenAI's realtime «cedar», #563). On the replay of lesson 64's export the frames of step 5 and the
+   lines of step 6 come in lessons 65–68. **Built, step 7 (#580):** an aside's own lines, «Smá útúrdúr.» for «A quick aside.» and «Aftur að
+   efninu.» for «Back to the lesson.», taught in lessons 69 and 70 on the replay of lesson 65's export; a milestone's lines stay in English.
+   Lesson 65 (LLA `b4fdd66`) taught «Kláraðu setninguna:» and said 128 instructor lines in Icelandic. **Built, step 8 (#584):** a part's
+   frame inside its sentence, «Þessi orð eru í setningunni:» («These words are in it:») and «Þetta orð er í setningunni:» («This word is in it:»),
+   and a build-up's lead, «Byrjum á endanum.» («Let's build it up from the end.»), taught in lessons 71–73 on the replay of lesson 66's export.
+   Lesson 66 (LLA `f268aba`) taught «Eitthvað nýtt.», asked it by name («The instruction "Something new".», #583) and said 137 instructor lines
+   in Icelandic, with no remark. **Built, step 9 (#588):** «Úr orðum sem þú kannt.» for «Made of words you know.» and «Samtalið aftur. Þú kannt
+   þínar setningar. Segðu þær þegar þú átt að tala.» for a known conversation's «The conversation again. You know your lines: say them when it's
+   your turn.», taught in lessons 74 and 75 on the replay of lesson 67's export. Lesson 67 (LLA `590081e`) taught «Segðu hverja setningu.» and
+   said 131 instructor lines in Icelandic; its remark asked for the line's literal words, 'say each sentence' (#601). **Built, step 10 (#600):** a pick-out's need, «Hvað tekur þetta langan tíma? Hlustaðu og segðu það.» and «Hvað kostar þetta? Hlustaðu og
+   segðu það.», each the question the learner asks for that information, then «listen and say it»; **step 11 (#611):** the other needs, «Hvaða
+   númer?», «Klukkan hvað?» and «Hvað er hitinn?» with the same ending. Lesson 68 (LLA `34c46e7`) taught «Æfingunni er lokið.» and said 125
+   instructor lines in Icelandic; on the replay of its export the phrases already authored are taught in lessons 69–80. **Built, step 12 (#620):** a hinted cue's «It starts with:», the most frequent English instruction left on the replay of lesson 68's export
+   (46 in lessons 68–75), said as «Fyrsta orðið er:» ('the first word is:'; «er» for the ear, the owner) after what to say and before the first
+   word, and the English line says the same words, «The first word is:» (#624). Lesson 69 (LLA `fed8ad5`) taught «Smá útúrdúr.» and said 126
+   instructor lines in Icelandic; on the replay of its export the phrases already authored are taught in lessons 69–81. **Built, step 13
+   (#628):** «Here you would say:», before a learner's line heard, not asked, said as «Hér segir maður:» ('here one says:'), the English line
+   «Here you say:». Lesson 70 (LLA `a1759f1`) taught «Aftur að efninu.» and said 131 instructor lines in Icelandic; on the replay of its export the
+   phrases already authored are taught in lessons 70–82. **Built, step 14 (#635):** a part's sentence right after the exercise that
+   practised it, «Use it in a sentence.», said as «Notaðu það í setningu.» (the same words) before «Segðu:»; taught in lesson 82 on the replay of
+   lesson 71's export. Lesson 71 (LLA `0646004`) taught «Þessi orð eru í setningunni:» and said 133 instructor lines in Icelandic. **Built, step 15
+   (#641):** a known conversation's opening, step 9's «Samtalið aftur. …», which the trust check (#634) held back («kannt þínar»), says «setningarnar
+   þínar», the noun first; taught in lesson 75 on the replay. Lesson 72 (LLA `06001d4`) taught «Byrjum á endanum.» and said 134 instructor lines in
+   Icelandic. **Built, step 16 (#646):** a part of a conversation's «Now part of a conversation.», said «Nú kemur hluti af samtali.» once taught, and a
+   catch's «Now listen again.», said as the pick-out's «Hlustaðu aftur.»; lesson 73 (LLA `2fcc82c`) said the catch's «Hlustaðu aftur.», taught «Þetta orð
+   er í setningunni:» and said 142 instructor lines in Icelandic. **Built, step 17 (#660):** a part's way back, «Enough of this conversation.», and «Answer now.», said «Nóg af þessu samtali.» and «Svaraðu
+   núna.» once taught; lesson 74 (LLA `f04673c`) said «Answer now.» in its new words, taught «Úr orðum sem þú kannt.» and said 151 instructor
+   lines in Icelandic. **Built, step 18 (#664):** the closing's «To finish: today's new material.» and «Today's goal:», said «Að lokum: nýtt efni dagsins.» and «Markmið dagsins:»
+   once taught (lessons 87 and 88 on the replay of lesson 74's export); lesson 75 (LLA `1ac55a5`) said the closing's line in its new English words, taught
+   «Samtalið aftur. …» and said 136 instructor lines in Icelandic. Its remarks: the three-sentence instruction was too long, split one this long (#669:
+   a taught instruction is one sentence, one of several is said once each is had); and an instruction needs no drill like other lines, the owner's
+   choice (#666). **Built, step 19 (#668):** a catch's «He tells you:», said «Hann svarar:» («Hún svarar:» for her) once taught, the English line «He answers:».
+   Lesson 76 (LLA `e9464f1`) had no catch, taught «Hlustaðu og segðu það.» (#669) and said 123 instructor lines in Icelandic; its remark: the two-sentence
+   needs sounded acted (#678). **Built, step 20 (#677):** the form work's «Today's form work:» and «Today's form work again.», said «Æfing dagsins:» and
+   «Æfing dagsins aftur.» once taught (lessons 89 and 90 on the replay). Lesson 77 (LLA `5018292`) taught «Hvaða númer?» and said 150 instructor lines in
+   Icelandic (#679 says a need as two lines); its remark: the new instruction, a bare question, again sounded a little over the top (#678, «Now» item 1).
+   **Built, step 21 (#692):** «Now another short conversation.», said «Nú kemur annað stutt samtal.» once taught (lesson 91 on the replay). Lesson 78 (LLA
+   `db73961`) taught «Hvað er hitinn?» and said 150 instructor lines in Icelandic, with no remark. **Built, step 22 (#694):** a recombine cue's lead
+   «Your turn.», said «Nú er komið að þér.» once taught, before «Segðu:» (lesson 92 on the replay). Lesson 79 (LLA `f5ad261`) taught «Fyrsta orðið er:» and
+   said 135 instructor lines in Icelandic; its remark was on a question's voice (#678). **Built, step 23 (#696):** the same cue's other lead, «Put it
+   together yourself.», said «Búðu til setninguna.» ('make the sentence', no listener's gender named) once taught (lesson 93 on the replay). Lesson 80
+   (LLA `0237ca2`) taught «Hér segir maður:», opened its known conversations «Samtalið aftur.» alone (#699) and said 169 instructor lines in Icelandic;
+   its remarks were on the voice of «Hvað tekur …» and «Nú kemur …» (#678) and the English «I read.» said as the past (#704). **Built, step 24
+   (#703):** what the form work is, in the goal after «Æfing dagsins:», «A sentence you know, about someone else.» (the English now the same words), said
+   «Setning sem þú kannt, um einhvern annan.» once taught (lesson 94 on the replay). Lesson 81 (LLA `916f5a1`) taught «Notaðu það í setningu.» and said
+   149 instructor lines in Icelandic, with no remark. **This round (step 25, #710):** the speaker's form a cue names, «As a man:» / «As a woman:», the
+   most frequent English cue lead left (17 times as a line of its own in lessons 95–104 on the replay of lesson 81's export), said «Sem karlmaður:» /
+   «Sem kona:» once taught; taught in lessons 95 and 96 on the replay and said 27 times in lessons 95–104. **Then (step 26):** the form work's own
+   leads, «The verb is …» (17 times in lessons 95–104 on the same replay) and the choices' openings («One verb, other subjects: …», «One number,
+   different forms: …», «One noun, two forms.», 10 each).
+2. **Forms as choices (#528, owner 2026-11-12).** «New material should not be more numbers, colours and words to memorise; I want to feel a
+   coach who makes me choose the right case and the right verb form.» The course itself is one-sided: of 256 sentences that open with a
+   subject pronoun, 207 say «ég»; «vilja», «þurfa» and «eiga» exist in one form; the learner has two forms of three nouns. **Built, step 1 (#531):** the
+   verb by its subject. Eight sentences the learner says («Ég fer á morgun.», «Ég þarf hjálp.», «Ég er í fríi.» …) are held with «við»,
+   «hún» and «þú»; once a lesson, at about minute 14, one is said with two other subjects, the verb's form named, and each asked. **Built, step 3 (#535):**
+   the lesson says what it trains. The goal after the opening ends on «Today's form work: One sentence you know, said of someone else.»,
+   and the last question before the lesson's closing words asks one of the choice's sentences again, the one whose verb changes («Today's
+   form work, once more.»). Lesson 55 played both («Ég kem í kvöld.» with «hún» and «þú»), and its remark asks for a word when the lesson
+   goes back to the usual practice after the form work (LD §5.45; «Now» item 1). **Built, step 2 (#539):** the noun by its frame. A noun the
+   learner has in two forms is said in the sentence of each, the case named («Hvar er bankinn?» / «Ég er að leita að bankanum.»), then each
+   asked; on the replay of lesson 55's export it plays in lessons 56–58 (the bank, fish, the hotel: the three nouns the learner has in two
+   forms). **Built, step 4 (#541):** a form the choice could set comes in as new material. A form not met, of another case than the forms
+   the learner has of its noun, that a pattern they know takes («sundlauginni» for «Ég er að leita að {place}.»), is brought in one a
+   lesson at the form weight, past the rule that holds a close variant back; the noun whose form is newest is set as the choice first. On
+   the replay of lesson 55's export lessons 55–59 bring «eggjum», «flugvellinum», «sundlauginni», «safninu» and «stoppistöðinni», and the
+   nouns the choice can set go from three to seven. Lessons 56 and 57 played all four steps without a remark on them. Lesson 58's remark asks why a sentence's case is what it is
+   («Fluginu er seinkað.», «við sundlaugina»): the reason is said for frames and eight phrases only, and the noun choice played in neither
+   lesson 57 nor 58 (#548, «Now» item 1). #528 is closed
+   (2026-11-14). More nouns with a second form in a frame the learner has (#270's accusative orders against a nominative, «í» with a
+   town, «á» with a day) come as data, each through #368's introduction and #541. It reopens on a remark that new material is words of a
+   set again, or that a form choice is a drill with no scene.
+3. **Numbers in varied situations (#451, owner 2026-11-09).** Numbers where a traveller meets them, sorted into eight kinds in #451
+   (money, time, dates, counts and people, numbers as names, weather and roads, contacts and codes, about oneself), mostly by ear,
+   rotated so no kind and no number word comes back within a few lessons. Merged: step 1 (#508), step 2, scenes for every kind
+   (#509–#513), step 3, the rotation of the pick-outs and of what the learner says (#515, #516), and step 3d, the number an exchange's
+   partner says (#520). **Built (#534):** every number a partner says in an exchange has two other values (16 turns of the hot-dog
+   stand, the supermarket, the museum, the tour, the town, small talk, the clothes shop and the meeting; before, only the hotel desk and
+   the bus), and a turn's number as written, heard in every earlier play, rests behind them. On the replay of lesson 54's export the
+   exchanges heard again say thirteen number lines in six lessons, each with a value new to the learner (the museum's ticket «þrjú þúsund
+   krónur», the friend «fjörutíu ára», the walk «svona fimmtán mínútur»; before, twelve lines, each the value as written), and no exchange
+   says the same number line in two of the six. **#451's acceptance, restated for what a scene says:** no exchange's number line in two of
+   five lessons (met), and no remark over three feedbacks that numbers repeat or come from one situation (lessons 53–55 had none; lesson 55
+   played #534: the tour desk's booking number and the meeting's hour each with a value other than the written one).
+   «No number word in more than two of five lessons» is dropped as a count: the reviews and the number choice say the forms of 1–4 by
+   their own schedule, in every lesson. The issue is closed (owner, 2026-11-12); what reopens it is below.
+4. **The learner's own details (#428)** in what they say about themselves, in place of fictional ones.
+5. **The listening pool's variety (#339)** and **a fluent speaker's review of the most-heard exchanges (#209)**.
+
 ## Built, 2026-10-15 to 2026-11-25 (lessons 35 to 66)
 
 Each waits for its first feedback in the LD §8 table.
