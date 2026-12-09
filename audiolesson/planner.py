@@ -96,6 +96,9 @@ class PlanConfig:
     scene_unit_interval: float = 240.0  # #273: seconds of single exercises after which a scene unit (a pick-out, a catch task, a scene heard again) comes, before or after the target
     spacing_report: float = 60.0  # #273: the daily read counts an item asked again less than this many seconds after it was last asked
     heard_theme_plays: int = 4  # spare time is more to hear: the lesson's own theme level first, then others (#218 b1, #238)
+    # #327 (the owner, before the trip: «more new scenes; the old ones have been played too often»): when the lesson plays a new level of its
+    # theme, its first spare-time scene is the next ready level of another theme, played for the first time, before any level is heard again
+    second_new_level: bool = True
     # #416: in an exchange played again (a scene heard again, the lesson's own exchange's late play) a set reply the learner plainly knows
     # (every item ``Item.set_reply``: «Takk.», «Já, takk.»), and this many words at most, is said in the model voice, not asked
     # (``Planner.known_set_reply``); 0 asks every line
@@ -2348,6 +2351,33 @@ class Planner:
         never taught can't be said at all). An open item is met: the learner is repairing it, so its line is asked (#199)."""
         return {k for k, t in enumerate(you) if self.line_role(t.items, text=t.say) == "hear"}
 
+    def ready_level(self, coming: set[str] | frozenset = frozenset(), exclude: set[str] | frozenset = frozenset()) -> tuple | None:
+        """The level ready to be played for the first time that ``pick_theme`` chooses first, as (theme, level, the learner's turns only heard),
+        or None; a theme in ``exclude`` is passed over (#327: the lesson's second new level is another theme's)."""
+        rank = {sid: n for n, sid in enumerate(self.cfg.theme_scenarios)}
+        best = None
+        for order, theme in enumerate(self.cfg.themes):
+            if theme.id in exclude:
+                continue
+            level = self.learner.themes_done.get(theme.id, 0)
+            while level < len(theme.levels) and not self.usual_level(theme, level):
+                level += 1  # the trust check: a level with a line no Icelandic text has the words of is passed over
+            if level >= len(theme.levels) or (theme.scenario not in rank and not self.cfg.play_unranked):
+                continue
+            you = [t for t in theme.levels[level].turns if t.who == "you"]
+            untaught = self._untaught_turns(you)
+            waiting = {k for k in untaught if all(self.learner.has_met(i) or self.taught_today(i) or i in coming for i in you[k].items)}
+            # a quarter of the turns may be heard, and one in a level of three or more (#327: on the lesson-36 replay, lesson 40 taught two of small talk 4's
+            # three lines and the third the next day, so the level waited and the café was played again over today's lines)
+            if len(untaught - waiting) > max((1 - self.cfg.theme_ready) * len(you), 1 if len(you) >= self.cfg.theme_heard_one else 0):
+                continue
+            # a level whose lines this lesson teaches comes first (#327): another ready level, all of it known, would leave today's lines without
+            # their scene (lesson 40 of the lesson-33 replay: café 4, rank A4, over small talk 4, whose lines that lesson taught)
+            key = (not waiting, level, rank.get(theme.scenario, len(rank)), order)
+            if best is None or key < best[0]:
+                best = (key, theme, level, untaught)
+        return best[1:] if best is not None else None
+
     def pick_theme(self, coming: set[str] | frozenset = frozenset()) -> tuple | None:
         """The lesson's theme, its level (0-based) and the learner's turns of it that are only heard (#149 1b-ii, #240).
         Among the themes whose next level the learner can say in all but a quarter of their turns, or all but one in a level of three or more
@@ -2366,28 +2396,10 @@ class Planner:
         can say for readiness: the level is played in the lesson that teaches its lines, heard in the early play and asked in the late one,
         once they are taught (``play_theme``), instead of in a later lesson whose own new material is another scene's. The turns returned as
         heard are still those with an item not met yet."""
-        rank = {sid: n for n, sid in enumerate(self.cfg.theme_scenarios)}
-        best = None
-        for order, theme in enumerate(self.cfg.themes):
-            level = self.learner.themes_done.get(theme.id, 0)
-            while level < len(theme.levels) and not self.usual_level(theme, level):
-                level += 1  # the trust check: a level with a line no Icelandic text has the words of is passed over
-            if level >= len(theme.levels) or (theme.scenario not in rank and not self.cfg.play_unranked):
-                continue
-            you = [t for t in theme.levels[level].turns if t.who == "you"]
-            untaught = self._untaught_turns(you)
-            waiting = {k for k in untaught if all(self.learner.has_met(i) or self.taught_today(i) or i in coming for i in you[k].items)}
-            # a quarter of the turns may be heard, and one in a level of three or more (#327: on the lesson-36 replay, lesson 40 taught two of small talk 4's
-            # three lines and the third the next day, so the level waited and the café was played again over today's lines)
-            if len(untaught - waiting) > max((1 - self.cfg.theme_ready) * len(you), 1 if len(you) >= self.cfg.theme_heard_one else 0):
-                continue
-            # a level whose lines this lesson teaches comes first (#327): another ready level, all of it known, would leave today's lines without
-            # their scene (lesson 40 of the lesson-33 replay: café 4, rank A4, over small talk 4, whose lines that lesson taught)
-            key = (not waiting, level, rank.get(theme.scenario, len(rank)), order)
-            if best is None or key < best[0]:
-                best = (key, theme, level, untaught)
+        best = self.ready_level(coming)
         if best is not None:
-            return best[1:]
+            return best
+        rank = {sid: n for n, sid in enumerate(self.cfg.theme_scenarios)}
         now = self.learner.next_lesson_number()
         again = None
         for order, theme in enumerate(self.cfg.themes):
@@ -3672,6 +3684,10 @@ class Planner:
         # without the translation; the cue and the scene line play both times (#210) (about 15% and 85% of the lesson's time)
         theme_marks = (0.15, 0.85) if theme_pick else ()
         theme_replay = bool(theme_pick) and theme_pick[1] < self.learner.themes_done.get(theme_pick[0].id, 0)  # a level already played
+        # #327: the lesson's second new level, another theme's, played once in the first spare-time scene slot (``second_new_level``)
+        second_pick = self.ready_level(exclude={theme_pick[0].id}) if cfg.second_new_level and theme_pick and not theme_replay else None
+        second_played: list[str] = []
+        second_heard: list[str] = []  # "turn:line" wordings the second level's play said with their meaning: a later replay of it says only those (#196)
         theme_plays = 0
         theme_asked: set[str] = set()  # the items the lesson's exchange asked, over its plays (#327)
         theme_heard: list[str] = []  # "turn:line" partner wordings the translated play spoke with their meaning (#196)
@@ -3756,8 +3772,14 @@ class Planner:
 
         heard_plays: list[str] = []  # "theme:level" levels already played, heard again this lesson as spare time (#218 b1)
 
+        def second_pending() -> bool:
+            return second_pick is not None and not second_played and theme_plays >= 1  # after the lesson's own scene is first played
+
         def heard_candidates() -> list[tuple]:
-            """The other levels already played that may be heard again now: not the lesson's own, nor one heard earlier in it."""
+            """The levels a spare-time scene slot may play now: the lesson's second new level while it is pending (#327), else the other levels
+            already played that may be heard again: not the lesson's own, nor one heard earlier in it."""
+            if second_pending():
+                return [(second_pick[0], second_pick[1])]
             own = (theme_pick[0].id, theme_pick[1]) if theme_pick else None
             return [
                 (t, n) for t in cfg.themes for n in range(min(self.learner.themes_done.get(t.id, 0), len(t.levels)))
@@ -3772,6 +3794,8 @@ class Planner:
             to hear, and spare time went back to asking today's sentences again (#439's family test)."""
             if len(heard_plays) >= cfg.heard_theme_plays:
                 return None
+            if second_pending():
+                return second_pick[0], second_pick[1]  # #327: a new level before any level is heard again
             own = (theme_pick[0].id, theme_pick[1]) if theme_pick else None
             if own is not None and own[1] < self.learner.themes_done.get(own[0], 0) and f"{own[0]}:{own[1] + 1}" not in heard_plays and theme_plays >= len(theme_marks):
                 return next((t, own[1]) for t in cfg.themes if t.id == own[0])  # the lesson's own scene first (#238), once both plays are done
@@ -3784,6 +3808,9 @@ class Planner:
 
         def play_heard_theme(theme, n: int) -> None:
             nonlocal since_dialogue
+            if second_pending() and (theme.id, n) == (second_pick[0].id, second_pick[1]):
+                play_second_level(theme, n)
+                return
             picks = pick_variants(theme.levels[n], self.rng, tired=line_tired(), as_written_too=True, allowed=self.allowed_line)  # #451 step 3d
             log_numbers(theme.levels[n], picks)
             dlg = level_dialogue(theme, n, self.cur.known_lang, picks)
@@ -3797,6 +3824,24 @@ class Planner:
             )
             self._record(ex.item_ids, "dialogue", ex.item_ids)
             heard_plays.append(f"{theme.id}:{n + 1}")
+            since_dialogue = 0
+
+        def play_second_level(theme, n: int) -> None:
+            """#327: the lesson's second new level, played once as a first play is: the partner's lines translated, the learner's lines asked, the
+            ones with an item not taught yet heard (#240). It takes a spare-time scene slot and counts as played (``second_theme``)."""
+            nonlocal since_dialogue
+            level = theme.levels[n]
+            picks = pick_variants(level, self.rng, tired=line_tired(), allowed=self.allowed_line)
+            log_numbers(level, picks)
+            second_heard.extend(f"{k}:{i}" for k, i in picks.items())
+            dlg = level_dialogue(theme, n, self.cur.known_lang, picks)
+            you = [t for t in level.turns if t.who == "you"]
+            hear = {k for k in second_pick[2] if self.line_role(you[k].items, text=you[k].say) == "hear"}
+            ex = b.dialogue(sc, dlg, translate=True, heard_turns=hear, turn_items={k: t.items for k, t in enumerate(you)})
+            self._record(ex.item_ids, "dialogue", ex.item_ids)
+            key = f"{theme.id}:{n + 1}"
+            second_played.append(key)
+            heard_plays.append(key)
             since_dialogue = 0
 
         def theme_due() -> bool:
@@ -4840,7 +4885,9 @@ class Planner:
             # partner interaction in the target language vs recombination practice
             "partner_exchanges": len(self.dialogues_played) + sum(1 for e in sc.exercises if e.kind == "connect" and e.stage == "exchange"),
             "recombinations": sum(1 for e in sc.exercises if e.kind == "connect" and e.stage != "exchange"),
-            "heard_themes": list(heard_plays),  # levels heard again as spare time (#218 b1)
+            "heard_themes": [k for k in heard_plays if k not in second_played],  # levels heard again as spare time (#218 b1)
+            "second_theme": second_played[0] if second_played else None,  # #327: the lesson's second new level («theme:level»), played once
+            "second_theme_heard": second_heard,  # its wordings said with their meaning, saved as the lesson's own level's are (#196)
             "voiced_replies": list(self.voiced_lines),  # #416: known set replies said in the model voice in an exchange played again
             "heard_utterances": sorted(self.builder.heard),
             "think_time_boosted": sorted(self.builder.boosted),
@@ -4928,6 +4975,13 @@ def apply_to_learner(sc: Script, learner: LearnerState, today: date, presume_suc
     theme = sc.meta.get("theme")
     for key in sc.meta.get("heard_themes", []):
         learner.levels_last[key] = sc.lesson_number  # #483: a level heard again rests
+    if second := sc.meta.get("second_theme"):
+        theme_id, level = second.rsplit(":", 1)  # #327: the lesson's second new level counts as played, as its own theme's does
+        learner.themes_done[theme_id] = max(learner.themes_done.get(theme_id, 0), int(level))
+        learner.themes_last[theme_id] = sc.lesson_number
+        learner.levels_last[second] = sc.lesson_number
+        if heard := sc.meta.get("second_theme_heard"):
+            learner.themes_heard[second] = sorted(set(learner.themes_heard.get(second, [])) | set(heard))  # a later replay says only these (#196)
     if theme and theme.get("plays"):
         learner.themes_done[theme["id"]] = max(learner.themes_done.get(theme["id"], 0), theme["level"])
         learner.themes_last[theme["id"]] = sc.lesson_number

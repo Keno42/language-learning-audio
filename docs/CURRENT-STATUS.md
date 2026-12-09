@@ -18,9 +18,9 @@ packet or a check does not. An item leaves the list when its PR merges or its pa
 1. **Scenes for the trip's moments that have none (#327, data).** Every Tier A scenario has a scene now; the bar (#708) and the public
    pool (#709) were the last. For the lines lessons 69–80 taught with no scene: the restaurant (#686), the farewell (#714), holiday small
    talk (#715; only on a winter-holidays trip, `themes.in_season`), daily 4–5 (#716), the tour desk and a photo stop (tour 7–9, #718,
-   #721), the family (#719, #721) and the dead phone (hotel 7, #720). One level plays a lesson: on the replay of lesson 81's export with a
-   winter-holidays profile, lessons 81–95 play bar 1–3, pool 1–3, family 1–3, farewell 1–2, holidays 1–2, restaurant 2 and bus 3, and the
-   other new levels come after them. Next: lesson 81's hobbies («Ég spila á gítar.», «Hvað finnst þér skemmtilegt?»), which no level plays.
+   #721), the family (#719, #721) and the dead phone (hotel 7, #720). A lesson plays two new levels, its own and another theme's in a spare-time slot (owner: more new
+   scenes, the old ones were heard too often): on the replay of lesson 81's export with a winter-holidays profile, lessons 81–95 play 30 new
+   levels (15 with one a lesson), up to tour 7 and hotel 7, and hear 1–3 old levels a lesson again. Next: lesson 81's hobbies («Ég spila á gítar.», «Hvað finnst þér skemmtilegt?»), which no level plays.
 2. **Theme levels the trust check holds back (#631).** A level with one line whose word pair no corpus has is passed over, as a
    new level and as one played again: smalltalk 7 («Saknarðu fjölskyldunnar?»), hotel 2 and 6 («Hvenær er útritun?»), hotel 4,
    town 5, tour 1 and 5, weather 1 and 3. The native session's questions (#673, handed over) cover every one: the hotel desk's

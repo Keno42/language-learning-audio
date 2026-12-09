@@ -27,7 +27,8 @@ class RotationGuardTests(unittest.TestCase):
         path = ROOT / "curricula" / "is-en"
         cls.cur = load_curriculum(path)
         scenarios = load_cando(path, cls.cur)
-        cls.extra = dict(themes=load_themes(path, cls.cur, scenarios), theme_scenarios=scenario_order(scenarios, ()))
+        # the lessons' second new level (#327) takes a scene slot's time, which moves the arc that fits: off, these pin the target's guard
+        cls.extra = dict(themes=load_themes(path, cls.cur, scenarios), theme_scenarios=scenario_order(scenarios, ()), second_new_level=False)
         cls.learner = LearnerState("is", "en", "A1")
         day = TODAY
         for _ in range(24):

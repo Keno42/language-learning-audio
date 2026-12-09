@@ -2022,7 +2022,8 @@ class SpareTimeTests(unittest.TestCase):
         day = TODAY
         checked = 0
         for n in range(1, 13):
-            cfg = PlanConfig(minutes=30, seed=1, new_target=8.0, **extra)
+            # the lessons' second new level (#327) takes a scene slot and fills the ear's slots from lesson 4: this pins the run's cap, so it is off
+            cfg = PlanConfig(minutes=30, seed=1, new_target=8.0, second_new_level=False, **extra)
             sc = Planner(cur, learner, Prompts.load("en"), Timing(level="A1"), cfg, today=day).build()
             if len(sc.meta["heard_themes"]) < cfg.heard_theme_plays:  # the ear still had something left
                 self.assertLessEqual(sc.meta["longest_generated_run"], cfg.generated_run_max, sc.lesson_number)

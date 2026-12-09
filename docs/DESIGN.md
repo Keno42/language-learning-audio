@@ -515,7 +515,9 @@ Each of these was a real regression once; `docs/history/sessions.md` has the det
   theme level use (and the pattern of a linked phrase): `pick_substitution` and the `refresh` timeline take only those (a parallel of a target
   expression of the scene), unless the lesson has no theme. In the step-5 chain the order of spare time is: the scene's parallels, a fresh arc,
   the not-due early tiers and the second pass (kept, as before), listening dialogues and the lesson's own theme level heard again (`heard_theme_plays` = 4 in all, own
-  level first, then the other levels played, the one played or heard longest ago first: `LearnerState.levels_last`, "theme:level" → the
+  level first, then the other levels played; when the lesson plays a new level of its theme, the first slot after its first play is the next ready level of
+  another theme, played once for the first time with the partner's lines translated, and counted as played: `Planner.ready_level`,
+  `PlanConfig.second_new_level`, `meta.second_theme`, #327 (the owner, before the trip: more new scenes); `tests/test_second_level.py`; the one played or heard longest ago first: `LearnerState.levels_last`, "theme:level" → the
   lesson, set by `apply_to_learner` from the level played and `heard_themes`; a level never recorded counts as oldest, so a learner with no
   record picks as before; no level is barred, since with few levels done a rest left nothing to hear and spare time went back to today's
   sentences; #483: on 15-minute lessons another learner heard the supermarket's first level in 19 of 20 lessons; `tests/test_heard_rest.py`); the second half's rotation and a capped run of generated sentences reach both too), today's new lines again, and last a substitution outside the scene before the bare cap lapses. A closing
