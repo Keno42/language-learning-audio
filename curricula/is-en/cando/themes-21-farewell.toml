@@ -1,0 +1,59 @@
+# Lesson themes: one file a theme, read in file-name order (`load_records`). The format and its rules: themes-01-cafe.toml's
+# header and audiolesson/themes.py.
+
+# #327: the farewell (C5, Tier C). The last morning at a guesthouse: say you're leaving, thank the host as a guest, say you'll come
+# back, then catch when the bus leaves and react to what the host says («Er það?», «Í alvöru?»: reactions the lessons teach and no other
+# scene asks). Tier C ranks only when a trip profile boosts it (`scenario_order`); unranked, the theme never chooses new material, and a
+# level plays once the learner can say it (`play_unranked`). Every learner line is said with items the course already has. Candidates
+# until native-checked (#209).
+[[themes]]
+id = "farewell"
+scenario = "C5"
+title = "Farewell"
+title_ja = "旅の終わりの挨拶"
+setting = "The last morning at a guesthouse: checking out, thanking the host, the bus to the airport."
+setting_ja = "ゲストハウスでの最後の朝。チェックアウトし、宿の人にお礼を言い、空港行きのバスを待つ。"
+scene_line = "It's your last morning at a guesthouse."
+scene_line_ja = "ゲストハウスでの最後の朝です。"
+topics = ["travel"]
+[[themes.levels]]
+goal = "Say you're leaving today, and thank the host as a guest."
+goal_ja = "今日発つと伝え、泊めてもらったお礼を言う。"
+turns = [
+  { who = "partner", say = "Góðan daginn! Ertu að fara í dag?", meaning = "Good morning! Are you leaving today?", meaning_ja = "おはようございます！今日お発ちですか？", variants = [
+      { say = "Góðan daginn! Ertu að fara?", meaning = "Good morning! Are you leaving?", meaning_ja = "おはようございます！お発ちですか？" },
+    ] },
+  { who = "you", cue = "Say yes, unfortunately.", cue_ja = "はい、残念ながらと言ってください。", aim = "say you're leaving", aim_ja = "発つと伝える", say = "Já, því miður.", items = ["ja", "thvi_midur"] },
+  { who = "partner", say = "Var gaman?", meaning = "Was it fun?", meaning_ja = "楽しかったですか？" },
+  { who = "you", cue = "Say yes, the trip was great, and thank her for having you.", cue_ja = "はい、旅は最高でしたと言って、泊めてもらったお礼を言ってください。", aim = "thank the host as a guest", aim_ja = "泊めてもらったお礼を言う", say = "Já, ferðin var frábær. Takk fyrir mig.", items = ["ja", "ferdin_var_frabaer", "takk_fyrir_mig"] },
+  { who = "partner", say = "Gaman að heyra! Góða ferð!", meaning = "Nice to hear! Have a good trip!", meaning_ja = "よかった！よい旅を！", variants = [
+      { say = "Frábært! Góða ferð!", meaning = "Great! Have a good trip!", meaning_ja = "よかった！よい旅を！" },
+    ] },
+]
+[[themes.levels]]
+goal = "Say you'll come back, that you look forward to it, and say goodbye."
+goal_ja = "また来ると言い、楽しみにしていると伝えて、さよならを言う。"
+turns = [
+  { who = "partner", say = "Kemurðu aftur?", meaning = "Will you come back?", meaning_ja = "また来ますか？", variants = [
+      { say = "Var gaman? Kemurðu aftur?", meaning = "Was it fun? Will you come back?", meaning_ja = "楽しかったですか？また来ますか？" },
+    ] },
+  { who = "you", cue = "Say yes, you'll come back.", cue_ja = "はい、また来ますと言ってください。", aim = "say you'll come back", aim_ja = "また来ると言う", say = "Já, ég kem aftur.", items = ["ja", "eg_mun_koma_aftur"] },
+  { who = "partner", say = "Frábært! Sjáumst!", meaning = "Great! See you!", meaning_ja = "よかった！またね！" },
+  { who = "you", cue = "Say you're looking forward to it, and say goodbye.", cue_ja = "楽しみにしていますと言って、さよならを言ってください。", aim = "say you look forward to it", aim_ja = "楽しみにしていると伝える", say = "Ég hlakka til. Bless!", items = ["eg_hlakka_til", "bless"] },
+  { who = "partner", say = "Bless! Góða ferð!", meaning = "Bye! Have a good trip!", meaning_ja = "さようなら！よい旅を！" },  # a reaction: no gloss, so no catch takes it out of the exchange
+]
+[[themes.levels]]
+goal = "Catch when the bus leaves, and react to what the host tells you."
+goal_ja = "バスの出発時刻を聞き取り、宿の人の話に反応する。"
+turns = [
+  { who = "partner", say = "Rútan fer klukkan tíu.", meaning = "The bus leaves at ten.", meaning_ja = "バスは10時に出ます。", probes = [
+      { kind = "time", answer = "klukkan tíu", meanings = { en = "ten o'clock", ja = "10時" } },
+    ], variants = [
+      { say = "Rútan fer klukkan níu.", meaning = "The bus leaves at nine.", meaning_ja = "バスは9時に出ます。", probes = [{ kind = "time", answer = "klukkan níu", meanings = { en = "nine o'clock", ja = "9時" } }] },
+      { say = "Rútan fer klukkan ellefu.", meaning = "The bus leaves at eleven.", meaning_ja = "バスは11時に出ます。", probes = [{ kind = "time", answer = "klukkan ellefu", meanings = { en = "eleven o'clock", ja = "11時" } }] },
+    ] },
+  { who = "you", cue = "React: is that so? And thank her.", cue_ja = "「そうなんですか？」と反応して、お礼を言ってください。", aim = "react to news", aim_ja = "話に反応する", say = "Er það? Takk.", items = ["er_thad", "takk"] },
+  { who = "partner", say = "Það er hálka úti. Farðu varlega.", meaning = "It's icy outside. Be careful.", meaning_ja = "外は凍っていますよ。気をつけて。" },
+  { who = "you", cue = "React with surprise: seriously? And thank her.", cue_ja = "「本当に？」と驚いて、お礼を言ってください。", aim = "react with surprise", aim_ja = "驚いて反応する", say = "Í alvöru? Takk.", items = ["i_alvoru", "takk"] },
+  { who = "partner", say = "Bless! Góða ferð!", meaning = "Bye! Have a good trip!", meaning_ja = "さようなら！よい旅を！" },  # a reaction: no gloss, so no catch takes it out of the exchange
+]
