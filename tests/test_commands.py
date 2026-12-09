@@ -595,6 +595,40 @@ class CommandTests(unittest.TestCase):
         self.assertEqual(framed("en", "Your turn. Say: I need a taxi.")[0],
                          ("narrate", "Your turn."), "each lead is its own phrase: «Your turn.» waits for «Nú er komið að þér.»")
 
+    def test_the_speaker_s_form_is_said_in_icelandic_once_taught(self):
+        """#429 step 25: a cue's lead that names the speaker's form, «As a man:» / «As a woman:», opens «Sem karlmaður:» / «Sem kona:» before
+        «Segðu:», with the English after it in the lesson that teaches it and the next; a lead it opens («As a woman: Put it together yourself.»)
+        is said after it, as a lead of its own."""
+        def framed(lang, text, taught=("segdu_command", "sem_kona_command", "sem_karlmadur_command"), introduced=50):
+            cur = load_curriculum(ROOT / "curricula" / "is-en", known_lang=lang)
+            learner = LearnerState("is", lang, "A1")
+            learner.lessons_completed = 60
+            for i in taught:
+                learner.items[i] = ItemState(stage="meaning", successes=2, recalled=2, last_outcome="recalled",
+                                             introduced_lesson=introduced if i == "sem_kona_command" else 50)
+            sc = Script(1, "t", "is", lang)
+            builder(cur, lang, learner)._narr(sc, sc.new_exercise("generative", "recombine", [], "x"), text)
+            return [(g.type, g.text) for g in sc.segments]
+
+        en, ja = Prompts.load("en"), Prompts.load("ja")
+        for g in ("m", "f"):
+            self.assertEqual(en.get(f"speak_as_{g}", prompt="Say: x"), en.get(f"speak_as_{g}_lead") + " Say: x", "the lead is the cue's own words")
+            self.assertEqual(ja.get(f"speak_as_{g}", prompt="x"), ja.get(f"speak_as_{g}_lead") + "x")
+        self.assertEqual(framed("en", "As a woman: Say: I'm tired."),
+                         [("speak", "Sem kona:"), ("speak", "Segðu:"), ("narrate", "I'm tired.")])
+        self.assertEqual(framed("en", "As a man: Say: I'm tired."),
+                         [("speak", "Sem karlmaður:"), ("speak", "Segðu:"), ("narrate", "I'm tired.")])
+        self.assertEqual(framed("en", "As a woman: Say: I'm tired.", introduced=61),
+                         [("speak", "Sem kona:"), ("narrate", "As a woman:"), ("speak", "Segðu:"), ("narrate", "I'm tired.")],
+                         "the lesson after the one that teaches it: the English follows")
+        self.assertEqual(framed("en", "As a woman: Say: I'm tired.", taught=("segdu_command",))[0],
+                         ("narrate", "As a woman:"), "not taught: the English as before")
+        self.assertEqual(framed("en", "As a woman: Put it together yourself. Say: I'm tired."),
+                         [("speak", "Sem kona:"), ("narrate", "Put it together yourself."), ("speak", "Segðu:"), ("narrate", "I'm tired.")],
+                         "the lead it opens is said after it, in English until it has its own phrase")
+        self.assertEqual(framed("en", "As a woman: Put it together yourself. Say: I'm tired.", taught=("segdu_command",))[0],
+                         ("narrate", "As a woman: Put it together yourself."), "not taught: the lead as one line, as before")
+
     def test_a_framed_cue_keeps_its_claim_about_the_sentence(self):
         """Review of #557: once «Segðu:» had played, «Now something you haven't heard yet.» «Segðu:» «I need a taxi.» failed the novelty check,
         the instruction taken for the sentence the claim points at. An instruction said in Icelandic is not a line of the lesson."""
@@ -1071,7 +1105,8 @@ class CommandTests(unittest.TestCase):
                                  "hluti_af_samtali_command", "nog_af_samtali_command", "svaradu_nuna_command",
                                  "ad_lokum_command", "markmid_dagsins_command", "hann_svarar_command", "hun_svarar_command",
                                  "aefing_dagsins_command", "aefing_dagsins_aftur_command", "annad_stutt_samtal_command",
-                                 "komid_ad_ther_command", "bua_til_setninguna_command", "setning_sem_thu_kannt_command"],
+                                 "komid_ad_ther_command", "bua_til_setninguna_command", "setning_sem_thu_kannt_command",
+                                 "sem_karlmadur_command", "sem_kona_command"],
                          "lesson 54's then lesson 57's, by how often the lessons say them")
         learner = LearnerState("is", "en", "A1")
         for i in ("endurtaktu", "hlustadu"):

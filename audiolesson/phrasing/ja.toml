@@ -193,6 +193,8 @@ speak_as_f = "女性として：{prompt}"
 speak_as_m = "男性として：{prompt}"
 speak_as_f_alone = "女性として答えてください。"
 speak_as_m_alone = "男性として答えてください。"
+speak_as_f_lead = "女性として："  # #429 step 25: speak_as_f の前置き。教えた後は «Sem kona:»
+speak_as_m_lead = "男性として："  # #429 step 25: speak_as_m の前置き。教えた後は «Sem karlmaður:»
 man_says = "男性はこう言います。"
 
 # a listening exercise of the second half (#248): the question after a sentence heard, and the unknown word to catch

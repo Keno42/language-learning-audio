@@ -198,6 +198,8 @@ speak_as_f = "As a woman: {prompt}"
 speak_as_m = "As a man: {prompt}"
 speak_as_f_alone = "As a woman."
 speak_as_m_alone = "As a man."
+speak_as_f_lead = "As a woman:"  # #429 step 25: ``speak_as_f``'s lead, a cue's line of its own before its frame («As a woman:» «Segðu:»), said as «Sem kona:» once taught
+speak_as_m_lead = "As a man:"  # #429 step 25: ``speak_as_m``'s lead, said as «Sem karlmaður:» once taught
 man_says = "A man says:"
 
 # a listening exercise of the second half (#248): the question after a sentence heard, and the unknown word to catch
