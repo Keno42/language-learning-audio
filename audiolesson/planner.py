@@ -297,6 +297,7 @@ class _BuildState:
 
     bare_cap: int  # an item's bare uses a lesson; lapses to 0 when nothing else is left (step 5)
     lapse_short: float | None = None  # seconds the lesson would have ended short when the bare cap lapsed (for the daily read and tests)
+    lapse_at: int | None = None  # the index of the first exercise after the lapse: from there today's items are said again to fill the time
     hard_cap_held: bool = False  # the hard cap kept a recall out: the time it frees is not given back by lapsing the bare cap
     goal_said: str | None = None  # the goal as said when it was narrowed (#327, review of #448: plan.json records the goal spoken)
     delivered_at: float | None = None  # lesson time at which the new material of the target was taught
@@ -3122,21 +3123,28 @@ class Planner:
             return [whole["answer"] if whole else item.target]
 
         def saturated(item: Item) -> bool:
-            """#439 (lesson 41: «Ég fer/kem á morgun/í kvöld.», 20 asks of four sentences): a pattern whose sentences were said in other items'
-            practice (its fillers' introductions and recalls: «Ég fer á morgun.» was «á morgun»'s sentence), once each on average: practising it
-            is a substitution, not a new frame, so its later timed and «today» recalls pass. A pattern whose sentences only its own practice said
-            keeps its ladder, and so do phrases and words."""
+            """#439 (four new items making four sentences got 20 asks): a pattern practised as a substitution, not a new frame, so its later
+            timed and «today» recalls pass: one whose sentences other items' practice said once each on average («Ég fer á morgun.» was
+            «á morgun»'s sentence), or one with a filler taught today, recalled once from its meaning alone, whose every sentence was said at
+            least once by any path. A filler practised in another frame («Ég kem í kvöld.») or met inside another phrase («Sjáumst seinna!»)
+            never says the pattern's sentence, so the first count alone would leave such a family its whole ladder. A pattern whose fillers are
+            all older keeps its ladder, and so do phrases and words."""
             if item.kind != "construction":
                 return False
             sentences = {_norm_utterance(t) for t in item_sentences(item)}
             if not sentences:
                 return False
-            others = sum(
-                1 for e in sc.exercises
-                if e.kind in ("intro", "recall", "generative", "connect") and e.item_ids and e.item_ids[0] != item.id
-                and _norm_utterance(re.sub(r"\s*\([^()]*\)\s*$", "", e.label.split(": ", 1)[-1])) in sentences
-            )
-            return others >= len(sentences)
+            said = [
+                (e.item_ids[0] != item.id, _norm_utterance(re.sub(r"\s*\([^()]*\)\s*$", "", e.label.split(": ", 1)[-1])))
+                for e in sc.exercises if e.kind in ("intro", "recall", "generative", "connect") and e.item_ids
+            ]
+            if sum(1 for other, text in said if other and text in sentences) >= len(sentences):
+                return True
+            (_, tag), = item.slots.items()
+            if not any(f.id in b.in_lesson and not self.learner.has_met(f.id) for f in self.cur.items_with_tag(tag, item)):
+                return False
+            unhinted = any(e.kind == "recall" and e.item_ids and e.item_ids[0] == item.id and e.stage not in ("intro", "hinted") for e in sc.exercises)
+            return unhinted and sentences <= {text for _, text in said}
 
         def said_since_own(item: Item) -> bool:
             """#439 (lesson 41: «Ég fer/kem á morgun/í kvöld.», four new items, 20 asks of four sentences): the learner said ``item`` in a recall of
@@ -4591,6 +4599,7 @@ class Planner:
                     # nothing else is left, and the lesson would end short: today's short items may be
                     # said alone again, the dropped recalls first, rather than losing the time (§9 "daily dose")
                     state.lapse_short = round(remaining)
+                    state.lapse_at = len(sc.exercises)
                     state.bare_cap = 0
                     intro_timeline.extend(capped_backlog)
                     capped_backlog.clear()
@@ -4778,6 +4787,7 @@ class Planner:
             **({"charge_given_back": given_back} if given_back else {}),  # #294: item → the cost charged at its selection and given back, never taught
             "forms_taught": [self.cur.note_by_id[n].teaches for n in self.notes_played if self.cur.note_by_id[n].teaches],
             "bare_cap_lapsed_short_s": state.lapse_short,  # how short the lesson would have ended then
+            "bare_cap_lapsed_at": state.lapse_at,  # the first exercise after it: today's items said again to fill the time (#439's test counts what comes before)
             "bare_cap_lapsed": cfg.max_bare_uses > 0 and state.bare_cap == 0,  # nothing else was left: short items were said alone again
             # what the review may ask through (#239): what the learner has met and what this lesson taught
             "met_items": sorted({i for i in self.cur.by_id if self.learner.has_met(i)} | set(self.exposures) | taught()),
