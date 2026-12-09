@@ -15,15 +15,12 @@ without waiting for the weekly round, opens its PR, asks the owner for a review 
 the owner's approval merges it (LD §9 "Governance"). A behaviour PR among them still counts against the change rate; a data PR, a
 packet or a check does not. An item leaves the list when its PR merges or its packet is handed over.
 
-1. **Scenes for the trip's moments that have none (#327, data).** The restaurant (C3) is written (#686): its first level played in lesson
-   78, and on the replay of its export the next levels play in lessons 81 and 83. The bar (A5) is written (#708): its first level played in lesson 81, and on the replay of its
-   export the next play in lessons 82 and 84. The public pool (A6) is written (#709): on the replay of lesson
-   81's export its levels play in lessons 82, 84 and 87. The farewell (C5) is written: on the same replay its levels
-   1 and 2 play in lessons 83 and 87. Holiday small talk (C2) next. Lesson 77's 12 new items were the tour desk's lines (#682), 11 of lesson 78's 12 thanks and
-   farewells, lesson 79's 9 a charger, small talk's reactions («Einmitt.», «Í alvöru?») and a coach tour, and lesson 80's 16 daily life and the family
-   («Ég les.», «Ég sef illa.», «nágranni minn»), and lesson 81's 10 hobbies and the day («Ég spila á gítar.», «Hvað finnst þér skemmtilegt?»): no level
-   plays them. Lesson 79's two next-day failures were its reactions, which nothing practises
-   in a scene. The farewell (C5) and holiday small talk (C2) would hold most of them.
+1. **Scenes for the trip's moments that have none (#327, data).** Every Tier A scenario has a scene now; the bar (#708) and the public
+   pool (#709) were the last. For the lines lessons 69–80 taught with no scene: the restaurant (#686), the farewell (#714), holiday small
+   talk (#715; only on a winter-holidays trip, `themes.in_season`), daily 4–5 (#716), the tour desk and a photo stop (tour 7–9, #718,
+   #721), the family (#719, #721) and the dead phone (hotel 7, #720). One level plays a lesson: on the replay of lesson 81's export with a
+   winter-holidays profile, lessons 81–95 play bar 1–3, pool 1–3, family 1–3, farewell 1–2, holidays 1–2, restaurant 2 and bus 3, and the
+   other new levels come after them. Next: lesson 81's hobbies («Ég spila á gítar.», «Hvað finnst þér skemmtilegt?»), which no level plays.
 2. **Theme levels the trust check holds back (#631).** A level with one line whose word pair no corpus has is passed over, as a
    new level and as one played again: smalltalk 7 («Saknarðu fjölskyldunnar?»), hotel 2 and 6 («Hvenær er útritun?»), hotel 4,
    town 5, tour 1 and 5, weather 1 and 3. The native session's questions (#673, handed over) cover every one: the hotel desk's
