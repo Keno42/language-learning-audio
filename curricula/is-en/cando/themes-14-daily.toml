@@ -62,6 +62,8 @@ turns = [
 [[themes.levels]]
 goal = "Your friend asks how you are: say you're tired and sleep badly, and what you do today and this evening."
 goal_ja = "友達に調子を聞かれて、疲れていてよく眠れないと言い、今日と今夜の予定を言う。"
+scene_line = "In the morning, your Icelandic friend calls you."
+scene_line_ja = "朝、アイスランド人の友達から電話がかかってきます。"
 turns = [
   { who = "partner", say = "Góðan daginn! Hvernig hefurðu það?", meaning = "Good morning! How are you?", meaning_ja = "おはよう！調子はどう？", variants = [
       { say = "Hæ! Hvernig hefurðu það?", meaning = "Hi! How are you?", meaning_ja = "やあ！調子はどう？" },
@@ -76,6 +78,8 @@ turns = [
 [[themes.levels]]
 goal = "Show your friend photos: say this is your family, and this is your neighbour."
 goal_ja = "友達に写真を見せて、家族と、隣の人を紹介する。"
+scene_line = "You're at your Icelandic friend's flat, with photos on your phone."
+scene_line_ja = "アイスランド人の友達の家で、スマホの写真を見せています。"
 turns = [
   { who = "you", cue = "Show your friend a photo, and say this is your family.", cue_ja = "友達に写真を見せて、これは私の家族ですと言ってください。", aim = "show your family", aim_ja = "家族を紹介する", say = "Þetta er fjölskyldan mín.", items = ["thetta_er_person", "fjolskyldan_min"] },
   { who = "partner", say = "Vá, fallegt! En hver er þetta?", meaning = "Wow, lovely! And who is this?", meaning_ja = "わあ、すてき！じゃあこの人は？", variants = [
