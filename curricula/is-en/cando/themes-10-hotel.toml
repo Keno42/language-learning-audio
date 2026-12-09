@@ -169,3 +169,23 @@ turns = [
     ] },
   { who = "you", cue = "Thank him and say goodbye.", cue_ja = "お礼を言って、さようならと言ってください。", aim = "thank him and say goodbye", aim_ja = "お礼を言って別れる", say = "Takk og bless!", items = ["takk_og_bless"] },
 ]
+[[themes.levels]]
+# #327: lesson 79's dead phone, taught with no scene: «Síminn minn er dauður.», «Áttu hleðslutæki?», «Hvar get ég hlaðið símann?».
+# Candidates until native-checked (#209).
+goal = "Say your phone is dead, ask for a charger, and ask where you can charge it."
+goal_ja = "スマホの電池が切れたと言い、充電器があるか、どこで充電できるか聞く。"
+scene_line = "In the evening, you go down to the front desk."
+scene_line_ja = "夜、フロントに行きます。"
+turns = [
+  { who = "partner", say = "Gott kvöld! Get ég aðstoðað?", meaning = "Good evening! Can I help?", meaning_ja = "こんばんは！何かお手伝いしましょうか？" },
+  { who = "you", cue = "Say your phone is dead, and ask him if he has a charger.", cue_ja = "スマホの電池が切れたと言って、充電器があるか聞いてください。", aim = "ask for a charger", aim_ja = "充電器があるか聞く", say = "Síminn minn er dauður. Áttu hleðslutæki?", items = ["siminn_minn_er_daudur", "attu_hledslutaeki"] },
+  { who = "partner", say = "Nei, því miður.", meaning = "No, I'm afraid not.", meaning_ja = "いいえ、あいにく。", variants = [
+      { say = "Því miður ekki.", meaning = "I'm afraid not.", meaning_ja = "あいにくありません。" },
+    ] },
+  { who = "you", cue = "Ask him where you can charge your phone.", cue_ja = "どこで充電できるか聞いてください。", aim = "ask where to charge it", aim_ja = "充電できる場所を聞く", say = "Hvar get ég hlaðið símann?", items = ["hvar_get_eg_hladid_simann"] },
+  { who = "partner", say = "Hérna, við afgreiðsluna.", meaning = "Here, at the front desk.", meaning_ja = "ここ、フロントでどうぞ。", word_glosses = { "afgreiðsluna" = { en = "the front desk", ja = "フロント" } }, variants = [
+      { say = "Það er innstunga við rúmið.", meaning = "There's a socket by the bed.", meaning_ja = "ベッドのそばにコンセントがありますよ。", word_glosses = { "innstunga" = { en = "a socket", ja = "コンセント" } } },
+    ] },
+  { who = "you", cue = "Thank him very much.", cue_ja = "丁寧にお礼を言ってください。", aim = "thank him", aim_ja = "お礼を言う", say = "Takk kærlega!", items = ["takk_kaerlega"] },
+  { who = "partner", say = "Ekkert að þakka.", meaning = "You're welcome.", meaning_ja = "どういたしまして。" },  # a reaction: no gloss, so no catch takes it out of the exchange
+]
