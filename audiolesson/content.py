@@ -569,9 +569,11 @@ class Curriculum:
         for slot, item in fills.items():
             spoken = item.target_m if speaker == "m" and item.target_m else item.target
             target = target.replace("{" + slot + "}", spoken.rstrip("."))
-            meaning = meaning.replace("{" + slot + "}", item.meaning_forms.get("in_sentence", item.meaning).rstrip("."))
+            # #667: a sentence is said aloud, so a fill's recall disambiguator in brackets («my friend (male)») gives way to its spoken form
+            plain = item.meaning_spoken if item.meaning_spoken and _UNSPEAKABLE_RE.search(item.meaning) else item.meaning
+            meaning = meaning.replace("{" + slot + "}", item.meaning_forms.get("in_sentence", plain).rstrip("."))
             meaning = _FORM_SLOT_RE.sub(
-                lambda m: item.meaning_forms.get(m.group(2), item.meaning).rstrip(".") if m.group(1) == slot else m.group(0), meaning
+                lambda m: item.meaning_forms.get(m.group(2), plain).rstrip(".") if m.group(1) == slot else m.group(0), meaning
             )
         # a sentence that opens with a slot ("{thing} virkar ekki.") still starts with a capital
         if construction.form_templates(form)[0].startswith("{"):
@@ -1271,6 +1273,8 @@ def validate(cur: Curriculum) -> None:
                 raise CurriculumError(f"item {it.id!r}: form_base is the basic word when it differs from the form ({word!r})")
         if it.gender is not None and it.gender not in GENDERS:
             raise CurriculumError(f"item {it.id!r}: gender {it.gender!r} must be one of {sorted(GENDERS)}")
+        if bad := [k for k, v in it.meaning_forms.items() if _UNSPEAKABLE_RE.search(v)]:
+            raise CurriculumError(f"item {it.id!r}: meaning_forms {bad} are said inside sentences, so they take no brackets or 〜 (#667)")
         if it.kind != "transform" and _UNSPEAKABLE_RE.search(it.spoken_meaning):
             field = "meaning_spoken" if it.meaning_spoken else "meaning"
             raise CurriculumError(
