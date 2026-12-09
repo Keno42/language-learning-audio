@@ -50,15 +50,15 @@ class PlannerPartsTests(unittest.TestCase):
         the bare cap has lapsed (``state.bare_cap`` 0)."""
         whole = {"through": "thetta_er_adj", "answer": "Þetta er hættulegt.", "meaning": "This is dangerous."}
         self.b.wholes_taught["haett"] = whole
-        state = _BuildState(bare_cap=self.planner.cfg.max_bare_uses)
         sc = Script(1, "t", "is", "en")
+        state = _BuildState(bare_cap=self.planner.cfg.max_bare_uses, sc=sc, b=self.b)
         cap = self.planner.cfg.construction_asks_per_filling
         for k in range(cap):
             self.assertFalse(self.planner.whole_spent(sc, state, whole), k)
             sc.new_exercise("recall", "meaning", ["thetta_er_adj"], "meaning: Þetta er hættulegt.")
         self.assertTrue(self.planner.whole_spent(sc, state, whole))
         self.assertTrue(self.planner.part_sentence_capped(self.b, sc, state, self.cur.by_id["haett"]))
-        self.assertFalse(self.planner.whole_spent(sc, _BuildState(bare_cap=0), whole), "the bare cap lapsed: nothing else is left")
+        self.assertFalse(self.planner.whole_spent(sc, _BuildState(bare_cap=0, sc=sc, b=self.b), whole), "the bare cap lapsed: nothing else is left")
         self.assertFalse(self.planner.whole_spent(sc, state, {"through": "takk", "answer": "Takk.", "meaning": "Thanks."}), "a line, not a pattern")
 
 
