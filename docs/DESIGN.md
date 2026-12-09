@@ -243,7 +243,9 @@ Each of these was a real regression once; `docs/history/sessions.md` has the det
   none, `gradual` for one who has. `plan.json` `instructions` keeps the mode resolved (`tests/test_instruction_choice.py`).
   Practice is shared (#439, lesson 41: four items, four sentences, 20 asks): a rung whose item
   another item's recall said since its own last practice is not asked (`said_since_own`), nor a pattern's whose sentences its fillers' practice
-  already said once each on average (`saturated`: a substitution, not a new frame); its later rungs keep their times, and the second half's
+  already said once each on average, or, for a pattern with a filler taught today and recalled once from its meaning alone, whose every sentence
+  was said at least once by any path (`saturated`: a substitution, not a new frame; a filler practised in another frame, «Ég kem í kvöld.», or
+  met inside another phrase, «Sjáumst seinna!», never says the pattern's sentence); its later rungs keep their times, and the second half's
   «today» recall passes over a saturated pattern too. Never an item's first rung, nor an item reported hard; a phrase is passed over only when
   another recall said it. `shared_recalls` in `plan.json`. An item of at most `short_item_words` words
   (not a construction or transform) introduced today has `max_bare_uses` bare uses
