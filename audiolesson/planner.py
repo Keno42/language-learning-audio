@@ -328,6 +328,180 @@ class _BuildState:
             self.recent_topics.append(item.topics[0])
 
 
+class _Scenes:
+    """#281 step 2: the lesson's scenes, out of ``Planner._build``: its own level's two plays, its second new level (#327) and the levels
+    heard again as spare time (#218 b1), with the number lines their partners say (#451 step 3d). The build loop decides when a scene
+    plays; this says which level and how."""
+
+    def __init__(self, planner: "Planner", state: _BuildState, theme_pick: tuple | None, theme_marks: tuple) -> None:
+        self.p = planner
+        self.state = state
+        self.cfg = planner.cfg
+        self.theme_pick = theme_pick
+        self.theme_marks = theme_marks
+        learner = planner.learner
+        self.theme_replay = bool(theme_pick) and theme_pick[1] < learner.themes_done.get(theme_pick[0].id, 0)  # a level already played
+        # #327: the lesson's second new level, another theme's, played once in the first spare-time scene slot (``second_new_level``)
+        self.second_pick = planner.ready_level(exclude={theme_pick[0].id}) if self.cfg.second_new_level and theme_pick and not self.theme_replay else None
+        self.second_played: list[str] = []
+        self.second_heard: list[str] = []  # "turn:line" wordings the second level's play said with their meaning: a later replay of it says only those (#196)
+        self.theme_plays = 0
+        self.theme_asked: set[str] = set()  # the items the lesson's exchange asked, over its plays (#327)
+        self.theme_heard: list[str] = []  # "turn:line" partner wordings the translated play spoke with their meaning (#196)
+        self.theme_lines: list[str] = []  # per play, which variant of each varying partner line was spoken (#134)
+        self.late_heard: list[int] = []  # the learner's turns the last play of the exchange let them hear, not say (#327: the goal must not promise them)
+        self.heard_plays: list[str] = []  # "theme:level" levels already played, heard again this lesson as spare time (#218 b1)
+        self.written_values = written_value_lines(self.cfg.themes or [])
+        self.exchange_lines: list[str] = []  # #451 step 3d: the number lines the exchanges' partners said in this lesson (the log for the lessons after)
+        self.numbers_heard: list[str] = []  # #451 step 3: the number words of the pick-out lines heard in this lesson (the log for the lessons after)
+
+    def number_tired(self) -> Callable[[str], int]:
+        """#451 step 3: how tired a line's number words are, now: each counts the times the lesson has said it so far, by any voice and in any
+        exercise (the reviews' prices, the number choice, a dialogue), and one more when a scene said it in the last ``number_rest_lessons``
+        (a pick-out's line, or a line of an exchange)."""
+        p = self.p
+        lesson_now = p.learner.next_lesson_number()
+        recent = {k.removeprefix("number:") for k, at in p.learner.listening_log.items() if k.startswith("number:") and at >= lesson_now - self.cfg.number_rest_lessons}
+        heard_now = Counter(w for g in self.state.sc.segments if g.type in ("speak", "answer") and g.text and g.lang == p.cur.target_lang for w in number_words(g.text))
+        return lambda say: sum(heard_now[w] + (w in recent) for w in number_words(say))
+
+    def line_tired(self) -> Callable[[str], tuple]:
+        """#451 step 3d: how tired a line of an exchange is, least first: the lesson an exchange last said it (this one counts as the latest, never
+        as 0), then whether it is the turn's number as written with no record (heard before the record began), then its number words. Its words
+        alone would say the line with the rarest words every time."""
+        words = self.number_tired()
+        learner = self.p.learner
+        now = learner.next_lesson_number()
+
+        def tired(say: str) -> tuple:
+            said = now if say in self.exchange_lines else learner.listening_log.get(f"exchange:{say}", 0)
+            # a line with no record that says its turn's number as written was said before the record began (the level's late play): it rests
+            # behind the turn's values never said, ahead of the ones on record
+            return (said, not said and say in self.written_values, words(say))
+
+        return tired
+
+    def log_numbers(self, level, picks: dict[int, int]) -> None:
+        """#451 step 3d: the number words an exchange's partner said, so they rest in the lessons after as a pick-out's do, and the lines
+        themselves, for the turn's other values to come first."""
+        for k, t in enumerate(level.turns):
+            if t.who == "partner" and not t.repeat:
+                say = t.lines()[picks.get(k, 0)].say
+                self.numbers_heard.extend(number_words(say))
+                if len({tuple(number_words(ln.say)) for ln in t.lines()}) > 1:
+                    self.exchange_lines.append(say)
+
+    def cut_out_picks(self, level) -> dict[int, int]:
+        p = self.p
+        picks = pick_variants(level, p.rng, tired=self.line_tired(), as_written_too=True, allowed=p.allowed_line) if any(
+            len({tuple(number_words(ln.say)) for ln in t.lines()}) > 1 for t in level.turns if t.who == "partner"
+        ) else {}  # a level with no number to vary is said as written
+        self.log_numbers(level, picks)
+        return picks
+
+    def play_theme(self) -> bool:
+        p, state = self.p, self.state
+        theme, n, untaught = self.theme_pick
+        key = f"{theme.id}:{n + 1}"
+        heard = {tuple(map(int, h.split(":"))) for h in p.learner.themes_heard.get(key, [])} if self.theme_replay else None
+        # #451 step 3d: a turn whose lines say different numbers takes the one whose number words have rested longest
+        picks = pick_variants(theme.levels[n], p.rng, canonical=self.theme_plays > 0, heard=heard, tired=self.line_tired(), allowed=p.allowed_line)
+        self.log_numbers(theme.levels[n], picks)
+        if self.theme_plays == 0 and not self.theme_replay:
+            self.theme_heard.extend(f"{k}:{i}" for k, i in picks.items())
+        dlg = level_dialogue(theme, n, p.cur.known_lang, picks)
+        self.theme_lines.append(dlg.variant)
+        you = [t for t in theme.levels[n].turns if t.who == "you"]
+        # a turn is heard while one of its items is untaught: never met before and not introduced earlier in this lesson
+        # (#240). One taught by now (the theme's next level brings its items in, #201) is asked in this play.
+        heard_now = {k for k in untaught if p.line_role(you[k].items, text=you[k].say) == "hear"}
+        self.late_heard[:] = sorted(heard_now)
+        # #416: the late play is the exchange again; a set reply the learner plainly knows is voiced, not asked a second time
+        voiced = p.voiced_replies(you, heard_now) if self.theme_plays > 0 else set()
+        p.voiced_lines.extend(f"{key}:{k + 1}" for k in sorted(voiced))
+        ex = state.b.dialogue(
+            state.sc, dlg, translate=self.theme_plays == 0 and not self.theme_replay, heard_turns=heard_now | voiced, voiced_turns=voiced,
+            turn_items={k: t.items for k, t in enumerate(you)},
+        )
+        p._record(ex.item_ids, "dialogue", ex.item_ids)
+        self.theme_asked.update(ex.item_ids)  # #327: what the exchange asked the learner to say, for ``new_in_scene``
+        self.theme_plays += 1
+        return True
+
+    def second_pending(self) -> bool:
+        return self.second_pick is not None and not self.second_played and self.theme_plays >= 1  # after the lesson's own scene is first played
+
+    def heard_candidates(self) -> list[tuple]:
+        """The levels a spare-time scene slot may play now: the lesson's second new level while it is pending (#327), else the other levels
+        already played that may be heard again: not the lesson's own, nor one heard earlier in it."""
+        if self.second_pending():
+            return [(self.second_pick[0], self.second_pick[1])]
+        p, theme_pick = self.p, self.theme_pick
+        own = (theme_pick[0].id, theme_pick[1]) if theme_pick else None
+        return [
+            (t, n) for t in self.cfg.themes for n in range(min(p.learner.themes_done.get(t.id, 0), len(t.levels)))
+            if (t.id, n) != own and f"{t.id}:{n + 1}" not in self.heard_plays and p.usual_level(t, n)  # the trust check (#631)
+        ]
+
+    def pick_heard_theme(self) -> tuple | None:
+        """A theme level already played, to hear again (spare time is more to hear, #218 b1): the lesson's own scene first once both its
+        plays are done, else among ``heard_candidates`` the one played or heard longest ago, at random among equals (a level never recorded
+        counts as oldest). #483: a level drawn at random each lesson came back in most lessons for a learner with few levels done. No level
+        is barred outright: with few levels done a rest left nothing to hear, and spare time went back to asking today's sentences again
+        (#439's family test)."""
+        p, theme_pick = self.p, self.theme_pick
+        if len(self.heard_plays) >= self.cfg.heard_theme_plays:
+            return None
+        if self.second_pending():
+            return self.second_pick[0], self.second_pick[1]  # #327: a new level before any level is heard again
+        own = (theme_pick[0].id, theme_pick[1]) if theme_pick else None
+        if own is not None and own[1] < p.learner.themes_done.get(own[0], 0) and f"{own[0]}:{own[1] + 1}" not in self.heard_plays and self.theme_plays >= len(self.theme_marks):
+            return next((t, own[1]) for t in self.cfg.themes if t.id == own[0])  # the lesson's own scene first (#238), once both plays are done
+        cands = self.heard_candidates()
+        if not cands:
+            return None
+        age = [p.learner.levels_last.get(f"{t.id}:{n + 1}", -1) for t, n in cands]
+        oldest = min(age)
+        return p.rng.choice([c for c, a in zip(cands, age) if a == oldest])
+
+    def play_heard_theme(self, theme, n: int) -> None:
+        """A level heard again (#263): the partner is heard, the learner's lines they can say are asked (a known set reply voiced, #416), the
+        others heard; the lesson's second new level, while pending, is played as a first play instead (``play_second_level``)."""
+        p, state = self.p, self.state
+        if self.second_pending() and (theme.id, n) == (self.second_pick[0].id, self.second_pick[1]):
+            self.play_second_level(theme, n)
+            return
+        picks = pick_variants(theme.levels[n], p.rng, tired=self.line_tired(), as_written_too=True, allowed=p.allowed_line)  # #451 step 3d
+        self.log_numbers(theme.levels[n], picks)
+        dlg = level_dialogue(theme, n, p.cur.known_lang, picks)
+        you = [t for t in theme.levels[n].turns if t.who == "you"]
+        hear = {k for k, t in enumerate(you) if p.line_role(t.items, text=t.say) == "hear"}
+        voiced = p.voiced_replies(you, hear)  # #416
+        p.voiced_lines.extend(f"{theme.id}:{n + 1}:{k + 1}" for k in sorted(voiced))
+        ex = state.b.dialogue(
+            state.sc, dlg, translate=False, heard_play=True, heard_turns=hear | voiced, voiced_turns=voiced, turn_items={k: t.items for k, t in enumerate(you)},
+        )
+        p._record(ex.item_ids, "dialogue", ex.item_ids)
+        self.heard_plays.append(f"{theme.id}:{n + 1}")
+
+    def play_second_level(self, theme, n: int) -> None:
+        """#327: the lesson's second new level, played once as a first play is: the partner's lines translated, the learner's lines asked, the
+        ones with an item not taught yet heard (#240). It takes a spare-time scene slot and counts as played (``second_theme``)."""
+        p, state = self.p, self.state
+        level = theme.levels[n]
+        picks = pick_variants(level, p.rng, tired=self.line_tired(), allowed=p.allowed_line)
+        self.log_numbers(level, picks)
+        self.second_heard.extend(f"{k}:{i}" for k, i in picks.items())
+        dlg = level_dialogue(theme, n, p.cur.known_lang, picks)
+        you = [t for t in level.turns if t.who == "you"]
+        hear = {k for k in self.second_pick[2] if p.line_role(you[k].items, text=you[k].say) == "hear"}
+        ex = state.b.dialogue(state.sc, dlg, translate=True, heard_turns=hear, turn_items={k: t.items for k, t in enumerate(you)})
+        p._record(ex.item_ids, "dialogue", ex.item_ids)
+        key = f"{theme.id}:{n + 1}"
+        self.second_played.append(key)
+        self.heard_plays.append(key)
+
+
 @dataclass
 class _Pending:
     due: int
@@ -3693,171 +3867,18 @@ class Planner:
         # #149 1b-ii: the lesson's theme exchange, played twice: early with the partner's lines translated, late
         # without the translation; the cue and the scene line play both times (#210) (about 15% and 85% of the lesson's time)
         theme_marks = (0.15, 0.85) if theme_pick else ()
-        theme_replay = bool(theme_pick) and theme_pick[1] < self.learner.themes_done.get(theme_pick[0].id, 0)  # a level already played
-        # #327: the lesson's second new level, another theme's, played once in the first spare-time scene slot (``second_new_level``)
-        second_pick = self.ready_level(exclude={theme_pick[0].id}) if cfg.second_new_level and theme_pick and not theme_replay else None
-        second_played: list[str] = []
-        second_heard: list[str] = []  # "turn:line" wordings the second level's play said with their meaning: a later replay of it says only those (#196)
-        theme_plays = 0
-        theme_asked: set[str] = set()  # the items the lesson's exchange asked, over its plays (#327)
-        theme_heard: list[str] = []  # "turn:line" partner wordings the translated play spoke with their meaning (#196)
-        theme_lines: list[str] = []  # per play, which variant of each varying partner line was spoken (#134)
-        late_heard: list[int] = []  # the learner's turns the last play of the exchange let them hear, not say (#327: the goal must not promise them)
-        
-        def number_tired() -> Callable[[str], int]:
-            """#451 step 3: how tired a line's number words are, now: each counts the times the lesson has said it so far, by any voice and in any
-            exercise (the reviews' prices, the number choice, a dialogue), and one more when a scene said it in the last ``number_rest_lessons``
-            (a pick-out's line, or since step 3d a line of an exchange)."""
-            lesson_now = self.learner.next_lesson_number()
-            recent = {k.removeprefix("number:") for k, at in self.learner.listening_log.items() if k.startswith("number:") and at >= lesson_now - cfg.number_rest_lessons}
-            heard_now = Counter(w for g in state.sc.segments if g.type in ("speak", "answer") and g.text and g.lang == self.cur.target_lang for w in number_words(g.text))
-            return lambda say: sum(heard_now[w] + (w in recent) for w in number_words(say))
-
-        written_values = written_value_lines(cfg.themes or [])
-        exchange_lines: list[str] = []  # #451 step 3d: the number lines the exchanges' partners said in this lesson (the log for the lessons after)
-
-        def line_tired() -> Callable[[str], tuple]:
-            """#451 step 3d: how tired a line of an exchange is, least first: the lesson an exchange last said it (this one counts as the latest, never
-            as 0), then whether it is the turn's number as written with no record (heard before the
-            record began), then its number words. Its words alone would say the line with the rarest words every time: on the replay of lesson 53's export
-            «herbergi hundrað og fimmtán» came in four lessons running, since «þrjú», «hundruð» and «sex» are said all through a lesson."""
-            words = number_tired()
-            now = self.learner.next_lesson_number()
-
-            def tired(say: str) -> tuple:
-                said = now if say in exchange_lines else self.learner.listening_log.get(f"exchange:{say}", 0)
-                # a line with no record that says its turn's number as written was said before the record began (the level's late play): it rests
-                # behind the turn's values never said, ahead of the ones on record
-                return (said, not said and say in written_values, words(say))
-
-            return tired
-
-        def log_numbers(level, picks: dict[int, int]) -> None:
-            """#451 step 3d: the number words an exchange's partner said, so they rest in the lessons after as a pick-out's do, and the lines
-            themselves, for the turn's other values to come first."""
-            for k, t in enumerate(level.turns):
-                if t.who == "partner" and not t.repeat:
-                    say = t.lines()[picks.get(k, 0)].say
-                    numbers_heard.extend(number_words(say))
-                    if len({tuple(number_words(ln.say)) for ln in t.lines()}) > 1:
-                        exchange_lines.append(say)
-
-        def cut_out_picks(level) -> dict[int, int]:
-            picks = pick_variants(level, self.rng, tired=line_tired(), as_written_too=True, allowed=self.allowed_line) if any(
-                len({tuple(number_words(ln.say)) for ln in t.lines()}) > 1 for t in level.turns if t.who == "partner"
-            ) else {}  # a level with no number to vary is said as written, as before
-            log_numbers(level, picks)
-            return picks
-
-        self.scene_picks = cut_out_picks
-
-        def play_theme() -> bool:
-            nonlocal theme_plays
-            theme, n, untaught = theme_pick
-            key = f"{theme.id}:{n + 1}"
-            heard = {tuple(map(int, h.split(":"))) for h in self.learner.themes_heard.get(key, [])} if theme_replay else None
-            # #451 step 3d: a turn whose lines say different numbers takes the one whose number words have rested longest
-            picks = pick_variants(theme.levels[n], self.rng, canonical=theme_plays > 0, heard=heard, tired=line_tired(), allowed=self.allowed_line)
-            log_numbers(theme.levels[n], picks)
-            if theme_plays == 0 and not theme_replay:
-                theme_heard.extend(f"{k}:{i}" for k, i in picks.items())
-            dlg = level_dialogue(theme, n, self.cur.known_lang, picks)
-            theme_lines.append(dlg.variant)
-            you = [t for t in theme.levels[n].turns if t.who == "you"]
-            # a turn is heard while one of its items is untaught: never met before and not introduced earlier in this lesson
-            # (#240). One taught by now (the theme's next level brings its items in, #201) is asked in this play.
-            heard_now = {k for k in untaught if self.line_role(you[k].items, text=you[k].say) == "hear"}
-            late_heard[:] = sorted(heard_now)
-            # #416: the late play is the exchange again; a set reply the learner plainly knows is voiced, not asked a second time
-            voiced = self.voiced_replies(you, heard_now) if theme_plays > 0 else set()
-            self.voiced_lines.extend(f"{key}:{k + 1}" for k in sorted(voiced))
-            ex = state.b.dialogue(
-                state.sc, dlg, translate=theme_plays == 0 and not theme_replay, heard_turns=heard_now | voiced, voiced_turns=voiced,
-                turn_items={k: t.items for k, t in enumerate(you)},
-            )
-            self._record(ex.item_ids, "dialogue", ex.item_ids)
-            theme_asked.update(ex.item_ids)  # #327: what the exchange asked the learner to say, for ``new_in_scene``
-            theme_plays += 1
-            return True
-
-        heard_plays: list[str] = []  # "theme:level" levels already played, heard again this lesson as spare time (#218 b1)
-
-        def second_pending() -> bool:
-            return second_pick is not None and not second_played and theme_plays >= 1  # after the lesson's own scene is first played
-
-        def heard_candidates() -> list[tuple]:
-            """The levels a spare-time scene slot may play now: the lesson's second new level while it is pending (#327), else the other levels
-            already played that may be heard again: not the lesson's own, nor one heard earlier in it."""
-            if second_pending():
-                return [(second_pick[0], second_pick[1])]
-            own = (theme_pick[0].id, theme_pick[1]) if theme_pick else None
-            return [
-                (t, n) for t in cfg.themes for n in range(min(self.learner.themes_done.get(t.id, 0), len(t.levels)))
-                if (t.id, n) != own and f"{t.id}:{n + 1}" not in heard_plays and self.usual_level(t, n)  # the trust check (#631)
-            ]
-
-        def pick_heard_theme() -> tuple | None:
-            """A theme level already played, to hear again (spare time is more to hear, #218 b1): the lesson's own scene first once both its
-            plays are done, else among ``heard_candidates`` the one played or heard longest ago, at random among equals (a level never recorded
-            counts as oldest, so a learner with no record picks as before). #483: drawn at random each lesson, another learner with few levels
-            done heard the supermarket's first level in 19 of 20 lessons. No level is barred outright: with few levels done a rest left nothing
-            to hear, and spare time went back to asking today's sentences again (#439's family test)."""
-            if len(heard_plays) >= cfg.heard_theme_plays:
-                return None
-            if second_pending():
-                return second_pick[0], second_pick[1]  # #327: a new level before any level is heard again
-            own = (theme_pick[0].id, theme_pick[1]) if theme_pick else None
-            if own is not None and own[1] < self.learner.themes_done.get(own[0], 0) and f"{own[0]}:{own[1] + 1}" not in heard_plays and theme_plays >= len(theme_marks):
-                return next((t, own[1]) for t in cfg.themes if t.id == own[0])  # the lesson's own scene first (#238), once both plays are done
-            cands = heard_candidates()
-            if not cands:
-                return None
-            age = [self.learner.levels_last.get(f"{t.id}:{n + 1}", -1) for t, n in cands]
-            oldest = min(age)
-            return self.rng.choice([c for c, a in zip(cands, age) if a == oldest])
+        scenes = _Scenes(self, state, theme_pick, theme_marks)  # #281 step 2: which level a scene slot plays, and how
+        self.scene_picks = scenes.cut_out_picks
 
         def play_heard_theme(theme, n: int) -> None:
             nonlocal since_dialogue
-            if second_pending() and (theme.id, n) == (second_pick[0].id, second_pick[1]):
-                play_second_level(theme, n)
-                return
-            picks = pick_variants(theme.levels[n], self.rng, tired=line_tired(), as_written_too=True, allowed=self.allowed_line)  # #451 step 3d
-            log_numbers(theme.levels[n], picks)
-            dlg = level_dialogue(theme, n, self.cur.known_lang, picks)
-            you = [t for t in theme.levels[n].turns if t.who == "you"]
-            hear = {k for k, t in enumerate(you) if self.line_role(t.items, text=t.say) == "hear"}
-            voiced = self.voiced_replies(you, hear)  # #416
-            self.voiced_lines.extend(f"{theme.id}:{n + 1}:{k + 1}" for k in sorted(voiced))
-            # the scene again (#263): the partner is heard, the learner's lines they can say are asked (a known set reply voiced, #416), the others heard
-            ex = state.b.dialogue(
-                state.sc, dlg, translate=False, heard_play=True, heard_turns=hear | voiced, voiced_turns=voiced, turn_items={k: t.items for k, t in enumerate(you)},
-            )
-            self._record(ex.item_ids, "dialogue", ex.item_ids)
-            heard_plays.append(f"{theme.id}:{n + 1}")
-            since_dialogue = 0
-
-        def play_second_level(theme, n: int) -> None:
-            """#327: the lesson's second new level, played once as a first play is: the partner's lines translated, the learner's lines asked, the
-            ones with an item not taught yet heard (#240). It takes a spare-time scene slot and counts as played (``second_theme``)."""
-            nonlocal since_dialogue
-            level = theme.levels[n]
-            picks = pick_variants(level, self.rng, tired=line_tired(), allowed=self.allowed_line)
-            log_numbers(level, picks)
-            second_heard.extend(f"{k}:{i}" for k, i in picks.items())
-            dlg = level_dialogue(theme, n, self.cur.known_lang, picks)
-            you = [t for t in level.turns if t.who == "you"]
-            hear = {k for k in second_pick[2] if self.line_role(you[k].items, text=you[k].say) == "hear"}
-            ex = state.b.dialogue(state.sc, dlg, translate=True, heard_turns=hear, turn_items={k: t.items for k, t in enumerate(you)})
-            self._record(ex.item_ids, "dialogue", ex.item_ids)
-            key = f"{theme.id}:{n + 1}"
-            second_played.append(key)
-            heard_plays.append(key)
+            scenes.play_heard_theme(theme, n)
             since_dialogue = 0
 
         def theme_due() -> bool:
             return (
-                theme_plays < len(theme_marks)
-                and state.sc.total_duration >= theme_marks[theme_plays] * (budget - closing_reserve)
+                scenes.theme_plays < len(theme_marks)
+                and state.sc.total_duration >= theme_marks[scenes.theme_plays] * (budget - closing_reserve)
                 and budget - closing_reserve - state.sc.total_duration >= 90
             )
 
@@ -3904,7 +3925,6 @@ class Planner:
         used_listening_tasks: set[tuple[str, str, str]] = set()
         picks_by_pattern: Counter[str] = Counter()  # pick-outs per construction this lesson: the same two frames over and over would be a new boredom
         pick_outs_heard: list[str] = []  # the pick-outs heard in this lesson, as the turn they come from (#339)
-        numbers_heard: list[str] = []  # #451 step 3: the number words of the pick-out lines heard in this lesson (the log for the lessons after)
         pick_out_answers_heard: list[str] = []  # and as the answer's value («…:answer=fimm») and its line («…:v:pi»): within a turn, the value heard least recently comes next, then its line (#339, lesson 37)
 
         def known_now() -> set[str]:
@@ -3939,7 +3959,7 @@ class Planner:
         def scene_levels() -> list[tuple]:
             """The levels a listening exercise may take its scene from: the lesson's own, then those already played."""
             out: list[tuple] = []
-            if theme_pick and (rotation_on() or theme_plays > 0):  # before the target the lesson's own scene only once it has been played (#273)
+            if theme_pick and (rotation_on() or scenes.theme_plays > 0):  # before the target the lesson's own scene only once it has been played (#273)
                 out.append((theme_pick[0], theme_pick[1]))
             for t in cfg.themes:
                 out += [(t, n) for n in range(min(self.learner.themes_done.get(t.id, 0), len(t.levels))) if (t, n) not in out]
@@ -3996,7 +4016,7 @@ class Planner:
                 picks_by_pattern[task.pattern] += 1
                 pick_outs_heard.append(task.pattern)  # the turn (its wordings and probes): for the learner they are the same question again; the cap per lesson counts the same (#339 review)
                 pick_out_answers_heard.extend([pick_out_answer_key(task.pattern, task.answer), task.source])
-                numbers_heard.extend(number_words(task.line))
+                scenes.numbers_heard.extend(number_words(task.line))
             else:
                 caught_words.add(task.answer.lower())
                 caught_now.append(task.answer.lower())
@@ -4015,7 +4035,7 @@ class Planner:
             # «Reykjavík», was asked six lessons running)
             # in this lesson: every time a number word was said so far, by any voice and in any exercise (the reviews' prices, the number choice, a
             # dialogue), not only as a pick-out's answer: the pick-outs are the part of the lesson that can choose, so they avoid what the rest has said
-            tired_of = number_tired()
+            tired_of = scenes.number_tired()
             said_now = [g.text for g in state.sc.segments if g.type in ("speak", "answer") and g.text and g.lang == self.cur.target_lang]
             # #451 step 3c (the owner: the same load, a second purpose): among lines equally tired, one whose 1–4 form shows the gender the lesson has said
             # least comes first, then any other line with a form of 1–4, then a line with none: a number heard for its information also practises the form
@@ -4097,7 +4117,7 @@ class Planner:
             substitution run and the refresh sentences wait for it. With nothing to hear they go on, as before, so the lesson does not end short."""
             if not rotation_on():
                 return False
-            if remaining_time() >= 90 and len(heard_plays) < cfg.heard_theme_plays and heard_candidates():
+            if remaining_time() >= 90 and len(scenes.heard_plays) < cfg.heard_theme_plays and scenes.heard_candidates():
                 return True
             def fresh(tasks) -> bool:
                 return any(
@@ -4165,7 +4185,7 @@ class Planner:
 
         def emit_second_half(kind: str) -> bool:
             if kind == "heard":
-                if remaining_time() >= 90 and (ht := pick_heard_theme()) is not None:
+                if remaining_time() >= 90 and (ht := scenes.pick_heard_theme()) is not None:
                     play_heard_theme(*ht)
                     return True
                 return False
@@ -4226,7 +4246,7 @@ class Planner:
 
         def ear_alternative(remaining: float) -> bool:
             """Something to put between generated sentences (#238): a theme level to hear again or a listening dialogue."""
-            heard_left = len(heard_plays) < cfg.heard_theme_plays and bool(heard_candidates())
+            heard_left = len(scenes.heard_plays) < cfg.heard_theme_plays and bool(scenes.heard_candidates())
             return remaining >= 90 and (heard_left or self.listening_dialogue() is not None)
 
         def play_number_choice() -> bool:
@@ -4432,7 +4452,7 @@ class Planner:
 
             # 0g. the lesson's theme exchange, when its time has come (#149 1b-ii)
             if not acted and theme_pick and not in_new_block() and drill_streak < cfg.drill_streak_limit and theme_due():
-                acted = play_theme()
+                acted = scenes.play_theme()
 
             # 0f. a known construction's light review: a sentence with other fillers, now and then (#171)
             if not acted and not in_new_block() and not listening_available() and drill_streak < cfg.drill_streak_limit - 1:
@@ -4543,7 +4563,7 @@ class Planner:
             #    else take an extra new item, else accept a repeat, else stop.
             if not acted and gen_capped:
                 # after a run of generated sentences (#238): a theme level heard again, or a listening dialogue
-                if remaining >= 90 and (ht := pick_heard_theme()) is not None:
+                if remaining >= 90 and (ht := scenes.pick_heard_theme()) is not None:
                     play_heard_theme(*ht)
                     acted = True
                 elif remaining >= 90 and (ld := self.listening_dialogue()) is not None:
@@ -4624,7 +4644,7 @@ class Planner:
                     # spare time is more to hear (#149 step 3), before today's items once more
                     self._play_listening(state.sc, *ld)
                     since_dialogue = 0
-                elif remaining >= 90 and (ht := pick_heard_theme()) is not None:
+                elif remaining >= 90 and (ht := scenes.pick_heard_theme()) is not None:
                     # then a theme level already played, heard again in its variants at natural speed, before today's items once more
                     play_heard_theme(*ht)
                 elif reviews_used and (extra := pick_consolidation()) is not None:
@@ -4686,8 +4706,8 @@ class Planner:
             if note is not None:
                 self._play_note(state.sc, note)
 
-        while theme_pick and theme_plays < len(theme_marks) and budget - closing_reserve - state.sc.total_duration >= 60:
-            play_theme()  # a lesson that ran out of other material, or never reached the mark: the exchange still comes
+        while theme_pick and scenes.theme_plays < len(theme_marks) and budget - closing_reserve - state.sc.total_duration >= 60:
+            scenes.play_theme()  # a lesson that ran out of other material, or never reached the mark: the exchange still comes
 
         # ---- closing block: end on success with today's new material -----
         closing_left: list[str] = []
@@ -4771,8 +4791,8 @@ class Planner:
             state.b.subject_again(state.sc, item, next((k for k in pair if item.subject_verbs[k].lower() != own), pair[0]))
         state.b.closing(state.sc, n)
 
-        if goal_ex is not None and theme_plays and late_heard:
-            state.goal_said = state.b.goal_heard(state.sc, goal_ex, [t for t in theme_pick[0].levels[theme_pick[1]].turns if t.who == "you"], set(late_heard))  # #327 (lesson 42: «Say you can't tomorrow …», whose line was heard in both plays)
+        if goal_ex is not None and scenes.theme_plays and scenes.late_heard:
+            state.goal_said = state.b.goal_heard(state.sc, goal_ex, [t for t in theme_pick[0].levels[theme_pick[1]].turns if t.who == "you"], set(scenes.late_heard))  # #327 (lesson 42: «Say you can't tomorrow …», whose line was heard in both plays)
         if goal_ex is not None and subject_played:
             state.b.goal_form_work(state.sc, goal_ex)  # #528 step 3: the goal names the day's form work, once it is known to have played
         listening_closed, conversations_closed = close_tasks(state.sc, self.prompts, state.b.timing, self.cur.known_lang)  # the way back between tasks (#387, #415)
@@ -4825,14 +4845,14 @@ class Planner:
             "refresh_sentences": dict(refresh_done),
             # #149 1b-ii: the lesson's theme and level (1-based) and how often its exchange played; None: no theme was ready
             "theme": (
-                {"id": theme_pick[0].id, "scenario": theme_pick[0].scenario, "level": theme_pick[1] + 1, "plays": theme_plays, "lines": theme_lines, "replay": theme_replay, "heard": theme_heard, "goal_heard": len(late_heard) if theme_plays else 0,
+                {"id": theme_pick[0].id, "scenario": theme_pick[0].scenario, "level": theme_pick[1] + 1, "plays": scenes.theme_plays, "lines": scenes.theme_lines, "replay": scenes.theme_replay, "heard": scenes.theme_heard, "goal_heard": len(scenes.late_heard) if scenes.theme_plays else 0,
                  "goal": state.goal_said or self.builder.goal_text(theme_pick[0].levels[theme_pick[1]])}  # #327: the goal said after the opening, in the learner's language
                 if theme_pick
                 else None
             ),
             # #149 step 2: the theme new material was chosen for, and the items its next level lacked at the start
             # #327: how many of today's new items belong to the scene the lesson plays (a topic of the theme, or an item of the level); None: no theme
-            "new_in_scene": self._new_in_scene(theme_pick, state.introduced, theme_asked),
+            "new_in_scene": self._new_in_scene(theme_pick, state.introduced, scenes.theme_asked),
             "day_topic": self.day_topic,
             "theme_target": {"id": target[0].id, "level": target[1] + 1, "wanted": wanted_at_start} if target else None,
             "cheap_constructions": list(self.cheap_placed) + list(cheap_used),  # #171 B: taken in a new-item place / beyond the limit
@@ -4854,8 +4874,8 @@ class Planner:
             "caught_words": list(dict.fromkeys(caught_now)),  # #339: the words asked about in this lesson (second half and introductions); the learner state keeps them
             "pick_outs_heard": list(dict.fromkeys(pick_outs_heard)),  # #339: the pick-outs heard (a listening log)
             "pick_out_answers_heard": list(dict.fromkeys(pick_out_answers_heard)),  # #339: the same, as the answer's value and its line
-            "exchange_lines": list(dict.fromkeys(exchange_lines)),  # #451 step 3d: the number lines the exchanges' partners said
-            "numbers_heard": list(dict.fromkeys(numbers_heard)),  # #451 step 3: the number words of the pick-out lines heard, and of the exchanges' partner lines (step 3d)
+            "exchange_lines": list(dict.fromkeys(scenes.exchange_lines)),  # #451 step 3d: the number lines the exchanges' partners said
+            "numbers_heard": list(dict.fromkeys(scenes.numbers_heard)),  # #451 step 3: the number words of the pick-out lines heard, and of the exchanges' partner lines (step 3d)
             "catch_introductions": list(catch_introduced),  # #339: new words introduced through the catch
             "catch_candidates": dict(catch_seen),  # #339: the new vocab items the catch was considered for, by outcome
             "pick_out_pool": len({t.line for t in pick_out_tasks() if t is not None}),  # #339: the distinct lines a pick-out can be made from now
@@ -4886,16 +4906,15 @@ class Planner:
             # partner interaction in the target language vs recombination practice
             "partner_exchanges": len(self.dialogues_played) + sum(1 for e in state.sc.exercises if e.kind == "connect" and e.stage == "exchange"),
             "recombinations": sum(1 for e in state.sc.exercises if e.kind == "connect" and e.stage != "exchange"),
-            "heard_themes": [k for k in heard_plays if k not in second_played],  # levels heard again as spare time (#218 b1)
-            "second_theme": second_played[0] if second_played else None,  # #327: the lesson's second new level («theme:level»), played once
-            "second_theme_heard": second_heard,  # its wordings said with their meaning, saved as the lesson's own level's are (#196)
+            "heard_themes": [k for k in scenes.heard_plays if k not in scenes.second_played],  # levels heard again as spare time (#218 b1)
+            "second_theme": scenes.second_played[0] if scenes.second_played else None,  # #327: the lesson's second new level («theme:level»), played once
+            "second_theme_heard": scenes.second_heard,  # its wordings said with their meaning, saved as the lesson's own level's are (#196)
             "voiced_replies": list(self.voiced_lines),  # #416: known set replies said in the model voice in an exchange played again
             "heard_utterances": sorted(self.builder.heard),
             "think_time_boosted": sorted(self.builder.boosted),
             "bridges": [e.item_ids[1] for e in state.sc.exercises if e.kind == "connect" and e.stage == "exchange"],
         }
         return state.sc
-
     def _play_dialogue(self, sc: Script, dlg: Dialogue) -> None:
         """Dialogues grow by one turn per encounter. A turn's cue (the intent) plays every time; its partner
         lines are translated only the first time that turn is heard (#210)."""
