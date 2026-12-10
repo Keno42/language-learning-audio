@@ -674,3 +674,30 @@ meaning_spoken_ja = "指示：女性として"
 difficulty = 1
 topics = ["instructions"]
 command = "speak_as_f_lead"
+
+# #429 step 26: the opening line of a form-work block, said once taught in place of the English that opens it: the number choice's («One number,
+# different forms: it follows the word it counts.»), «Ein tala, ólíkar myndir: hún fer eftir orðinu sem hún telur.», and the authored contrast's
+# («One noun, two forms.»), «Eitt nafnorð, tvær myndir.», the same words. Candidates until native-checked (#209).
+[[items]]
+id = "ein_tala_olikar_myndir_command"
+kind = "phrase"
+target = "Ein tala, ólíkar myndir: hún fer eftir orðinu sem hún telur."
+meaning = "the instruction \"One number, different forms: it follows the word it counts\""
+meaning_ja = "指示の「同じ数でも、数えるものによって形が変わります」"
+meaning_spoken = "An instruction: One number, different forms: it follows the word it counts"
+meaning_spoken_ja = "指示：同じ数でも、数えるものによって形が変わります"
+difficulty = 1
+topics = ["instructions"]
+command = "number_choice_intro"
+
+[[items]]
+id = "eitt_nafnord_tvaer_myndir_command"
+kind = "phrase"
+target = "Eitt nafnorð, tvær myndir."
+meaning = "the instruction \"One noun, two forms\""
+meaning_ja = "指示の「同じ言葉の、二つの形です」"
+meaning_spoken = "An instruction: One noun, two forms"
+meaning_spoken_ja = "指示：同じ言葉の、二つの形です"
+difficulty = 1
+topics = ["instructions"]
+command = "contrast_intro"

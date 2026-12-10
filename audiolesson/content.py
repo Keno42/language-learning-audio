@@ -945,7 +945,8 @@ def _slot_names(text: str) -> list[str]:
 # (``Builder.goal_form_work``), and the closing's «Today's form work again.» (``Builder.subject_again``); step 21: a conversation right after another,
 # «Now another short conversation.» (``transitions.OPENING_SAID``); step 22: a cue's lead «Your turn.» (``Builder.lead_line``); step 23: the same cue's
 # other lead, «Put it together yourself.» (``Builder.lead_line``); step 24: what the form work is, in the goal after its lead, «A sentence you know, about
-# someone else.» (``Builder._say_goal``); step 25: the speaker's form a cue names, «As a man:» / «As a woman:» (``Builder.lead_line``)
+# someone else.» (``Builder._say_goal``); step 25: the speaker's form a cue names, «As a man:» / «As a woman:» (``Builder.lead_line``); step 26: the
+# opening line of the number choice and of the authored contrast, «One number, different forms: …», «One noun, two forms.» (``Builder._instruct``)
 COMMAND_KEYS = ("repeat", "listen", "slowly", "pick_out_again", "natural", "pick_out_answer", "listening_back", "conversation_back", "dialogue_start",
                 "say_frame", "how_say_frame", "cloze_frame", "new_frame", "number_choice_say", "form_back", "aside", "aside_end",
                 "embed_part_words", "build_up_lead", "embed_part", "from_known", "listening_intro_known",
@@ -954,7 +955,7 @@ COMMAND_KEYS = ("repeat", "listen", "slowly", "pick_out_again", "natural", "pick
                 "final_block", "lesson_goal_lead", "pick_out_need_listen",
                 "need_question_number", "need_question_temperature", "catch_told_he", "catch_told_she",
                 "lesson_goal_form_lead", "closing_form_work", "dialogue_start_another", "recombine_turn_lead",
-                "recombine_build_lead", "form_work_subjects", "speak_as_m_lead", "speak_as_f_lead")
+                "recombine_build_lead", "form_work_subjects", "speak_as_m_lead", "speak_as_f_lead", "number_choice_intro", "contrast_intro")
 PROBE_KINDS = ("price", "time", "count", "place", "duration", "number", "temperature")  # what an information probe asks to listen for (#248); "number": a number used as a name, a room, a bus, a code (#451 step 2c); "temperature" (#451 step 2d)
 # #548 step 2: the anchor frames a form points to (``Item.like``), as a native teacher gave the cases: one noun, the small word in front changed
 CASE_FRAMES = ("um", "frá", "til")

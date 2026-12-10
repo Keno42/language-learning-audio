@@ -132,7 +132,7 @@ instance_form_negative_lead = "As a negative."
 variant_known = "You know this one:"
 variant_form = "Here is another form of it: {meaning}"
 # #439 step 1b: one number's lines of different genders side by side, the reason named once, then each asked again
-number_choice_intro = "One number, different forms: it follows the word it counts."
+number_choice_intro = "One number, different forms: it follows the word it counts."  # #429 step 26: said as «Ein tala, ólíkar myndir: hún fer eftir orðinu sem hún telur.» once taught
 # #571 (the owner's rule, 2026-11-16: no grammatical term): the word the number counts decides its form
 number_choice_form = "With «{word}»: «{form}»."
 number_choice_change = "With «{word}», «{nominative}» becomes «{form}»."
@@ -155,7 +155,7 @@ subject_verb_same = "The verb stays «{form}»."
 # #528 step 2: the noun by its frame
 noun_choice_intro = "One noun, different forms: its form follows the words around it."
 noun_choice_form = "Here it is «{form}»."  # the owner, 2026-11-16: the form, no grammatical term
-contrast_intro = "One noun, two forms."  # lesson 62: the contrast opens with a line of its own, as the other form work does
+contrast_intro = "One noun, two forms."  # lesson 62: the contrast opens with a line of its own, as the other form work does; said as «Eitt nafnorð, tvær myndir.» once taught (#429 step 26)
 contrast_like = "Like «{like}»."  # #548: the sentence a contrast's line is like, one the learner knows
 contrast_answer = "Answer now."  # #429 step 17: said as «Svaraðu núna.» once taught
 said_of_intro = "One word, two forms: it follows the person it is said of."

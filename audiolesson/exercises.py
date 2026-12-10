@@ -61,6 +61,9 @@ VOICE_OF = {"f": "native_a", "m": "native_b"}  # every profile voices native_a f
 # instructions' voice are the same, so the switch is hard to hear»): a speaker of its own, ``command``, which a profile voices apart from the
 # scenes (the owner, 2026-11-20: OpenAI's realtime voice), and which falls back to native_b's voice where it does not (``renderer.STANDS_IN``)
 COMMAND_VOICE = "command"
+# #429 step 26: the role of a form-work block's opening said as a taught instruction («Ein tala, ólíkar myndir: …»), so
+# ``transitions.unmarked_turns`` can tell the block's own opening from any other instruction said first («Endurtaktu.»)
+FORM_OPENING = "form_opening"
 GENDER_OF = {v: g for g, v in VOICE_OF.items()}
 
 
@@ -1373,7 +1376,7 @@ class Builder:
         ``numbers.ChoiceLine``."""
         ids = list(dict.fromkeys(i for line in lines for i in line.item_ids))
         ex = sc.new_exercise("model", "choice", ids, "choice: " + " / ".join(line.sentence for line in lines))
-        self._frame(sc, ex, self.prompts.get("number_choice_intro"))
+        self._instruct(sc, ex, "number_choice_intro", frame=True, role=FORM_OPENING)  # #429 step 26: «Ein tala, ólíkar myndir: …» once taught
         for line in lines:
             self._speak(sc, ex, line.sentence, speaker=VOICE_OF[line.voice or "f"])
             self._beat(sc, ex)
@@ -1440,7 +1443,7 @@ class Builder:
         ex = sc.new_exercise("model", "noun_choice", list(contrast.requires), "contrast: " + " / ".join(ln.target for ln in contrast.lines))
         # lesson 62 («the explanation of the forms seemed to start abruptly»): the block opens with a line of its own, as the number, noun and
         # subject choices do («One number, different forms: …»), before what changes the form («After «þarf», the word changes.»)
-        self._frame(sc, ex, self.prompts.get("contrast_intro"))
+        self._instruct(sc, ex, "contrast_intro", frame=True, role=FORM_OPENING)  # #429 step 26: «Eitt nafnorð, tvær myndir.» once taught
         self._speak_note_text(sc, ex, contrast.lead)
         self._beat(sc, ex)
         for ln, like in zip(contrast.lines, likes):
