@@ -146,6 +146,8 @@ instance_fill = { state = "veik_state" }
 target = "Ég er veik."
 meaning = "I'm ill."
 meaning_ja = "病気です。"
+# #657: said with its word-for-word hint where a look-alike the learner knows could answer the same English
+look_alike = "how_i_am"
 difficulty = 2
 topics = ["health"]
 target_m = "Ég er veikur."  # a man says this; lessons practise both forms, announced
@@ -180,6 +182,10 @@ instance_fill = { how = "illa" }
 target = "Mér líður illa."
 meaning = "I feel unwell."
 meaning_ja = "気分が悪いです。"
+# #657: said with its word-for-word hint where a look-alike the learner knows could answer the same English
+look_alike = "how_i_am"
+literal = "To me it goes badly."
+literal_ja = "私にとって悪く進んでいる。"
 form_why = "Some feelings happen to you: the one who feels is «mér», 'to me', not «ég»."  # #548: the form its verb sets, for the bot's card
 form_why_ja = "気持ちや感覚の中には「自分に起こる」ものとして言うものがあり、その場合、感じる人は «ég»（私は）ではなく «mér»（私に）です（«Ég er svöng» のように «ég» で言うものもあります）。"
 difficulty = 3
@@ -277,6 +283,10 @@ kind = "phrase"
 target = "Hvernig líður þér?"
 meaning = "How do you feel?"
 meaning_ja = "気分はどうですか？"
+# #657: said with its word-for-word hint where a look-alike the learner knows could answer the same English
+look_alike = "how_are_you"
+literal = "How does it go for you?"
+literal_ja = "あなたにとってどう進んでいる？"
 form_why = "With «líða», asking how someone feels, the one who feels is «þér», 'to you', not «þú», as in «Mér líður vel»."  # #548: the form its verb sets, for the bot's card
 form_why_ja = "«líða» で具合を聞くとき、感じる人は «þú»（あなたは）ではなく «þér»（あなたに）です。«Mér líður vel» と同じ形です。"
 difficulty = 3
@@ -581,6 +591,10 @@ kind = "phrase"
 target = "Ég er í lagi."
 meaning = "I'm OK."
 meaning_ja = "大丈夫です。"
+# #657: said with its word-for-word hint where a look-alike the learner knows could answer the same English
+look_alike = "how_i_am"
+literal = "I am in order."
+literal_ja = "私は整っている。"
 difficulty = 2
 topics = ["emergencies", "health"]
 prereqs = ["er_allt_i_lagi"]

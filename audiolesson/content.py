@@ -162,6 +162,10 @@ class Item:
     # doing well"). Authored, never built from the words' glosses; a candidate until a fluent reader checks it (#209). The introduction says it
     # once after the first model, and the written review shows it with the answer, not before it: before, it would give the answer away
     literal: str = ""
+    # #657 (the owner: «I need the literal hint when there is more than one possible similar answer»): a group of items whose English another
+    # of them could answer («I'm doing well.», «I'm OK.», «I feel unwell.»). Asked while the learner knows another of its group, an item with a
+    # ``literal`` gets it with the cue, in the lesson and in the written review
+    look_alike: str = ""
     # #439 step 1b: the noun (its ``noun`` key) a form of 1–4 in this phrase, or in this construction's sentences, agrees with («midi» for «Tvo miða,
     # takk.»): a line that names it is one the lesson can set beside a line of another gender, so the form is practised as the noun's choice
     counts: str = ""
@@ -1261,6 +1265,8 @@ def validate(cur: Curriculum) -> None:
                 raise CurriculumError(f"item {it.id!r}: like names a word of its target and one of {CASE_FRAMES} (#548): {bad}")
         if it.form_why and (it.kind != "phrase" or "«" not in it.form_why):
             raise CurriculumError(f"item {it.id!r}: form_why is a phrase's one line for the card, naming its words in «…» (#548)")
+        if it.look_alike and sum(1 for o in cur.items if o.look_alike == it.look_alike) < 2:
+            raise CurriculumError(f"item {it.id!r}: look_alike {it.look_alike!r} names a group of one; it is for items another could be mistaken for (#657)")
         if it.literal and (it.kind not in ("phrase", "vocab") or "{" in it.target or it.literal.strip() == it.meaning.strip()):
             raise CurriculumError(f"item {it.id!r}: literal is a phrase's or a word's own words where they differ from its meaning (#627): {it.literal!r}")
         if it.form_base or it.form_word:

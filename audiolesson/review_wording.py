@@ -128,7 +128,21 @@ def reword_review(review: list[dict], prompts: Prompts, target_lang: str, cur=No
     """``review`` with every lesson-cue prompt in the review's own words, and with ``cur`` a situation with its meaning (new dicts; the
     input is not changed)."""
     out = [{**q, "prompt": review_prompt(q["prompt"], prompts, target_lang)} if isinstance(q.get("prompt"), str) else q for q in review]
-    return [{**q, "prompt": literal_prompt(q, cur, prompts)} if cur is not None and isinstance(q.get("prompt"), str) else q for q in out]
+    out = [{**q, "prompt": literal_prompt(q, cur, prompts)} if cur is not None and isinstance(q.get("prompt"), str) else q for q in out]
+    return [{**q, "prompt": look_alike_prompt(q, cur, prompts)} if cur is not None and isinstance(q.get("prompt"), str) else q for q in out]
+
+
+def look_alike_prompt(question: dict, cur, prompts: Prompts) -> str:
+    """#657: a question whose answer is one item of a look-alike group, with literal words, gets them with the question: the English alone
+    could ask for another of its group («I'm doing well.» and «I'm OK.»). Not when the partner's line it answers is shown: that decides it."""
+    prompt, items = question.get("prompt"), question.get("items") or []
+    item = cur.by_id.get(items[0]) if len(items) == 1 else None
+    if item is None or not item.look_alike or not item.literal or not isinstance(prompt, str) or partner_line(item, cur):
+        return prompt  # a partner's line shown with the question already decides which answer is wanted (#627)
+    answer = question.get("answer").strip() if isinstance(question.get("answer"), str) else None
+    if answer not in (item.target.strip(), (item.target_m or "").strip()):
+        return prompt
+    return prompts.get("review_look_alike", prompt=prompt, literal=item.literal)
 
 
 # an instruction's meaning names it an instruction and gives its own words (#583, pinned by tests/test_commands.py): what the review takes as its answer
