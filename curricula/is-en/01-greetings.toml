@@ -167,8 +167,8 @@ meaning = "How are you doing?"
 meaning_ja = "調子はどう？"
 # #657: said with its word-for-word hint where a look-alike the learner knows could answer the same English
 look_alike = "how_are_you"
-literal = "How do you have it?"
-literal_ja = "それをどう持っている？"
+literal = "How have-you it?"
+literal_ja = "どう・持つ-あなた・それ？"
 difficulty = 3
 topics = ["greetings", "social"]
 chunks = ["það", "hefurðu það", "Hvernig hefurðu það?"]

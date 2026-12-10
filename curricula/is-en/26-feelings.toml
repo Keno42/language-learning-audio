@@ -333,8 +333,8 @@ meaning = "I'm sorry (to hear that)."
 meaning_ja = "お気の毒に。"
 # #657: said with its word-for-word hint where a look-alike the learner knows could answer the same English
 look_alike = "sorry"
-literal = "To me it seems sad."
-literal_ja = "私にはそれが悲しく思える。"
+literal = "Me seem it sad."
+literal_ja = "私に・思える・それ・悲しく。"
 form_why = "«Mér þykir það leitt» is literally 'to me it seems sad': the one who is sorry is «mér», not «ég»."  # #548: the form its verb sets, for the bot's card
 form_why_ja = "«Mér þykir það leitt» の直訳は「私にはそれが残念に思える」。残念に思う人は «ég» ではなく «mér» です。"
 meaning_spoken = "I'm sorry to hear that."
