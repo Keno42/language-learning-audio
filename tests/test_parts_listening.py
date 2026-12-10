@@ -1460,8 +1460,8 @@ class SpreadIntroductionTests(unittest.TestCase):
 
 
     def test_the_spread_does_not_depend_on_the_lesson_seed(self):
-        """#187: the test above passed by the luck of its seed (the seed is the lesson number); the same course with seeds 0-5
-        had up to 11 minutes with no introduction, because an idle lesson took its cheap construction or variant at the very end."""
+        """#187: the spread holds whatever the seed: an idle lesson takes its cheap construction or variant when the idle
+        stretch starts, and a spacing with no new item starts the next arc before more swapped words (under 8 minutes)."""
         cur = load_curriculum(ROOT / "curricula" / "is-en")
         for seed in range(6):
             learner = LearnerState("is", "en", "A1")
@@ -1474,7 +1474,7 @@ class SpreadIntroductionTests(unittest.TestCase):
                 apply_to_learner(sc, learner, day)
                 learner.report([], [], day + timedelta(days=1), lesson_number=n, recalled=sc.meta["new_items"])
                 day += timedelta(days=1)
-            self.assertLess(worst, 9 * 60, (seed, worst))
+            self.assertLess(worst, 8 * 60, (seed, worst))
 
     def test_taking_the_extras_early_adds_no_item(self):
         """#187: a lesson that took a last-resort extra is built again with it known, so the idle stretch takes it when it starts.

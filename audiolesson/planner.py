@@ -3575,6 +3575,15 @@ class Planner:
             self._record([c.id], ex.stage or "recombine", ex.item_ids)
             state.touch(c)
 
+        def fresh_arc() -> list[Item] | None:
+            """A fresh arc of new material rather than a second review pass: the new-item cap bounds an arc, not the lesson
+            (see _may_start_arc). Only once the review pool ran dry (a first lesson still ends short on purpose) and the
+            previous arc is fully introduced (a queued prereq would look ready to select_new)."""
+            if not (reviews_used and not new_queue and remaining >= need_for_new
+                    and self._may_start_arc(current_arc_id + 1, early_tier, far_short=state.sc.total_duration < budget / 2)):
+                return None
+            return self.select_new(arc_size(capped=early_tier < 2), exclude=taught() | deferred) or None
+
         def pick_substitution(scene_only: bool = True) -> Item | None:
             """Issue #151: a construction past its hint stages (met before, not failed; if
             stable, due or rested, as for early reviews) that can still make a sentence not
@@ -4591,21 +4600,12 @@ class Planner:
                     self._play_note(state.sc, self._pick_note(None))  # nothing to practise now: an aside
                 elif planned_left and state.sc.total_duration - last_intro_at >= (1.0 if self._extras_taken else cfg.idle_intro_slack) * intro_spacing and try_extra():
                     pass  # idle for a while, and this lesson takes an extra anyway: it comes now, the next ones a spacing apart (#187)
+                elif intro_spacing and state.sc.total_duration - last_intro_at >= intro_spacing and (more := fresh_arc()):
+                    start_arc(more)  # a spacing with no new item: the next arc comes before more swapped words (#187)
                 elif reviews_used and (sub := pick_substitution()) is not None:
                     # spare time: a known pattern with other words (#151), before a fresh arc or replayed reviews
                     do_substitution(sub)
-                elif (
-                    reviews_used
-                    and not new_queue
-                    and remaining >= need_for_new
-                    and self._may_start_arc(current_arc_id + 1, early_tier, far_short=state.sc.total_duration < budget / 2)
-                    and (more := self.select_new(arc_size(capped=early_tier < 2), exclude=taught() | deferred))
-                ):
-                    # A fresh arc of new material rather than a second review pass: the new-item
-                    # cap bounds an arc, not the lesson (see _may_start_arc). Only once the review
-                    # pool ran dry (a first lesson still ends short on purpose) and the previous
-                    # arc is fully introduced (a queued prereq would look ready to select_new).
-                    # Consumes an idx tick like every other branch.
+                elif more := fresh_arc():
                     start_arc(more)
                 elif passes < cfg.max_review_passes and reviews_used and early_tier >= 1:
                     # the last resort, after the scene, more to hear and today's new lines (#238): material ran out before the time did, a
