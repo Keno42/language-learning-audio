@@ -46,8 +46,10 @@ kind = "phrase"
 target = "Hvað segirðu gott?"
 meaning = "How are you?"
 meaning_ja = "元気？"
-literal = "What do you say good?"
-literal_ja = "何かいいことを言う？"
+# #657: said with its word-for-word hint where a look-alike the learner knows could answer the same English
+look_alike = "how_are_you"
+literal = "What say-you good?"
+literal_ja = "何・言う・よい？"
 difficulty = 3
 topics = ["greetings", "social"]
 chunks = ["gott", "segirðu gott", "Hvað segirðu gott?"]
@@ -133,6 +135,8 @@ kind = "phrase"
 target = "Allt gott, takk."
 meaning = "All good, thanks."
 meaning_ja = "元気です、ありがとう。"
+# #657: said with its word-for-word hint where a look-alike the learner knows could answer the same English
+look_alike = "how_i_am"
 difficulty = 2
 topics = ["greetings", "social"]
 prereqs = ["takk"]
@@ -161,8 +165,10 @@ kind = "phrase"
 target = "Hvernig hefurðu það?"
 meaning = "How are you doing?"
 meaning_ja = "調子はどう？"
-literal = "How do you have it?"
-literal_ja = "それをどう持っている？"
+# #657: said with its word-for-word hint where a look-alike the learner knows could answer the same English
+look_alike = "how_are_you"
+literal = "How have-you it?"
+literal_ja = "どう・持つ・それ？"
 difficulty = 3
 topics = ["greetings", "social"]
 chunks = ["það", "hefurðu það", "Hvernig hefurðu það?"]
@@ -181,6 +187,8 @@ kind = "phrase"
 target = "Ég hef það gott."
 meaning = "I'm doing well."
 meaning_ja = "元気にしています。"
+# #657: said with its word-for-word hint where a look-alike the learner knows could answer the same English
+look_alike = "how_i_am"
 literal = "I have it good."
 literal_ja = "私はそれをよく持っている。"
 difficulty = 2
@@ -436,6 +444,8 @@ kind = "phrase"
 target = "Afsakið."
 meaning = "Excuse me."
 meaning_ja = "すみません。"
+# #657: said with its word-for-word hint where a look-alike the learner knows could answer the same English
+look_alike = "sorry"
 difficulty = 2
 topics = ["greetings", "directions"]
 situations = [
@@ -455,6 +465,10 @@ kind = "phrase"
 target = "Fyrirgefðu."
 meaning = "Sorry."
 meaning_ja = "ごめんなさい。"
+# #657: said with its word-for-word hint where a look-alike the learner knows could answer the same English
+look_alike = "sorry"
+literal = "Forgive-you."
+literal_ja = "許す。"
 difficulty = 2
 topics = ["greetings"]
 situations = [

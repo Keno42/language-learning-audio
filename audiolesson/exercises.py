@@ -1876,9 +1876,11 @@ class Builder:
             self._answer_pause(sc, ex, target, item, generative=False, supported=True)
         elif stage == "situation":
             self._narr(sc, ex, self._as(gender, self._situation(item)))  # type: ignore[arg-type]
+            self._look_alike_hint(sc, ex, item)
             self._answer_pause(sc, ex, target, item, generative=True)
         else:  # meaning (also the fallback for 'dialogue' when no dialogue fits)
             self._narr(sc, ex, self._as(gender, self._meaning_prompt(item.cue_meaning, item.context)))
+            self._look_alike_hint(sc, ex, item)
             self._answer_pause(sc, ex, target, item, generative=False)
         self._answer(sc, ex, target, speaker=voice)
         asked_before = self.produced[_norm_utterance(target)]
@@ -1889,6 +1891,18 @@ class Builder:
         self._maybe_alternative(sc, ex, item, stage)
         self._gap(sc, ex)
         return ex
+
+    def look_alike_known(self, item: Item) -> bool:
+        """#657: whether the learner has met another item of ``item``'s look-alike group, which the same English could ask for."""
+        return bool(item.look_alike) and any(
+            o.id != item.id and o.look_alike == item.look_alike and (self.learner.has_met(o.id) or o.id in self.in_lesson) for o in self.cur.items
+        )
+
+    def _look_alike_hint(self, sc: Script, ex: Exercise, item: Item) -> None:
+        """#657: an item's word-for-word words after its cue, when a look-alike the learner knows could answer the same English («I'm doing well.»
+        is «Ég hef það gott.», word for word 'I have it good', not «Ég er í lagi.»)."""
+        if item.literal and self.look_alike_known(item):
+            self._narr(sc, ex, self.prompts.get("look_alike_hint", literal=item.literal))
 
     def _maybe_alternative(self, sc: Script, ex: Exercise, item: Item, stage: str, said: list[str] | None = None, speaker: str | None = None) -> None:
         """Once an item is past the hint stages, sometimes mention another acceptable answer (once a lesson): a construction's

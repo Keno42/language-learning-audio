@@ -12,6 +12,7 @@ final_block_some = "最後に、今日の新しい表現のいくつかです。
 
 intro_new = "新しい表現です。「{meaning}」は、こう言います。"
 literal_intro = "直訳すると「{literal}」です。"  # #627: an item's own words where they differ from its meaning, said once after its first model (`Item.literal`)
+look_alike_hint = "語順はこうなります。「{literal}」"  # #657: after the cue of an item a look-alike the learner knows could answer (`Builder._look_alike_hint`)
 # lesson 51: a plain number made only of known words, asked as a use of them, not introduced as new
 from_known = "知っている言葉から。"
 listen = "聞いてください。"
@@ -188,6 +189,7 @@ connect_next = "次は、別の場面です。"
 # the words follow the speaker's gender (Item.target_m): say which one is asked for
 review_literal = "{situation}\n意味：{meaning}"  # the written review asks a situation with the answer's meaning, named as its meaning, not its words (#627; `review_wording.with_literal`)
 review_partner = "{situation}\n相手：{partner}"  # #627: a situation whose answer replies to a partner's line is asked with that line in Icelandic (`review_wording.with_literal`)
+review_look_alike = "{prompt}\n語順：{literal}"  # #657: the written question of an item with look-alikes (`review_wording.reword_review`)
 review_instruction = "この指示の意味は？\n{line}"  # #666: the written review shows an instruction's Icelandic (the bot can play it) and asks what it means (`review_wording.instruction_question`)
 speak_as_f = "女性として：{prompt}"
 speak_as_m = "男性として：{prompt}"

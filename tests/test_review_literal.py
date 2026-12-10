@@ -57,7 +57,7 @@ class ReviewLiteralTests(unittest.TestCase):
         cur = load_curriculum(ROOT / "curricula" / "is-en")
         it = cur.by_id["eg_er_i_lagi"]
         q = {"items": [it.id], "prompt": it.situation_for(0), "answer": it.target}
-        self.assertTrue(reword_review([q], self.en, cur.target_lang, cur)[0]["prompt"].endswith("\nMeaning: " + it.meaning))
+        self.assertIn("\nMeaning: " + it.meaning, reword_review([q], self.en, cur.target_lang, cur)[0]["prompt"])  # #657 adds its words after it
         for lang in ("en", "ja"):
             template = Prompts.load(lang).get("review_literal", situation="S", meaning="M")
             self.assertFalse(any(w in template for w in ("Literally", "literal", "直訳")), lang)
