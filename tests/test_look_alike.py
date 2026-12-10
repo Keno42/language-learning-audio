@@ -65,7 +65,7 @@ class LookAlikeTests(unittest.TestCase):
         self.assertIn("Hvernig hefurðu það?", by_situation["prompt"])
         self.assertNotIn("Word for word", by_situation["prompt"])
         self.assertNotIn("Hvernig hefurðu það?", by_meaning["prompt"])
-        self.assertTrue(by_meaning["prompt"].endswith("Word for word: " + it.literal), by_meaning["prompt"])
+        self.assertTrue(by_meaning["prompt"].endswith("Word order: " + it.literal), by_meaning["prompt"])
 
     def test_a_group_of_one_fails_validate(self):
         cur = load_curriculum(ROOT)

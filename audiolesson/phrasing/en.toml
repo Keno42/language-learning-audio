@@ -13,7 +13,7 @@ final_block_some = "To finish: some of today's new material."  # the closing lea
 
 intro_new = "Something new. {meaning}"
 literal_intro = "Word for word, that is: {literal}"  # #627: an item's own words where they differ from its meaning, said once after its first model (`Item.literal`)
-look_alike_hint = "Word for word: {literal}"  # #657: after the cue of an item a look-alike the learner knows could answer (`Builder._look_alike_hint`)
+look_alike_hint = "Word order: {literal}"  # #657: after the cue of an item a look-alike the learner knows could answer (`Builder._look_alike_hint`)
 # lesson 51: a plain number made only of known words, asked as a use of them, not introduced as new
 from_known = "From words you know."
 listen = "Listen."
@@ -194,7 +194,7 @@ connect_next = "Now another situation."
 # the words follow the speaker's gender (Item.target_m): say which one is asked for
 review_literal = "{situation}\nMeaning: {meaning}"  # the written review asks a situation with the answer's meaning, named as its meaning, not its words (#627: «Ég hef það gott.» is not literally «I'm doing well.»; `review_wording.with_literal`)
 review_partner = "{situation}\nThey say: {partner}"  # #627: a situation whose answer replies to a partner's line is asked with that line in Icelandic, the context that picks the answer (`review_wording.with_literal`)
-review_look_alike = "{prompt}\nWord for word: {literal}"  # #657: the written question of an item with look-alikes (`review_wording.reword_review`)
+review_look_alike = "{prompt}\nWord order: {literal}"  # #657: the written question of an item with look-alikes (`review_wording.reword_review`)
 review_instruction = "What does this instruction mean?\n{line}"  # #666: the written review shows an instruction's Icelandic (the bot can play it) and asks what it means; it is never asked from its meaning (`review_wording.instruction_question`)
 speak_as_f = "As a woman: {prompt}"
 speak_as_m = "As a man: {prompt}"

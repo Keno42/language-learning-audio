@@ -185,7 +185,7 @@ meaning_ja = "気分が悪いです。"
 # #657: said with its word-for-word hint where a look-alike the learner knows could answer the same English
 look_alike = "how_i_am"
 literal = "Me feel bad."
-literal_ja = "私に・感じる・悪く。"
+literal_ja = "私・感じる・悪い。"
 form_why = "Some feelings happen to you: the one who feels is «mér», 'to me', not «ég»."  # #548: the form its verb sets, for the bot's card
 form_why_ja = "気持ちや感覚の中には「自分に起こる」ものとして言うものがあり、その場合、感じる人は «ég»（私は）ではなく «mér»（私に）です（«Ég er svöng» のように «ég» で言うものもあります）。"
 difficulty = 3
@@ -286,7 +286,7 @@ meaning_ja = "気分はどうですか？"
 # #657: said with its word-for-word hint where a look-alike the learner knows could answer the same English
 look_alike = "how_are_you"
 literal = "How feel you?"
-literal_ja = "どう・感じる・あなたに？"
+literal_ja = "どう・感じる・あなた？"
 form_why = "With «líða», asking how someone feels, the one who feels is «þér», 'to you', not «þú», as in «Mér líður vel»."  # #548: the form its verb sets, for the bot's card
 form_why_ja = "«líða» で具合を聞くとき、感じる人は «þú»（あなたは）ではなく «þér»（あなたに）です。«Mér líður vel» と同じ形です。"
 difficulty = 3

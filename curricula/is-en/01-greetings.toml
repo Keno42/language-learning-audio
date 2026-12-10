@@ -48,8 +48,8 @@ meaning = "How are you?"
 meaning_ja = "元気？"
 # #657: said with its word-for-word hint where a look-alike the learner knows could answer the same English
 look_alike = "how_are_you"
-literal = "What do you say good?"
-literal_ja = "何かいいことを言う？"
+literal = "What say-you good?"
+literal_ja = "何・言う・よい？"
 difficulty = 3
 topics = ["greetings", "social"]
 chunks = ["gott", "segirðu gott", "Hvað segirðu gott?"]
@@ -168,7 +168,7 @@ meaning_ja = "調子はどう？"
 # #657: said with its word-for-word hint where a look-alike the learner knows could answer the same English
 look_alike = "how_are_you"
 literal = "How have-you it?"
-literal_ja = "どう・持つ-あなた・それ？"
+literal_ja = "どう・持つ・それ？"
 difficulty = 3
 topics = ["greetings", "social"]
 chunks = ["það", "hefurðu það", "Hvernig hefurðu það?"]
@@ -467,8 +467,8 @@ meaning = "Sorry."
 meaning_ja = "ごめんなさい。"
 # #657: said with its word-for-word hint where a look-alike the learner knows could answer the same English
 look_alike = "sorry"
-literal = "Forgive."
-literal_ja = "許して。"
+literal = "Forgive-you."
+literal_ja = "許す。"
 difficulty = 2
 topics = ["greetings"]
 situations = [
