@@ -629,6 +629,45 @@ class CommandTests(unittest.TestCase):
         self.assertEqual(framed("en", "As a woman: Put it together yourself. Say: I'm tired.", taught=("segdu_command",))[0],
                          ("narrate", "As a woman: Put it together yourself."), "not taught: the lead as one line, as before")
 
+    def test_a_form_work_block_opens_in_icelandic_once_taught(self):
+        """#429 step 26: the opening line of the number choice («One number, different forms: …») and of the authored contrast («One noun, two
+        forms.») is said «Ein tala, ólíkar myndir: …» / «Eitt nafnorð, tvær myndir.» once taught, the English after it in the lesson that teaches
+        it and the next; it stays the block's own framing line, so the form work does not open abruptly (lesson 62)."""
+        from audiolesson.numbers import ChoiceLine
+        from audiolesson.transitions import unmarked_turns
+
+        en = Prompts.load("en")
+        number = next(i for i in self.cur.items if i.command == "number_choice_intro")
+        noun = next(i for i in self.cur.items if i.command == "contrast_intro")
+
+        def opening(kind, taught_in):
+            learner = LearnerState("is", "en", "A1")
+            learner.lessons_completed = 60
+            if taught_in is not None:
+                for i in (number, noun):
+                    learner.items[i.id] = ItemState(stage="meaning", successes=2, recalled=2, last_outcome="recalled", introduced_lesson=taught_in)
+            b = builder(self.cur, learner=learner)
+            sc = Script(61, "t", "is", "en")
+            if kind == "number":
+                b.number_choice(sc, [ChoiceLine("Tvo miða, takk.", "Two tickets, please.", 2, "Tvo", "miða", "masc", ("count_mida_takk", "tvo_acc")),
+                                     ChoiceLine("Ég á tvö börn.", "I have two children.", 2, "tvö", "börn", "neut", ("eg_a_tvo_born",))])
+            else:
+                c = self.cur.contrasts[0]
+                b.contrast_choice(sc, c, [None] * len(c.lines))
+            said = [(g.type, g.text) for g in sc.segments if g.type != "pause"]
+            return said[:2], unmarked_turns(sc, en)
+
+        for kind, item, key in (("number", number, "number_choice_intro"), ("noun", noun, "contrast_intro")):
+            lines, unmarked = opening(kind, 50)
+            self.assertEqual(lines[0], ("speak", item.target), f"{kind}: taught ten lessons ago, the opening alone in Icelandic")
+            self.assertNotEqual(lines[1], ("narrate", en.get(key)))
+            self.assertEqual(unmarked, [], f"{kind}: the Icelandic opening is the block's own line")
+            lines, _ = opening(kind, 60)
+            self.assertEqual(lines, [("speak", item.target), ("narrate", en.get(key))], f"{kind}: the lesson after: the English after it")
+            lines, unmarked = opening(kind, None)
+            self.assertEqual(lines[0], ("narrate", en.get(key)), f"{kind}: not taught, the English as before")
+            self.assertEqual(unmarked, [])
+
     def test_a_framed_cue_keeps_its_claim_about_the_sentence(self):
         """Review of #557: once «Segðu:» had played, «Now something you haven't heard yet.» «Segðu:» «I need a taxi.» failed the novelty check,
         the instruction taken for the sentence the claim points at. An instruction said in Icelandic is not a line of the lesson."""
@@ -1106,7 +1145,8 @@ class CommandTests(unittest.TestCase):
                                  "ad_lokum_command", "markmid_dagsins_command", "hann_svarar_command", "hun_svarar_command",
                                  "aefing_dagsins_command", "aefing_dagsins_aftur_command", "annad_stutt_samtal_command",
                                  "komid_ad_ther_command", "bua_til_setninguna_command", "setning_sem_thu_kannt_command",
-                                 "sem_karlmadur_command", "sem_kona_command"],
+                                 "sem_karlmadur_command", "sem_kona_command", "ein_tala_olikar_myndir_command",
+                                 "eitt_nafnord_tvaer_myndir_command"],
                          "lesson 54's then lesson 57's, by how often the lessons say them")
         learner = LearnerState("is", "en", "A1")
         for i in ("endurtaktu", "hlustadu"):

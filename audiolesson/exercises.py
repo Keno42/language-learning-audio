@@ -1373,7 +1373,7 @@ class Builder:
         ``numbers.ChoiceLine``."""
         ids = list(dict.fromkeys(i for line in lines for i in line.item_ids))
         ex = sc.new_exercise("model", "choice", ids, "choice: " + " / ".join(line.sentence for line in lines))
-        self._frame(sc, ex, self.prompts.get("number_choice_intro"))
+        self._instruct(sc, ex, "number_choice_intro", frame=True)  # #429 step 26: «Ein tala, ólíkar myndir: …» once taught
         for line in lines:
             self._speak(sc, ex, line.sentence, speaker=VOICE_OF[line.voice or "f"])
             self._beat(sc, ex)
@@ -1440,7 +1440,7 @@ class Builder:
         ex = sc.new_exercise("model", "noun_choice", list(contrast.requires), "contrast: " + " / ".join(ln.target for ln in contrast.lines))
         # lesson 62 («the explanation of the forms seemed to start abruptly»): the block opens with a line of its own, as the number, noun and
         # subject choices do («One number, different forms: …»), before what changes the form («After «þarf», the word changes.»)
-        self._frame(sc, ex, self.prompts.get("contrast_intro"))
+        self._instruct(sc, ex, "contrast_intro", frame=True)  # #429 step 26: «Eitt nafnorð, tvær myndir.» once taught
         self._speak_note_text(sc, ex, contrast.lead)
         self._beat(sc, ex)
         for ln, like in zip(contrast.lines, likes):
