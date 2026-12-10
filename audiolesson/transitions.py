@@ -196,8 +196,9 @@ def unmarked_turns(sc: Script, prompts: Prompts) -> list[str]:
         # another instruction in its place («Endurtaktu.», role ``command``) is no end line (review of #580)
         if ends and lines[-1].role not in ends and not any(lines[-1].text in _templates(prompts, key) for key in ends):
             out.append(f"{e.label}: no end line")
-        # #429 step 26: the framing line said in the target language once taught («Ein tala, ólíkar myndir: …», role ``command``) is that line
-        if mode(e) == "form" and lines[0].role not in ("frame", "command"):
+        # #429 step 26: the framing line said in the target language once taught («Ein tala, ólíkar myndir: …») has a role of its own,
+        # ``form_opening``; another instruction said first («Endurtaktu.», role ``command``) is not the block's opening
+        if mode(e) == "form" and lines[0].role not in ("frame", "form_opening"):
             out.append(f"{e.label}: the form work opens with no line of its own")
         # #429: an instruction said in the target language («Hlustaðu.», role ``command``) is the instructor's line in the voice that teaches it
         if k and mode(e) in OPENS_WITH_ITS_OWN_LINE and not _instructor(lines[0]) and lines[0].role != "command":

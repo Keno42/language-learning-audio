@@ -632,8 +632,10 @@ class CommandTests(unittest.TestCase):
     def test_a_form_work_block_opens_in_icelandic_once_taught(self):
         """#429 step 26: the opening line of the number choice («One number, different forms: …») and of the authored contrast («One noun, two
         forms.») is said «Ein tala, ólíkar myndir: …» / «Eitt nafnorð, tvær myndir.» once taught, the English after it in the lesson that teaches
-        it and the next; it stays the block's own framing line, so the form work does not open abruptly (lesson 62)."""
+        it and the next; it stays the block's own framing line, so the form work does not open abruptly (lesson 62). Another instruction said
+        first («Endurtaktu.») is not that line: the check still finds the block's opening missing."""
         from audiolesson.numbers import ChoiceLine
+        from audiolesson.script import Segment
         from audiolesson.transitions import unmarked_turns
 
         en = Prompts.load("en")
@@ -655,16 +657,20 @@ class CommandTests(unittest.TestCase):
                 c = self.cur.contrasts[0]
                 b.contrast_choice(sc, c, [None] * len(c.lines))
             said = [(g.type, g.text) for g in sc.segments if g.type != "pause"]
-            return said[:2], unmarked_turns(sc, en)
+            return said[:2], unmarked_turns(sc, en), sc
 
         for kind, item, key in (("number", number, "number_choice_intro"), ("noun", noun, "contrast_intro")):
-            lines, unmarked = opening(kind, 50)
+            lines, unmarked, sc = opening(kind, 50)
             self.assertEqual(lines[0], ("speak", item.target), f"{kind}: taught ten lessons ago, the opening alone in Icelandic")
             self.assertNotEqual(lines[1], ("narrate", en.get(key)))
             self.assertEqual(unmarked, [], f"{kind}: the Icelandic opening is the block's own line")
-            lines, _ = opening(kind, 60)
+            first = next(k for k, g in enumerate(sc.segments) if g.type != "pause")
+            sc.segments.insert(first, Segment("speak", COMMAND_VOICE, "Endurtaktu.", "is", 1.0, 1.0, "command", sc.segments[first].exercise))
+            self.assertTrue(any("opens with no line of its own" in u for u in unmarked_turns(sc, en)),
+                            f"{kind}: an unrelated instruction said first is not the block's opening")
+            lines, _, _ = opening(kind, 60)
             self.assertEqual(lines, [("speak", item.target), ("narrate", en.get(key))], f"{kind}: the lesson after: the English after it")
-            lines, unmarked = opening(kind, None)
+            lines, unmarked, _ = opening(kind, None)
             self.assertEqual(lines[0], ("narrate", en.get(key)), f"{kind}: not taught, the English as before")
             self.assertEqual(unmarked, [])
 
