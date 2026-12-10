@@ -153,6 +153,8 @@ Each of these was a real regression once; `docs/history/sessions.md` has the det
   apart rather than another `idle_intro_slack`), so the lesson's items are the same and only their timing changes; a lesson that never runs
   idle takes no extra and is built once. The planned extras stay out of `new_queue`: a non-empty queue blocks `start_arc`
   and the extra item of a lesson with nothing to review, and shortened a lesson from 20 to 13.7 minutes.
+  Likewise, once a spacing (`intro_spacing`) has passed with no introduction, a fresh arc that may start (`fresh_arc`) comes
+  before the substitution drills, so swapped-word drills don't fill the idle stretch while new items wait (`tests/test_parts_listening.py`, under 8 minutes for every seed).
 - **Generated sentences use only available parts.** A fill is known or introduced earlier
   in the lesson. A construction's `situation_fill` makes its situation wait for that fill.
   A dialogue turn's `expect_fill` binds every slot, so every spoken part is a required item.
