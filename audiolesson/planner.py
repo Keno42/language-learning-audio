@@ -294,6 +294,10 @@ def semantic_set_tags(sets: tuple[str, ...]) -> list[set[str]]:
     return [set(entry.split("|")) for entry in sets]
 
 
+_END = "end"  # a step of the build loop ends the lesson here
+_AGAIN = "again"  # a step changed what the lesson draws on: the loop starts its turn again, no exercise counted
+
+
 @dataclass
 class _BuildState:
     """#281 finding 3: what the steps of ``Planner._build`` change and read back, held in one object, not in one-element lists a closure can rebind."""
@@ -4325,19 +4329,19 @@ class Planner:
             subject_choices.append(ex.label)
             subject_played.append((item, pair))
 
-        while state.sc.total_duration < budget - closing_reserve:
-            remaining = budget - closing_reserve - state.sc.total_duration
+        def _step_scheduled() -> bool | str:
+            """What comes at its set time, before any other step: the subject, noun and number choices, and the listening before the closing (#421)."""
             if (not subject_choices and state.sc.total_duration >= cfg.subject_choice_at * budget and remaining >= 60 and not in_new_block()
                     and last_kinds_same(1) != "model" and (subjects := self.subject_candidates())):
                 play_subject_choice(subjects)  # scheduled, not left to spare time (``subject_choice_at``)
-                continue
+                return _AGAIN
             if (not noun_choices and state.sc.total_duration >= cfg.noun_choice_at * budget and remaining >= 60 and not in_new_block()
                     and last_kinds_same(1) != "model" and (nouns := self.form_choice_pool())):
                 play_noun_choice(nouns)  # #548 step 1: scheduled, as the subject choice is (``noun_choice_at``)
-                continue
+                return _AGAIN
             if (not number_choices and state.sc.total_duration >= cfg.number_choice_by * budget and remaining >= 75 and not in_new_block()
                     and last_kinds_same(1) != "model" and play_number_choice()):
-                continue  # #548 step 1: no today's-items turn has played it by ``number_choice_by``
+                return _AGAIN  # #548 step 1: no today's-items turn has played it by ``number_choice_by``
             if self.components_mode and state.delivered_at is not None and state.introduced and remaining <= 24 * ((len(state.introduced) - 1) // 3):
                 # the listening the closing's run of recalls used to hold (#248: one after every third), now in the last stretch before it (#421,
                 # lesson 38: inside the closing it felt nested); with nothing to hear, the lesson goes on as before
@@ -4346,15 +4350,15 @@ class Planner:
                 if state.pre_closing_listening > 0 and last_kinds_same(1) not in LISTENING_TASK_KINDS:
                     state.pre_closing_listening -= 1
                     if any(emit_listening_task(t) for t in pick_out_tasks()) or any(emit_listening_task(t) for t in catch_unknown_tasks()):
-                        continue
-            gen_capped = theme_pick is not None and generated_run() >= cfg.generated_run_max and ear_alternative(remaining)  # a lesson with a scene
-            due = [p for p in pending if p.due <= idx]
-            due.sort()
-            acted = False
+                        return _AGAIN
+            return False
 
-            # 0. drill streak too high: break it with a dialogue, else a note, else a connect(),
-            #    before anything that would be one more isolated recall (step 1 included).
-            #    If none works, end the lesson rather than extend the streak.
+        # 0. drill streak too high: break it with a dialogue, else a note, else a connect(),
+        #    before anything that would be one more isolated recall (step 1 included).
+        #    If none works, end the lesson rather than extend the streak.
+        def _step_break_streak() -> bool | str:
+            nonlocal streak_relief_notes_used
+            acted = False
             if drill_streak >= cfg.drill_streak_limit:
                 dlg = None if in_new_block() else self.eligible_dialogue()
                 if dlg is not None:
@@ -4405,13 +4409,16 @@ class Planner:
                             acted = True
                             break
                 if not acted and remaining >= 40:
-                    break  # nothing breaks the streak: the lesson ends here
+                    return _END  # nothing breaks the streak: the lesson ends here
                 # under 40 s before the closing, nothing above may start (each needs 40 s); the streak goes on rather than the lesson ending
                 # short and today's last reactivations lost (#425: a conversation's closing line moved a 15-minute first lesson past the mark)
+            return acted
 
-            # 0b. an arc's own connected-use moment, once every item of the arc is ready for a
-            #     situation: an authored exchange if one fits, else a mixed review of its items.
-            #     Scoped to that arc's items; attempted once even if it finds nothing.
+        # 0b. an arc's own connected-use moment, once every item of the arc is ready for a
+        #     situation: an authored exchange if one fits, else a mixed review of its items.
+        #     Scoped to that arc's items; attempted once even if it finds nothing.
+        def _step_arc_connect() -> bool | str:
+            acted = False
             if not acted and remaining >= 40:
                 ready_arc = next(
                     (
@@ -4427,13 +4434,19 @@ class Planner:
                     if do_connect(prefer=arc_items[ready_arc]):
                         acted = True
                     arc_connect_attempted.add(ready_arc)
+            return acted
 
-            # 0b'. no kind of exercise runs on for more than three once the target is delivered (#248): the rotation comes in between
+        # 0b'. no kind of exercise runs on for more than three once the target is delivered (#248): the rotation comes in between
+        def _step_rotation_variety() -> bool | str:
+            acted = False
             if not acted and rotation_on() and (run_kind := last_kinds_same()) not in (None, "intro", "note"):
                 acted = rotation.play(emit_second_half)
+            return acted
 
-            # 0b''. #273: a scene unit at least every ``scene_unit_interval`` seconds, before the target is delivered too: a pick-out or a catch task in a
-            #       scene already played, or a scene heard again; it comes from the rotation the second half has, so the variety rule holds
+        # 0b''. #273: a scene unit at least every ``scene_unit_interval`` seconds, before the target is delivered too: a pick-out or a catch task in a
+        #       scene already played, or a scene heard again; it comes from the rotation the second half has, so the variety rule holds
+        def _step_scene_unit() -> bool | str:
+            acted = False
             if (
                 not acted and state.introduced and remaining >= 90 and idx - last_intro >= 1
                 and state.sc.total_duration - last_scene_end() >= cfg.scene_unit_interval
@@ -4442,13 +4455,19 @@ class Planner:
                 acted = rotation.play(lambda kind: kind != "today" and emit_second_half(kind))
                 if acted:
                     scene_units_placed.append(round(at, 1))
+            return acted
 
-            # 0c. a substitution run goes on in its frame before anything else is fitted in (#151)
+        # 0c. a substitution run goes on in its frame before anything else is fitted in (#151)
+        def _step_substitution_run() -> bool | str:
+            acted = False
             if not acted and generated_run() < cfg.generated_run_max and not in_new_block() and not listening_available() and (sub := continue_substitution()) is not None:
                 do_substitution(sub)
                 acted = True
+            return acted
 
-            # 0d. an open item's practice whose time has come (#149)
+        # 0d. an open item's practice whose time has come (#149)
+        def _step_open_item() -> bool | str:
+            acted = False
             if not acted and not in_new_block() and drill_streak < cfg.drill_streak_limit - 1:  # leave room for a non-recall exercise
                 for entry in open_timeline:
                     if entry[0] > state.sc.total_duration:
@@ -4459,8 +4478,11 @@ class Planner:
                     self.do_recall(state, entry[2], entry[3])
                     acted = True
                     break
+            return acted
 
-            # 0h. the slow, split model of a word the learner reported hard to say (#337): owed in the next lesson, whether or not the item is practised in it
+        # 0h. the slow, split model of a word the learner reported hard to say (#337): owed in the next lesson, whether or not the item is practised in it
+        def _step_hard_word_model() -> bool | str:
+            acted = False
             if (
                 not acted and not in_new_block() and len(slow_models) + len(hear_supports) < cfg.slow_models_per_lesson
                 and state.sc.total_duration >= cfg.slow_model_from * (budget - closing_reserve) and remaining >= 60
@@ -4491,17 +4513,26 @@ class Planner:
                         hear_supports.append(owed_id)
                         acted = True
                         break
+            return acted
 
-            # 0g. the lesson's theme exchange, when its time has come (#149 1b-ii)
+        # 0g. the lesson's theme exchange, when its time has come (#149 1b-ii)
+        def _step_theme() -> bool | str:
+            acted = False
             if not acted and theme_pick and not in_new_block() and drill_streak < cfg.drill_streak_limit and theme_due():
                 acted = scenes.play_theme()
+            return acted
 
-            # 0f. a known construction's light review: a sentence with other fillers, now and then (#171)
+        # 0f. a known construction's light review: a sentence with other fillers, now and then (#171)
+        def _step_refresh() -> bool | str:
+            acted = False
             if not acted and not in_new_block() and not listening_available() and drill_streak < cfg.drill_streak_limit - 1:
                 acted = play_refresh(due_only=True)
+            return acted
 
-            # 0e. today's items come back at their times after the introduction, interleaved
-            #     because each introduction has its own times (§9 "Repetition")
+        # 0e. today's items come back at their times after the introduction, interleaved
+        #     because each introduction has its own times (§9 "Repetition")
+        def _step_todays_items() -> bool | str:
+            acted = False
             if not acted and drill_streak < cfg.drill_streak_limit - 1:
                 lately = self.asked_lately(state)
                 for spaced_only in (True, False):  # #273: one not asked in the last minute first; else as before (a soft preference, nothing is starved)
@@ -4515,8 +4546,11 @@ class Planner:
                             break
                     if acted:
                         break
+            return acted
 
-            # 1. a scheduled reactivation that is due (but never the item we just did)
+        # 1. a scheduled reactivation that is due (but never the item we just did)
+        def _step_due_review() -> bool | str:
+            acted = False
             if not acted:
                 lately = self.asked_lately(state)
                 for spaced_only in (True, False):  # #273: not one asked in the last minute, if another is due
@@ -4530,8 +4564,11 @@ class Planner:
                         break
                     if acted:
                         break
+            return acted
 
-            # 2. introduce something new, on the lesson's schedule (cfg.intro_span)
+        # 2. introduce something new, on the lesson's schedule (cfg.intro_span)
+        def _step_new_item() -> bool | str:
+            acted = False
             if (
                 not acted
                 and new_queue
@@ -4541,8 +4578,11 @@ class Planner:
             ):
                 do_intro(new_queue.popleft())
                 acted = True
+            return acted
 
-            # 2b. the next arc of new items, on the lesson's schedule rather than only when idle
+        # 2b. the next arc of new items, on the lesson's schedule rather than only when idle
+        def _step_next_arc() -> bool | str:
+            acted = False
             if (
                 not acted
                 and not new_first
@@ -4555,16 +4595,23 @@ class Planner:
             ):
                 start_arc(more)
                 acted = True
+            return acted
 
-            # 3. a dialogue, now and then, when the learner knows enough
+        # 3. a dialogue, now and then, when the learner knows enough
+        def _step_dialogue() -> bool | str:
+            acted = False
             if not acted and not in_new_block() and state.since_dialogue >= cfg.dialogue_every:
                 dlg = self.eligible_dialogue()
                 if dlg is not None:
                     self._play_dialogue(state.sc, dlg)
                     state.since_dialogue = 0
                     acted = True
+            return acted
 
-            # 4. review older material, interleaving topics
+        # 4. review older material, interleaving topics
+        def _step_older_review() -> bool | str:
+            nonlocal seq
+            acted = False
             if not acted and reviews and not in_new_block():
                 pick = None
                 run_of_open = open_run() >= 3
@@ -4593,16 +4640,20 @@ class Planner:
                         seq += 1
                         heapq.heappush(pending, _Pending(idx + self.rng.randint(5, 9), seq, pick, next_stage(ladder, stage)))
                     acted = True
+            return acted
 
-            # 4b. the target is delivered and nothing scheduled is due (#248): the rotation, ahead of the not-due reviews, the second pass, a
-            #     substitution outside the scene and every other way of filling the time. It passes on only when no exercise of the rotation can
-            #     be added at all, so the lesson does not end short.
+        # 4b. the target is delivered and nothing scheduled is due (#248): the rotation, ahead of the not-due reviews, the second pass, a
+        #     substitution outside the scene and every other way of filling the time. It passes on only when no exercise of the rotation can
+        #     be added at all, so the lesson does not end short.
+        def _step_rotation() -> bool | str:
+            acted = False
             if not acted and rotation_on():
                 acted = rotation.play(emit_second_half)
+            return acted
 
-            # 5. nothing else fits here (typically the first lessons, with nothing to review):
-            #    introduce early, else pull the next reactivation of a *different* item early,
-            #    else take an extra new item, else accept a repeat, else stop.
+        # 5a. after a run of generated sentences (#238): something to hear
+        def _step_after_generated() -> bool | str:
+            acted = False
             if not acted and gen_capped:
                 # after a run of generated sentences (#238): a theme level heard again, or a listening dialogue
                 if remaining >= 90 and (ht := scenes.pick_heard_theme()) is not None:
@@ -4612,7 +4663,14 @@ class Planner:
                     self._play_listening(state.sc, *ld)
                     state.since_dialogue = 0
                     acted = True
+            return acted
 
+        # 5. nothing else fits here (typically the first lessons, with nothing to review):
+        #    introduce early, else pull the next reactivation of a *different* item early,
+        #    else take an extra new item, else accept a repeat, else stop. It always decides the turn.
+        def _step_fill() -> bool | str:
+            nonlocal passes, reviews, early_tier
+            acted = False
             if not acted:
                 candidate = next(
                     (p for p in sorted(pending) if p.item.id not in state.recent and not (in_new_block() and not is_today(p.item.id))),
@@ -4674,14 +4732,14 @@ class Planner:
                     # second pass over what was reviewed, most urgent first, each one step harder than earlier in this lesson
                     passes += 1
                     reviews = deque(self._second_pass(reviews_used, state.recent))
-                    continue
+                    return _AGAIN
                 elif reviews_used and (early_tier == 0 or (early_tier == 1 and passes >= cfg.max_review_passes)):
                     # likewise the last resort (#238): not-due items, the stalest first, never one the learner's own review asked today. First
                     # those rested half their interval (before the second pass); last, once the second pass is used up too, any item not
                     # practised today. After that, arcs are unlimited.
                     early_tier += 1
                     reviews = deque(load_early(rested_only=early_tier == 1))
-                    continue
+                    return _AGAIN
                 elif remaining >= 90 and (ld := self.listening_dialogue()) is not None:
                     # spare time is more to hear (#149 step 3), before today's items once more
                     self._play_listening(state.sc, *ld)
@@ -4711,7 +4769,7 @@ class Planner:
                     # #273: every other filler is spent; a today's entry whose sentence was asked within the last minute comes now rather than the lesson ending short
                     self.play_timed(state, late, force=True)
                 elif state.hard_cap_held and state.bare_cap > 0 and remaining < cfg.hard_cap_short_max and (state.capped_backlog or state.intro_timeline):
-                    break  # the hard cap freed this time: the two caps conflict, so the lesson ends a little short, not bare words again (#206)
+                    return _END  # the hard cap freed this time: the two caps conflict, so the lesson ends a little short, not bare words again (#206)
                 elif state.bare_cap > 0 and (state.capped_backlog or state.intro_timeline):
                     # nothing else is left, and the lesson would end short: today's short items may be
                     # said alone again, the dropped recalls first, rather than losing the time (§9 "daily dose")
@@ -4720,12 +4778,32 @@ class Planner:
                     state.bare_cap = 0
                     state.intro_timeline.extend(state.capped_backlog)
                     state.capped_backlog.clear()
-                    continue
+                    return _AGAIN
                 elif (early_open := next((e for e in open_timeline if e[2].id not in state.recent), None)) is not None:
                     open_timeline.remove(early_open)  # the last resort: open practices back to back rather than a short lesson
                     self.do_recall(state, early_open[2], early_open[3])
                 else:
-                    break  # only immediate repeats are left: end the lesson a little short
+                    return _END  # only immediate repeats are left: end the lesson a little short
+            return True
+
+        steps = (
+            _step_break_streak, _step_arc_connect, _step_rotation_variety, _step_scene_unit, _step_substitution_run, _step_open_item,
+            _step_hard_word_model, _step_theme, _step_refresh, _step_todays_items, _step_due_review, _step_new_item, _step_next_arc,
+            _step_dialogue, _step_older_review, _step_rotation, _step_after_generated, _step_fill,
+        )  # in order: the first that returns something decides the turn (#281 step 5)
+
+        while state.sc.total_duration < budget - closing_reserve:
+            remaining = budget - closing_reserve - state.sc.total_duration
+            if _step_scheduled() == _AGAIN:
+                continue
+            gen_capped = theme_pick is not None and generated_run() >= cfg.generated_run_max and ear_alternative(remaining)  # a lesson with a scene
+            due = [p for p in pending if p.due <= idx]
+            due.sort()
+            outcome = next((r for r in (step() for step in steps) if r), False)
+            if outcome == _END:
+                break
+            if outcome == _AGAIN:
+                continue
             idx += 1
             state.since_dialogue += 1
             if state.sc.exercises and state.sc.exercises[-1].kind not in ("note", "opening"):

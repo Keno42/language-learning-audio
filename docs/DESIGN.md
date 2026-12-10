@@ -12,7 +12,7 @@ issues; the full history of how each of these came about is in `docs/history/ses
 |---|---|
 | items, dialogues, notes, loading, `validate()` | `audiolesson/content.py` |
 | stage ladder per item kind | `audiolesson/stages.py` |
-| what to practise when: `Planner.build` (steps 0–5 are commented), `select_new` | `audiolesson/planner.py` |
+| what to practise when: `Planner.build` and `select_new`. The build loop is `steps`, tried in order, the first that plays something deciding the turn (#281): `_step_scheduled` (the choices, the listening before the closing), then 0 `_step_break_streak`, 0b `_step_arc_connect`, 0b' `_step_rotation_variety`, 0b'' `_step_scene_unit`, 0c `_step_substitution_run`, 0d `_step_open_item`, 0h `_step_hard_word_model`, 0g `_step_theme`, 0f `_step_refresh`, 0e `_step_todays_items`, 1 `_step_due_review`, 2 `_step_new_item`, 2b `_step_next_arc`, 3 `_step_dialogue`, 4 `_step_older_review`, 4b `_step_rotation`, 5a `_step_after_generated`, 5 `_step_fill`. A step returns `_END` to end the lesson, `_AGAIN` to start the turn again | `audiolesson/planner.py` |
 | exercise shapes: intro, recall, recombine, `connect`, `dialogue`, notes | `audiolesson/exercises.py` (`Builder`) |
 | the sentence that holds a part (#281 finding 1): a line holding its words (`holds`), a pattern whose slot takes it with its other slots filled (`fill_slots`); the introduction (`Builder.whole_home`, `phrase_home`), `Planner.embed_source` and the review (`review_wholes.whole_for`) keep only their own policy | `audiolesson/wholes.py` |
 | spacing, durable learning, pace | `audiolesson/learner.py` |
