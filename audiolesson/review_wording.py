@@ -134,11 +134,15 @@ def reword_review(review: list[dict], prompts: Prompts, target_lang: str, cur=No
 
 def look_alike_prompt(question: dict, cur, prompts: Prompts) -> str:
     """#657: a question whose answer is one item of a look-alike group, with literal words, gets them with the question: the English alone
-    could ask for another of its group («I'm doing well.» and «I'm OK.»). Not when the partner's line it answers is shown: that decides it."""
+    could ask for another of its group («I'm doing well.» and «I'm OK.»). Not when the partner's line it answers is shown in the question: that
+    decides it (a situation's question shows it; a meaning's does not)."""
     prompt, items = question.get("prompt"), question.get("items") or []
     item = cur.by_id.get(items[0]) if len(items) == 1 else None
-    if item is None or not item.look_alike or not item.literal or not isinstance(prompt, str) or partner_line(item, cur):
-        return prompt  # a partner's line shown with the question already decides which answer is wanted (#627)
+    if item is None or not item.look_alike or not item.literal or not isinstance(prompt, str):
+        return prompt
+    partner = partner_line(item, cur)
+    if partner and prompts.get("review_partner", situation="", partner=partner).strip() in prompt:
+        return prompt  # the partner's line shown with the question already decides which answer is wanted (#627)
     answer = question.get("answer").strip() if isinstance(question.get("answer"), str) else None
     if answer not in (item.target.strip(), (item.target_m or "").strip()):
         return prompt

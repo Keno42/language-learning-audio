@@ -55,6 +55,18 @@ class LookAlikeTests(unittest.TestCase):
         self.assertEqual(out[0]["prompt"], self.prompts.get("review_look_alike", prompt="Say you feel unwell.", literal=it.literal))
         self.assertEqual(out[1]["prompt"], "Say you feel unwell.", "a longer answer is not the item's own words")
 
+    def test_a_partner_s_line_shown_in_the_question_decides_it_and_only_then(self):
+        """Review of #732: «Ég hef það gott.» answers «Hvernig hefurðu það?». Its situation's question shows that line, which decides the answer,
+        so no hint is added; a question from its meaning shows no partner line, so it gets the hint."""
+        it = self.cur.by_id["eg_hef_thad_gott"]
+        situation = {"items": [it.id], "prompt": it.situations[0], "answer": it.target}
+        meaning = {"items": [it.id], "prompt": self.prompts.get("meaning", meaning=it.meaning, language="Icelandic"), "answer": it.target}
+        by_situation, by_meaning = reword_review([situation, meaning], self.prompts, "is", self.cur)
+        self.assertIn("Hvernig hefurðu það?", by_situation["prompt"])
+        self.assertNotIn("Word for word", by_situation["prompt"])
+        self.assertNotIn("Hvernig hefurðu það?", by_meaning["prompt"])
+        self.assertTrue(by_meaning["prompt"].endswith("Word for word: " + it.literal), by_meaning["prompt"])
+
     def test_a_group_of_one_fails_validate(self):
         cur = load_curriculum(ROOT)
         cur.by_id["takk"].look_alike = "alone"
