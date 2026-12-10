@@ -244,9 +244,9 @@ Each of these was a real regression once; `docs/history/sessions.md` has the det
   `plan.json` `withdrawn_items` for the bot to drop their written-review cards (and `audiolesson instructions CURRICULUM` lists them, so the bot drops them before its review, ahead of any plan made with `off`); `pending` (not answered yet) is `off` for a learner who has met
   none, `gradual` for one who has. `plan.json` `instructions` keeps the mode resolved (`tests/test_instruction_choice.py`).
   Practice is shared (#439, lesson 41: four items, four sentences, 20 asks): a rung whose item
-  another item's recall said since its own last practice is not asked (`said_since_own`), nor a pattern's whose sentences its fillers' practice
+  another item's recall said since its own last practice is not asked (`Planner.said_since_own`), nor a pattern's whose sentences its fillers' practice
   already said once each on average, or, for a pattern with a filler taught today and recalled once from its meaning alone, whose every sentence
-  was said at least once by any path (`saturated`: a substitution, not a new frame; a filler practised in another frame, «Ég kem í kvöld.», or
+  was said at least once by any path (`Planner.saturated`: a substitution, not a new frame; a filler practised in another frame, «Ég kem í kvöld.», or
   met inside another phrase, «Sjáumst seinna!», never says the pattern's sentence); its later rungs keep their times, and the second half's
   «today» recall passes over a saturated pattern too. Never an item's first rung, nor an item reported hard; a phrase is passed over only when
   another recall said it. `shared_recalls` in `plan.json`. An item of at most `short_item_words` words
@@ -270,11 +270,11 @@ Each of these was a real regression once; `docs/history/sessions.md` has the det
   **Parts and utterances (#187, #190).** The cap is keyed to `Item.kind`, not to length: a *part* (`vocab`: every slot
   filler in the course, whatever its length: «peysu», «fara á safnið») is said alone only at its introduction and its
   early recall (`max_bare_uses`, any bare practice counts, a mixed-review turn included) and otherwise in a sentence
-  (`is_part`, `counts_alone`). An *utterance* (a `phrase` of at most `short_item_words` words: «Hvenær?», «Vá!», «Takk.») is
+  (`Planner.is_part`, `Planner.counts_alone`). An *utterance* (a `phrase` of at most `short_item_words` words: «Hvenær?», «Vá!», «Takk.») is
   a complete thing to say: a scene calling for it is its proper use, so only its meaning-cued bare practices
   (`cloze`, `hinted`, `meaning`) count against the cap, not situation turns or mixed review. The cap holds on every
   path: `_connect_pair` skips a capped part; and a part or short utterance *due for review* (not introduced today, not
-  open: `short_review`) is asked as a sentence that holds it when one can be said (`ask_a_sentence(review=True)`: a
+  open: `Planner.short_review`) is asked as a sentence that holds it when one can be said (`ask_a_sentence(review=True)`: a
   pattern with a slot, its `context` sentence, a known or earlier-practised phrase that contains it), else it keeps
   the bare recall; mixed review also skips such an item when `holds_sentence`. A stable whole is never the
   sentence for another item (it is practised on its own dates); neither is the whole just asked or one asked twice
@@ -406,7 +406,7 @@ Each of these was a real regression once; `docs/history/sessions.md` has the det
   «said in a sentence within two lessons»: a plain part whose frame is blocked is introduced as before and is listed in the replay
   table's «short items» row.
   The two caps (hard cap, bare cap) conflict whenever both bind: a recall the hard cap keeps out frees time that bare words would fill
-  past their own cap. `over_hard_cap` records that it held (`hard_cap_held`), and a lesson whose remaining time is under
+  past their own cap. `Planner.over_hard_cap` records that it held (`hard_cap_held`), and a lesson whose remaining time is under
   `PlanConfig.hard_cap_short_max` (180 s) then ends there instead of lapsing the bare cap (the lapse stays for a lesson that is short
   for another reason).
   A partner turn may carry `variants` (#134): `pick_variants` picks one line per turn for the early,

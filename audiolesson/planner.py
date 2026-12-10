@@ -2721,6 +2721,121 @@ class Planner:
         whole = self.part_whole(b, item)
         return whole is not None and (self.whole_spent(sc, state, whole) or bool(b.said_cap) and b.said[_norm_utterance(whole["answer"])] >= b.said_cap)
 
+    def item_sentences(self, state: _BuildState, item: Item) -> list[str]:
+        """The sentences a recall of ``item`` can ask now: a one-slot pattern's with each filler the learner has (met or taught today), a part's
+        sentence, else its own line. [] for a pattern with more slots or none: not counted."""
+        if item.kind == "construction":
+            if len(item.slots) != 1:
+                return []
+            (slot, tag), = item.slots.items()
+            fills = [f for f in self.cur.items_with_tag(tag, item) if self.learner.has_met(f.id) or f.id in state.b.in_lesson]
+            return [self.cur.resolve_slots(item, {slot: f})[0] for f in fills]
+        if item.kind == "transform":
+            return []
+        whole = self.part_whole(state.b, item) if item.kind == "vocab" else None
+        return [whole["answer"] if whole else item.target]
+
+    def saturated(self, state: _BuildState, item: Item) -> bool:
+        """#439: a pattern practised as a substitution, not a new frame, so its later timed and «today» recalls pass: one whose sentences
+        other items' practice said once each on average («Ég fer á morgun.» is «á morgun»'s sentence), or one with a filler taught today,
+        recalled once from its meaning alone, whose every sentence was said at least once by any path. A filler practised in another frame («Ég kem í kvöld.») or met inside another phrase («Sjáumst seinna!»)
+        never says the pattern's sentence, so the first count alone would leave such a family its whole ladder. A pattern whose fillers are
+        all older keeps its ladder, and so do phrases and words."""
+        if item.kind != "construction":
+            return False
+        sentences = {_norm_utterance(t) for t in self.item_sentences(state, item)}
+        if not sentences:
+            return False
+        said = [
+            (e.item_ids[0] != item.id, _norm_utterance(re.sub(r"\s*\([^()]*\)\s*$", "", e.label.split(": ", 1)[-1])))
+            for e in state.sc.exercises if e.kind in ("intro", "recall", "generative", "connect") and e.item_ids
+        ]
+        if sum(1 for other, text in said if other and text in sentences) >= len(sentences):
+            return True
+        (_, tag), = item.slots.items()
+        if not any(f.id in state.b.in_lesson and not self.learner.has_met(f.id) for f in self.cur.items_with_tag(tag, item)):
+            return False
+        unhinted = any(e.kind == "recall" and e.item_ids and e.item_ids[0] == item.id and e.stage not in ("intro", "hinted") for e in state.sc.exercises)
+        return unhinted and sentences <= {text for _, text in said}
+
+    def said_since_own(self, state: _BuildState, item: Item) -> bool:
+        """#439: the learner said ``item`` in a recall of another of today's items since its own last practice, which counts as its practice:
+        «Ég kem á morgun.» asked for «Ég kem {time}.» is a retrieval of «á morgun» too."""
+        since = state.own_practice.get(item.id, -1)
+        return any(
+            item.id in e.item_ids and e.item_ids[0] != item.id
+            for e in state.sc.exercises[since + 1 :]
+            if e.kind in ("recall", "generative")
+        )
+
+    def is_part(self, state: _BuildState, item: Item) -> bool:
+        """A part is not a complete utterance: every slot filler in the course is a ``vocab`` item and no ``phrase`` is
+        one («fara á safnið», «peysu»), whatever its length. A part is said alone only at its introduction and its
+        early recall; every other practice is a sentence. An utterance («Hvenær?», «Vá!», «Takk.») is a complete
+        thing to say: a scene that calls for it is its proper use (#187, the owner's decision)."""
+        return item.kind == "vocab"
+
+    def cap_concerns(self, state: _BuildState, item: Item) -> bool:
+        """The items the bare cap is about: parts, and short utterances (``short_item_words``)."""
+        return item.kind not in ("construction", "transform") and (self.is_part(state, item) or item.word_count <= self.cfg.short_item_words)
+
+    def counts_alone(self, state: _BuildState, item: Item, stage: str) -> bool:
+        """Whether a practice at ``stage`` says ``item`` alone against its cap: for a part any bare practice; for an
+        utterance only the meaning-cued ones, since situation turns and mixed review are scenes."""
+        if self.is_part(state, item):
+            return stage in BARE_STAGES or stage == "intro"
+        return stage in ("intro", "cloze", "hinted", "meaning")
+
+    def bare_short(self, state: _BuildState, item: Item) -> bool:
+        """An item the cap concerns, introduced today, while the cap is on (§9 "Repetition")."""
+        return state.bare_cap > 0 and self.cap_concerns(state, item) and any(i.id == item.id for i in state.introduced)
+
+    def bare_uses(self, state: _BuildState, item: Item) -> int:
+        return sum(1 for st in self.exposures.get(item.id, []) if self.counts_alone(state, item, st))
+
+    def bare_capped(self, state: _BuildState, item: Item) -> bool:
+        """An item that has had its share of bare uses, the closing recall's one kept back."""
+        return self.bare_short(state, item) and self.bare_uses(state, item) >= state.bare_cap - 1
+
+    def short_today(self, state: _BuildState, item: Item) -> bool:
+        """An item the cap concerns, introduced today, whatever the cap says (#179)."""
+        return self.cap_concerns(state, item) and any(i.id == item.id for i in state.introduced)
+
+    def short_review(self, state: _BuildState, item: Item) -> bool:
+        """A part or short utterance due for review (not introduced today, not open): said alone only when no sentence holds it (#187)."""
+        return self.cap_concerns(state, item) and not any(i.id == item.id for i in state.introduced) and not self.learner.is_open(item.id)
+
+    def over_utterance_cap(self, state: _BuildState, item: Item) -> bool:
+        """``item``'s own sentence has been said as often as a lesson allows (#192), while the caps are on."""
+        return state.bare_cap > 0 and item.kind not in ("construction", "transform") and state.b.said[_norm_utterance(item.target)] >= self.cfg.max_sentence_utterances
+
+
+    def over_hard_cap(self, state: _BuildState, item: Item, closing: bool = False) -> bool:
+        """A fixed phrase said ``max_sentence_hard`` times already in this lesson (#192): nothing more is asked of it. A new
+        item keeps one place for its closing recall, so everything before the closing stops one short of the cap."""
+        if item.kind != "phrase" or self.cfg.max_sentence_hard <= 0 or state.bare_cap <= 0:
+            return False
+        reserve = 0 if closing or not any(i.id == item.id for i in state.introduced) else 1
+        limit = self.cfg.max_sentence_hard
+        if item.instance_of and item.instance_of in self.cur.by_id and state.b._frame_available(item.instance_of):
+            limit = min(limit, self.cfg.max_sentence_utterances + 1)  # a linked phrase hands the rest to its pattern's other instances (#192)
+        capped = state.b.said[_norm_utterance(item.target)] >= limit - reserve
+        if not capped and item.instance_of and item.instance_of in self.cur.by_id and (state.b._frame_available(item.instance_of) or item.instance_of in state.b.in_lesson):
+            capped = self.sentence_asks(state.sc, item.target) >= self.cfg.construction_asks_per_filling - reserve  # #336: the sentence counts whatever path asked it (its pattern taught today too)
+        state.hard_cap_held = state.hard_cap_held or capped
+        return capped
+
+    def holders_all_capped(self, state: _BuildState, item: Item) -> bool:
+        """Every sentence that holds ``item`` has been said as often as a lesson allows (#192)."""
+        wholes = [w for w in self.containing_items(item) if not self._stable(w)]
+        return bool(wholes) and all(self.over_hard_cap(state, w) for w in wholes)
+
+    def pattern_spent(self, state: _BuildState, c: Item) -> bool:
+        """Every sentence the learner can be asked of the pattern ``c`` has been asked ``construction_asks_per_filling`` times (#336): past that the practice
+        goes to another pattern, not to more of the same sentences."""
+        sentences = state.b.filling_sentences(c)
+        return bool(sentences) and all(self.sentence_asks(state.sc, t) >= self.cfg.construction_asks_per_filling for t in sentences)
+
     def _build(self) -> Script:
         cfg = self.cfg
         self._reset_components()
@@ -3200,7 +3315,7 @@ class Planner:
                 if kind == "form":
                     # the word in a sentence of its own: another form of the same noun («lunda» for «lundi»), or a phrase built on it
                     used_forms = {key for k_, key in log if k_ == "form"}
-                    cand = next((c for c in self.related_items(item) if c.id not in used_forms and not over_hard_cap(c) and not bare_capped(c) and c.id not in state.recent), None)
+                    cand = next((c for c in self.related_items(item) if c.id not in used_forms and not self.over_hard_cap(state, c) and not self.bare_capped(state, c) and c.id not in state.recent), None)
                     if cand is None:
                         continue
                     ex = recall_ex(cand, "meaning")
@@ -3231,7 +3346,7 @@ class Planner:
             """Practise ``item`` at ``stage``; False when nothing was played (a capped short item
             with no sentence to go in)."""
             nonlocal since_dialogue
-            if allow_cap and item.kind == "construction" and pattern_spent(item):
+            if allow_cap and item.kind == "construction" and self.pattern_spent(state, item):
                 return False  # #336: a pattern with one or two fillings known can only be asked as the same one or two sentences: each at most this many times a lesson
             if allow_cap and (frame := state.b.number_frame_of(item)) is not None and state.b.frame_spent(state.sc, frame):
                 return False  # #451 step 3b: a number sentence and its pattern are one frame, asked about as often as one new sentence's ladder
@@ -3250,19 +3365,19 @@ class Planner:
                 stage = self.below_dialogue(item)
             if stage == "recombine":
                 stage = self.recombine_or_instead(item)
-            if over_utterance_cap(item):
+            if self.over_utterance_cap(state, item):
                 if sentence_practice(item, review=not any(i.id == item.id for i in state.introduced)):  # the same line again is ten identical drills: another sentence that holds it
                     return True
-            if allow_cap and over_hard_cap(item):
+            if allow_cap and self.over_hard_cap(state, item):
                 return False  # no other sentence holds it and it has been said as often as a lesson allows (#192, the owner's rule: never ten)
             scene = stage == "situation" and state.b.situation_usable(item) and state.b.situation_room(item)  # not the short meaning cue it falls back to
-            if allow_cap and (stage in BARE_STAGES or stage == "recombine") and (is_part(item) or not scene) and bare_capped(item):
+            if allow_cap and (stage in BARE_STAGES or stage == "recombine") and (self.is_part(state, item) or not scene) and self.bare_capped(state, item):
                 # another sentence that holds it, else, for a part introduced today that only one sentence can ever hold, that sentence again from the
                 # meaning (#270): lesson 44's «hinum megin við götuna» («Það er {direction}.» is its one frame) lost every rung after its first and was asked 3
                 # times in 29 minutes. A part with other frames keeps its own sentence's cap and waits for another sentence («Ég þarf úlpu.»), and an older
                 # item's extra rung is still dropped (its open ladder's rungs can bunch up: the same sentence twice a minute apart is a drill)
                 return sentence_practice(item) or (item.kind == "vocab" and one_sentence_part(item) and ask_part(item))
-            if allow_cap and stage in BARE_STAGES and bare_short(item) and bare_uses(item) == state.bare_cap - 2:
+            if allow_cap and stage in BARE_STAGES and self.bare_short(state, item) and self.bare_uses(state, item) == state.bare_cap - 2:
                 # the one bare recall a short item gets between its introduction and the closing:
                 # at "meaning" at least, since a hint of one word is the whole answer, and it
                 # leaves the item ready for a situation (connect)
@@ -3275,9 +3390,9 @@ class Planner:
                 return False  # its sentence has been said as often as a lesson allows: the bare word does not take its place
             if allow_cap and item.kind == "vocab" and not scene and cue_is_answer(item):
                 return False  # #277: a question whose cue is its own answer asks nothing: the sentence above, or nothing
-            if allow_cap and stage in BARE_STAGES and short_today(item) and self.said_in_sentence(state.sc, item) and ask_a_sentence(item):
+            if allow_cap and stage in BARE_STAGES and self.short_today(state, item) and self.said_in_sentence(state.sc, item) and ask_a_sentence(item):
                 return True
-            if allow_cap and stage in BARE_STAGES and short_review(item) and ask_a_sentence(item, repeat=True, review=True):
+            if allow_cap and stage in BARE_STAGES and self.short_review(state, item) and ask_a_sentence(item, repeat=True, review=True):
                 return True  # #187: a due review item is a sentence too, where one holds it
             ex = recall_ex(item, stage)
             if ex is None:
@@ -3304,54 +3419,6 @@ class Planner:
             whole = self.part_whole(state.b, item) if item.kind == "vocab" else None
             return _norm_utterance(whole["answer"] if whole else item.target) in answered_lately()
 
-        def item_sentences(item: Item) -> list[str]:
-            """The sentences a recall of ``item`` can ask now: a one-slot pattern's with each filler the learner has (met or taught today), a part's
-            sentence, else its own line. [] for a pattern with more slots or none: not counted."""
-            if item.kind == "construction":
-                if len(item.slots) != 1:
-                    return []
-                (slot, tag), = item.slots.items()
-                fills = [f for f in self.cur.items_with_tag(tag, item) if self.learner.has_met(f.id) or f.id in state.b.in_lesson]
-                return [self.cur.resolve_slots(item, {slot: f})[0] for f in fills]
-            if item.kind == "transform":
-                return []
-            whole = self.part_whole(state.b, item) if item.kind == "vocab" else None
-            return [whole["answer"] if whole else item.target]
-
-        def saturated(item: Item) -> bool:
-            """#439 (four new items making four sentences got 20 asks): a pattern practised as a substitution, not a new frame, so its later
-            timed and «today» recalls pass: one whose sentences other items' practice said once each on average («Ég fer á morgun.» was
-            «á morgun»'s sentence), or one with a filler taught today, recalled once from its meaning alone, whose every sentence was said at
-            least once by any path. A filler practised in another frame («Ég kem í kvöld.») or met inside another phrase («Sjáumst seinna!»)
-            never says the pattern's sentence, so the first count alone would leave such a family its whole ladder. A pattern whose fillers are
-            all older keeps its ladder, and so do phrases and words."""
-            if item.kind != "construction":
-                return False
-            sentences = {_norm_utterance(t) for t in item_sentences(item)}
-            if not sentences:
-                return False
-            said = [
-                (e.item_ids[0] != item.id, _norm_utterance(re.sub(r"\s*\([^()]*\)\s*$", "", e.label.split(": ", 1)[-1])))
-                for e in state.sc.exercises if e.kind in ("intro", "recall", "generative", "connect") and e.item_ids
-            ]
-            if sum(1 for other, text in said if other and text in sentences) >= len(sentences):
-                return True
-            (_, tag), = item.slots.items()
-            if not any(f.id in state.b.in_lesson and not self.learner.has_met(f.id) for f in self.cur.items_with_tag(tag, item)):
-                return False
-            unhinted = any(e.kind == "recall" and e.item_ids and e.item_ids[0] == item.id and e.stage not in ("intro", "hinted") for e in state.sc.exercises)
-            return unhinted and sentences <= {text for _, text in said}
-
-        def said_since_own(item: Item) -> bool:
-            """#439 (lesson 41: «Ég fer/kem á morgun/í kvöld.», four new items, 20 asks of four sentences): the learner said ``item`` in a recall of
-            another of today's items since its own last practice: «Ég kem á morgun.» asked for «Ég kem {time}.» is a retrieval of «á morgun» too."""
-            since = state.own_practice.get(item.id, -1)
-            return any(
-                item.id in e.item_ids and e.item_ids[0] != item.id
-                for e in state.sc.exercises[since + 1 :]
-                if e.kind in ("recall", "generative")
-            )
-
         def play_timed(entry: tuple[float, int, Item, str], force: bool = False) -> bool:
             """A today's-item recall off ``intro_timeline``; one dropped for want of a sentence
             waits in ``capped_backlog`` for the cap to lapse. A rung whose item was said in another item's recall since its own last practice is
@@ -3359,7 +3426,7 @@ class Planner:
             their times; never an item's first rung (a part's is #287's too), nor an item reported hard (#326)."""
             state.intro_timeline.remove(entry)
             item = entry[2]
-            if not force and state.first_timed.get(item.id) != entry[1] and item.id not in self.hard_items() and (said_since_own(item) or saturated(item)):
+            if not force and state.first_timed.get(item.id) != entry[1] and item.id not in self.hard_items() and (self.said_since_own(state, item) or self.saturated(state, item)):
                 state.own_practice[item.id] = len(state.sc.exercises) - 1
                 state.shared_recalls.append(item.id)
                 return False
@@ -3386,77 +3453,9 @@ class Planner:
             state.capped_backlog.append(entry)
             return False
 
-        def is_part(item: Item) -> bool:
-            """A part is not a complete utterance: every slot filler in the course is a ``vocab`` item and no ``phrase`` is
-            one («fara á safnið», «peysu»), whatever its length. A part is said alone only at its introduction and its
-            early recall; every other practice is a sentence. An utterance («Hvenær?», «Vá!», «Takk.») is a complete
-            thing to say: a scene that calls for it is its proper use (#187, the owner's decision)."""
-            return item.kind == "vocab"
-
-        def cap_concerns(item: Item) -> bool:
-            """The items the bare cap is about: parts, and short utterances (``short_item_words``)."""
-            return item.kind not in ("construction", "transform") and (is_part(item) or item.word_count <= cfg.short_item_words)
-
-        def counts_alone(item: Item, stage: str) -> bool:
-            """Whether a practice at ``stage`` says ``item`` alone against its cap: for a part any bare practice; for an
-            utterance only the meaning-cued ones, since situation turns and mixed review are scenes."""
-            if is_part(item):
-                return stage in BARE_STAGES or stage == "intro"
-            return stage in ("intro", "cloze", "hinted", "meaning")
-
-        def bare_short(item: Item) -> bool:
-            """An item the cap concerns, introduced today, while the cap is on (§9 "Repetition")."""
-            return state.bare_cap > 0 and cap_concerns(item) and any(i.id == item.id for i in state.introduced)
-
-        def bare_uses(item: Item) -> int:
-            return sum(1 for st in self.exposures.get(item.id, []) if counts_alone(item, st))
-
-        def bare_capped(item: Item) -> bool:
-            """An item that has had its share of bare uses, the closing recall's one kept back."""
-            return bare_short(item) and bare_uses(item) >= state.bare_cap - 1
-
-        def short_today(item: Item) -> bool:
-            """An item the cap concerns, introduced today, whatever the cap says (#179)."""
-            return cap_concerns(item) and any(i.id == item.id for i in state.introduced)
-
-        def short_review(item: Item) -> bool:
-            """A part or short utterance due for review (not introduced today, not open): said alone only when no sentence holds it (#187)."""
-            return cap_concerns(item) and not any(i.id == item.id for i in state.introduced) and not self.learner.is_open(item.id)
-
-        def over_utterance_cap(item: Item) -> bool:
-            """``item``'s own sentence has been said as often as a lesson allows (#192), while the caps are on."""
-            return state.bare_cap > 0 and item.kind not in ("construction", "transform") and state.b.said[_norm_utterance(item.target)] >= cfg.max_sentence_utterances
-
-
-        def over_hard_cap(item: Item, closing: bool = False) -> bool:
-            """A fixed phrase said ``max_sentence_hard`` times already in this lesson (#192): nothing more is asked of it. A new
-            item keeps one place for its closing recall, so everything before the closing stops one short of the cap."""
-            if item.kind != "phrase" or cfg.max_sentence_hard <= 0 or state.bare_cap <= 0:
-                return False
-            reserve = 0 if closing or not any(i.id == item.id for i in state.introduced) else 1
-            limit = cfg.max_sentence_hard
-            if item.instance_of and item.instance_of in self.cur.by_id and state.b._frame_available(item.instance_of):
-                limit = min(limit, cfg.max_sentence_utterances + 1)  # a linked phrase hands the rest to its pattern's other instances (#192)
-            capped = state.b.said[_norm_utterance(item.target)] >= limit - reserve
-            if not capped and item.instance_of and item.instance_of in self.cur.by_id and (state.b._frame_available(item.instance_of) or item.instance_of in state.b.in_lesson):
-                capped = self.sentence_asks(state.sc, item.target) >= cfg.construction_asks_per_filling - reserve  # #336: the sentence counts whatever path asked it (its pattern taught today too)
-            state.hard_cap_held = state.hard_cap_held or capped
-            return capped
-
-        def holders_all_capped(item: Item) -> bool:
-            """Every sentence that holds ``item`` has been said as often as a lesson allows (#192)."""
-            wholes = [w for w in self.containing_items(item) if not self._stable(w)]
-            return bool(wholes) and all(over_hard_cap(w) for w in wholes)
-
 
         state.b.ask_count = lambda text: self.sentence_asks(state.sc, text)
         state.b.ask_cap = cfg.construction_asks_per_filling
-
-        def pattern_spent(c: Item) -> bool:
-            """Every sentence the learner can be asked of the pattern ``c`` has been asked ``construction_asks_per_filling`` times (#336): past that the practice
-            goes to another pattern, not to more of the same sentences."""
-            sentences = state.b.filling_sentences(c)
-            return bool(sentences) and all(self.sentence_asks(state.sc, t) >= cfg.construction_asks_per_filling for t in sentences)
 
 
         def ask_part(item: Item) -> bool:
@@ -3497,8 +3496,8 @@ class Planner:
                     self._record([item.id], "meaning", ex.item_ids)
                     state.touch(item)
                     return True
-                for whole in sorted(self.containing_items(item), key=over_utterance_cap):  # one not yet said as often as a lesson allows first
-                    if self._stable(whole) or over_hard_cap(whole) or (review and (bare_capped(whole) or whole.id in state.recent or self.asked_times(state.sc, whole) >= 2)):
+                for whole in sorted(self.containing_items(item), key=lambda w: self.over_utterance_cap(state, w)):  # one not yet said as often as a lesson allows first
+                    if self._stable(whole) or self.over_hard_cap(state, whole) or (review and (self.bare_capped(state, whole) or whole.id in state.recent or self.asked_times(state.sc, whole) >= 2)):
                         continue  # a stable one keeps to its date, a short whole to its own bare uses, the one just asked is not asked again
                     ex = recall_ex(whole, "meaning")
                     if ex is None:
@@ -3538,8 +3537,8 @@ class Planner:
                     state.touch(item)
                     used.add(ex.label)
                     return True
-            for whole in sorted(self.containing_items(item), key=over_utterance_cap):
-                if whole.id in used or whole.id in state.recent or bare_capped(whole) or over_hard_cap(whole) or (review and self.asked_times(state.sc, whole) >= 2):
+            for whole in sorted(self.containing_items(item), key=lambda w: self.over_utterance_cap(state, w)):
+                if whole.id in used or whole.id in state.recent or self.bare_capped(state, whole) or self.over_hard_cap(state, whole) or (review and self.asked_times(state.sc, whole) >= 2):
                     continue  # a short whole item has its own bare uses to keep to
                 if self._stable(whole):
                     continue  # a stable item is practised on its own dates, never as the sentence for another (#94, #151)
@@ -3664,11 +3663,11 @@ class Planner:
                     continue
                 if not self.usual_item(it):
                     continue  # #631: an item the trust check holds back is not said in a scene either («Hvenær er útritun?»)
-                if is_part(it) and bare_capped(it):
+                if self.is_part(state, it) and self.bare_capped(state, it):
                     continue  # a part is not said alone in a scene either: its situation turn counts against the cap (#187)
-                if short_review(it) and self.holds_sentence(it):
+                if self.short_review(state, it) and self.holds_sentence(it):
                     continue  # a sentence that holds it can be said: not the bare word (#187)
-                if over_hard_cap(it):
+                if self.over_hard_cap(state, it):
                     continue  # said as often as a lesson allows: not in a scene either (#192)
                 if connect_item_uses.get(it.id) and self._stable(it):
                     continue  # a stable item takes part in one connect a lesson (#151)
@@ -3704,7 +3703,7 @@ class Planner:
             # a pair of items whose sentences have not been said as often as a lesson allows, and not the item just
             # practised (#192: a recall, then a pair that asks the same line in the same situation again), when one can be made
             not_last = [it for it in valid if not (state.recent and it.id == state.recent[-1])]
-            for cands in ([it for it in not_last if not over_utterance_cap(it)], not_last, [it for it in valid if not over_utterance_cap(it)], valid):
+            for cands in ([it for it in not_last if not self.over_utterance_cap(state, it)], not_last, [it for it in valid if not self.over_utterance_cap(state, it)], valid):
                 best = search(cands)
                 if best is not None:
                     break
@@ -3726,7 +3725,7 @@ class Planner:
             introduced), not just exercised, under ``consolidations_per_item`` extra recalls."""
             cands = [
                 it for it in state.introduced
-                if it.id not in state.recent and consolidations.get(it.id, 0) < cfg.consolidations_per_item and not bare_capped(it)
+                if it.id not in state.recent and consolidations.get(it.id, 0) < cfg.consolidations_per_item and not self.bare_capped(state, it)
             ]
             return min(cands, key=lambda it: len(self.exposures.get(it.id, [])), default=None)
 
@@ -4214,7 +4213,7 @@ class Planner:
                 if play_number_choice():
                     return True
             if (kind == "today" and not said_of_choices and remaining_time() >= 60 and last_kinds_same() not in ("recall", "generative")
-                    and any(i.id not in state.recent and not saturated(i) and i.id not in state.b.plain for i in state.introduced) and (said_of := self.said_of_candidates())):
+                    and any(i.id not in state.recent and not self.saturated(state, i) and i.id not in state.b.plain for i in state.introduced) and (said_of := self.said_of_candidates())):
                 # #439 step 2: once a lesson, a gendered word the learner knows said of him and of her, in a today's-items turn the number choice
                 # did not take (it comes first: the owner asked for the forms of 1–4 first). Only where a drill of today's items would play: a turn
                 # that has none passes to the listening (a simulated course lost 4 of its 80 listening tasks to it)
@@ -4224,7 +4223,7 @@ class Planner:
             if kind == "today" and last_kinds_same() not in ("recall", "generative"):
                 # #273: an item whose sentence was asked in the last minute goes last. A plain number has had its one recall and waits for the closing
                 # (#439 step 1a, lesson 49 as reviewed: «sextán» asked again here as «It costs sixteen thousand krónur.» and «Are you sixteen years old?»)
-                for it in sorted((i for i in state.introduced if i.id not in state.recent and not saturated(i) and i.id not in state.b.plain), key=lambda i: (sentence_lately(i), len(self.exposures.get(i.id, [])))):
+                for it in sorted((i for i in state.introduced if i.id not in state.recent and not self.saturated(state, i) and i.id not in state.b.plain), key=lambda i: (sentence_lately(i), len(self.exposures.get(i.id, [])))):
                     stage = self._harder_than_today(it)
                     if stage == "dialogue":
                         stage = self.below_dialogue(it)
@@ -4749,12 +4748,12 @@ class Planner:
                     stage = "meaning"  # #136: the lesson's last word on a new item is unhinted
                 if stage == "recombine":
                     stage = self.recombine_or_instead(item)  # no fresh sentence: a meaning recall
-                if (stage in BARE_STAGES or stage == "recombine") and short_today(item) and self.said_in_sentence(state.sc, item) and ask_a_sentence(item, repeat=True):
+                if (stage in BARE_STAGES or stage == "recombine") and self.short_today(state, item) and self.said_in_sentence(state.sc, item) and ask_a_sentence(item, repeat=True):
                     closed.update(state.sc.exercises[-1].item_ids)
                     continue  # #179: said in a sentence today, so asked in one now, not as a bare part
-                if over_hard_cap(item, closing=True):
+                if self.over_hard_cap(state, item, closing=True):
                     continue  # #192: it was just said as often as a lesson allows; the closing recall would be one more identical drill
-                if (stage in BARE_STAGES or stage == "recombine") and short_today(item) and self.said_in_sentence(state.sc, item) and holders_all_capped(item):
+                if (stage in BARE_STAGES or stage == "recombine") and self.short_today(state, item) and self.said_in_sentence(state.sc, item) and self.holders_all_capped(state, item):
                     continue  # asked in a sentence today and every sentence that holds it is at the cap: no bare part in its place
                 if item.kind == "vocab" and (stage in BARE_STAGES or stage == "recombine") and (ask_part(item) or self.part_sentence_capped(state.b, state.sc, state, item)):
                     shared = state.b.wholes_taught.get(item.id)
