@@ -1,6 +1,6 @@
 # Evidence of older lessons (archive of LEARNING-DESIGN §5)
 
-This file holds §5.1–§5.67 (lessons 1–78), moved from `docs/LEARNING-DESIGN.md` §5 since 2026-10-15 with only their
+This file holds §5.1–§5.68 (lessons 1–79), moved from `docs/LEARNING-DESIGN.md` §5 since 2026-10-15 with only their
 references fixed. Older subsections move here as new ones are written (LEARNING-DESIGN §10 "Documents"), under their
 own numbers, so a reference such as "§5.14" in any document finds it here. These are a dated record: a statement about what was built or open holds for its
 lesson. Where things stand now is in LEARNING-DESIGN §4, §7 and §8.
@@ -2798,3 +2798,45 @@ built with the long run's step 21 (#692), with a part asked only in a sentence t
 - **The other learner:** no new export since lesson 32 (2026-11-14).
 
 **This round:** the long run's step 22 (#694). No remark to answer; the voice remark waits for the owner's choice on #678.
+
+---
+
+### 5.68 Lesson 79: the first lesson built with #694
+
+Lesson 79 was generated with LLA `f5ad261` (main with #694 and #695), the bot at site_update_notifier `1725dcb`, `--instructions gradual` and
+`--background ja`. Rebuilt from its export on main, the same revision, it is the same lesson: 112 of 112 exercises, 30.4 minutes, the same transcript.
+It is the first built with the long run's step 22 (#694).
+
+| | lesson 79 |
+|---|---|
+| length | 30.4 min, 112 exercises |
+| new items; new components, weighted (target) | 10; 9 (9), «Fyrsta orðið er:» taught among them |
+| theme (level) | pharmacy (2), C4; **none of the 9 new items inside it**: a charger («Áttu hleðslutæki?», «Hvar get ég hlaðið símann?»), small talk's reactions («Einmitt.», «Er það?», «Í alvöru?»), a coach tour and a shop («Ég fer í rútuferð.», «Ég ætla að kíkja í Bónus.» …) |
+| the last lesson's new items in the review | lesson 78's: **13 of 13 recalled**, «Hvað er hitinn?» and «Mér þykir það leitt.» (a «sooner» mark) among them |
+| items reviewed / due | 50 reviewed; 50 of the 60 askable due at the start asked, 10 not fitted (83 due by date) |
+| instruction lines in Icelandic | 135 (lesson 78: 150) |
+| feedback form: load; friction; note | **right**; none; one remark (below) |
+| «sooner» | «Í alvöru?» and «Ég ætla að kíkja í Bónus.» (new today), «Það er neyðartilfelli.», «Ég horfi á sjónvarpið.» and «Ég var rænd.», the reason «to remember» |
+
+- **The pace (H9):** lesson 78's new items, at a target of 10 and a «right» rating, were all recalled the next day, the first full score since lesson 74.
+  Lesson 78's other «sooner» marks («samstarfsmaður minn», «Mér er illt í höfðinu.», «vettlinga») were not due and not asked. Lesson 79 was «right» at a
+  target of 9, the fourth «right» in a row: the target fell from 10 because 5 of lesson 78's 51 askable due items did not fit, and lesson 79 left 10 of 60.
+  Confirmed recall after a gap: 92% at 3–6 days (60 of 65), 94% at 7–13 (76 of 81), 89% at 14+ (75 of 84).
+- **New material in its scene (H4, H5, #327):** the pharmacy's second level played with none of the day's new items; they were lines of Tier C's
+  additions (#682) that no level plays. On the replay of lesson 79's export the played level holds at most 1 new item in lessons 80–84 (the accident, the
+  restaurant and the bus). «Before the trip» item 1's scenes are still the answer.
+- **The instruction's voice (`instruction-voice`, lessons 64, 76, 77 and 79):** «Instructionがまだ一部はっちゃけた声になっている　Hvað kostar þetta
+  か類似の文章» (some instructions still have an over-the-top voice: «Hvað kostar þetta?» or similar sentences). The needs' questions played three times,
+  each one short clip (#679) before the taught «Hlustaðu og segðu það.»; the other instruction lines, statements and commands, drew no remark («still
+  partly»). The third remark in a row on a question: lesson 78's quiet lesson was not a settlement. The cause is how the realtime voice performs a
+  question; #678's options (a retake by ear, or a prompt of its own for question lines) wait for the owner.
+- **The long run, #429:** step 22 (#694) did not play: «Nú er komið að þér.» is taught in lesson 92 on the replay, after the phrases already queued. This
+  round's step 23 (#696) says the cue's other lead, «Put it together yourself.», «Búðu til setninguna.» ('make the sentence', no listener's
+  gender named): taught in lesson 93 on the replay of lesson 79's export, and said 8 times before «Segðu:» in lessons 94–103.
+- **The trust check (#631):** the owner's lookup of 2026-12-07 found 4 of step 22's pairs and 5 new pairs in no text: «setninguna saman» (step 23's
+  first wording, reworded in #696), three partner lines of smalltalk:8, the level lesson 79's new lines were taught for (reworded in #698, so lesson 88
+  still plays it), and «kannt setningarnar», in the known conversation's opening taught since lesson 75, which waits for the owner (#698).
+- **`meaning-gloss`:** none, the fifth lesson in a row.
+- **The other learner:** no new export since lesson 32 (2026-11-14).
+
+**This round:** the long run's step 23 (#696). The voice remark waits for the owner's choice on #678.

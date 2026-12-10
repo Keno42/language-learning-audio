@@ -97,11 +97,14 @@ In order:
    its remarks were on the voice of «Hvað tekur …» and «Nú kemur …» (#678) and the English «I read.» said as the past (#704). **Built, step 24
    (#703):** what the form work is, in the goal after «Æfing dagsins:», «A sentence you know, about someone else.» (the English now the same words), said
    «Setning sem þú kannt, um einhvern annan.» once taught (lesson 94 on the replay). Lesson 81 (LLA `916f5a1`) taught «Notaðu það í setningu.» and said
-   149 instructor lines in Icelandic, with no remark. **This round (step 25, #710):** the speaker's form a cue names, «As a man:» / «As a woman:», the
+   149 instructor lines in Icelandic, with no remark. **Built, step 25 (#710):** the speaker's form a cue names, «As a man:» / «As a woman:», the
    most frequent English cue lead left (17 times as a line of its own in lessons 95–104 on the replay of lesson 81's export), said «Sem karlmaður:» /
-   «Sem kona:» once taught; taught in lessons 95 and 96 on the replay and said 27 times in lessons 95–104. **Then (step 26):** the form work's own
-   leads, «The verb is …» (17 times in lessons 95–104 on the same replay) and the choices' openings («One verb, other subjects: …», «One number,
-   different forms: …», «One noun, two forms.», 10 each).
+   «Sem kona:» once taught; taught in lessons 95 and 96 on the replay and said 27 times in lessons 95–104. Lesson 82 (LLA `a25ef74`) taught «Nú kemur
+   hluti af samtali.» and said 172 instructor lines in Icelandic, with no remark. **Step 26 (#730):** a form-work block's opening line, the number
+   choice's «One number, different forms: …» (30 times in lessons 82–111 on the replay of lesson 82's export, once a lesson) and the authored contrast's
+   «One noun, two forms.» (19 times), said «Ein tala, ólíkar myndir: hún fer eftir orðinu sem hún telur.» and «Eitt nafnorð, tvær myndir.» once taught;
+   taught in lessons 97 and 98 on the replay and opening 27 blocks in lessons 97–111. **Then (step 27):** «The verb is «…».» (42 times in lessons
+   82–105, a line with a slot for the form) and the subject choice's opening, «One verb, other subjects: …» (24 times).
 2. **Forms as choices (#528, owner 2026-11-12).** «New material should not be more numbers, colours and words to memorise; I want to feel a
    coach who makes me choose the right case and the right verb form.» The course itself is one-sided: of 256 sentences that open with a
    subject pronoun, 207 say «ég»; «vilja», «þurfa» and «eiga» exist in one form; the learner has two forms of three nouns. **Built, step 1 (#531):** the

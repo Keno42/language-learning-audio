@@ -1345,6 +1345,13 @@ load = "right"
 built = ["#703", "#705"]
 long_run = ["#703"]
 
+[[lesson]]
+n = 82
+form = true
+load = "right"
+built = ["#710", "#712"]
+long_run = ["#710"]
+
 # Built changes: the rows of the §8 table after lesson 50, in its order
 
 [[change]]
@@ -2642,4 +2649,16 @@ issue = ["#678"]
 pr = ["#707"]
 family = "instruction-voice"
 first_heard = 81
-heard = "«Hvað tekur þetta langan tíma?» and «Nú kemur stutt samtal.» once each in lesson 81, the owner's takes; no voice remark"
+heard = "«Hvað tekur þetta langan tíma?» and «Nú kemur stutt samtal.» once each in lesson 81 and three times each in lesson 82, «Hvað kostar þetta?» once in 82, the owner's takes; no voice remark"
+
+[[change]]
+title = "the speaker's form a cue names, «As a man:» / «As a woman:», in Icelandic once taught, «Sem karlmaður:» / «Sem kona:» (#429 step 25: #710)"
+issue = ["#429"]
+pr = ["#710"]
+family = "instruction-language"
+
+[[change]]
+title = "a substitution family whose fillers never say the pattern's sentence is not asked item by item (#439: #712)"
+issue = ["#439"]
+pr = ["#712"]
+family = "easy-substitution"
