@@ -320,6 +320,14 @@ class _BuildState:
     intro_timeline: list[tuple[float, int, Item, str]] = field(default_factory=list)  # today's items' recalls, by time
     capped_backlog: list[tuple[float, int, Item, str]] = field(default_factory=list)  # recalls dropped for want of a sentence
     shared_recalls: list[str] = field(default_factory=list)  # #439: today's items whose timed recall another recall's sentence stood for
+    since_dialogue: int = 0  # exercises since the last dialogue (``dialogue_every``)
+    hard_ids: set[str] = field(default_factory=set)  # #326: the items the learner reported hard, as the lesson starts
+    hard_calls: Counter = field(default_factory=Counter)  # #326: practices of a hard item so far this lesson
+    hard_scene_lines: list[str] = field(default_factory=list)  # #326: the theme lines played for a hard item this lesson
+    hard_scene_turns: dict[str, set[str]] = field(default_factory=dict)  # #326: per hard item, the theme turns (``theme:level:turn``) already played for it
+    hard_at: dict[str, list[int]] = field(default_factory=dict)  # #326: where each connection practice of a hard item began (the index of its first exercise)
+    hard_log: dict[str, list[tuple[str, str]]] = field(default_factory=dict)  # #326: per hard item, the connections it was practised through (kind, scene / pattern id)
+    spacing_deferrals: Counter = field(default_factory=Counter)  # #273: how often an item's timed recall was put back for want of spacing
 
     def touch(self, item: Item) -> None:
         """``item`` was just practised: the last exercises' items and topics, which the next pick steers away from."""
@@ -2983,6 +2991,176 @@ class Planner:
             elapsed += seg.duration
         return said
 
+    def connected_practice(self, state: _BuildState, item: Item) -> str:
+        """#326: an item reported hard (open, or hesitated at its last review) is not asked as the same sentence again: its 2nd to
+        ``hard_connection_turns``th practice of a lesson goes through one connection, in turn: a line of its scene (a dialogue that
+        holds it, heard with the exchange), the word in another pattern than it was in, or the same pattern with other words of the slot
+        (contrast, and support). The first practice and the later ones are the ladder's own. "played", or "ladder": nothing connects it, the ladder goes on."""
+        done = state.hard_calls[item.id]
+        state.hard_calls[item.id] += 1
+        if any(i.id == item.id for i in state.introduced):
+            return "ladder"
+        if done == 0:
+            return "ladder"
+        if done > self.cfg.hard_connection_turns:
+            return "ladder"
+        order = ["scene", "pattern", "sibling", "form"] if item.kind == "vocab" else ["scene", "pattern", "form"]
+        log = state.hard_log.setdefault(item.id, [])
+        first_ex = len(state.sc.exercises)
+
+        def linked(kind: str, key: str) -> str:
+            log.append((kind, key))
+            state.hard_at.setdefault(item.id, []).append(first_ex)  # where each connection practice began: a sibling or a scene line does not name the item
+            return "played"
+        turn = len(log) % len(order)
+        used_patterns = frozenset(key for kind, key in log if kind in ("pattern", "sibling"))
+        for kind in order[turn:] + order[:turn]:
+            if kind == "scene":
+                if len(state.hard_scene_lines) < self.cfg.hard_scene_lines and (line := self.scene_line_of(
+                    item, state.hard_scene_turns.setdefault(item.id, set()), {self.scene_level} | {k.rsplit(":", 1)[0] for k in state.hard_scene_lines}
+                )) is not None:
+                    dlg, turn_items, key, asked, lead = line
+                    target = len(lead)
+                    heard = {k for k, said in lead.items() if not said} | (set() if asked else {target})
+                    ex = state.b.dialogue(state.sc, dlg, translate=True, turn_items=turn_items, heard_turns=frozenset(heard))
+                    if asked:
+                        self._record([item.id], "dialogue", ex.item_ids)
+                    for k, said in lead.items():
+                        if said:  # the lead-in asked: its items are practised too (they are known, so it is a review, not new material)
+                            self._record(list(turn_items[k]), "dialogue", ex.item_ids)
+                    state.touch(item)
+                    state.hard_scene_lines.append(key)
+                    state.hard_scene_turns[item.id].add(key)
+                    return linked("scene", dlg.id)  # the scene as its exercise names it, so the daily read counts it once
+                dlg = self.eligible_dialogue(prefer_item=item) or next((d for c in self.related_items(item) if (d := self.eligible_dialogue(prefer_item=c)) is not None), None)
+                if dlg is None:
+                    continue
+                self._play_dialogue(state.sc, dlg)
+                state.since_dialogue = 0
+                state.touch(item)
+                return linked("scene", dlg.id)
+            if kind == "form":
+                # the word in a sentence of its own: another form of the same noun («lunda» for «lundi»), or a phrase built on it
+                used_forms = {key for k_, key in log if k_ == "form"}
+                cand = next((c for c in self.related_items(item) if c.id not in used_forms and not self.over_hard_cap(state, c) and not self.bare_capped(state, c) and c.id not in state.recent), None)
+                if cand is None:
+                    continue
+                ex = self.recall_ex(state, cand, "meaning")
+                if ex is None:
+                    continue
+                self._record([cand.id], ex.stage or "meaning", ex.item_ids)
+                state.touch(cand)
+                return linked("form", cand.id)
+            if kind == "pattern":
+                if item.kind != "vocab":
+                    if self.sentence_practice(state, item, review=True):
+                        return linked("pattern", "sentence")
+                    continue
+                ex = state.b._recombine(state.sc, item, avoid=used_patterns)
+                if ex is None:
+                    continue
+                self._record([item.id], "recombine", ex.item_ids)
+                state.touch(item)
+                return linked("pattern", next((i for i in ex.item_ids[1:] if self.cur.by_id[i].kind == "construction"), "?"))
+            for c, slot in sorted(state.b.homes_of(item), key=lambda h: (h[0].id in used_patterns, h[0].order)):
+                if (ex := state.b.sibling_recall(state.sc, c, {slot: item})) is not None:
+                    self._record(list(ex.item_ids), ex.stage or "meaning", ex.item_ids)
+                    state.touch(c)
+                    return linked("sibling", c.id)
+        return "ladder"  # nothing connects it (a content gap, listed by the daily read): the ladder goes on, the dose is not cut
+
+    def do_recall(self, state: _BuildState, item: Item, stage: str, allow_cap: bool = True) -> bool:
+        """Practise ``item`` at ``stage``; False when nothing was played (a capped short item
+        with no sentence to go in)."""
+        if allow_cap and item.kind == "construction" and self.pattern_spent(state, item):
+            return False  # #336: a pattern with one or two fillings known can only be asked as the same one or two sentences: each at most this many times a lesson
+        if allow_cap and (frame := state.b.number_frame_of(item)) is not None and state.b.frame_spent(state.sc, frame):
+            return False  # #451 step 3b: a number sentence and its pattern are one frame, asked about as often as one new sentence's ladder
+        if allow_cap and item.id in state.hard_ids and self.connected_practice(state, item) == "played":
+            return True
+        if stage == "dialogue":
+            # An item introduced this lesson always tries its dialogue (its arc's connected
+            # use); older review items keep the spacing between dialogues.
+            fresh_arc_item = any(i.id == item.id for i in state.introduced)
+            dlg = self.eligible_dialogue(prefer_item=item) if (fresh_arc_item or state.since_dialogue >= self.cfg.dialogue_every // 2) else None
+            if dlg is not None:
+                self._play_dialogue(state.sc, dlg)
+                state.since_dialogue = 0
+                state.touch(item)
+                return True
+            stage = self.below_dialogue(item)
+        if stage == "recombine":
+            stage = self.recombine_or_instead(item)
+        if self.over_utterance_cap(state, item):
+            if self.sentence_practice(state, item, review=not any(i.id == item.id for i in state.introduced)):  # the same line again is ten identical drills: another sentence that holds it
+                return True
+        if allow_cap and self.over_hard_cap(state, item):
+            return False  # no other sentence holds it and it has been said as often as a lesson allows (#192, the owner's rule: never ten)
+        scene = stage == "situation" and state.b.situation_usable(item) and state.b.situation_room(item)  # not the short meaning cue it falls back to
+        if allow_cap and (stage in BARE_STAGES or stage == "recombine") and (self.is_part(state, item) or not scene) and self.bare_capped(state, item):
+            # another sentence that holds it, else, for a part introduced today that only one sentence can ever hold, that sentence again from the
+            # meaning (#270): lesson 44's «hinum megin við götuna» («Það er {direction}.» is its one frame) lost every rung after its first and was asked 3
+            # times in 29 minutes. A part with other frames keeps its own sentence's cap and waits for another sentence («Ég þarf úlpu.»), and an older
+            # item's extra rung is still dropped (its open ladder's rungs can bunch up: the same sentence twice a minute apart is a drill)
+            return self.sentence_practice(state, item) or (item.kind == "vocab" and self.one_sentence_part(state, item) and self.ask_part(state, item))
+        if allow_cap and stage in BARE_STAGES and self.bare_short(state, item) and self.bare_uses(state, item) == state.bare_cap - 2:
+            # the one bare recall a short item gets between its introduction and the closing:
+            # at "meaning" at least, since a hint of one word is the whole answer, and it
+            # leaves the item ready for a situation (connect)
+            ladder = self.ladder(item)
+            if "meaning" in ladder and stage_index(ladder, stage) < stage_index(ladder, "meaning"):
+                stage = "meaning"
+        if allow_cap and item.kind == "vocab" and (stage in BARE_STAGES or (stage == "recombine" and state.b.recombine_status(item) != "novel")) and self.ask_part(state, item):
+            return True  # #270: a noun is never a context-free memory question, whatever stage asked it, when a sentence exists
+        if allow_cap and item.kind == "vocab" and (stage in BARE_STAGES or stage == "recombine") and self.part_sentence_capped(state.b, state.sc, state, item):
+            return False  # its sentence has been said as often as a lesson allows: the bare word does not take its place
+        if allow_cap and item.kind == "vocab" and not scene and cue_is_answer(item):
+            return False  # #277: a question whose cue is its own answer asks nothing: the sentence above, or nothing
+        if allow_cap and stage in BARE_STAGES and self.short_today(state, item) and self.said_in_sentence(state.sc, item) and self.ask_a_sentence(state, item):
+            return True
+        if allow_cap and stage in BARE_STAGES and self.short_review(state, item) and self.ask_a_sentence(state, item, repeat=True, review=True):
+            return True  # #187: a due review item is a sentence too, where one holds it
+        ex = self.recall_ex(state, item, stage)
+        if ex is None:
+            return False
+        self._record([item.id], ex.stage or stage, ex.item_ids)
+        state.touch(item)
+        return True
+
+    def play_timed(self, state: _BuildState, entry: tuple[float, int, Item, str], force: bool = False) -> bool:
+        """A today's-item recall off ``intro_timeline``; one dropped for want of a sentence
+        waits in ``capped_backlog`` for the cap to lapse. A rung whose item was said in another item's recall since its own last practice is
+        that practice (#439), and so is one whose sentences were said enough (``saturated``): it is not asked again, its later rungs keep
+        their times; never an item's first rung (a part's is #287's too), nor an item reported hard (#326)."""
+        state.intro_timeline.remove(entry)
+        item = entry[2]
+        if not force and state.first_timed.get(item.id) != entry[1] and item.id not in self.hard_items() and (self.said_since_own(state, item) or self.saturated(state, item)):
+            state.own_practice[item.id] = len(state.sc.exercises) - 1
+            state.shared_recalls.append(item.id)
+            return False
+        if not force and self.sentence_lately(state, entry[2]) and state.spacing_deferrals[entry[2].id] < 2:
+            # #273: the sentence this recall would ask was asked within the last minute: it waits a minute (twice at most), so the same words are spaced, not massed
+            state.spacing_deferrals[entry[2].id] += 1
+            seq_later = 10**6 + sum(state.spacing_deferrals.values())  # unique, after every introduction's own sequence number
+            state.intro_timeline.append((state.sc.total_duration + self.cfg.spacing_report, seq_later, entry[2], entry[3]))
+            if state.first_rung.get(entry[2].id) == entry[1]:
+                state.first_rung[entry[2].id] = seq_later  # the deferred entry keeps being the part's first rung (#287)
+            if state.first_timed.get(entry[2].id) == entry[1]:
+                state.first_timed[entry[2].id] = seq_later  # and the item's first rung (#439)
+            return False
+        first = state.first_rung.get(entry[2].id) == entry[1]
+        if self.do_recall(state, entry[2], entry[3]):
+            state.own_practice[entry[2].id] = len(state.sc.exercises) - 1
+            if first and state.b.recombine_status(entry[2]) == "novel":
+                # #287 step 2: right after the retrieval, "use it in a sentence" (H6: chunk, then pattern, then transfer). The exercise just before practised the part, so the cue's
+                # promise is true. Once per part; the rungs and their spacing are as before
+                before = len(state.sc.exercises)
+                if self.do_recall(state, entry[2], "recombine") and len(state.sc.exercises) > before and state.sc.exercises[-1].kind == "generative":
+                    self.step2_parts.append(entry[2].id)
+            return True
+        state.capped_backlog.append(entry)
+        return False
+
     def _build(self) -> Script:
         cfg = self.cfg
         self._reset_components()
@@ -3050,7 +3228,6 @@ class Planner:
         last_intro_at = 0.0  # lesson time of the last introduction
         planned_left = list(cfg.planned_extras)  # extras a first build took: they come when an idle stretch starts (#187)
         self._extras_taken = []
-        since_dialogue = 0
         drill_streak = 0  # consecutive isolated recalls, no dialogue/note/intro in between
         # time kept for the closing block: one recall per new item (~14 s) plus the announcement
         closing_reserve = min(budget * cfg.closing_share, closing_cost(len(new_queue)))
@@ -3236,7 +3413,7 @@ class Planner:
                     # another item's recall where there is one, so no item comes twice in a row; else that introduction's own first recall
                     prev = min((e for e in state.intro_timeline if e[2].id not in last), default=None) or min((e for e in state.intro_timeline if e[2].id in last), default=None)
                     if prev is not None:
-                        play_timed(prev, force=True)
+                        self.play_timed(state, prev, force=True)
                 if self.components_mode and frame.id not in self.component_by_item:
                     self._charge(frame)
                 new_queue.remove(frame)
@@ -3385,7 +3562,7 @@ class Planner:
         catch_lines: set[str] = set()  # the partner lines used for that: each once a lesson
         catch_seen: Counter = Counter()  # new vocab items by what happened to the catch for them (#339)
 
-        hard_ids = set(self.hard_items())
+        state.hard_ids = set(self.hard_items())
         owed_slow = self.slow_owed_items()  # #337: reported hard to say and not yet given the model of the hard word
         owed_hear = self.hear_owed_items()  # #444: reported hard to hear and not yet given listening support
         hear_supports: list[str] = []  # reported-hard-to-hear items given listening support in this lesson
@@ -3397,149 +3574,6 @@ class Planner:
         hear_settled: list[str] = []  # ... whose slow model already played the line by ear: no second exercise (lesson 49)
         slow_done: set[str] = set()
         slow_models: list[str] = []  # reported-hard items given the slow model of their hard word in this lesson
-        hard_calls: Counter = Counter()  # #326: practices of a hard item so far this lesson
-        hard_scene_lines: list[str] = []  # #326: the theme lines played for a hard item this lesson
-        hard_scene_turns: dict[str, set[str]] = {}  # #326: per hard item, the theme turns (``theme:level:turn``) already played for it this lesson
-        hard_at: dict[str, list[int]] = {}  # #326: where each connection practice of a hard item began (the index of its first exercise)
-        hard_log: dict[str, list[tuple[str, str]]] = {}  # #326: per hard item, the connections it was practised through (kind, scene / pattern id)
-
-        def connected_practice(item: Item) -> str:
-            """#326: an item reported hard (open, or hesitated at its last review) is not asked as the same sentence again: its 2nd to
-            ``hard_connection_turns``th practice of a lesson goes through one connection, in turn: a line of its scene (a dialogue that
-            holds it, heard with the exchange), the word in another pattern than it was in, or the same pattern with other words of the slot
-            (contrast, and support). The first practice and the later ones are the ladder's own. "played", or "ladder": nothing connects it, the ladder goes on."""
-            nonlocal since_dialogue
-            done = hard_calls[item.id]
-            hard_calls[item.id] += 1
-            if any(i.id == item.id for i in state.introduced):
-                return "ladder"
-            if done == 0:
-                return "ladder"
-            if done > cfg.hard_connection_turns:
-                return "ladder"
-            order = ["scene", "pattern", "sibling", "form"] if item.kind == "vocab" else ["scene", "pattern", "form"]
-            log = hard_log.setdefault(item.id, [])
-            first_ex = len(state.sc.exercises)
-
-            def linked(kind: str, key: str) -> str:
-                log.append((kind, key))
-                hard_at.setdefault(item.id, []).append(first_ex)  # where each connection practice began: a sibling or a scene line does not name the item
-                return "played"
-            turn = len(log) % len(order)
-            used_patterns = frozenset(key for kind, key in log if kind in ("pattern", "sibling"))
-            for kind in order[turn:] + order[:turn]:
-                if kind == "scene":
-                    if len(hard_scene_lines) < cfg.hard_scene_lines and (line := self.scene_line_of(
-                        item, hard_scene_turns.setdefault(item.id, set()), {self.scene_level} | {k.rsplit(":", 1)[0] for k in hard_scene_lines}
-                    )) is not None:
-                        dlg, turn_items, key, asked, lead = line
-                        target = len(lead)
-                        heard = {k for k, said in lead.items() if not said} | (set() if asked else {target})
-                        ex = state.b.dialogue(state.sc, dlg, translate=True, turn_items=turn_items, heard_turns=frozenset(heard))
-                        if asked:
-                            self._record([item.id], "dialogue", ex.item_ids)
-                        for k, said in lead.items():
-                            if said:  # the lead-in asked: its items are practised too (they are known, so it is a review, not new material)
-                                self._record(list(turn_items[k]), "dialogue", ex.item_ids)
-                        state.touch(item)
-                        hard_scene_lines.append(key)
-                        hard_scene_turns[item.id].add(key)
-                        return linked("scene", dlg.id)  # the scene as its exercise names it, so the daily read counts it once
-                    dlg = self.eligible_dialogue(prefer_item=item) or next((d for c in self.related_items(item) if (d := self.eligible_dialogue(prefer_item=c)) is not None), None)
-                    if dlg is None:
-                        continue
-                    self._play_dialogue(state.sc, dlg)
-                    since_dialogue = 0
-                    state.touch(item)
-                    return linked("scene", dlg.id)
-                if kind == "form":
-                    # the word in a sentence of its own: another form of the same noun («lunda» for «lundi»), or a phrase built on it
-                    used_forms = {key for k_, key in log if k_ == "form"}
-                    cand = next((c for c in self.related_items(item) if c.id not in used_forms and not self.over_hard_cap(state, c) and not self.bare_capped(state, c) and c.id not in state.recent), None)
-                    if cand is None:
-                        continue
-                    ex = self.recall_ex(state, cand, "meaning")
-                    if ex is None:
-                        continue
-                    self._record([cand.id], ex.stage or "meaning", ex.item_ids)
-                    state.touch(cand)
-                    return linked("form", cand.id)
-                if kind == "pattern":
-                    if item.kind != "vocab":
-                        if self.sentence_practice(state, item, review=True):
-                            return linked("pattern", "sentence")
-                        continue
-                    ex = state.b._recombine(state.sc, item, avoid=used_patterns)
-                    if ex is None:
-                        continue
-                    self._record([item.id], "recombine", ex.item_ids)
-                    state.touch(item)
-                    return linked("pattern", next((i for i in ex.item_ids[1:] if self.cur.by_id[i].kind == "construction"), "?"))
-                for c, slot in sorted(state.b.homes_of(item), key=lambda h: (h[0].id in used_patterns, h[0].order)):
-                    if (ex := state.b.sibling_recall(state.sc, c, {slot: item})) is not None:
-                        self._record(list(ex.item_ids), ex.stage or "meaning", ex.item_ids)
-                        state.touch(c)
-                        return linked("sibling", c.id)
-            return "ladder"  # nothing connects it (a content gap, listed by the daily read): the ladder goes on, the dose is not cut
-
-        def do_recall(item: Item, stage: str, allow_cap: bool = True) -> bool:
-            """Practise ``item`` at ``stage``; False when nothing was played (a capped short item
-            with no sentence to go in)."""
-            nonlocal since_dialogue
-            if allow_cap and item.kind == "construction" and self.pattern_spent(state, item):
-                return False  # #336: a pattern with one or two fillings known can only be asked as the same one or two sentences: each at most this many times a lesson
-            if allow_cap and (frame := state.b.number_frame_of(item)) is not None and state.b.frame_spent(state.sc, frame):
-                return False  # #451 step 3b: a number sentence and its pattern are one frame, asked about as often as one new sentence's ladder
-            if allow_cap and item.id in hard_ids and connected_practice(item) == "played":
-                return True
-            if stage == "dialogue":
-                # An item introduced this lesson always tries its dialogue (its arc's connected
-                # use); older review items keep the spacing between dialogues.
-                fresh_arc_item = any(i.id == item.id for i in state.introduced)
-                dlg = self.eligible_dialogue(prefer_item=item) if (fresh_arc_item or since_dialogue >= cfg.dialogue_every // 2) else None
-                if dlg is not None:
-                    self._play_dialogue(state.sc, dlg)
-                    since_dialogue = 0
-                    state.touch(item)
-                    return True
-                stage = self.below_dialogue(item)
-            if stage == "recombine":
-                stage = self.recombine_or_instead(item)
-            if self.over_utterance_cap(state, item):
-                if self.sentence_practice(state, item, review=not any(i.id == item.id for i in state.introduced)):  # the same line again is ten identical drills: another sentence that holds it
-                    return True
-            if allow_cap and self.over_hard_cap(state, item):
-                return False  # no other sentence holds it and it has been said as often as a lesson allows (#192, the owner's rule: never ten)
-            scene = stage == "situation" and state.b.situation_usable(item) and state.b.situation_room(item)  # not the short meaning cue it falls back to
-            if allow_cap and (stage in BARE_STAGES or stage == "recombine") and (self.is_part(state, item) or not scene) and self.bare_capped(state, item):
-                # another sentence that holds it, else, for a part introduced today that only one sentence can ever hold, that sentence again from the
-                # meaning (#270): lesson 44's «hinum megin við götuna» («Það er {direction}.» is its one frame) lost every rung after its first and was asked 3
-                # times in 29 minutes. A part with other frames keeps its own sentence's cap and waits for another sentence («Ég þarf úlpu.»), and an older
-                # item's extra rung is still dropped (its open ladder's rungs can bunch up: the same sentence twice a minute apart is a drill)
-                return self.sentence_practice(state, item) or (item.kind == "vocab" and self.one_sentence_part(state, item) and self.ask_part(state, item))
-            if allow_cap and stage in BARE_STAGES and self.bare_short(state, item) and self.bare_uses(state, item) == state.bare_cap - 2:
-                # the one bare recall a short item gets between its introduction and the closing:
-                # at "meaning" at least, since a hint of one word is the whole answer, and it
-                # leaves the item ready for a situation (connect)
-                ladder = self.ladder(item)
-                if "meaning" in ladder and stage_index(ladder, stage) < stage_index(ladder, "meaning"):
-                    stage = "meaning"
-            if allow_cap and item.kind == "vocab" and (stage in BARE_STAGES or (stage == "recombine" and state.b.recombine_status(item) != "novel")) and self.ask_part(state, item):
-                return True  # #270: a noun is never a context-free memory question, whatever stage asked it, when a sentence exists
-            if allow_cap and item.kind == "vocab" and (stage in BARE_STAGES or stage == "recombine") and self.part_sentence_capped(state.b, state.sc, state, item):
-                return False  # its sentence has been said as often as a lesson allows: the bare word does not take its place
-            if allow_cap and item.kind == "vocab" and not scene and cue_is_answer(item):
-                return False  # #277: a question whose cue is its own answer asks nothing: the sentence above, or nothing
-            if allow_cap and stage in BARE_STAGES and self.short_today(state, item) and self.said_in_sentence(state.sc, item) and self.ask_a_sentence(state, item):
-                return True
-            if allow_cap and stage in BARE_STAGES and self.short_review(state, item) and self.ask_a_sentence(state, item, repeat=True, review=True):
-                return True  # #187: a due review item is a sentence too, where one holds it
-            ex = self.recall_ex(state, item, stage)
-            if ex is None:
-                return False
-            self._record([item.id], ex.stage or stage, ex.item_ids)
-            state.touch(item)
-            return True
 
         def open_run() -> int:
             """Open items' practices at the end of the script, back to back."""
@@ -3550,41 +3584,6 @@ class Planner:
                 run += 1
             return run
 
-        spacing_deferrals: Counter = Counter()  # #273: how often an item's timed recall was put back for want of spacing
-
-        def play_timed(entry: tuple[float, int, Item, str], force: bool = False) -> bool:
-            """A today's-item recall off ``intro_timeline``; one dropped for want of a sentence
-            waits in ``capped_backlog`` for the cap to lapse. A rung whose item was said in another item's recall since its own last practice is
-            that practice (#439), and so is one whose sentences were said enough (``saturated``): it is not asked again, its later rungs keep
-            their times; never an item's first rung (a part's is #287's too), nor an item reported hard (#326)."""
-            state.intro_timeline.remove(entry)
-            item = entry[2]
-            if not force and state.first_timed.get(item.id) != entry[1] and item.id not in self.hard_items() and (self.said_since_own(state, item) or self.saturated(state, item)):
-                state.own_practice[item.id] = len(state.sc.exercises) - 1
-                state.shared_recalls.append(item.id)
-                return False
-            if not force and self.sentence_lately(state, entry[2]) and spacing_deferrals[entry[2].id] < 2:
-                # #273: the sentence this recall would ask was asked within the last minute: it waits a minute (twice at most), so the same words are spaced, not massed
-                spacing_deferrals[entry[2].id] += 1
-                seq_later = 10**6 + sum(spacing_deferrals.values())  # unique, after every introduction's own sequence number
-                state.intro_timeline.append((state.sc.total_duration + self.cfg.spacing_report, seq_later, entry[2], entry[3]))
-                if state.first_rung.get(entry[2].id) == entry[1]:
-                    state.first_rung[entry[2].id] = seq_later  # the deferred entry keeps being the part's first rung (#287)
-                if state.first_timed.get(entry[2].id) == entry[1]:
-                    state.first_timed[entry[2].id] = seq_later  # and the item's first rung (#439)
-                return False
-            first = state.first_rung.get(entry[2].id) == entry[1]
-            if do_recall(entry[2], entry[3]):
-                state.own_practice[entry[2].id] = len(state.sc.exercises) - 1
-                if first and state.b.recombine_status(entry[2]) == "novel":
-                    # #287 step 2: right after the retrieval, "use it in a sentence" (H6: chunk, then pattern, then transfer). The exercise just before practised the part, so the cue's
-                    # promise is true. Once per part; the rungs and their spacing are as before
-                    before = len(state.sc.exercises)
-                    if do_recall(entry[2], "recombine") and len(state.sc.exercises) > before and state.sc.exercises[-1].kind == "generative":
-                        self.step2_parts.append(entry[2].id)
-                return True
-            state.capped_backlog.append(entry)
-            return False
 
 
         state.b.ask_count = lambda text: self.sentence_asks(state.sc, text)
@@ -3608,7 +3607,7 @@ class Planner:
             return sorted(out, key=lambda cf: rank.get(cf[0].id, len(rank)))  # stable: curriculum order within a rank
 
         def do_form_model(c: Item, form: str) -> bool:
-            nonlocal idx, since_dialogue, models_done
+            nonlocal idx, models_done
             ex = state.b.model_form(state.sc, c, form)
             if ex is None:
                 return False
@@ -3616,7 +3615,7 @@ class Planner:
             state.touch(c)
             models_done += 1
             idx += 1
-            since_dialogue += 1
+            state.since_dialogue += 1
             return True
 
         def do_forms_practice(form: str) -> None:
@@ -3646,7 +3645,7 @@ class Planner:
             construction whose bound fill isn't available) is recalled from its meaning instead,
             so the contrast keeps two recalls whenever two other examples exist (#84). Excludes
             only the item just exercised, and always completes once the milestone has played."""
-            nonlocal idx, since_dialogue
+            nonlocal idx
             just_touched = state.recent[-1] if state.recent else None
             known_transfer = [i for i in note.transfer_items if self.learner.has_met(i) or i in self.exposures]
             # not one the learner's own review asked this morning (#238): the audio does not ask it again, a milestone's follow-up included
@@ -3665,9 +3664,9 @@ class Planner:
             for item_id, stage in picks[:2]:
                 item = self.cur.by_id[item_id]
                 if not (item.kind == "vocab" and self.ask_part(state, item)):  # a part is asked in its sentence, as every other path asks it (#270, #277)
-                    do_recall(item, stage, allow_cap=False)
+                    self.do_recall(state, item, stage, allow_cap=False)
                 idx += 1
-                since_dialogue += 1
+                state.since_dialogue += 1
 
         def _ready_for_situation(it: Item) -> bool:
             """Whether recording ``it`` at the situation stage now continues its climb rather
@@ -3907,9 +3906,8 @@ class Planner:
         self.scene_picks = scenes.cut_out_picks
 
         def play_heard_theme(theme, n: int) -> None:
-            nonlocal since_dialogue
             scenes.play_heard_theme(theme, n)
-            since_dialogue = 0
+            state.since_dialogue = 0
 
         def theme_due() -> bool:
             return (
@@ -4231,7 +4229,7 @@ class Planner:
                         stage = "meaning"
                     if stage == "recombine":
                         stage = self.recombine_or_instead(it)
-                    if do_recall(it, stage):
+                    if self.do_recall(state, it, stage):
                         return True
             return False
 
@@ -4316,7 +4314,7 @@ class Planner:
                 dlg = None if in_new_block() else self.eligible_dialogue()
                 if dlg is not None:
                     self._play_dialogue(state.sc, dlg)
-                    since_dialogue = 0
+                    state.since_dialogue = 0
                     acted = True
                 if not acted and remaining >= 40:
                     # the aside ration may be spent already; a small separate allowance
@@ -4333,7 +4331,7 @@ class Planner:
                     acted = do_connect()
                 if not acted and remaining >= 90 and not in_new_block() and (ld := self.listening_dialogue()) is not None:
                     self._play_listening(state.sc, *ld)
-                    since_dialogue = 0
+                    state.since_dialogue = 0
                     acted = True
                 if not acted and new_queue and remaining >= need_for_new:
                     do_intro(new_queue.popleft())  # the last relief: the next new item, before its time
@@ -4413,7 +4411,7 @@ class Planner:
                     if entry[2].id in state.recent:
                         continue
                     open_timeline.remove(entry)
-                    do_recall(entry[2], entry[3])
+                    self.do_recall(state, entry[2], entry[3])
                     acted = True
                     break
 
@@ -4467,7 +4465,7 @@ class Planner:
                             break
                         if entry[2].id in state.recent or (spaced_only and entry[2].id in lately):
                             continue
-                        if play_timed(entry):
+                        if self.play_timed(state, entry):
                             acted = True
                             break
                     if acted:
@@ -4482,7 +4480,7 @@ class Planner:
                             continue
                         pending.remove(p)
                         heapq.heapify(pending)
-                        do_recall(p.item, p.stage)
+                        self.do_recall(state, p.item, p.stage)
                         acted = True
                         break
                     if acted:
@@ -4514,11 +4512,11 @@ class Planner:
                 acted = True
 
             # 3. a dialogue, now and then, when the learner knows enough
-            if not acted and not in_new_block() and since_dialogue >= cfg.dialogue_every:
+            if not acted and not in_new_block() and state.since_dialogue >= cfg.dialogue_every:
                 dlg = self.eligible_dialogue()
                 if dlg is not None:
                     self._play_dialogue(state.sc, dlg)
-                    since_dialogue = 0
+                    state.since_dialogue = 0
                     acted = True
 
             # 4. review older material, interleaving topics
@@ -4540,7 +4538,7 @@ class Planner:
                     reviews.remove(pick)
                     first_touch = passes == 1 or pick.id in early_ids
                     stage = self.review_stage(pick) if first_touch else self._harder_than_today(pick)
-                    do_recall(pick, stage)
+                    self.do_recall(state, pick, stage)
                     if pick.id not in reviews_used:
                         reviews_used.append(pick.id)
                     # a second, harder touch later in the lesson for weak or climbing items
@@ -4567,7 +4565,7 @@ class Planner:
                     acted = True
                 elif remaining >= 90 and (ld := self.listening_dialogue()) is not None:
                     self._play_listening(state.sc, *ld)
-                    since_dialogue = 0
+                    state.since_dialogue = 0
                     acted = True
 
             if not acted:
@@ -4595,9 +4593,9 @@ class Planner:
                 if candidate is not None:
                     pending.remove(candidate)
                     heapq.heapify(pending)
-                    do_recall(candidate.item, candidate.stage)
+                    self.do_recall(state, candidate.item, candidate.stage)
                 elif pulled is not None:
-                    play_timed(pulled)
+                    self.play_timed(state, pulled)
                 elif new_queue and can_drain and remaining >= need_for_new * 0.6:
                     do_intro(new_queue.popleft())
                 elif can_intro and not reviews_used and remaining >= need_for_new and (more := self.select_new(1, exclude=taught() | deferred)):
@@ -4608,13 +4606,13 @@ class Planner:
                     new_queue.extend(more[1:])
                 elif pending and sorted(pending)[0].item.id != (state.recent[-1] if state.recent else None):
                     p = heapq.heappop(pending)  # a repeat, but not of the very last exercise
-                    do_recall(p.item, p.stage)
+                    self.do_recall(state, p.item, p.stage)
                 elif (
                     repeat := next((e for e in sorted(state.intro_timeline) if (e[2].id != (state.recent[-1] if state.recent else None) or e[3] == "dialogue") and not self.sentence_lately(state, e[2])), None)
                 ) is not None:
                     # likewise a today's item whose time has not come (its dialogue rung is no repeat
                     # of the last exercise, whatever that was)
-                    play_timed(repeat)
+                    self.play_timed(state, repeat)
                 elif self._note_budget_left() and remaining >= 40 and self._pick_note(None) is not None:
                     self._play_note(state.sc, self._pick_note(None))  # nothing to practise now: an aside
                 elif planned_left and state.sc.total_duration - last_intro_at >= (1.0 if self._extras_taken else cfg.idle_intro_slack) * intro_spacing and try_extra():
@@ -4642,7 +4640,7 @@ class Planner:
                 elif remaining >= 90 and (ld := self.listening_dialogue()) is not None:
                     # spare time is more to hear (#149 step 3), before today's items once more
                     self._play_listening(state.sc, *ld)
-                    since_dialogue = 0
+                    state.since_dialogue = 0
                 elif remaining >= 90 and (ht := scenes.pick_heard_theme()) is not None:
                     # then a theme level already played, heard again in its variants at natural speed, before today's items once more
                     play_heard_theme(*ht)
@@ -4650,12 +4648,12 @@ class Planner:
                     # nothing else worth practising: today's new material once more (#151),
                     # rather than a stable item again or ending far short
                     consolidations[extra.id] = consolidations.get(extra.id, 0) + 1
-                    do_recall(extra, self._harder_than_today(extra))
+                    self.do_recall(state, extra, self._harder_than_today(extra))
                 elif (early_open := next((e for e in open_timeline if e[2].id not in state.recent), None)) is not None and open_run() < 3:
                     # nothing else is left: an open item's next practice comes early rather than
                     # not at all (#149); the timed entries (0d) are the normal route
                     open_timeline.remove(early_open)
-                    do_recall(early_open[2], early_open[3])
+                    self.do_recall(state, early_open[2], early_open[3])
                 elif play_refresh(due_only=False):
                     pass  # nothing else is left: the light reviews of known constructions come early
                 elif state.bare_cap > 0 and try_extra():
@@ -4666,7 +4664,7 @@ class Planner:
                     late := next((e for e in sorted(state.intro_timeline) if e[2].id != (state.recent[-1] if state.recent else None) or e[3] == "dialogue"), None)
                 ) is not None and open_run() < 3:
                     # #273: every other filler is spent; a today's entry whose sentence was asked within the last minute comes now rather than the lesson ending short
-                    play_timed(late, force=True)
+                    self.play_timed(state, late, force=True)
                 elif state.hard_cap_held and state.bare_cap > 0 and remaining < cfg.hard_cap_short_max and (state.capped_backlog or state.intro_timeline):
                     break  # the hard cap freed this time: the two caps conflict, so the lesson ends a little short, not bare words again (#206)
                 elif state.bare_cap > 0 and (state.capped_backlog or state.intro_timeline):
@@ -4680,11 +4678,11 @@ class Planner:
                     continue
                 elif (early_open := next((e for e in open_timeline if e[2].id not in state.recent), None)) is not None:
                     open_timeline.remove(early_open)  # the last resort: open practices back to back rather than a short lesson
-                    do_recall(early_open[2], early_open[3])
+                    self.do_recall(state, early_open[2], early_open[3])
                 else:
                     break  # only immediate repeats are left: end the lesson a little short
             idx += 1
-            since_dialogue += 1
+            state.since_dialogue += 1
             if state.sc.exercises and state.sc.exercises[-1].kind not in ("note", "opening"):
                 # an aside is about what was practised: a listening dialogue's missing items are only heard
                 practised = [i for i in state.sc.exercises[-1].item_ids if self.learner.has_met(i) or i in self.exposures or i in state.b.in_lesson]
@@ -4880,7 +4878,7 @@ class Planner:
             "pick_out_pool": len({t.line for t in pick_out_tasks() if t is not None}),  # #339: the distinct lines a pick-out can be made from now
             "caught_before": sum(1 for w in caught_now if w in self.learner.caught_words),  # #339: expected 0
             "pick_outs_recent": sum(1 for k in pick_outs_heard if self.learner.listening_log.get(k, -99) >= self.learner.next_lesson_number() - 3),  # #339: heard in one of the last 3 lessons
-            "hard_connections": self._hard_report(state.sc, hard_log, hard_at),  # #326
+            "hard_connections": self._hard_report(state.sc, state.hard_log, state.hard_at),  # #326
             "open_not_fitted": [i for i in open_ids if i not in open_today],
             "reviewed_early": [i for i in reviews_used if i in early_ids],
             **spare,
