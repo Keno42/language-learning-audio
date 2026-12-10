@@ -3328,14 +3328,15 @@ class Planner:
                 arc_target[current_arc_id] = max(0, arc_target.get(current_arc_id, 0) - 1)
             mark_delivered_target()
 
-        def _do_intro(item: Item, worked_fills: dict[str, Item] | None = None) -> None:
-            nonlocal last_intro, last_intro_at, seq, closing_reserve
+        def _intro_skipped(item: Item, worked_fills: dict[str, Item] | None) -> bool:
+            """An item this introduction does not teach, its turn of the arc going to the next item: one taught already this lesson, one the trust
+            check bars, or a pattern with no worked example the trust check allows with the fillers the learner has (it waits for a later lesson)."""
             if item.id in self.embedded or any(i.id == item.id for i in state.introduced) or not self.usual_item(item):
                 # taught already this lesson (embedded, then queued again: «miða» in lesson 19, #217): its turn goes to the
                 # next item. Checked here because every path to an introduction ends here, whatever queue it came from
                 intro_skipped.append(item.id)
                 arc_target[current_arc_id] = max(0, arc_target.get(current_arc_id, 0) - 1)
-                return
+                return True
             if item.kind == "construction" and item.slots and state.b.worked_example_fills(item, worked_fills) is None:
                 # the trust check: no worked example of the pattern it allows with the fillers the learner has: it waits for a later lesson, and its turn
                 # goes to the next item, as an item taught already does
@@ -3343,7 +3344,11 @@ class Planner:
                 if item in new_queue:
                     new_queue.remove(item)
                 arc_target[current_arc_id] = max(0, arc_target.get(current_arc_id, 0) - 1)
-                return
+                return True
+            return False
+
+        def _intro_plainly(item: Item) -> None:
+            """What marks an item to be asked plainly, whichever path introduces it: an instruction, a number, one made of known words."""
             if item.command:
                 state.b.plain.add(item.id)  # #429, #666: no slow model and no sentence made of it; its introduction is all the lesson asks of it
             if plain_number(item, self.cur):
@@ -3354,6 +3359,10 @@ class Planner:
             if self.made_of_known_words(item):
                 state.b.plain.add(item.id)  # #518: one timed recall, as a plain number
                 state.b.from_known.add(item.id)  # asked as a use of known words, the model after it; not named new, not built up
+
+        def _intro_in_known_pattern(item: Item) -> bool:
+            """A phrase of a known pattern whose word is new (#311): the word is taught as a word and the phrase is covered once as a sentence of the
+            pattern, never a ladder of the same sentence. True when it was handled so."""
             if (taught := self.filler_taught_today(item)) is not None:
                 # #311 follow-up: the phrase's word was taught today inside this very phrase: it is covered as one pattern sentence, never introduced again as new
                 pattern, fills = taught
@@ -3374,7 +3383,7 @@ class Planner:
                     elif item.id not in intro_ex.item_ids:
                         intro_ex.item_ids.append(item.id)
                 taught_inside(item, (pattern, fills), stamp=False)
-                return
+                return True
             if (filler := self.new_filler_of(item)) is not None and filler.id not in introducing:
                 # #311: «Ég þarf úlpu.» is a sentence of a known pattern with a new word: the word is taught as a word (its own introduction, in the pattern or
                 # another frame that takes it), and the phrase is covered once as a sentence of the pattern, never a ladder of the same sentence. Not when the
@@ -3388,7 +3397,12 @@ class Planner:
                 if state.b.is_new_utterance(item.target):
                     state.b.pattern_instance(state.sc, item, pattern, fills)
                 taught_inside(item, (pattern, fills), stamp=False, count=False)
-                return
+                return True
+            return False
+
+        def _intro_what_comes_first(item: Item) -> None:
+            """What must be heard before ``item``: a milestone its prereqs complete, the phrase it is taken out of, the pattern it goes in (#262)."""
+            nonlocal closing_reserve
             # A milestone this item's prereqs complete plays before the intro: a construction's
             # intro speaks its worked example, which must not come before the note naming the
             # pattern. A loop, since the prereqs can complete more than one milestone.
@@ -3419,6 +3433,10 @@ class Planner:
                 new_queue.remove(frame)
                 do_intro(frame, {slot: item})
                 closing_reserve = min(budget * cfg.closing_share, closing_cost(len(state.introduced) + len(new_queue)))
+
+        def _intro_inside_a_line(item: Item) -> bool:
+            """A part taken out of a line the learner knows (#262, #280), or a linked phrase of a known pattern (#192): taught inside that sentence,
+            with no introduction of its own. True when it was handled so."""
             source = self.embed_source(item)
             if source is not None and state.b.embed(state.sc, item, source) is None:
                 # #262: no known pattern makes a new sentence of the part, but the learner knows a line that holds it («krónur» in «þúsund krónur»):
@@ -3433,7 +3451,7 @@ class Planner:
                 source = None
             if source is not None:
                 taught_inside(item)
-                return
+                return True
             if (instance := self.pattern_instance_of(item)) is not None:
                 # a linked phrase of a known pattern and fillers (#192): one sentence of the pattern, no ladder, no closing recall.
                 # The practice is credited to the pattern and its fillers (one way, as in sentence_practice); the phrase waits
@@ -3441,7 +3459,11 @@ class Planner:
                 pattern, fills = instance
                 state.b.pattern_instance(state.sc, item, pattern, fills, form=item.instance_form or None)
                 taught_inside(item, instance)
-                return
+                return True
+            return False
+
+        def _intro_exercise(item: Item, worked_fills: dict[str, Item] | None):
+            """The introduction itself: through the catch for some new words (#339), else the plain introduction."""
             catch = None
             if item.kind == "vocab" and worked_fills is None and len(catch_introduced) < cfg.catch_intros():
                 # why a new word is not introduced through the catch, for the daily read (#339): where the supply runs out
@@ -3470,6 +3492,11 @@ class Planner:
                 caught_words.add(item.target.lower())
             else:
                 ex = state.b.intro(state.sc, item, worked_fills)
+            return ex
+
+        def _intro_rungs(item: Item, ex) -> None:
+            """Each item the introduction taught gets its dose and its timed recalls on ``intro_timeline``."""
+            nonlocal seq
             for part in [item, *state.b.joint_parts.pop(item.id, [])]:  # #280: parts of one line taken out together are each introduced by this one exercise
                 state.b.in_lesson.add(part.id)
                 state.introduced.append(part)
@@ -3504,6 +3531,9 @@ class Planner:
                     if k == 0 and part.kind == "vocab":
                         state.first_rung[part.id] = seq
                     state.intro_timeline.append((state.sc.total_duration + after * (budget - closing_reserve), seq, part, ladder[min(k + 1, len(ladder) - 1)]))
+
+        def _intro_covered_units(item: Item) -> None:
+            """The units ``item`` holds that are met inside it, not introduced out of it (#336)."""
             for unit in [u for u in self.covered_units(item) if u.id not in introducing]:
                 # #336 (the review): a unit that is only the filler of a linked phrase just introduced («á flugvöllinn» in «Á flugvöllinn, takk.») is part of it: met
                 # inside its whole, not introduced again out of it. Its next-day question asks the phrase; once it is known the pattern has its fillers
@@ -3513,9 +3543,24 @@ class Planner:
                 state.b.in_lesson.add(unit.id)  # heard inside its phrase this lesson: usable as a filler of the pattern's sentences, so the pattern does not fall back to its example
                 state.b.wholes_taught[unit.id] = {"through": item.id, "answer": item.target, "meaning": item.spoken_meaning}
                 units_covered.append(unit.id)
+
+        def _do_intro(item: Item, worked_fills: dict[str, Item] | None = None) -> None:
+            nonlocal last_intro, last_intro_at
+            if _intro_skipped(item, worked_fills):
+                return
+            _intro_plainly(item)
+            if _intro_in_known_pattern(item):
+                return
+            _intro_what_comes_first(item)
+            if _intro_inside_a_line(item):
+                return
+            ex = _intro_exercise(item, worked_fills)
+            _intro_rungs(item, ex)
+            _intro_covered_units(item)
             last_intro = idx
             last_intro_at = state.sc.total_duration
             mark_delivered_target()
+
 
         units_covered: list[str] = []  # fillers of a linked phrase met inside it (#336)
         cheap_used: list[str] = []
