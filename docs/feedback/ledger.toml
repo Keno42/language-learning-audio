@@ -1352,6 +1352,13 @@ load = "right"
 built = ["#710", "#712"]
 long_run = ["#710"]
 
+[[lesson]]
+n = 83
+form = true
+load = "right"
+built = ["#722", "#725", "#726", "#730", "#732", "#733"]
+long_run = ["#730"]
+
 # Built changes: the rows of the §8 table after lesson 50, in its order
 
 [[change]]
@@ -2649,7 +2656,7 @@ issue = ["#678"]
 pr = ["#707"]
 family = "instruction-voice"
 first_heard = 81
-heard = "«Hvað tekur þetta langan tíma?» and «Nú kemur stutt samtal.» once each in lesson 81 and three times each in lesson 82, «Hvað kostar þetta?» once in 82, the owner's takes; no voice remark"
+heard = "«Hvað tekur þetta langan tíma?» and «Nú kemur stutt samtal.» once each in lesson 81, three times each in lesson 82 and once and twice in lesson 83, «Hvað kostar þetta?» once in 82 and in 83, the owner's takes; no voice remark"
 
 [[change]]
 title = "the speaker's form a cue names, «As a man:» / «As a woman:», in Icelandic once taught, «Sem karlmaður:» / «Sem kona:» (#429 step 25: #710)"
@@ -2661,4 +2668,46 @@ family = "instruction-language"
 title = "a substitution family whose fillers never say the pattern's sentence is not asked item by item (#439: #712)"
 issue = ["#439"]
 pr = ["#712"]
+family = "easy-substitution"
+
+[[change]]
+title = "a spoken sentence fills its slot without the filler's bracket: «This is my male friend.» (#667: #722)"
+issue = ["#667"]
+pr = ["#722"]
+family = "note-by-ear"
+
+[[change]]
+title = "a cut-out of a scene ends on the learner's line when the partner's next line is only a question (#725)"
+issue = ["#327"]
+pr = ["#725"]
+family = "pick-out-turns"
+first_heard = 83
+heard = "two parts of a conversation in lesson 83 closed with «Nóg af þessu samtali.», neither on a partner's bare question; no remark"
+
+[[change]]
+title = "a lesson plays a second new scene level in place of a level heard again (#327: #726)"
+issue = ["#327"]
+pr = ["#726"]
+family = "scene-first"
+first_heard = 83
+heard = "lesson 83 played the family's first level and the farewell's first as its second new level; neither held the day's new items"
+
+[[change]]
+title = "a form-work block's opening, «One number, different forms: …» / «One noun, two forms.», in Icelandic once taught (#429 step 26: #730)"
+issue = ["#429"]
+pr = ["#730"]
+family = "instruction-language"
+
+[[change]]
+title = "an item a look-alike could be mistaken for is asked with its word-for-word words (#657: #732)"
+issue = ["#657"]
+pr = ["#732"]
+family = "meaning-gloss"
+first_heard = 83
+heard = "«Word order: Forgive-you.» once in lesson 83, and twice in its written review; no remark"
+
+[[change]]
+title = "a spacing with no new item starts the next arc before more substitution drills (#187: #733)"
+issue = ["#187"]
+pr = ["#733"]
 family = "easy-substitution"
