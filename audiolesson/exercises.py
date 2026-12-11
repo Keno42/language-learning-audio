@@ -1471,7 +1471,7 @@ class Builder:
         subjects (``keys``): the «ég» sentence first, then each subject's with the verb's form named, the same form said so when it does not
         change («Hún fer»: «The verb stays «fer».»), then each asked from its meaning, in the other order. One voice throughout."""
         ex = sc.new_exercise("model", "subjects", [item.id], "subjects: " + " / ".join(item.subjects[k] for k in keys))
-        self._frame(sc, ex, self.prompts.get("subjects_intro"))
+        self._instruct(sc, ex, "subjects_intro", frame=True, role=FORM_OPENING)  # #429 step 27: «Ein sögn, aðrir gerendur: …» once taught
         self._speak(sc, ex, item.subjects_base)
         self._beat(sc, ex)
         own = item.subject_verbs["i"]
@@ -1481,7 +1481,7 @@ class Builder:
             self._speak(sc, ex, item.subjects[k])
             self._beat(sc, ex)
             same = item.subject_verbs[k].lower() == own.lower()
-            self._speak_note_text(sc, ex, self.prompts.get("subject_verb_same" if same else "subject_verb", form=item.subject_verbs[k]))
+            self._verb_line(sc, ex, item.subject_verbs[k], same)
             if not (sc.segments and sc.segments[-1].type == "pause"):
                 self._beat(sc, ex)
             self.heard.add(_norm_utterance(item.subjects[k]))
@@ -1494,6 +1494,20 @@ class Builder:
                 self._beat(sc, ex)
         self._gap(sc, ex)
         return ex
+
+    def _verb_line(self, sc: Script, ex: Exercise, form: str, same: bool) -> None:
+        """The verb's form a subject choice names: «The verb is «förum».», said «Sögnin er:» and the form once taught (#429 step 27), with the
+        English line after it while ``command_support`` holds; the same form kept («The verb stays «fer».») is said in the learner's language."""
+        line = self.prompts.get("subject_verb_same" if same else "subject_verb", form=form)
+        item = None if same else self.command_item("subject_verb")
+        if item is None:
+            self._speak_note_text(sc, ex, line)
+            return
+        self._speak(sc, ex, item.target, speaker=COMMAND_VOICE, role="command")
+        if self.command_support(item):
+            self._speak_note_text(sc, ex, line)
+        else:
+            self._speak(sc, ex, form)
 
     def goal_form_work(self, sc: Script, ex: Exercise) -> None:
         """#528 step 3 (the owner, 2026-11-12: «a coach who applies the right load»; the intent is said, not only practised): the lesson's goal names
