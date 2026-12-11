@@ -262,3 +262,73 @@ source = "#700"
 pattern = "þeir eru með … líka"
 by = "native"
 source = "#700"
+
+[[attested]]
+pattern = "það er hægt að finna …"
+by = "native"
+source = "#700"
+
+[[attested]]
+pattern = "fullt af …"
+by = "native"
+source = "#700"
+
+[[attested]]
+pattern = "ég drekk ekki …"
+by = "native"
+source = "#700"
+
+[[attested]]
+pattern = "þannig að ég veit ekki …"
+by = "native"
+source = "#700"
+
+[[attested]]
+pattern = "hvað er í boði"
+by = "native"
+source = "#700"
+
+[[attested]]
+pattern = "það er líka hægt að kaupa …"
+by = "native"
+source = "#700"
+
+[[attested]]
+pattern = "búa til … heima"
+by = "native"
+source = "#700"
+
+[[attested]]
+pattern = "æ leiðinlegt"
+by = "learner"
+source = "#700"
+
+[[attested]]
+pattern = "vonandi snjóar bráðum"
+by = "learner"
+source = "#700"
+
+[[attested]]
+pattern = "gaman að heyra að …"
+by = "learner"
+source = "#700"
+
+[[attested]]
+pattern = "takk fyrir að segja mér frá …"
+by = "learner"
+source = "#700"
+
+[[attested]]
+pattern = "ég ætla að kíkja á … ef ég get"
+by = "learner"
+source = "#700"
+
+[[attested]]
+pattern = "ég drekk oft …"
+by = "learner"
+source = "#700"
+
+[[attested]]
+pattern = "hvaða … get ég fengið í …"
+by = "learner"
+source = "#700"
