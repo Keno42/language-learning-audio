@@ -701,3 +701,32 @@ meaning_spoken_ja = "指示：同じ言葉の、二つの形です"
 difficulty = 1
 topics = ["instructions"]
 command = "contrast_intro"
+
+# #429 step 27: the subject choice's own lines, said once taught in place of the English (on the replay of lesson 83's export, «The verb is «…».»
+# 53 times and «One verb, other subjects: …» 30 times in lessons 83–112, the most frequent fixed English lines of the form work left). Its opening,
+# «Ein sögn, aðrir gerendur: hún fer eftir því hver gerir.», says the English line's words; the sentence with «ég» follows it, as the English «You
+# say:» leads to. The verb's form it names, «Sögnin er:», is said before the form, as «Fyrsta orðið er:» before a first word; «The verb stays
+# «fer».» stays in English. Candidates until native-checked (#209).
+[[items]]
+id = "ein_sogn_adrir_gerendur_command"
+kind = "phrase"
+target = "Ein sögn, aðrir gerendur: hún fer eftir því hver gerir."
+meaning = "the instruction \"One verb, other subjects: its form follows who does it\""
+meaning_ja = "指示の「同じ動きの言葉でも、誰がするかで形が変わります」"
+meaning_spoken = "An instruction: One verb, other subjects: its form follows who does it"
+meaning_spoken_ja = "指示：同じ動きの言葉でも、誰がするかで形が変わります"
+difficulty = 1
+topics = ["instructions"]
+command = "subjects_intro"
+
+[[items]]
+id = "sognin_er_command"
+kind = "phrase"
+target = "Sögnin er:"
+meaning = "the instruction \"The verb is\""
+meaning_ja = "指示の「動きの言葉は」"
+meaning_spoken = "An instruction: The verb is"
+meaning_spoken_ja = "指示：動きの言葉は"
+difficulty = 1
+topics = ["instructions"]
+command = "subject_verb"

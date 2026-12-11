@@ -25,7 +25,7 @@ COMMANDS = ["endurtaktu", "hlustadu", "haegt_command", "hlustadu_aftur", "edlile
             "aefing_dagsins_command", "aefing_dagsins_aftur_command", "annad_stutt_samtal_command",
             "komid_ad_ther_command", "bua_til_setninguna_command", "setning_sem_thu_kannt_command",
             "sem_karlmadur_command", "sem_kona_command", "ein_tala_olikar_myndir_command",
-            "eitt_nafnord_tvaer_myndir_command"]
+            "eitt_nafnord_tvaer_myndir_command", "ein_sogn_adrir_gerendur_command", "sognin_er_command"]
 
 
 class InstructionChoiceTests(unittest.TestCase):

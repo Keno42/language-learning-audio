@@ -140,7 +140,7 @@ number_choice_change = "With «{word}», «{nominative}» becomes «{form}»."
 number_choice_say = "Say each sentence."
 # #439 step 2: a gendered word said of him and of her, side by side, then each asked again
 # #528 step 1: a sentence the learner says with «ég», said with other subjects; the verb's form is the subject's choice
-subjects_intro = "One verb, other subjects: its form follows who does it. You say:"
+subjects_intro = "One verb, other subjects: its form follows who does it. You say:"  # #429 step 27: said as «Ein sögn, aðrir gerendur: hún fer eftir því hver gerir.» once taught
 # #528 step 3: the goal names the day's form work, and the closing asks it once more
 lesson_goal_subjects = "Today's form work: A sentence you know, about someone else."
 lesson_goal_form_lead = "Today's form work:"  # the form work's lead, said as «Æfing dagsins:» once taught (#429 step 20); ``lesson_goal_subjects`` starts with it
@@ -151,7 +151,7 @@ subject_she = "With «hún», she:"
 subject_he = "With «hann», he:"
 subject_you = "With «þú», you:"
 subject_they = "With «þau», they:"
-subject_verb = "The verb is «{form}»."
+subject_verb = "The verb is «{form}»."  # #429 step 27: said as «Sögnin er:» and the form once taught
 subject_verb_same = "The verb stays «{form}»."
 # #528 step 2: the noun by its frame
 noun_choice_intro = "One noun, different forms: its form follows the words around it."
