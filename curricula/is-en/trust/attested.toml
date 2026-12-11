@@ -332,3 +332,48 @@ source = "#700"
 pattern = "hvaða … get ég fengið í …"
 by = "learner"
 source = "#700"
+
+[[attested]]
+pattern = "ekki gleyma að kaupa …"
+by = "native"
+source = "#700"
+
+[[attested]]
+pattern = "dökkt súkkulaði"
+by = "native"
+source = "#700"
+
+[[attested]]
+pattern = "ég fer ekki svo oft til …"
+by = "native"
+source = "#700"
+
+[[attested]]
+pattern = "fyrir vinnu"
+by = "native"
+source = "#700"
+
+[[attested]]
+pattern = "stundum til … um helgar"
+by = "native"
+source = "#700"
+
+[[attested]]
+pattern = "ég ætla að kíkja í búðirnar"
+by = "learner"
+source = "#700"
+
+[[attested]]
+pattern = "kaupa te eða kaffi"
+by = "learner"
+source = "#700"
+
+[[attested]]
+pattern = "hversu oft ferðu til …"
+by = "learner"
+source = "#700"
+
+[[attested]]
+pattern = "hvað gerirðu þar"
+by = "learner"
+source = "#700"
