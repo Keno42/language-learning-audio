@@ -1,6 +1,6 @@
 # Evidence of older lessons (archive of LEARNING-DESIGN §5)
 
-This file holds §5.1–§5.68 (lessons 1–79), moved from `docs/LEARNING-DESIGN.md` §5 since 2026-10-15 with only their
+This file holds §5.1–§5.69 (lessons 1–80), moved from `docs/LEARNING-DESIGN.md` §5 since 2026-10-15 with only their
 references fixed. Older subsections move here as new ones are written (LEARNING-DESIGN §10 "Documents"), under their
 own numbers, so a reference such as "§5.14" in any document finds it here. These are a dated record: a statement about what was built or open holds for its
 lesson. Where things stand now is in LEARNING-DESIGN §4, §7 and §8.
@@ -2840,3 +2840,46 @@ It is the first built with the long run's step 22 (#694).
 - **The other learner:** no new export since lesson 32 (2026-11-14).
 
 **This round:** the long run's step 23 (#696). The voice remark waits for the owner's choice on #678.
+
+### 5.69 Lesson 80: the first lesson built with #696 and #699
+
+Lesson 80 was generated with LLA `0237ca2` (main with #696–#699), the bot at site_update_notifier `74b8ed9`, `--instructions gradual` and
+`--background ja`. Rebuilt from its export on main (`3a4b2eb`, with #701 since), it is the same lesson: 124 of 124 exercises, 30.3 minutes, the same
+transcript but for six pronunciation notes the replay's transcript leaves out. It is the first built with the long run's step 23 (#696) and with a known
+conversation opened by «Samtalið aftur.» alone (#699).
+
+| | lesson 80 |
+|---|---|
+| length | 30.3 min, 124 exercises |
+| new items; new components, weighted (target) | 17; 10 (9), «Hér segir maður:» taught among them |
+| theme (level) | accident (2), C4; **1 of the 16 new items inside it**: the others were daily life and family lines («Ég les.», «Ég sef illa.», «Ég þvæ þvott.», «nágranni minn», «Ég hlakka til.» …) |
+| the last lesson's new items in the review | lesson 79's: **8 of 10 recalled**; «Einmitt.» and «Í alvöru?» (a «sooner» mark) not recalled |
+| items reviewed / due | 33 reviewed; 32 of the 55 askable due at the start asked, 23 not fitted (77 due by date) |
+| instruction lines in Icelandic | 169 (lesson 79: 135) |
+| feedback form: load; friction; note | **right**; «other»; two remarks (below) |
+| «sooner» | «nágranni minn» and «Ég þvæ þvott.» (new today), the reason «to remember» |
+
+- **The pace (H9):** lesson 79's new items, at a target of 9 and a «right» rating, were recalled 8 of 10 the next day. The two failures are small talk's
+  reactions, «Einmitt.» and «Í alvöru?»: the replay of lesson 80's export names them hard items with no connection to practise them through, each asked
+  three times or more, and no level plays them (H5). Lesson 80 was «right» at 9, the fifth «right» in a row, with 17 new items, and left 23 of its 55
+  askable due items, the most since lesson 61; on the replay the target falls to 8 for lesson 81. Confirmed recall after a gap: 92% at 3–6 days (60 of
+  65), 94% at 7–13 (77 of 82), 90% at 14+ (79 of 88).
+- **New material in its scene (H4, H5, #327):** the accident's second level played with 1 of the 16 new items inside it; the others were lines of daily
+  life and the family that a daily-life level would hold. On the replay of lesson 80's export the played level holds at most 1 new item in lessons
+  81–84 and 5 in lesson 85 (the restaurant and the bus). «Before the trip» item 1's scenes are still the answer.
+- **The instruction's voice (`instruction-voice`, lessons 64, 76, 77, 79 and 80):** «Hvað tekur.. / núna kemur.. がはっちゃけボイス，落ち着いて欲しい»
+  («Hvað tekur …» and «Nú kemur …» are in the over-the-top voice; please calm it down). «Hvað tekur þetta langan tíma?» played twice and «Nú kemur stutt
+  samtal.» three times. The second is a statement, taught in lesson 62 and said in most lessons since: lesson 79's reading, questions only, does not
+  hold, and the remark asks for the voice as a whole. #678's options are revised: a calmer prompt for every instruction line (recommended), or a retake
+  by ear of each named clip.
+- **An English cue heard in the wrong tense (`meaning-gloss`, #704):** «英語のI read が過去形として読み上げられてしまっている» (the English «I read» is read
+  aloud as the past tense). «I read.», the meaning of «Ég les.», was said three times as a line alone, and the English voice said it [rɛd]. The text is
+  right, the sound is not: #705 sends each line that says «read» in the present to the voice as «reed».
+- **The long run, #429:** step 23 (#696) did not play: «Búðu til setninguna.» is taught in lesson 93 on the replay. #699's «Samtalið aftur.» opened
+  two known conversations with no remark. This round's step 24 (#703) says what the form work is, «A sentence you know, about someone else.», as
+  «Setning sem þú kannt, um einhvern annan.» after «Æfing dagsins:»: taught in lesson 94 on the replay of lesson 80's export, and said once a lesson in
+  lessons 95–104.
+- **The trust check (#631):** #688 and #689 are done (lessons 78–80 without the remark).
+- **The other learner:** no new export since lesson 32 (2026-11-14).
+
+**This round:** the long run's step 24 (#703), and the English «read» answered by #705 (#704). The voice remark waits for the owner's choice on #678.

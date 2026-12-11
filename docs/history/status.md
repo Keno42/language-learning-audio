@@ -100,11 +100,16 @@ In order:
    149 instructor lines in Icelandic, with no remark. **Built, step 25 (#710):** the speaker's form a cue names, «As a man:» / «As a woman:», the
    most frequent English cue lead left (17 times as a line of its own in lessons 95–104 on the replay of lesson 81's export), said «Sem karlmaður:» /
    «Sem kona:» once taught; taught in lessons 95 and 96 on the replay and said 27 times in lessons 95–104. Lesson 82 (LLA `a25ef74`) taught «Nú kemur
-   hluti af samtali.» and said 172 instructor lines in Icelandic, with no remark. **Step 26 (#730):** a form-work block's opening line, the number
+   hluti af samtali.» and said 172 instructor lines in Icelandic, with no remark. **Built, step 26 (#730):** a form-work block's opening line, the number
    choice's «One number, different forms: …» (30 times in lessons 82–111 on the replay of lesson 82's export, once a lesson) and the authored contrast's
    «One noun, two forms.» (19 times), said «Ein tala, ólíkar myndir: hún fer eftir orðinu sem hún telur.» and «Eitt nafnorð, tvær myndir.» once taught;
-   taught in lessons 97 and 98 on the replay and opening 27 blocks in lessons 97–111. **Then (step 27):** «The verb is «…».» (42 times in lessons
-   82–105, a line with a slot for the form) and the subject choice's opening, «One verb, other subjects: …» (24 times).
+   taught in lessons 97 and 98 on the replay and opening 27 blocks in lessons 97–111. Lesson 83 (LLA `4e9c48e`) taught «Nóg af þessu samtali.» and
+   said 158 instructor lines in Icelandic, with no remark. **Step 27 (#740):** the subject choice's own lines, «The verb is «…».» (53 times in lessons
+   83–112 on the replay of lesson 83's export, a line with a slot for the form) and its opening, «One verb, other subjects: …» (30 times), said «Sögnin
+   er:» and the form, and «Ein sögn, aðrir gerendur: hún fer eftir því hver gerir.», once taught; taught in lessons 99 and 100 on the replay, every
+   opening (12) and verb line (21) of lessons 101–112 in Icelandic. «The verb stays «…».» stays in English. **Then (step 28):** the lines that open on
+   «With «…»» in the number choice («With «miða»: «tvo».») and the subject choice («With «við», we:»): 141 times in lessons 83–112, the most frequent
+   English lines with a slot left.
 2. **Forms as choices (#528, owner 2026-11-12).** «New material should not be more numbers, colours and words to memorise; I want to feel a
    coach who makes me choose the right case and the right verb form.» The course itself is one-sided: of 256 sentences that open with a
    subject pronoun, 207 say «ég»; «vilja», «þurfa» and «eiga» exist in one form; the learner has two forms of three nouns. **Built, step 1 (#531):** the
