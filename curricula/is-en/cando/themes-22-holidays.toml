@@ -40,10 +40,10 @@ turns = [
   { who = "partner", say = "Já, það er alltaf gaman.", meaning = "Yes, it's always fun.", meaning_ja = "うん、いつも楽しいよね。" },  # a reaction: no gloss, so no catch takes it out of the exchange
 ]
 [[themes.levels]]
-goal = "Say you don't know the Yule Lads, and react to what she tells you about them."
-goal_ja = "ユールラッズを知らないと言い、その話に反応する。"
+goal = "Say you don't know what the Yule Lads do, and react to what she tells you about them."
+goal_ja = "ユールラッズが何をするか知らないと言い、その話に反応する。"
 turns = [
-  { who = "partner", say = "Þekkirðu jólasveinana?", meaning = "Do you know the Yule Lads?", meaning_ja = "ユールラッズって知ってる？", word_glosses = { "jólasveinana" = { en = "the Yule Lads", ja = "ユールラッズ" } } },
+  { who = "partner", say = "Veistu hvað jólasveinarnir gera?", meaning = "Do you know what the Yule Lads do?", meaning_ja = "ユールラッズが何をするか知ってる？", word_glosses = { "jólasveinarnir" = { en = "the Yule Lads", ja = "ユールラッズ" } } },
   { who = "you", cue = "Say no, you don't know.", cue_ja = "いいえ、知りませんと言ってください。", aim = "say you don't know", aim_ja = "知らないと言う", say = "Nei, ég veit ekki.", items = ["nei", "eg_veit_ekki"] },
   { who = "partner", say = "Þeir gefa börnum í skóinn fyrir jólin.", meaning = "They leave gifts in children's shoes before Christmas.", meaning_ja = "クリスマスの前に、子どもの靴にプレゼントを入れていくの。", variants = [
       { say = "Jólasveinarnir gefa börnum í skóinn fyrir jólin.", meaning = "The Yule Lads leave gifts in children's shoes before Christmas.", meaning_ja = "ユールラッズはクリスマスの前に、子どもの靴にプレゼントを入れていくの。" },
