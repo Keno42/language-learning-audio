@@ -53,6 +53,31 @@ class ListenCardTests(unittest.TestCase):
             self.assertEqual(c["choices"][c["answer"]], c["meaning"])
         self.assertEqual(cards, listen_cards(self.themes, self.cur, learner), "a card offers the same choices every time")
 
+    def test_a_change_to_the_theme_moves_a_card_s_choices_only_where_it_ranks_and_the_key_says_so(self):
+        import copy
+
+        from audiolesson.listen_cards import _rank
+
+        learner = self.learner({"cafe": 2})
+        before = {c["id"]: c for c in listen_cards(self.themes, self.cur, learner)}
+        card = next(iter(before.values()))
+        wrong = [m for k, m in enumerate(card["choices"]) if k != card["answer"]]
+        themes = copy.deepcopy(self.themes)
+        cafe = next(t for t in themes if t.id == "cafe")
+        partner = next(t for lv in cafe.levels[2:] for t in lv.turns if t.who == "partner" and not t.repeat)
+        # a meaning that ranks below the card's three other choices: the card is unchanged
+        low = next(m for m in (f"A new line {n}." for n in range(1000)) if _rank(card["id"], m) > max(_rank(card["id"], w) for w in wrong))
+        partner.variants = [*partner.variants, {"say": "Nýtt.", "meaning": low}]
+        after = {c["id"]: c for c in listen_cards(themes, self.cur, learner)}
+        self.assertEqual(after[card["id"]], card)
+        # one that ranks above them: the choices change, and so does the key, the id staying the same
+        high = next(m for m in (f"Another line {n}." for n in range(1000)) if _rank(card["id"], m) < min(_rank(card["id"], w) for w in wrong))
+        partner.variants = [*partner.variants, {"say": "Annað nýtt.", "meaning": high}]
+        changed = {c["id"]: c for c in listen_cards(themes, self.cur, learner)}[card["id"]]
+        self.assertIn(high, changed["choices"])
+        self.assertEqual(changed["choices"][changed["answer"]], card["meaning"])
+        self.assertNotEqual(changed["choices_key"], card["choices_key"])
+
     def test_another_wording_of_the_same_turn_is_never_a_wrong_choice(self):
         for c in listen_cards(self.themes, self.cur, self.learner({t.id: len(t.levels) for t in self.themes})):
             theme = next(t for t in self.themes if t.id == c["theme"])
