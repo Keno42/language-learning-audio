@@ -1,6 +1,6 @@
 # Evidence of older lessons (archive of LEARNING-DESIGN §5)
 
-This file holds §5.1–§5.69 (lessons 1–80), moved from `docs/LEARNING-DESIGN.md` §5 since 2026-10-15 with only their
+This file holds §5.1–§5.70 (lessons 1–81), moved from `docs/LEARNING-DESIGN.md` §5 since 2026-10-15 with only their
 references fixed. Older subsections move here as new ones are written (LEARNING-DESIGN §10 "Documents"), under their
 own numbers, so a reference such as "§5.14" in any document finds it here. These are a dated record: a statement about what was built or open holds for its
 lesson. Where things stand now is in LEARNING-DESIGN §4, §7 and §8.
@@ -2883,3 +2883,43 @@ conversation opened by «Samtalið aftur.» alone (#699).
 - **The other learner:** no new export since lesson 32 (2026-11-14).
 
 **This round:** the long run's step 24 (#703), and the English «read» answered by #705 (#704). The voice remark waits for the owner's choice on #678.
+
+### 5.70 Lesson 81: the first lesson built with #703 and #705
+
+Lesson 81 was generated with LLA `916f5a1` (main with #701–#708), the bot at site_update_notifier `9e28db6`, `--instructions gradual` and
+`--background ja`. Rebuilt from its export on main, the same revision, it is the same lesson: 132 of 132 exercises, 30.3 minutes, the same transcript
+but for 13 pronunciation notes the replay's transcript leaves out. It is the first built with the long run's step 24 (#703), with the English «read» in
+the present sent to the voice as «reed» (#705), with the owner's takes of three instruction lines (#707) and with the bar's levels (#708).
+
+| | lesson 81 |
+|---|---|
+| length | 30.3 min, 132 exercises |
+| new items; new components, weighted (target) | 11; 8 (8), «Notaðu það í setningu.» taught among them |
+| theme (level) | bar (1), A5, the first play of #708's scene; **1 of the 10 new items inside it** by the replay's count: the others were hobbies and the day («Ég hlusta á tónlist.», «Ég spila á gítar.», «lestri», «matreiðslu», «Hvað finnst þér skemmtilegt?», «Hvað gerir þú á daginn?» …) |
+| the last lesson's new items in the review | lesson 80's: **15 of 17 recalled**; «nágranni minn» hesitated and «Ég þvæ þvott.» not recalled, both lesson 80's «sooner» marks |
+| items reviewed / due | 66 reviewed; all 66 askable due at the start asked, none left over (100 due by date) |
+| instruction lines in Icelandic | 149 (lesson 80: 169) |
+| feedback form: load; friction; note | **right**; none; no note |
+| «sooner» | «matreiðslu» and «Hvað finnst þér skemmtilegt?» (new today), no reason given |
+
+- **The pace (H9):** lesson 80's new items, at a target of 9 and a «right» rating, were recalled 15 of 17 the next day (88%). The two that were not are
+  the two the learner marked «sooner»: «nágranni minn» hesitated and «Ég þvæ þvott.» failed, as in lessons 67, 68 and 71, where the failures held every
+  «sooner» mark. «Ég þvæ þvott.» was practised in lesson 81 as its open item (five exercises) and is the one hard item the replay finds with no
+  connection to practise it through. Lesson 81 was «right» at a target of 8, the sixth «right» in a row, and asked every one of its 66 askable due items,
+  after lesson 80 left 23 of 55; on the replay the target rises to 9 for lesson 82. Confirmed recall after a gap: 92% at 3–6 days (60 of 65), 94% at 7–13
+  (77 of 82), 90% at 14+ (79 of 88).
+- **New material in its scene (H4, H5, #327):** the bar's first level played with 1 of the 10 new items inside it; the others were hobbies and the day
+  that small talk would hold. On the replay of lesson 81's export the played level holds none in lessons 82–84 and 86 and 5 in lesson 85 (the
+  restaurant's third level). «Before the trip» item 1's scenes are still the answer.
+- **The instruction's voice (`instruction-voice`, #678):** no remark. «Hvað tekur þetta langan tíma?» and «Nú kemur stutt samtal.», named after lesson
+  80, each played once in the owner's take (#707). One quiet lesson is a lead, not a settlement: the row waits for two more.
+- **An English cue heard in another tense (#704):** «I read.» did not play; #705 is not heard yet.
+- **The long run, #429:** step 24 (#703) did not play: «Setning sem þú kannt, um einhvern annan.» is taught in lesson 94 on the replay. Lesson 81 taught
+  «Notaðu það í setningu.» (step 14) and said 149 instructor lines in Icelandic. The speaker's form a cue names, «As a man:» / «As a woman:», is the
+  most frequent English cue lead left on the replay: 17 times as a line of its own before «Segðu:» or «Kláraðu setninguna:» in lessons 95–104, once
+  more opening «Put it together yourself.», and 33 times in front of a situation or «How do you say:», which keep their English. This round's step 25
+  (#710) says it «Sem karlmaður:» / «Sem kona:» once taught: taught in lessons 95 and 96 on the replay, and said 27 times in lessons 95–104 in place of
+  the English.
+- **The other learner:** no new export since lesson 32 (2026-11-14).
+
+**This round:** the long run's step 25 (#710). No remark to answer.
