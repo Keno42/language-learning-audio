@@ -104,12 +104,15 @@ In order:
    choice's «One number, different forms: …» (30 times in lessons 82–111 on the replay of lesson 82's export, once a lesson) and the authored contrast's
    «One noun, two forms.» (19 times), said «Ein tala, ólíkar myndir: hún fer eftir orðinu sem hún telur.» and «Eitt nafnorð, tvær myndir.» once taught;
    taught in lessons 97 and 98 on the replay and opening 27 blocks in lessons 97–111. Lesson 83 (LLA `4e9c48e`) taught «Nóg af þessu samtali.» and
-   said 158 instructor lines in Icelandic, with no remark. **Step 27 (#740):** the subject choice's own lines, «The verb is «…».» (53 times in lessons
+   said 158 instructor lines in Icelandic, with no remark. **Built, step 27 (#740):** the subject choice's own lines, «The verb is «…».» (53 times in lessons
    83–112 on the replay of lesson 83's export, a line with a slot for the form) and its opening, «One verb, other subjects: …» (30 times), said «Sögnin
    er:» and the form, and «Ein sögn, aðrir gerendur: hún fer eftir því hver gerir.», once taught; taught in lessons 99 and 100 on the replay, every
-   opening (12) and verb line (21) of lessons 101–112 in Icelandic. «The verb stays «…».» stays in English. **Then (step 28):** the lines that open on
-   «With «…»» in the number choice («With «miða»: «tvo».») and the subject choice («With «við», we:»): 141 times in lessons 83–112, the most frequent
-   English lines with a slot left.
+   opening (12) and verb line (21) of lessons 101–112 in Icelandic. «The verb stays «…».» stays in English. Lesson 84 (LLA `8b36368`) taught «Svaraðu
+   núna.» and said 157 instructor lines in Icelandic, with no remark. **Step 28 (#747):** the lines that open on «With «…»» in the number choice
+   («With «miða»: «tvo».») and the subject choice («With «við», we:»), 141 times in lessons 84–113 on the replay of lesson 84's export, said «Með
+   orðinu:» and the word (then the form the line names) once taught; taught in lesson 101 on the replay, 41 of the 52 «With» lines of lessons 103–113
+   in Icelandic. A form that changes («With «miða», «þrír» becomes «þrjá».») stays in English. **Then (step 29):** that line, the number choice's
+   changed form: 47 times in lessons 84–113, the most frequent English line with a slot left once step 28 is built.
 2. **Forms as choices (#528, owner 2026-11-12).** «New material should not be more numbers, colours and words to memorise; I want to feel a
    coach who makes me choose the right case and the right verb form.» The course itself is one-sided: of 256 sentences that open with a
    subject pronoun, 207 say «ég»; «vilja», «þurfa» and «eiga» exist in one form; the learner has two forms of three nouns. **Built, step 1 (#531):** the
