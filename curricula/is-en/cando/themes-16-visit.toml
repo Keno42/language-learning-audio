@@ -59,3 +59,39 @@ turns = [
   { who = "partner", say = "Já, takk.", meaning = "Yes, please.", meaning_ja = "うん、お願い。" },
   { who = "you", cue = "Tell her to make herself at home.", cue_ja = "くつろいでねと言ってください。", aim = "tell her to make herself at home", aim_ja = "くつろいでもらう", say = "Láttu eins og þú sért heima hjá þér.", items = ["gerdu_thig_heimakomna"] },
 ]
+[[themes.levels]]
+# #327: lessons 83–84's home («Ég leigi íbúð.», «eldhúsið», «stofan», «baðherbergið», «svefnherbergið», «Hvað er leigan há?»), taught with no
+# scene. Candidates until native-checked (#209).
+goal = "Your friend shows you her new flat: say you rent a flat, ask where the bathroom is, and ask how high the rent is."
+goal_ja = "友達が新しい部屋を案内してくれる。自分は部屋を借りていると言い、浴室の場所と家賃を聞く。"
+partner_speaker = "native_a"  # the partner is a woman
+scene_line = "Your Icelandic friend has moved, and shows you her new flat."
+scene_line_ja = "アイスランド人の友達が引っ越して、新しい部屋を案内してくれます。"
+turns = [
+  { who = "partner", say = "Hæ! Býrð þú í húsi heima?", meaning = "Hi! Do you live in a house at home?", meaning_ja = "いらっしゃい！あなたは一軒家に住んでるの？", variants = [
+      { say = "Hæ! Áttu hús heima?", meaning = "Hi! Do you have a house at home?", meaning_ja = "いらっしゃい！あなたは家を持ってるの？" },
+    ] },
+  { who = "you", cue = "Say no, you rent a flat.", cue_ja = "いいえ、部屋を借りていますと言ってください。", aim = "say where you live", aim_ja = "住まいを言う", say = "Nei, ég leigi íbúð.", items = ["nei", "eg_leigi_ibud"] },
+  { who = "partner", say = "Ég líka. Hér er eldhúsið, og þarna er stofan.", meaning = "Me too. Here's the kitchen, and there's the living room.", meaning_ja = "私も。ここが台所で、あっちが居間。" },
+  { who = "you", cue = "Ask where the bathroom is.", cue_ja = "浴室はどこか聞いてください。", aim = "ask where the bathroom is", aim_ja = "浴室の場所を聞く", say = "Hvar er baðherbergið?", items = ["hvar_er", "badherbergid"] },
+  { who = "partner", say = "Við hliðina á svefnherberginu.", meaning = "Next to the bedroom.", meaning_ja = "寝室の隣よ。" },
+  { who = "you", cue = "Ask how high the rent is.", cue_ja = "家賃はいくらか聞いてください。", aim = "ask about the rent", aim_ja = "家賃を聞く", say = "Hvað er leigan há?", items = ["hvad_er_leigan_ha"] },
+  { who = "partner", say = "Hún er of há! En íbúðin er góð.", meaning = "It's too high! But the flat is good.", meaning_ja = "高すぎるの！でも部屋はいいのよ。" },
+]
+[[themes.levels]]
+# #327: lesson 84's «svefnherbergið», «rúm», «ísskápurinn» and «borð», taught with no scene. Candidates until native-checked (#209).
+goal = "You stay the night at your friend's: thank her for the bed, and ask where the fridge is."
+goal_ja = "友達の家に泊まる。ベッドのお礼を言い、冷蔵庫の場所を聞く。"
+partner_speaker = "native_a"  # the partner is a woman
+scene_line = "You stay the night at your Icelandic friend's flat."
+scene_line_ja = "アイスランド人の友達の部屋に泊まります。"
+turns = [
+  { who = "partner", say = "Hér er svefnherbergið þitt. Rúmið er nýtt.", meaning = "Here's your bedroom. The bed is new.", meaning_ja = "ここがあなたの寝室。ベッドは新しいの。" },
+  { who = "you", cue = "Thank her, and say it's a good bed.", cue_ja = "お礼を言って、いいベッドですねと言ってください。", aim = "thank her", aim_ja = "お礼を言う", say = "Takk! Þetta er gott rúm.", items = ["takk", "rum"] },
+  { who = "partner", say = "Viltu eitthvað að drekka?", meaning = "Do you want something to drink?", meaning_ja = "何か飲む？", variants = [
+      { say = "Langar þig í eitthvað að drekka?", meaning = "Would you like something to drink?", meaning_ja = "何か飲みたい？" },
+    ] },
+  { who = "you", cue = "Say yes, please, and ask where the fridge is.", cue_ja = "はい、お願いしますと言い、冷蔵庫はどこか聞いてください。", aim = "ask where the fridge is", aim_ja = "冷蔵庫の場所を聞く", say = "Já, takk. Hvar er ísskápurinn?", items = ["ja_takk", "hvar_er", "isskapurinn"] },
+  { who = "partner", say = "Í eldhúsinu. Það er líka vatn á borðinu.", meaning = "In the kitchen. There's water on the table too.", meaning_ja = "台所よ。テーブルにも水があるよ。", word_glosses = { "borðinu" = { en = "the table", ja = "テーブル" } } },
+  { who = "you", cue = "Thank her.", cue_ja = "お礼を言ってください。", aim = "thank her", aim_ja = "お礼を言う", say = "Takk fyrir.", items = ["takk_fyrir"] },
+]

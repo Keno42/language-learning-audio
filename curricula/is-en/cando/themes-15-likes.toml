@@ -82,3 +82,37 @@ turns = [
   { who = "you", cue = "Say you don't like it.", cue_ja = "好きじゃないと言ってください。", aim = "say you don't like it", aim_ja = "好きじゃないと言う", say = "Ég fíla það ekki.", items = ["mer_likar_thad_ekki"] },
   { who = "partner", say = "Ekki ég heldur!", meaning = "Me neither!", meaning_ja = "私も！" },  # a reaction: no gloss, so no catch takes it out of the exchange
 ]
+[[themes.levels]]
+# #327: lessons 82–84's hobbies («ferðalögum», «ljósmyndun», «kvikmyndum», «bókum», «Mér er alveg sama.»), taught with no scene. Candidates
+# until native-checked (#209).
+goal = "Say you enjoy travel and photography, films and books, and that you don't mind what you do tonight."
+goal_ja = "旅行と写真、映画と本が好きだと言い、今夜何をするかはどちらでもいいと言う。"
+scene_line = "At a friend's party, a man asks what you do in your free time."
+scene_line_ja = "友達のパーティーで、男性が暇なときに何をするか聞いてきます。"
+turns = [
+  { who = "partner", say = "Hvað gerir þú í frítímanum?", meaning = "What do you do in your free time?", meaning_ja = "暇なときは何をしますか？", word_glosses = { "frítímanum" = { en = "free time", ja = "暇なとき" } }, variants = [
+      { say = "En þú, hvað gerir þú í frítímanum?", meaning = "And you, what do you do in your free time?", meaning_ja = "あなたは、暇なときは何をしますか？", word_glosses = { "frítímanum" = { en = "free time", ja = "暇なとき" } } },
+    ] },
+  { who = "you", cue = "Say you enjoy travel and photography.", cue_ja = "旅行と写真が好きだと言ってください。", aim = "say what you enjoy", aim_ja = "好きなことを言う", say = "Ég hef gaman af ferðalögum og ljósmyndun.", items = ["eg_hef_gaman_af", "ferdalogum", "ljosmyndun"] },
+  { who = "partner", say = "Flott! Hefur þú gaman af kvikmyndum?", meaning = "Cool! Do you enjoy films?", meaning_ja = "いいね！映画は好きですか？" },
+  { who = "you", cue = "Say yes, you enjoy films and books.", cue_ja = "はい、映画と本が好きだと言ってください。", aim = "say yes, and what else", aim_ja = "はいと言い、ほかに好きなものを言う", say = "Já, ég hef gaman af kvikmyndum og bókum.", items = ["ja", "eg_hef_gaman_af", "kvikmyndum", "bokum"] },
+  { who = "partner", say = "Eigum við að horfa á mynd í kvöld eða fara út?", meaning = "Shall we watch a film tonight, or go out?", meaning_ja = "今夜は映画を観る？それとも出かける？", word_glosses = { "horfa" = { en = "watch", ja = "観る" } } },
+  { who = "you", cue = "Say you don't mind.", cue_ja = "どちらでもいいと言ってください。", aim = "say you don't mind", aim_ja = "どちらでもいいと言う", say = "Mér er alveg sama.", items = ["mer_er_alveg_sama"] },
+]
+[[themes.levels]]
+# #327: lesson 82's «Ég syng.» and lesson 84's «dansi» and «gönguferðum», with lesson 83's «tölvuleikjum», taught with no scene. Candidates until
+# native-checked (#209).
+partner_speaker = "native_a"  # the partner is a woman
+goal = "At the party, say you don't dance but you sing, and that you enjoy hiking and video games."
+goal_ja = "パーティーで、ダンスはしないが歌うと言い、ハイキングとテレビゲームが好きだと言う。"
+scene_line = "At the party, music starts, and a woman next to you asks about dancing."
+scene_line_ja = "パーティーで音楽が始まり、隣の女性がダンスについて聞いてきます。"
+turns = [
+  { who = "partner", say = "Hefur þú gaman af dansi?", meaning = "Do you enjoy dancing?", meaning_ja = "ダンスは好き？", variants = [
+      { say = "Finnst þér gaman að dansa?", meaning = "Do you like to dance?", meaning_ja = "踊るのは好き？" },
+    ] },
+  { who = "you", cue = "Say no, but you sing.", cue_ja = "いいえ、でも歌いますと言ってください。", aim = "say no, and what you do instead", aim_ja = "いいえと言い、代わりにすることを言う", say = "Nei, en ég syng.", items = ["nei", "eg_syng"] },
+  { who = "partner", say = "Gaman! En hvað finnst þér skemmtilegt um helgar?", meaning = "Nice! And what do you find fun at weekends?", meaning_ja = "いいね！週末は何をするのが好き？" },
+  { who = "you", cue = "Say you enjoy hiking and video games.", cue_ja = "ハイキングとテレビゲームが好きだと言ってください。", aim = "say what you enjoy", aim_ja = "好きなことを言う", say = "Ég hef gaman af gönguferðum og tölvuleikjum.", items = ["eg_hef_gaman_af", "gonguferdum", "tolvuleikjum"] },
+  { who = "partner", say = "Ég líka!", meaning = "Me too!", meaning_ja = "私も！" },  # a reaction: no gloss, so no catch takes it out of the exchange
+]
