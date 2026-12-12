@@ -153,6 +153,7 @@ subject_you = "With «þú», you:"
 subject_they = "With «þau», they:"
 subject_verb = "The verb is «{form}»."  # #429 step 27: said as «Sögnin er:» and the form once taught
 subject_verb_same = "The verb stays «{form}»."
+with_word = "With the word «{word}»:"  # #429 step 28: «Með orðinu:», said once taught before the word of «With «hún», she:» and «With «miða»: «tvo».»
 # #528 step 2: the noun by its frame
 noun_choice_intro = "One noun, different forms: its form follows the words around it."
 noun_choice_form = "Here it is «{form}»."  # the owner, 2026-11-16: the form, no grammatical term

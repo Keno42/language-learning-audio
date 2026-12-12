@@ -786,11 +786,12 @@ class Planner:
 
     def candidate_wholes(self, part: Item) -> list[Item]:
         """The phrases whose words contain the part's, known or not, the shortest first: the sentence a part can be brought in
-        with when no construction takes it («Hvað er þetta fjall?» for «fjall»)."""
+        with when no construction takes it («Hvað er þetta fjall?» for «fjall»). An instruction is none: it is heard, never said (#666), and is
+        taught in its own slot (#429), so «með» does not come in inside «Með orðinu:»."""
         words = [w.lower() for w in _WORD_RE.findall(part.target)]
         out: list[tuple[int, Item]] = []
         for whole in self.cur.items:
-            if whole.id == part.id or whole.kind != "phrase" or whole.target_m or not words:
+            if whole.id == part.id or whole.kind != "phrase" or whole.command or whole.target_m or not words:
                 continue
             ww = [w.lower() for w in _WORD_RE.findall(whole.target)]
             if len(ww) > len(words) and any(ww[k : k + len(words)] == words for k in range(len(ww) - len(words) + 1)) and not NEGATION & (set(ww) - set(words)):

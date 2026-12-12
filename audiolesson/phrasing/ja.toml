@@ -150,6 +150,7 @@ subject_you = "«þú»、あなたのときは："
 subject_they = "«þau»、彼らのときは："
 subject_verb = "«{form}»になります。"
 subject_verb_same = "«{form}»のままです。"
+with_word = "この言葉では：«{word}»"  # #429 step 28: «Með orðinu:»
 # #528 step 2: the noun by its frame
 noun_choice_intro = "同じ言葉でも、前後の言葉によって形が変わります。"
 noun_choice_form = "ここでは «{form}» です。"  # the owner, 2026-11-16: the form, no grammatical term
