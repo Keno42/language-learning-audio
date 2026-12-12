@@ -621,7 +621,7 @@ class Builder:
         self._frame(sc, ex, self.prompts.get("command_intro"))
         self._speak(sc, ex, item.target, speaker=COMMAND_VOICE)
         self._beat(sc, ex)
-        self._narr(sc, ex, self.prompts.get("command_means", meaning=self._m(self.prompts.get(item.command).rstrip(":："))))  # «It means: The answer.», not «The answer:.»
+        self._narr(sc, ex, self.prompts.get("command_means", meaning=self._m(self.command_words(item.command))))
         self._beat(sc, ex)
         if self._purpose(sc, ex, item.command, role=None):
             self._beat(sc, ex)
@@ -633,6 +633,13 @@ class Builder:
         self._answer(sc, ex, item.target, speaker=COMMAND_VOICE)
         self._gap(sc, ex)
         return ex
+
+    def command_words(self, key: str) -> str:
+        """What the instruction ``key`` says in the learner's language, for «It means: …»: its line without the colon that leads on («It means: The
+        answer.», not «The answer:.») and without the slot a lesson fills (#429 step 28: «The verb is «{form}».» is taught as «The verb is»)."""
+        line = self.prompts.get(key)
+        words = line.split("«{", 1)[0].rstrip(" :：、")
+        return words or NOTE_TARGET_RE.sub("", line).strip(" :：、。")
 
     def command_segments(self, key: str, ex_index: int, role: str | None = None) -> list[Segment] | None:
         """#429: the segments of the instruction ``key`` said in the target language, for a line written after the lesson was built (the way
@@ -1384,9 +1391,10 @@ class Builder:
             # «þrjá».», as the noun choice and the contrasts say it (#552); a form that is not the nominative names the one it comes from
             if line.case != "nom":
                 reason = self.prompts.get("number_choice_change", word=line.word.lower(), form=line.form.lower(), nominative=line.nominative)
+                self._speak_note_text(sc, ex, reason)
             else:
                 reason = self.prompts.get("number_choice_form", word=line.word.lower(), form=line.form.lower())
-            self._speak_note_text(sc, ex, reason)
+                self._with_line(sc, ex, line.word.lower(), reason, form=line.form.lower())
             if not (sc.segments and sc.segments[-1].type == "pause"):
                 self._beat(sc, ex)  # a breath before the next line; in English the lone «.» after «{form}» already gave one (``_speak_note_text``)
             self.heard.add(_norm_utterance(line.sentence))
@@ -1476,7 +1484,7 @@ class Builder:
         self._beat(sc, ex)
         own = item.subject_verbs["i"]
         for k in keys:
-            self._speak_note_text(sc, ex, self.prompts.get(f"subject_{k}"))
+            self._with_line(sc, ex, SUBJECTS[k], self.prompts.get(f"subject_{k}"))
             self._beat(sc, ex)
             self._speak(sc, ex, item.subjects[k])
             self._beat(sc, ex)
@@ -1507,6 +1515,24 @@ class Builder:
         if self.command_support(item):
             self._speak_note_text(sc, ex, line)
         else:
+            self._speak(sc, ex, form)
+
+    def _with_line(self, sc: Script, ex: Exercise, word: str, line: str, form: str | None = None) -> None:
+        """The word a form choice turns on, before the sentence or the form it decides: «With «hún», she:», «With «miða»: «tvo».», said «Með
+        orðinu:» and the word, then the form where the line names one, once taught (#429 step 28), with the English line after it while
+        ``command_support`` holds. A form that changes from the one it comes from («With «miða», «þrír» becomes «þrjá».») is said in the learner's
+        language, as a verb's form kept is (``_verb_line``)."""
+        item = self.command_item("with_word")
+        if item is None:
+            self._speak_note_text(sc, ex, line)
+            return
+        self._speak(sc, ex, item.target, speaker=COMMAND_VOICE, role="command")
+        if self.command_support(item):
+            self._speak_note_text(sc, ex, line)
+            return
+        self._speak(sc, ex, word)
+        if form is not None:
+            self._beat(sc, ex)
             self._speak(sc, ex, form)
 
     def goal_form_work(self, sc: Script, ex: Exercise) -> None:

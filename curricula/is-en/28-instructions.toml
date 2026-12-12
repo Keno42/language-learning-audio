@@ -730,3 +730,19 @@ meaning_spoken_ja = "指示：動きの言葉は"
 difficulty = 1
 topics = ["instructions"]
 command = "subject_verb"
+
+# #429 step 28: the word a form choice turns on, said once taught in place of the English «With «…»» (on the replay of lesson 84's export, 141 lines
+# open on it in lessons 84–113, the most frequent English lines with a slot left): «Með orðinu:» and the word, then the form where the line names
+# one («With «miða»: «tvo».»); the subject's gloss («, she:») goes with the English. A form that changes from the one it comes from («With «miða»,
+# «þrír» becomes «þrjá».») stays in English. Candidates until native-checked (#209).
+[[items]]
+id = "med_ordinu_command"
+kind = "phrase"
+target = "Með orðinu:"
+meaning = "the instruction \"With the word\""
+meaning_ja = "指示の「この言葉では」"
+meaning_spoken = "An instruction: With the word"
+meaning_spoken_ja = "指示：この言葉では"
+difficulty = 1
+topics = ["instructions"]
+command = "with_word"
