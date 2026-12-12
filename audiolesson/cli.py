@@ -151,6 +151,13 @@ def main(argv: list[str] | None = None) -> int:
     sc.add_argument("--trip", default=None, help="private trip profile: its season decides the seasonal cards")
     sc.set_defaults(func=cmd_scenes)
 
+    lc = sub.add_parser("listen-cards", help="#672: partner lines of the played theme levels in a wording the learner has not heard, each with four meanings to tap between, as JSON")
+    lc.add_argument("curriculum")
+    lc.add_argument("--learner", dest="learner_file", required=True, help="learner.json: the levels played and the lines heard")
+    lc.add_argument("--known", default=None, help="the language of the meanings (default: the learner's)")
+    lc.add_argument("--trip", default=None, help="private trip profile: its season decides the seasonal themes")
+    lc.set_defaults(func=cmd_listen_cards)
+
     q = sub.add_parser("questions", help="the review question (prompt and answer) for single items as JSON, for the Discord review (#220)")
     q.add_argument("curriculum")
     q.add_argument("--ids", default="", help="item ids, comma-separated; unknown ids and constructions are left out")
@@ -1014,6 +1021,24 @@ def cmd_scenes(args) -> int:
         for c in cards
     ]
     print(json.dumps(out, ensure_ascii=False))
+    return 0
+
+
+def cmd_listen_cards(args) -> int:
+    from .listen_cards import listen_cards
+
+    path = Path(args.learner_file)
+    learner = LearnerState.load(path) if path.exists() else None
+    known = args.known or (learner.known_lang if learner is not None else "en")
+    cur = load_curriculum(args.curriculum, known_lang=known)
+    scenarios = load_cando(args.curriculum, cur)
+    if learner is None or not scenarios:
+        print("[]")
+        return 0
+    season = load_trip(args.trip).season if args.trip else None
+    themes = in_season(load_themes(args.curriculum, cur, scenarios), scenarios, season)
+    usual = cur.trust.usual if cur.trust is not None else None  # #631: the trust check, on as ``generate`` has it by default
+    print(json.dumps(listen_cards(themes, cur, learner, known, usual), ensure_ascii=False))
     return 0
 
 
