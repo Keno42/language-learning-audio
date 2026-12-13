@@ -69,8 +69,8 @@ fara_a_safnid = "You've seen three museums today, and your friend suggests a fou
 drekka_kaffi = false  # not something one can't be bothered to do
 boka_ferd = "The booking site keeps crashing, and your friend asks if you've booked the tour."
 borga_med_korti = false  # paying is not a chore one skips
-opna_gluggann = "The room is stuffy, but you're comfortable on the bed."
-loka_hurdinni = "Your friend left the door open, and you've just sat down."
+opna_gluggann = false  # lesson 85: a door or a window is a moment's reach, not a chore one can't be bothered with
+loka_hurdinni = false  # lesson 85: «ドアをわざわざ閉めたくない» sounded odd to the learner, the scene line notwithstanding
 elda = "You've been hiking all day, and the kitchen is downstairs."
 senda_tolvupost = "It's ten at night on holiday, and a work email needs an answer."
 vinna_verb = "It's a sunny Monday and you're on holiday."
@@ -374,6 +374,46 @@ kaupa_mida = false  # nobody likes buying a ticket
 fara_a_safnid = "Your new friend asks what you like doing on holiday."
 drekka_kaffi = "Your new friend asks what you like doing on holiday."
 borga_med_korti = false  # review of the coming lessons' sheet (2026-10-22), provisional: enjoying paying is not finding the card convenient
+# Lesson 85 (the learner: «ドアを閉めるのが好き» is odd): the fills tagged after this table was judged. What one likes is a pastime, not a
+# moment's errand (a door, a call, a booking, a payment, one photo).
+fara_ut = "Your new friend asks what you like doing on holiday."
+hvila_mig = false  # resting is not a pastime one names
+versla = "Your new friend asks what you like doing on holiday."
+hringja_heim = false
+boka_ferd = false
+opna_gluggann = false
+loka_hurdinni = false
+elda = "Your new friend asks what you like doing on holiday."
+senda_tolvupost = false
+vinna_verb = "Your new friend asks about your job."
+laera = "Your new friend asks why you are learning Icelandic."
+hringja = false
+taka_mynd = false  # one photo is not a pastime
+
+[scenes.mer_finnst_leidinlegt_ad]  # «Mér finnst leiðinlegt að {inf}.» I find it boring to {inf}.
+# Lesson 85 (the learner heard «Mér finnst leiðinlegt að loka hurðinni.»): what one finds boring is an activity that takes time, not a
+# moment's errand or what one needs (sleep, food, coffee, rest).
+fara_heim = false
+sofa = false
+borda = false
+fara_i_sund = "Your friend asks you to come to the pool again."
+fara_ut = false
+hvila_mig = false
+versla = "Your friend wants to spend the whole afternoon in the shops."
+kaupa_mida = false
+hringja_heim = false
+fara_a_safnid = "Your friend suggests yet another museum."
+drekka_kaffi = false
+boka_ferd = false
+borga_med_korti = false
+opna_gluggann = false
+loka_hurdinni = false
+elda = "Your friend asks whether you cook at home."
+senda_tolvupost = "Your friend asks what you don't like about your job."
+vinna_verb = false  # a traveller on holiday does not complain of work to a new friend in a lesson's small talk
+laera = false  # not what a learner of the language says to an Icelander
+hringja = false
+taka_mynd = false
 
 [scenes.mer_finnst_thetta]  # «Mér finnst þetta {adj}.» I think this is {adj}.
 frabaert = "Your friend asks what you think of the concert."
