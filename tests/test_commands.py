@@ -766,6 +766,45 @@ class CommandTests(unittest.TestCase):
         self.assertEqual(means, ["It means: With the word."])
         self.assertEqual(b.command_words("subject_verb"), "The verb is", "a slot is not said in the teaching")
 
+    def test_a_number_form_that_changes_is_said_as_a_sentence_in_icelandic_once_taught(self):
+        """#429 step 29: a number's form that changes with the word it counts, «With «miða», «þrír» becomes «þrjá».», is said «Með orðinu:» «miða»,
+        then «þrír» «breytist í» «þrjá» once both instructions are taught, the English line after it while either is new; before, the English line
+        alone. Its teaching says what it means without the slot («It means: Becomes.»)."""
+        from audiolesson.numbers import ChoiceLine
+
+        lead = next(i for i in self.cur.items if i.command == "with_word")
+        becomes = next(i for i in self.cur.items if i.command == "form_becomes")
+        lines = [ChoiceLine("Tvo miða, takk.", "Two tickets, please.", 2, "Tvo", "miða", "masc", ("count_mida_takk", "tvo_acc")),
+                 ChoiceLine("Þrjá miða, takk.", "Three tickets, please.", 3, "Þrjá", "miða", "masc", ("count_mida_takk",), case="acc", nominative="þrír")]
+
+        def said(lead_in, becomes_in):
+            learner = LearnerState("is", "en", "A1")
+            learner.lessons_completed = 60
+            for item, taught_in in ((lead, lead_in), (becomes, becomes_in)):
+                if taught_in is not None:
+                    learner.items[item.id] = ItemState(stage="meaning", successes=2, recalled=2, last_outcome="recalled", introduced_lesson=taught_in)
+            b = builder(self.cur, learner=learner)
+            sc = Script(61, "t", "is", "en")
+            b.number_choice(sc, lines)
+            return [(g.type, g.text) for g in sc.segments if g.type != "pause"]
+
+        got = said(40, 50)
+        k = got.index(("speak", becomes.target))
+        self.assertEqual(got[k - 3:k + 2], [("speak", lead.target), ("speak", "miða"), ("speak", "þrír"), ("speak", becomes.target), ("speak", "þrjá")])
+        self.assertNotIn(("narrate", "becomes"), got, "taught two lessons ago: no English")
+        got = said(40, 60)
+        self.assertIn(("speak", becomes.target), got)
+        self.assertIn(("narrate", "becomes"), got, "the lesson after it is taught: the English line after it")
+        for lead_in, becomes_in in ((None, 50), (40, None)):
+            got = said(lead_in, becomes_in)
+            self.assertNotIn(("speak", becomes.target), got, "both taught, or the English as before")
+            self.assertIn(("narrate", "becomes"), got)
+
+        b = builder(self.cur, learner=LearnerState("is", "en", "A1"))
+        sc = Script(61, "t", "is", "en")
+        b._intro_command(sc, becomes)
+        self.assertEqual([g.text for g in sc.segments if g.type == "narrate" and g.text.startswith("It means")], ["It means: Becomes."])
+
     def test_a_framed_cue_keeps_its_claim_about_the_sentence(self):
         """Review of #557: once «Segðu:» had played, «Now something you haven't heard yet.» «Segðu:» «I need a taxi.» failed the novelty check,
         the instruction taken for the sentence the claim points at. An instruction said in Icelandic is not a line of the lesson."""
@@ -1244,7 +1283,8 @@ class CommandTests(unittest.TestCase):
                                  "aefing_dagsins_command", "aefing_dagsins_aftur_command", "annad_stutt_samtal_command",
                                  "komid_ad_ther_command", "bua_til_setninguna_command", "setning_sem_thu_kannt_command",
                                  "sem_karlmadur_command", "sem_kona_command", "ein_tala_olikar_myndir_command",
-                                 "eitt_nafnord_tvaer_myndir_command", "ein_sogn_adrir_gerendur_command", "sognin_er_command", "med_ordinu_command"],
+                                 "eitt_nafnord_tvaer_myndir_command", "ein_sogn_adrir_gerendur_command", "sognin_er_command", "med_ordinu_command",
+                                 "breytist_i_command"],
                          "lesson 54's then lesson 57's, by how often the lessons say them")
         learner = LearnerState("is", "en", "A1")
         for i in ("endurtaktu", "hlustadu"):
