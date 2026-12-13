@@ -95,3 +95,39 @@ turns = [
   { who = "partner", say = "Í eldhúsinu. Það er líka vatn á borðinu.", meaning = "In the kitchen. There's water on the table too.", meaning_ja = "台所よ。テーブルにも水があるよ。", word_glosses = { "borðinu" = { en = "the table", ja = "テーブル" } } },
   { who = "you", cue = "Thank her.", cue_ja = "お礼を言ってください。", aim = "thank her", aim_ja = "お礼を言う", say = "Takk fyrir.", items = ["takk_fyrir"] },
 ]
+[[themes.levels]]
+# #327: lessons 85's «þvottavélin», «ljósrofinn» and «hurð», taught with no scene. Candidates until native-checked (#209).
+goal = "The morning after, at your friend's: ask where the washing machine and the light switch are."
+goal_ja = "友達の家で迎えた朝。洗濯機と電気のスイッチの場所を聞く。"
+partner_speaker = "native_a"  # the partner is a woman
+scene_line = "The morning after, at your Icelandic friend's flat."
+scene_line_ja = "アイスランド人の友達の部屋で、泊まった翌朝。"
+turns = [
+  { who = "partner", say = "Góðan daginn! Svafstu vel?", meaning = "Good morning! Did you sleep well?", meaning_ja = "おはよう！よく眠れた？", word_glosses = { "svafstu" = { en = "Did you sleep", ja = "眠れた" } } },
+  { who = "you", cue = "Say yes, and ask where the washing machine is.", cue_ja = "はいと言って、洗濯機はどこか聞いてください。", aim = "ask where the washing machine is", aim_ja = "洗濯機の場所を聞く", say = "Já. Hvar er þvottavélin?", items = ["ja", "hvar_er", "thvottavelin"] },
+  { who = "partner", say = "Hún er á baðherberginu.", meaning = "It's in the bathroom.", meaning_ja = "浴室にあるよ。", variants = [
+      { say = "Á baðherberginu.", meaning = "In the bathroom.", meaning_ja = "浴室よ。" },
+    ] },
+  { who = "you", cue = "Ask where the light switch is.", cue_ja = "電気のスイッチはどこか聞いてください。", aim = "ask where the light switch is", aim_ja = "電気のスイッチの場所を聞く", say = "Hvar er ljósrofinn?", items = ["hvar_er", "rofinn"] },
+  { who = "partner", say = "Við hurðina.", meaning = "By the door.", meaning_ja = "ドアのそばよ。" },
+  { who = "you", cue = "Thank her.", cue_ja = "お礼を言ってください。", aim = "thank her", aim_ja = "お礼を言う", say = "Takk.", items = ["takk"] },
+]
+[[themes.levels]]
+# #327: lessons 86–92's «Ég vil smakka.», «Hefurðu smakkað hákarl?», «Þetta er ekki svo slæmt.» and «Þetta er mjög gott.», taught with no scene.
+# Candidates until native-checked (#209).
+goal = "Dinner at your friend's: say you want to taste the shark, and what you think of it and of the fish stew."
+goal_ja = "友達の家で夕食。ハカールを味見したいと言い、その感想と、魚の煮込みの感想を言う。"
+partner_speaker = "native_a"  # the partner is a woman
+scene_line = "Dinner at your Icelandic friend's flat."
+scene_line_ja = "アイスランド人の友達の家で夕食。"
+turns = [
+  { who = "partner", say = "Maturinn er tilbúinn! Hefurðu smakkað hákarl?", meaning = "Dinner's ready! Have you tried fermented shark?", meaning_ja = "ご飯できたよ！ハカールって食べたことある？", word_glosses = { "hákarl" = { en = "fermented shark", ja = "ハカール" } } },
+  { who = "you", cue = "Say no, but you want to taste it.", cue_ja = "いいえ、でも味見したいと言ってください。", aim = "say you want to taste it", aim_ja = "味見したいと言う", say = "Nei, en ég vil smakka.", items = ["nei", "en", "eg_vil_smakka"] },
+  { who = "partner", say = "Gjörðu svo vel. Hvernig er hann?", meaning = "Here you go. How is it?", meaning_ja = "はい、どうぞ。どう？" },
+  { who = "you", cue = "Say it's not so bad.", cue_ja = "そんなに悪くないと言ってください。", aim = "say what you think of it", aim_ja = "感想を言う", say = "Þetta er ekki svo slæmt.", items = ["thetta_er_ekki_svo_slaemt"] },
+  { who = "partner", say = "Ha ha! Smakkaðu líka plokkfiskinn.", meaning = "Ha ha! Taste the fish stew too.", meaning_ja = "あはは！魚の煮込みも食べてみて。", word_glosses = { "plokkfiskinn" = { en = "the fish stew", ja = "魚の煮込み" } } },
+  { who = "you", cue = "Say it's very good.", cue_ja = "とてもおいしいと言ってください。", aim = "say the stew is very good", aim_ja = "煮込みがとてもおいしいと言う", say = "Þetta er mjög gott.", items = ["thetta_er_mjog_gott"] },
+  { who = "partner", say = "Gott að heyra!", meaning = "Good to hear!", meaning_ja = "よかった！", variants = [
+      { say = "Frábært!", meaning = "Great!", meaning_ja = "最高！" },
+    ] },
+]
