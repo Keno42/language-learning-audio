@@ -1,6 +1,6 @@
 # Evidence of older lessons (archive of LEARNING-DESIGN §5)
 
-This file holds §5.1–§5.70 (lessons 1–81), moved from `docs/LEARNING-DESIGN.md` §5 since 2026-10-15 with only their
+This file holds §5.1–§5.71 (lessons 1–82), moved from `docs/LEARNING-DESIGN.md` §5 since 2026-10-15 with only their
 references fixed. Older subsections move here as new ones are written (LEARNING-DESIGN §10 "Documents"), under their
 own numbers, so a reference such as "§5.14" in any document finds it here. These are a dated record: a statement about what was built or open holds for its
 lesson. Where things stand now is in LEARNING-DESIGN §4, §7 and §8.
@@ -2923,3 +2923,47 @@ the present sent to the voice as «reed» (#705), with the owner's takes of thre
 - **The other learner:** no new export since lesson 32 (2026-11-14).
 
 **This round:** the long run's step 25 (#710). No remark to answer.
+
+---
+
+### 5.71 Lesson 82: the first lesson built with #710 and #712
+
+Lesson 82 was generated with LLA `a25ef74` (main with #709–#713), the bot at site_update_notifier `425ae5f`, `--instructions gradual` and
+`--background ja`. Rebuilt from its export on that revision, it is the same lesson: 126 of 126 exercises, 29.9 minutes. On main (`679836c`, with
+#714–#728) it is 123 exercises, 29.9 minutes: the scenes written since (#714–#724), the second new level in place of a level heard again (#726) and
+the cut-out's last line (#725) change it. It is the first built with the long run's step 25 (#710), with #712 (a substitution family whose fillers
+never say the pattern's sentence) and with the pool's levels (#709).
+
+| | lesson 82 |
+|---|---|
+| length | 29.9 min, 126 exercises |
+| new items; new components, weighted (target) | 15; 8.5 (8), «Nú kemur hluti af samtali.» taught among them |
+| theme (level) | pool (1), A6, the first play of #709's scene; **none of the 11 new items inside it**: likes and hobbies («ferðalögum», «kvikmyndum», «Ég syng.», «Þetta er skemmtilegt.», «Mér er alveg sama.»), the book flood («Ég keypti {count} bækur.»), «eldhúsið» |
+| the last lesson's new items in the review | lesson 81's: **7 of 11 recalled**, «Sofðu vel.» hesitated; «Ég hringi í mömmu.», «matreiðslu» and «Hvað finnst þér skemmtilegt?» not recalled, the last two lesson 81's «sooner» marks |
+| items reviewed / due | 43 reviewed; 14 of the 54 askable due at the start not fitted (80 due by date) |
+| instruction lines in Icelandic | 172 (lesson 81: 149) |
+| feedback form: load; friction; note | **right**; none; no note |
+| «sooner» | «ferðalögum» and «kvikmyndum» (new today), «matreiðslu» (the second lesson in a row) and «hjúkrunarfræðingur» (lesson 44), the reason «to remember» |
+
+- **The pace (H9):** lesson 81's new items, at a target of 8 and a «right» rating, were recalled 7 of 11 the next day (64%; 8 of 11 with the hesitation).
+  Both of lesson 81's «sooner» marks are among the three failures, as in lessons 67, 68, 71 and 80. By the owner's decision on #579 (2026-11-30) the
+  next-day rate is the relearning cost and the learner's mark keeps a hard item coming: «matreiðslu» is marked a second lesson in a row, which is that
+  rule working. Confirmed recall after a gap holds: 91% at 3–6 days (61 of 67), 94% at 7–13 (78 of 83), 90% at 14+ (80 of 89), above #579's 85%.
+  Lesson 82 was «right» at a target of 8, the seventh «right» in a row; it left 14 of its 54 askable due items, after lesson 81 asked all 66.
+- **New material in its scene (H4, H5, #327):** the pool's first level played with none of the 11 new items inside it; they were likes, hobbies and
+  the home, which the likes and daily levels written since (#724) and the family's (#719, #721) hold. On the replay of the export on main the played
+  level holds none in lessons 82–86 and 6 in lesson 87, and a second new level plays in 82–86 (#726): family 1, holidays 1, pool 2, restaurant 2,
+  holidays 2.
+- **The instruction's voice (`instruction-voice`, #678):** no remark. Lesson 82 played the owner's takes (#707) of «Nú kemur stutt samtal.» and «Hvað
+  tekur þetta langan tíma?» three times each and «Hvað kostar þetta?» once: the second quiet feedback of three.
+- **An English cue heard in another tense (#704):** «I read.» did not play; #705 is not heard yet.
+- **#712:** no row of the replay moves with it on this export; its case, a substitution family asked again and again, did not come up.
+- **The long run, #429:** step 25 (#710) did not play: «Sem karlmaður:» and «Sem kona:» are taught in lessons 95 and 96 on the replay. Lesson 82
+  taught «Nú kemur hluti af samtali.» (step 16) and said 172 instructor lines in Icelandic. On the replay of its export every lesson plays a number
+  choice and most an authored contrast, each opened by a fixed English line: «One number, different forms: it follows the word it counts.» 30 times
+  in lessons 82–111 and «One noun, two forms.» 19 times. This round's step 26 (#730) says them «Ein tala, ólíkar myndir: hún fer eftir orðinu
+  sem hún telur.» and «Eitt nafnorð, tvær myndir.» once taught: taught in lessons 97 and 98 on the replay, and opening 27 blocks in lessons 97–111 in
+  place of the English (the English after them in their first two lessons).
+- **The other learner:** no new export since lesson 32 (2026-11-14).
+
+**This round:** the long run's step 26 (#730). No remark to answer: the «sooner» marks are the owner's rule on #579 at work.
