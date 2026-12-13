@@ -1391,7 +1391,7 @@ class Builder:
             # «þrjá».», as the noun choice and the contrasts say it (#552); a form that is not the nominative names the one it comes from
             if line.case != "nom":
                 reason = self.prompts.get("number_choice_change", word=line.word.lower(), form=line.form.lower(), nominative=line.nominative)
-                self._speak_note_text(sc, ex, reason)
+                self._change_line(sc, ex, line.word.lower(), line.nominative, line.form.lower(), reason)
             else:
                 reason = self.prompts.get("number_choice_form", word=line.word.lower(), form=line.form.lower())
                 self._with_line(sc, ex, line.word.lower(), reason, form=line.form.lower())
@@ -1520,8 +1520,8 @@ class Builder:
     def _with_line(self, sc: Script, ex: Exercise, word: str, line: str, form: str | None = None) -> None:
         """The word a form choice turns on, before the sentence or the form it decides: «With «hún», she:», «With «miða»: «tvo».», said «Með
         orðinu:» and the word, then the form where the line names one, once taught (#429 step 28), with the English line after it while
-        ``command_support`` holds. A form that changes from the one it comes from («With «miða», «þrír» becomes «þrjá».») is said in the learner's
-        language, as a verb's form kept is (``_verb_line``)."""
+        ``command_support`` holds. A form that changes from the one it comes from («With «miða», «þrír» becomes «þrjá».») has a line of its
+        own (``_change_line``)."""
         item = self.command_item("with_word")
         if item is None:
             self._speak_note_text(sc, ex, line)
@@ -1534,6 +1534,25 @@ class Builder:
         if form is not None:
             self._beat(sc, ex)
             self._speak(sc, ex, form)
+
+    def _change_line(self, sc: Script, ex: Exercise, word: str, nominative: str, form: str, line: str) -> None:
+        """A number's form that changes with the word it counts, «With «miða», «þrír» becomes «þrjá».», said «Með orðinu:» «miða», then «þrír
+        breytist í þrjá» once both instructions are taught (#429 step 29): the change said as a sentence, not a heading (lesson 85's remark on
+        «Að lokum: nýtt efni dagsins.»). The English line follows while either is in ``command_support``; before both are taught, the English
+        line alone."""
+        lead, becomes = self.command_item("with_word"), self.command_item("form_becomes")
+        if lead is None or becomes is None:
+            self._speak_note_text(sc, ex, line)
+            return
+        self._speak(sc, ex, lead.target, speaker=COMMAND_VOICE, role="command")
+        self._speak(sc, ex, word)
+        self._beat(sc, ex)
+        self._speak(sc, ex, nominative)
+        self._speak(sc, ex, becomes.target, speaker=COMMAND_VOICE, role="command")
+        self._speak(sc, ex, form)
+        if self.command_support(lead) or self.command_support(becomes):
+            self._beat(sc, ex)
+            self._speak_note_text(sc, ex, line)
 
     def goal_form_work(self, sc: Script, ex: Exercise) -> None:
         """#528 step 3 (the owner, 2026-11-12: «a coach who applies the right load»; the intent is said, not only practised): the lesson's goal names

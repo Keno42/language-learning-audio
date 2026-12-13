@@ -746,3 +746,18 @@ meaning_spoken_ja = "指示：この言葉では"
 difficulty = 1
 topics = ["instructions"]
 command = "with_word"
+
+# #429 step 29: a number's form that changes with the word it counts, said once taught in place of the English «With «miða», «þrír» becomes
+# «þrjá».» (48 lines in lessons 85–114 on the replay of lesson 85's export, the most frequent English line with a slot left): «Með orðinu:» «miða»,
+# then «þrír breytist í þrjá», the change said as a sentence. Candidates until native-checked (#209).
+[[items]]
+id = "breytist_i_command"
+kind = "phrase"
+target = "breytist í"
+meaning = "the instruction \"becomes\""
+meaning_ja = "指示の「…になります」"
+meaning_spoken = "An instruction: becomes"
+meaning_spoken_ja = "指示：…になります"
+difficulty = 1
+topics = ["instructions"]
+command = "form_becomes"
