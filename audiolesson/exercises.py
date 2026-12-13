@@ -870,7 +870,7 @@ class Builder:
         return aims[0] if len(aims) == 1 else f"{', '.join(aims[:-1])} and {aims[-1]}"
 
     def final_block_announce(self, sc: Script) -> Exercise:
-        """The closing's announcement: «To finish: today's new material.», said as «Að lokum: nýtt efni dagsins.» once taught (#429 step 18)."""
+        """The closing's announcement: «Finally, we go over the new material.», said as «Að lokum förum við yfir nýja efnið.» once taught (#429 step 18)."""
         ex = sc.new_exercise("closing", None, [], "final review")
         self._instruct(sc, ex, "final_block")
         if sc.segments[-1].type == "pause":  # the phrase alone ends on a beat, and the gap follows it anyway
@@ -879,8 +879,8 @@ class Builder:
         return ex
 
     def final_block_some(self, sc: Script, ex: Exercise) -> None:
-        """The announcement says «some of today's new material» once the closing is built and leaves some of today's new items out (lesson 35:
-        «today's new material», then three of six). Its line in the learner's language says it; «Að lokum: nýtt efni dagsins.» claims no «all»
+        """The announcement says «some of the new material» once the closing is built and leaves some of today's new items out (lesson 35:
+        all of it announced, then three of six). Its line in the learner's language says it; «Að lokum förum við yfir nýja efnið.» claims no «all»
         and stays, alone when no English follows it."""
         seg = next((s for s in sc.segments if s.exercise == ex.index and s.type == "narrate"), None)
         if seg is None:
@@ -1538,7 +1538,7 @@ class Builder:
     def _change_line(self, sc: Script, ex: Exercise, word: str, nominative: str, form: str, line: str) -> None:
         """A number's form that changes with the word it counts, «With «miða», «þrír» becomes «þrjá».», said «Með orðinu:» «miða», then «þrír
         breytist í þrjá» once both instructions are taught (#429 step 29): the change said as a sentence, not a heading (lesson 85's remark on
-        «Að lokum: nýtt efni dagsins.»). The English line follows while either is in ``command_support``; before both are taught, the English
+        «Að lokum förum við yfir nýja efnið.»). The English line follows while either is in ``command_support``; before both are taught, the English
         line alone."""
         lead, becomes = self.command_item("with_word"), self.command_item("form_becomes")
         if lead is None or becomes is None:

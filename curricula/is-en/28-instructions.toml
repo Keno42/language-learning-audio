@@ -500,18 +500,17 @@ difficulty = 1
 topics = ["instructions"]
 command = "contrast_answer"
 
-# #429 step 18: the closing's announcement, said in every lesson (8 of lessons 74–81 on the replay of lesson 74's export, the most frequent English
-# instruction no phrase says), before the closing goes back over the day's new items. «Að lokum: nýtt efni dagsins.» ('to finish: the day's new
-# material') builds on «Eitthvað nýtt.» and «Aftur að efninu.»; «að lokum» is new. The English line says the same words. Candidates until
-# native-checked (#209).
+# #429 step 18: the closing's announcement, said in every lesson before the closing goes back over the day's new items. A sentence, not a heading
+# (lesson 85's remark: a label read aloud does not sound like speech): «Að lokum förum við yfir nýja efnið.» ('finally we go over the new material'),
+# the English line the same words. A new id, so a learner who had the heading is taught the sentence once. Candidates until native-checked (#209).
 [[items]]
-id = "ad_lokum_command"
+id = "ad_lokum_forum_command"
 kind = "phrase"
-target = "Að lokum: nýtt efni dagsins."
-meaning = "the instruction \"To finish: today's new material\""
-meaning_ja = "指示の「最後に、今日の新しい表現です」"
-meaning_spoken = "An instruction: To finish: today's new material"
-meaning_spoken_ja = "指示：最後に、今日の新しい表現です"
+target = "Að lokum förum við yfir nýja efnið."
+meaning = "the instruction \"Finally, we go over the new material\""
+meaning_ja = "指示の「最後に、新しい表現をおさらいします」"
+meaning_spoken = "An instruction: Finally, we go over the new material"
+meaning_spoken_ja = "指示：最後に、新しい表現をおさらいします"
 difficulty = 1
 topics = ["instructions"]
 command = "final_block"
