@@ -58,10 +58,11 @@ text_ja = "«Afsakið» は人の注意を引いたり、「すみません」�
 [[notes]]
 id = "gaman_skemmtilegt"
 milestone = true
-items = ["eg_hef_gaman_af", "hvad_finnst_ther_skemmtilegt"]
+items = ["gaman_ad_sja_thig", "gaman_ad_kynnast_ther", "hvad_finnst_ther_skemmtilegt"]
+transfer_items = ["thad_er_skemmtilegt"]
 topics = ["likes"]
-text = "The word «gaman» is fun itself, and it comes in set ways of saying things: «Það er gaman.», «Ég hef gaman af …», «Mér finnst gaman að …». The word «skemmtilegt» says that something or someone is fun, and it changes with what it describes: «Þetta er skemmtilegt.», «skemmtileg bók»."
-text_ja = "«gaman» という言葉は「楽しみ」そのもので、決まった言い方で使います。«Það er gaman.»、«Ég hef gaman af …»、«Mér finnst gaman að …» です。«skemmtilegt» という言葉は、物や人が「楽しい」と説明する言葉で、説明するものによって形が変わります。«Þetta er skemmtilegt.»、«skemmtileg bók» のようにです。"
+text = "The word «gaman» is fun itself, and it comes in set ways of saying things. «Gaman að sjá þig.» «Ég hef gaman af tónlist.» «Mér finnst gaman að synda.» The word «skemmtilegt» says that something or someone is fun, and it changes with what it describes. «Þetta er skemmtilegt.» «Þetta er skemmtileg bók.»"
+text_ja = "«gaman» という言葉は「楽しみ」そのもので、決まった言い方で使います。«Gaman að sjá þig.» «Ég hef gaman af tónlist.» «Mér finnst gaman að synda.» «skemmtilegt» という言葉は、物や人が「楽しい」と説明する言葉で、説明するものによって形が変わります。«Þetta er skemmtilegt.» «Þetta er skemmtileg bók.»"
 
 [[notes]]
 id = "tvo_l"
