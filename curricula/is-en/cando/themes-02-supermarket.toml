@@ -104,3 +104,18 @@ turns = [
     ] },
   { who = "you", cue = "Hand over your card.", cue_ja = "カードを渡します。", aim = "hand over your card", aim_ja = "カードを渡す", say = "Gjörðu svo vel.", items = ["gjordu_svo_vel"] },
 ]
+[[themes.levels]]
+# #327: lessons 86–88's «Eruð þið með banana?» and «Ég þarf súkkulaði.», taught with no scene. Candidates until native-checked (#209).
+goal = "Ask if they have bananas, and say you need chocolate."
+goal_ja = "バナナがあるか聞き、チョコレートがほしいと言う。"
+partner_speaker = "native_a"  # the partner is a woman
+turns = [
+  { who = "partner", say = "Góðan daginn! Get ég hjálpað þér?", meaning = "Good morning! Can I help you?", meaning_ja = "こんにちは！何かお探しですか？" },
+  { who = "you", cue = "Ask her if they have bananas.", cue_ja = "バナナはあるか聞いてください。", aim = "ask for bananas", aim_ja = "バナナがあるか聞く", say = "Eruð þið með banana?", items = ["erud_thid_med", "banana"] },
+  { who = "partner", say = "Já, ávextirnir eru þarna.", meaning = "Yes, the fruit is over there.", meaning_ja = "はい、果物はあちらです。", word_glosses = { "ávextirnir" = { en = "the fruit", ja = "果物" } }, variants = [
+      { say = "Já, þeir eru þarna.", meaning = "Yes, they're over there.", meaning_ja = "はい、あちらです。" },
+    ] },
+  { who = "you", cue = "Say you need chocolate.", cue_ja = "チョコレートがほしいと言ってください。", aim = "say you need chocolate", aim_ja = "チョコレートがほしいと言う", say = "Ég þarf súkkulaði.", items = ["eg_tharf", "sukkuladi"] },
+  { who = "partner", say = "Súkkulaðið er við kassann.", meaning = "The chocolate is by the till.", meaning_ja = "チョコレートはレジのそばです。", word_glosses = { "kassann" = { en = "the till", ja = "レジ" } } },
+  { who = "you", cue = "Thank her.", cue_ja = "お礼を言ってください。", aim = "thank her", aim_ja = "お礼を言う", say = "Takk.", items = ["takk"] },
+]

@@ -177,3 +177,20 @@ turns = [
   { who = "partner", say = "Brauð, ost og skinku. Ég mæli með Bónus. Það er ódýrasta matvöruverslunin.", meaning = "Bread, cheese and ham. I recommend Bónus. It's the cheapest grocery store.", meaning_ja = "パンとチーズとハムですね。ボーナスがおすすめです。いちばん安いスーパーです。", word_glosses = { "ódýrasta" = { en = "the cheapest", ja = "いちばん安い" }, "matvöruverslunin" = { en = "grocery store", ja = "スーパー" } } },
   { who = "you", cue = "Say you'll pop into Bónus.", cue_ja = "ボーナスに寄ってみると言ってください。", aim = "say you'll go there", aim_ja = "寄ってみると言う", say = "Ég ætla að kíkja í Bónus.", items = ["eg_aetla_ad_kikja_i_bonus"] },
 ]
+[[themes.levels]]
+# #327: lessons 88–97's «Hvað er að frétta?», «Ekkert að frétta.», «Hvert ertu að fara?» and «Þau eru vinir mínir.», taught with no scene.
+# Candidates until native-checked (#209).
+goal = "You meet a friend in town: say there's nothing new, ask where she's going, and say who's with you."
+goal_ja = "町で友達に会う。特に変わりないと言い、どこへ行くのか聞き、一緒にいる人たちを紹介する。"
+partner_speaker = "native_a"  # the partner is a woman
+scene_line = "You meet an Icelandic friend in town, with two friends of yours."
+scene_line_ja = "友達二人と町にいると、アイスランド人の友達に会います。"
+turns = [
+  { who = "partner", say = "Hæ! Hvað er að frétta?", meaning = "Hi! What's new?", meaning_ja = "やあ！何か変わったことある？", variants = [
+      { say = "Hæ! Hvað segirðu?", meaning = "Hi! How's it going?", meaning_ja = "やあ！元気？" },
+    ] },
+  { who = "you", cue = "Say nothing new, and ask her where she's going.", cue_ja = "特にないと言って、どこへ行くのか聞いてください。", aim = "ask where she's going", aim_ja = "どこへ行くのか聞く", say = "Ekkert að frétta. Hvert ertu að fara?", items = ["ekkert_ad_fretta", "hvert_ertu_ad_fara"] },
+  { who = "partner", say = "Í sund. Hverjir eru þetta?", meaning = "Swimming. Who are they?", meaning_ja = "プールに行くの。その人たちは？" },
+  { who = "you", cue = "Say they're your friends.", cue_ja = "友達だと言ってください。", aim = "say who's with you", aim_ja = "一緒にいる人を紹介する", say = "Þau eru vinir mínir.", items = ["thau_eru_vinir_minir"] },
+  { who = "partner", say = "Gaman að kynnast ykkur!", meaning = "Nice to meet you all!", meaning_ja = "はじめまして！" },
+]
