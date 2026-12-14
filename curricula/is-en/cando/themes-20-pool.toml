@@ -56,3 +56,25 @@ turns = [
   { who = "you", cue = "Say you're from Japan.", cue_ja = "日本から来たと言ってください。", aim = "say where you're from", aim_ja = "どこから来たか言う", say = "Ég er frá Japan.", items = ["eg_er_fra_japan"] },
   { who = "partner", say = "Vá! Velkomin.", meaning = "Wow! Welcome.", meaning_ja = "へえ！ようこそ。" },  # a reaction: no gloss, so no catch takes it out of the exchange
 ]
+
+[[themes.levels]]
+# #759 batch 2: a towel forgotten, renting one and its price, the lockers. Candidates until native-checked (#209).
+goal = "Say you forgot your towel, ask what it costs to rent one, and ask where the lockers are."
+goal_ja = "タオルを忘れたと言い、借りるといくらか聞き、ロッカーの場所を聞く。"
+partner_speaker = "native_a"  # the partner is a woman
+scene_line = "You're at the pool desk, and your towel is at the guesthouse."
+scene_line_ja = "プールの受付にいます。タオルは宿に置いてきました。"
+turns = [
+  { who = "you", cue = "Tell the woman at the desk you forgot your towel.", cue_ja = "受付の女性にタオルを忘れたと伝えてください。", aim = "say you forgot your towel", aim_ja = "タオルを忘れたと言う", say = "Ég gleymdi handklæðinu.", items = ["eg_gleymdi_handklaedinu"] },
+  { who = "partner", say = "Ekkert mál, þú getur leigt handklæði hér.", meaning = "No problem, you can rent a towel here.", meaning_ja = "大丈夫ですよ、ここでタオルを借りられます。", word_glosses = { "leigt" = { en = "rent", ja = "借り" } } },
+  { who = "you", cue = "Ask her how much it is to rent a towel.", cue_ja = "タオルを借りるといくらか受付の女性に聞いてください。", aim = "ask what a towel costs", aim_ja = "タオルを借りる値段を聞く", say = "Hvað kostar að leigja handklæði?", items = ["hvad_kostar_ad_leigja_handklaedi"] },
+  { who = "partner", say = "Það eru sex hundruð krónur.", meaning = "That's six hundred krónur.", meaning_ja = "600クローナです。", probes = [{ kind = "price", answer = "sex hundruð krónur", meanings = { en = "six hundred krónur", ja = "600クローナ" } }], variants = [
+      { say = "Það eru fimm hundruð krónur.", meaning = "That's five hundred krónur.", meaning_ja = "500クローナです。", probes = [{ kind = "price", answer = "fimm hundruð krónur", meanings = { en = "five hundred krónur", ja = "500クローナ" } }] },
+      { say = "Það eru átta hundruð krónur.", meaning = "That's eight hundred krónur.", meaning_ja = "800クローナです。", probes = [{ kind = "price", answer = "átta hundruð krónur", meanings = { en = "eight hundred krónur", ja = "800クローナ" } }] },
+    ] },
+  { who = "you", cue = "Ask her where the lockers are.", cue_ja = "ロッカーはどこか受付の女性に聞いてください。", aim = "ask where the lockers are", aim_ja = "ロッカーの場所を聞く", say = "Hvar eru skáparnir?", items = ["hvar_eru_skaparnir"] },
+  { who = "partner", say = "Í búningsklefanum, til vinstri.", meaning = "In the changing room, on the left.", meaning_ja = "更衣室の中の、左側です。", word_glosses = { "búningsklefanum" = { en = "the changing room", ja = "更衣室" } }, variants = [
+      { say = "Í búningsklefanum, til hægri.", meaning = "In the changing room, on the right.", meaning_ja = "更衣室の中の、右側です。", word_glosses = { "búningsklefanum" = { en = "the changing room", ja = "更衣室" } } },
+    ] },
+  { who = "you", cue = "Thank her.", cue_ja = "お礼を言ってください。", aim = "thank her", aim_ja = "お礼を言う", say = "Takk.", items = ["takk"] },
+]

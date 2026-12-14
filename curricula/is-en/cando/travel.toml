@@ -41,7 +41,7 @@ title = "Supermarket"
 title_ja = "スーパー"
 setting = "Finding a few groceries and paying at the till or a self-checkout."
 success = "Finds an item by asking, answers the clerk's questions (bag, receipt), pays by card."
-items = ["hvar_er", "matvorubudin", "erud_thid_med", "eg_er_ad_leita_ad_thing", "hvad_kostar_thetta", "thad_kostar", "ma_eg_borga_med_korti", "poka", "ja", "nei", "get_eg_fengid_kvittun", "hvar_er_kassinn", "mjolk", "ost", "smjor", "egg", "braud", "skyr", "vatn", "epli"]
+items = ["hvar_er", "matvorubudin", "erud_thid_med", "eg_er_ad_leita_ad_thing", "hvad_kostar_thetta", "thad_kostar", "ma_eg_borga_med_korti", "poka", "ja", "nei", "get_eg_fengid_kvittun", "hvar_er_kassinn", "mjolk", "ost", "smjor", "egg", "braud", "skyr", "vatn", "epli", "er_thetta_a_utsolu", "attu_thetta_i_minna", "nei_takk_eg_er_med_poka"]
 missing = [
   "«Viltu poka?» and «Eitthvað fleira?» as lines to understand and answer (#134)",
 ]
@@ -67,7 +67,7 @@ title = "Bar"
 title_ja = "バー"
 setting = "Ordering drinks and toasting with someone."
 success = "Orders a drink, orders another, toasts, and opens one line of small talk."
-items = ["bjor", "annan_bjor_takk", "eg_aetla_ad_fa", "hvad_kostar", "skal", "er_thetta_saeti_laust", "eg_er_fra_japan"]
+items = ["bjor", "annan_bjor_takk", "eg_aetla_ad_fa", "hvad_kostar", "skal", "er_thetta_saeti_laust", "eg_er_fra_japan", "hvad_er_a_krana", "einn_litinn_takk"]
 clerk_lines = ["Hvað má bjóða þér?"]
 respect = ["greet", "thanks"]
 
@@ -78,7 +78,7 @@ title = "Public pool"
 title_ja = "公共の温泉プール"
 setting = "Buying an entry, the changing room, the hot tub."
 success = "Buys an entry, follows the shower-first rule from the signs, exchanges a few lines in the hot tub."
-items = ["sundlaugin", "hvad_kostar", "partei_takk", "einn_fullordinn_takk", "sundfot", "sturtan", "heiti_potturinn", "er_heitur_pottur_herna", "thad_er_svo_kalt", "hvadan_ert_thu", "eg_er_fra_japan"]
+items = ["sundlaugin", "hvad_kostar", "partei_takk", "einn_fullordinn_takk", "sundfot", "sturtan", "heiti_potturinn", "er_heitur_pottur_herna", "thad_er_svo_kalt", "hvadan_ert_thu", "eg_er_fra_japan", "eg_gleymdi_handklaedinu", "hvad_kostar_ad_leigja_handklaedi", "hvar_eru_skaparnir"]
 reading = ["Sturta", "Búningsklefi", "Skápar", "Heitur pottur", "Karlar", "Konur"]
 respect = ["greet", "shower_rule"]
 
@@ -142,7 +142,7 @@ title = "Day tours"
 title_ja = "日帰りツアー"
 setting = "The tour desk, pick-up, the guide's instructions, sights, the drive back."
 success = "Chooses a tour at the desk (where to, what it costs, how long it takes, what it includes, what they recommend), greets and thanks the guide and driver, confirms pick-up and departure, follows safety instructions, reacts to the sights and asks someone to take a photo."
-items = ["hvar_er_saekt", "hvenaer_leggjum_vid_af_stad", "klukkan_hvad", "varlega", "thad_er_halka", "farid_varlega_a_isnum", "ekki_fara_ut_af_stignum", "utsynid_er_fallegt", "vaa", "otrulegt", "nordurljosin", "eg_vil_sja_nordurljosin", "sjadu", "takk_kaerlega", "foss", "jokull", "strond", "hraun", "eldfjall", "thad_er_gos", "fjall", "a_river", "eyja", "hvad_kostar_ferdin", "hvad_tekur_ferdin_langan_tima", "er_matur_innifalinn", "hvad_maelir_thu_med", "er_thetta_thess_virdi", "eg_vil_fara_i_blaa_lonid", "eg_vil_fara_gullna_hringinn", "eg_vil_fara_a_jokul", "eg_vil_fara_i_hvalaskodun", "geturdu_tekid_mynd_af_okkur", "ferdin_var_frabaer"]
+items = ["hvar_er_saekt", "hvenaer_leggjum_vid_af_stad", "klukkan_hvad", "varlega", "thad_er_halka", "farid_varlega_a_isnum", "ekki_fara_ut_af_stignum", "utsynid_er_fallegt", "vaa", "otrulegt", "nordurljosin", "eg_vil_sja_nordurljosin", "sjadu", "takk_kaerlega", "foss", "jokull", "strond", "hraun", "eldfjall", "thad_er_gos", "fjall", "a_river", "eyja", "hvad_kostar_ferdin", "hvad_tekur_ferdin_langan_tima", "er_matur_innifalinn", "hvad_maelir_thu_med", "er_thetta_thess_virdi", "eg_vil_fara_i_blaa_lonid", "eg_vil_fara_gullna_hringinn", "eg_vil_fara_a_jokul", "eg_vil_fara_i_hvalaskodun", "geturdu_tekid_mynd_af_okkur", "ferdin_var_frabaer", "hvenaer_komum_vid_til_baka", "er_stopp_a_leidinni"]
 clerk_lines = ["Farið varlega.", "Ekki fara út af stígnum."]
 respect = ["greet", "thanks", "farewell"]
 

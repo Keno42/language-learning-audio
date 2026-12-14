@@ -71,3 +71,23 @@ turns = [
   { who = "you", cue = "Ask her if she has it in another colour.", cue_ja = "別の色があるか聞いてください。", aim = "ask for another colour", aim_ja = "別の色があるか聞く", say = "Áttu þetta í öðrum lit?", items = ["attu_thetta_i_odrum_lit"] },
   { who = "partner", say = "Já, í bláu og rauðu.", meaning = "Yes, in blue and red.", meaning_ja = "はい、青と赤があります。" },
 ]
+
+[[themes.levels]]
+# #759 batch 2: a sale, a smaller size, the bag at the till. Candidates until native-checked (#209).
+goal = "Ask if a sweater is on sale and if there's a smaller size, and turn down a bag at the till."
+goal_ja = "セーターがセール品か、小さいサイズがあるか聞き、レジで袋を断る。"
+partner_speaker = "native_a"
+scene_line = "You're back at the clothes shop, with a sweater in your hands."
+scene_line_ja = "またあの洋服店で、セーターを手に持っています。"
+turns = [
+  { who = "you", cue = "Ask the assistant if this is on sale.", cue_ja = "これはセール品か店員に聞いてください。", aim = "ask if it's on sale", aim_ja = "セール品か聞く", say = "Er þetta á útsölu?", items = ["er_thetta_a_utsolu"] },
+  { who = "partner", say = "Já, hún er á tuttugu prósent afslætti.", meaning = "Yes, it's twenty percent off.", meaning_ja = "はい、20パーセント引きです。", variants = [
+      { say = "Já, hún er á þrjátíu prósent afslætti.", meaning = "Yes, it's thirty percent off.", meaning_ja = "はい、30パーセント引きです。" },
+      { say = "Já, hún er á fimmtíu prósent afslætti.", meaning = "Yes, it's fifty percent off.", meaning_ja = "はい、50パーセント引きです。" },
+    ] },
+  { who = "you", cue = "Ask her if she has it in a smaller size.", cue_ja = "小さいサイズがあるか店員に聞いてください。", aim = "ask for a smaller size", aim_ja = "小さいサイズがあるか聞く", say = "Áttu þetta í minna?", items = ["attu_thetta_i_minna"] },
+  { who = "partner", say = "Já, gjörðu svo vel.", meaning = "Yes, here you are.", meaning_ja = "はい、どうぞ。", variants = [{ say = "Já, hérna er ein minni.", meaning = "Yes, here's a smaller one.", meaning_ja = "はい、こちらが小さいほうです。" }] },
+  { who = "you", cue = "Say you'll take this.", cue_ja = "これにしますと言ってください。", aim = "say you'll take it", aim_ja = "これにすると言う", say = "Ég ætla að taka þetta.", items = ["eg_aetla_ad_taka_thetta"] },
+  { who = "partner", say = "Flott. Viltu poka?", meaning = "Great. Would you like a bag?", meaning_ja = "いいですね。袋は要りますか？" },
+  { who = "you", cue = "Say no thanks, you have a bag.", cue_ja = "いいえ結構です、袋は持っていますと言ってください。", aim = "turn down a bag", aim_ja = "袋を断る", say = "Nei takk, ég er með poka.", items = ["nei_takk_eg_er_med_poka"] },
+]
