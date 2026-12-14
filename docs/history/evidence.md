@@ -1,6 +1,6 @@
 # Evidence of older lessons (archive of LEARNING-DESIGN §5)
 
-This file holds §5.1–§5.71 (lessons 1–82), moved from `docs/LEARNING-DESIGN.md` §5 since 2026-10-15 with only their
+This file holds §5.1–§5.72 (lessons 1–83), moved from `docs/LEARNING-DESIGN.md` §5 since 2026-10-15 with only their
 references fixed. Older subsections move here as new ones are written (LEARNING-DESIGN §10 "Documents"), under their
 own numbers, so a reference such as "§5.14" in any document finds it here. These are a dated record: a statement about what was built or open holds for its
 lesson. Where things stand now is in LEARNING-DESIGN §4, §7 and §8.
@@ -2967,3 +2967,48 @@ never say the pattern's sentence) and with the pool's levels (#709).
 - **The other learner:** no new export since lesson 32 (2026-11-14).
 
 **This round:** the long run's step 26 (#730). No remark to answer: the «sooner» marks are the owner's rule on #579 at work.
+
+---
+
+### 5.72 Lesson 83: the first lesson built with #725, #726, #730, #732 and #733
+
+Lesson 83 was generated with LLA `4e9c48e` (main with #722–#738), the bot at site_update_notifier `e715a22`, `--instructions gradual` and
+`--background ja`. Rebuilt from its export on that revision, which is main, it is the same lesson: 129 of 129 exercises, 30.4 minutes. It is the
+first built with the second new level (#726), the cut-out's last line (#725), the long run's step 26 (#730), the look-alike's word-for-word words
+(#732), the fresh arc before substitution drills (#733) and the spoken filler without its bracket (#722): six behaviour PRs, merged under «Before
+the trip» (owner, 2026-12-04), against §9's two a round. The #281 refactoring steps (#728, #729, #734–#738) leave the lessons as they were.
+
+| | lesson 83 |
+|---|---|
+| length | 30.4 min, 129 exercises |
+| new items; new components, weighted (target) | 9; 8 (7), «Nóg af þessu samtali.» taught among them |
+| theme (level) | family (1), B3, and the farewell's first level as the second new level (#726); **none of the 9 new items inside either**: hobbies («ljósmyndun», «tölvuleikjum», «bókum») and the home («stofan», «baðherbergið», «íbúð», «Ég leigi íbúð.», «hús») |
+| the last lesson's new items in the review | lesson 82's: **9 of 12 recalled**, «Ég keypti {count} bækur.» hesitated; «ferðalögum» and «kvikmyndum», both lesson 82's «sooner» marks, not recalled |
+| items reviewed / due | 5 of the 55 askable due at the start not fitted |
+| instruction lines in Icelandic | 158 (lesson 82: 172) |
+| feedback form: load; friction; note | **right**; none; no note |
+| «sooner» | «ferðalögum» and «kvikmyndum» (the second lesson in a row), «ljósmyndun» (new today) and «Flugið er seinkað.» (lesson 58), the reason «to remember» |
+
+- **The pace (H9):** lesson 82's new items, at a target of 8 and a «right» rating, were recalled 9 of 12 the next day (75%; 9.5 with the hesitation).
+  Its two failures are its two «sooner» marks, as in lessons 67, 68, 71, 80 and 81; the learner marked both again after lesson 83, the owner's rule on
+  #579 keeping them coming. Lesson 81's «matreiðslu» and «Hvað finnst þér skemmtilegt?» failed again at their second ask (the day after), and
+  «Ég hringi í mömmu.» was recalled at its second. Confirmed recall after a gap is unchanged: 91% at 3–6 days (61 of 67), 94% at 7–13 (78 of 83), 90%
+  at 14+ (80 of 89), above #579's 85%. Lesson 83 was «right» at a target of 7, the eighth «right» in a row, and left 5 of its 55 askable due items
+  (lesson 82: 14 of 54).
+- **New material in its scene (H4, H5, #327):** the family's first level and the farewell's first played, the second as #726's second new level, and
+  neither held any of the 9 new items: hobbies and the home again. «Now» item 2 asked whether the second level would hold the day's new items: in lesson
+  83 it did not. On the replay of the export the played level holds the day's new items in lessons 86 (5 of 9) and 89 (3 of 15) only of 83–92; the
+  second new level plays in 83–85 (farewell 1, bar 2, family 2). The home and hobby lines lessons 82 and 83 taught have no level yet.
+- **The instruction's voice (`instruction-voice`, #678):** no remark. Lesson 83 played the owner's takes (#707) of «Nú kemur stutt samtal.» twice,
+  «Hvað tekur þetta langan tíma?» and «Hvað kostar þetta?» once each: the third quiet feedback of three, so #707 is done.
+- **#732:** «Word order: Forgive-you.» was said once after a cue in the lesson and twice in the written review, with no remark.
+- **#725, #733, #722:** two parts of a conversation closed with «Nóg af þessu samtali.», neither on a partner's bare question. #733's and #722's cases
+  did not come up in a row the replay reads.
+- **The long run, #429:** step 26 (#730) did not play: its phrases are taught in lessons 97 and 98 on the replay. Lesson 83 taught «Nóg af þessu
+  samtali.» (step 16) and said 158 instructor lines in Icelandic. On the replay of its export the subject choice's own lines are the most frequent
+  fixed English lines of the form work left: «The verb is «…».» 53 times and «One verb, other subjects: …» 30 times in lessons 83–112. This round's
+  step 27 (#740) says them «Sögnin er:» and the form, and «Ein sögn, aðrir gerendur: hún fer eftir því hver gerir.», once taught: taught in lessons
+  99 and 100 on the replay, lessons 83–98 byte-identical to main, and in lessons 101–112 every opening (12) and every verb line (21) in Icelandic.
+- **The other learner:** no new export since lesson 32 (2026-11-14).
+
+**This round:** the long run's step 27 (#740). No remark to answer: the «sooner» marks are the owner's rule on #579 at work.
