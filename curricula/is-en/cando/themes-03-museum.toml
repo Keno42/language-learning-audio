@@ -53,3 +53,46 @@ turns = [
   { who = "you", cue = "Ask if you can pay by card.", cue_ja = "カードで払えるか聞いてください。", aim = "ask if you can pay by card", aim_ja = "カードで払えるか聞く", say = "Má ég borga með korti?", items = ["ma_eg_borga_med_korti"] },
   { who = "partner", say = "Já, auðvitað.", meaning = "Yes, of course.", meaning_ja = "はい、もちろん。", variants = [{ say = "Já, að sjálfsögðu.", meaning = "Yes, of course.", meaning_ja = "はい、もちろんです。" }] },
 ]
+
+[[themes.levels]]
+# #759 batch 1: B1's cloakroom, a guided tour in English and its time, photos without the flash. Candidates until native-checked (#209).
+goal = "Ask where the cloakroom is, ask about a guided tour in English, and ask if you may take photos."
+goal_ja = "クロークの場所を聞き、英語のガイドツアーがあるか聞き、写真を撮っていいか聞く。"
+scene_line = "You've just come into the museum in your parka."
+scene_line_ja = "防寒コートを着たまま博物館に入ったところです。"
+turns = [
+  { who = "you", cue = "Ask the man at the desk where the cloakroom is.", cue_ja = "窓口の男性にクロークはどこか聞いてください。", aim = "ask where the cloakroom is", aim_ja = "クロークの場所を聞く", say = "Afsakið, hvar er fatahengið?", items = ["afsakid", "hvar_er_fatahengid"] },
+  { who = "partner", say = "Þarna, til vinstri.", meaning = "Over there, on the left.", meaning_ja = "あちらの左側です。", variants = [
+      { say = "Niðri, við hliðina á klósettinu.", meaning = "Downstairs, next to the toilet.", meaning_ja = "下の階の、トイレの隣です。" },
+    ] },
+  { who = "you", cue = "Ask him if there's a guided tour in English.", cue_ja = "英語のガイドツアーがあるか男性に聞いてください。", aim = "ask about a guided tour in English", aim_ja = "英語のガイドツアーがあるか聞く", say = "Er leiðsögn á ensku?", items = ["er_leidsogn_a_ensku"] },
+  { who = "partner", say = "Já, klukkan tvö.", meaning = "Yes, at two o'clock.", meaning_ja = "はい、2時からです。", probes = [{ kind = "time", answer = "klukkan tvö", meanings = { en = "two o'clock", ja = "2時" } }], variants = [
+      { say = "Já, klukkan eitt.", meaning = "Yes, at one o'clock.", meaning_ja = "はい、1時からです。", probes = [{ kind = "time", answer = "klukkan eitt", meanings = { en = "one o'clock", ja = "1時" } }] },
+      { say = "Já, klukkan þrjú.", meaning = "Yes, at three o'clock.", meaning_ja = "はい、3時からです。", probes = [{ kind = "time", answer = "klukkan þrjú", meanings = { en = "three o'clock", ja = "3時" } }] },
+    ] },
+  { who = "you", cue = "Ask him if you may take a photo.", cue_ja = "写真を撮っていいか男性に聞いてください。", aim = "ask if you may take a photo", aim_ja = "写真を撮っていいか聞く", say = "Má ég taka mynd?", items = ["ma_eg_taka_mynd"] },
+  { who = "partner", say = "Já, en ekki með flassi.", meaning = "Yes, but not with the flash.", meaning_ja = "はい、でもフラッシュはなしでお願いします。", word_glosses = { "flassi" = { en = "flash", ja = "フラッシュ" } } },
+  { who = "you", cue = "Say OK, thanks.", cue_ja = "わかりました、ありがとうと言ってください。", aim = "say OK, thanks", aim_ja = "わかりました、ありがとうと言う", say = "Allt í lagi, takk.", items = ["allt_i_lagi", "takk"] },
+]
+
+[[themes.levels]]
+# #759 batch 1: the exhibition with a guide: how old a thing is (a number heard, with two other values, #451), «mjög áhugavert», the
+# museum shop. Candidates until native-checked (#209).
+goal = "In the exhibition, ask the guide how old something is, say it's very interesting, and ask where the museum shop is."
+goal_ja = "展示室でガイドに、どのくらい古いものか聞き、とても興味深いと言い、ミュージアムショップの場所を聞く。"
+scene_line = "In the exhibition, a guide stands by an old wooden bowl."
+scene_line_ja = "展示室で、古い木の器のそばにガイドが立っています。"
+turns = [
+  { who = "you", cue = "Ask the guide how old this is.", cue_ja = "これはどのくらい古いものかガイドに聞いてください。", aim = "ask how old it is", aim_ja = "どのくらい古いか聞く", say = "Hvað er þetta gamalt?", items = ["hvad_er_thetta_gamalt"] },
+  { who = "partner", say = "Það er um þúsund ára gamalt.", meaning = "It's about a thousand years old.", meaning_ja = "千年くらい前のものです。", variants = [
+      { say = "Það er um átta hundruð ára gamalt.", meaning = "It's about eight hundred years old.", meaning_ja = "八百年くらい前のものです。" },
+      { say = "Það er um fimm hundruð ára gamalt.", meaning = "It's about five hundred years old.", meaning_ja = "五百年くらい前のものです。" },
+    ] },
+  { who = "you", cue = "Say this is very interesting.", cue_ja = "とても興味深いと言ってください。", aim = "say it's very interesting", aim_ja = "とても興味深いと言う", say = "Þetta er mjög áhugavert.", items = ["thetta_er_mjog_ahugavert"] },
+  { who = "partner", say = "Já, mér finnst það líka.", meaning = "Yes, I think so too.", meaning_ja = "ええ、私もそう思います。" },
+  { who = "you", cue = "Ask the guide where the museum shop is.", cue_ja = "ミュージアムショップはどこかガイドに聞いてください。", aim = "ask where the museum shop is", aim_ja = "ミュージアムショップの場所を聞く", say = "Hvar er safnbúðin?", items = ["hvar_er_safnbudin"] },
+  { who = "partner", say = "Niðri, við innganginn.", meaning = "Downstairs, by the entrance.", meaning_ja = "下の階の、入口のそばです。", variants = [
+      { say = "Á fyrstu hæð, við innganginn.", meaning = "On the ground floor, by the entrance.", meaning_ja = "1階の、入口のそばです。" },
+    ] },
+  { who = "you", cue = "Thank the guide warmly.", cue_ja = "ガイドに心からお礼を言ってください。", aim = "thank the guide", aim_ja = "ガイドにお礼を言う", say = "Takk kærlega.", items = ["takk_kaerlega"] },
+]

@@ -67,3 +67,44 @@ turns = [
   { who = "partner", say = "Já, en farðu varlega.", meaning = "Yes, but be careful.", meaning_ja = "ええ、でも気をつけてください。", variants = [{ say = "Já, en keyrðu varlega.", meaning = "Yes, but drive carefully.", meaning_ja = "ええ、でも慎重に運転してください。" }] },
   { who = "you", cue = "Thank him.", cue_ja = "お礼を言ってください。", aim = "thank him", aim_ja = "お礼を言う", say = "Takk.", items = ["takk"] },
 ]
+[[themes.levels]]
+# #759 batch 1: an evening's northern-lights forecast: where to watch, how to dress, «Ég vona það.». Candidates until native-checked (#209).
+goal = "In the evening, ask the host where to see the northern lights and whether to dress warmly."
+goal_ja = "夜、宿の人にオーロラがどこで見られるか、暖かい服装が必要か聞く。"
+partner_speaker = "native_a"  # the partner is a woman
+scene_line = "In the evening at the guesthouse, the host talks about the northern lights."
+scene_line_ja = "夜、ゲストハウスで宿の人がオーロラの話をします。"
+turns = [
+  { who = "partner", say = "Það er spáð norðurljósum í kvöld!", meaning = "The northern lights are forecast tonight!", meaning_ja = "今夜はオーロラの予報が出ていますよ！", word_glosses = { "spáð" = { en = "forecast", ja = "予報" } }, variants = [
+      { say = "Það gætu sést norðurljós í kvöld!", meaning = "You might see the northern lights tonight!", meaning_ja = "今夜はオーロラが見られるかもしれませんよ！" },
+    ] },
+  { who = "you", cue = "Ask her where the best place to see them is.", cue_ja = "どこで見るのが一番いいか宿の人に聞いてください。", aim = "ask where to see them", aim_ja = "どこで見るのが一番いいか聞く", say = "Hvar er best að sjá þau?", items = ["hvar_er_best_ad_sja_thau"] },
+  { who = "partner", say = "Fyrir utan bæinn, þar sem er dimmt.", meaning = "Outside the town, where it's dark.", meaning_ja = "町の外の、暗いところです。", variants = [
+      { say = "Uppi á hæðinni fyrir ofan bæinn.", meaning = "Up on the hill above the town.", meaning_ja = "町の上の丘の上です。" },
+    ] },
+  { who = "you", cue = "Ask her if you need to dress warmly.", cue_ja = "暖かい服装が必要か宿の人に聞いてください。", aim = "ask if you need to dress warmly", aim_ja = "暖かい服装が必要か聞く", say = "Þarf ég að klæða mig vel?", items = ["tharf_eg_ad_klaeda_mig_vel"] },
+  { who = "partner", say = "Já, það er mjög kalt. Vonandi sérðu þau!", meaning = "Yes, it's very cold. Hopefully you'll see them!", meaning_ja = "はい、とても寒いですよ。見られるといいですね！" },
+  { who = "you", cue = "Say you hope so.", cue_ja = "そう願いますと言ってください。", aim = "say you hope so", aim_ja = "そう願うと言う", say = "Ég vona það.", items = ["eg_vona_thad"] },
+]
+
+[[themes.levels]]
+# #759 batch 1: a storm warning at breakfast: whether to drive, staying in, when the wind drops, thanks. Candidates until native-checked (#209).
+goal = "At breakfast, hear about a storm warning, ask if it's dangerous to drive and when the wind will drop, and thank the host."
+goal_ja = "朝食で嵐の警報を聞き、運転は危ないか、風はいつおさまるか聞き、宿の人にお礼を言う。"
+partner_speaker = "native_a"  # the partner is a woman
+scene_line = "At breakfast, the host has news about tomorrow's weather."
+scene_line_ja = "朝食のとき、宿の人が明日の天気について知らせてくれます。"
+turns = [
+  { who = "partner", say = "Það er appelsínugul viðvörun á morgun.", meaning = "There's an orange warning for tomorrow.", meaning_ja = "明日はオレンジ警報が出ています。", word_glosses = { "viðvörun" = { en = "warning", ja = "警報" } }, variants = [
+      { say = "Það er gul viðvörun á morgun.", meaning = "There's a yellow warning for tomorrow.", meaning_ja = "明日は黄色警報が出ています。", word_glosses = { "viðvörun" = { en = "warning", ja = "警報" } } },
+    ] },
+  { who = "you", cue = "Ask her if it's dangerous to drive.", cue_ja = "運転するのは危ないか宿の人に聞いてください。", aim = "ask if it's dangerous to drive", aim_ja = "運転は危ないか聞く", say = "Er hættulegt að keyra?", items = ["er_haettulegt_ad_keyra"] },
+  { who = "partner", say = "Já, það verður mjög mikið rok. Ekki keyra út á land.", meaning = "Yes, it'll be very windy. Don't drive out into the country.", meaning_ja = "ええ、すごく風が強くなります。郊外へは運転しないでください。" },
+  { who = "you", cue = "Say that then you'll just stay in.", cue_ja = "じゃあ中にいることにしますと言ってください。", aim = "say you'll stay in", aim_ja = "中にいることにすると言う", say = "Ég verð þá bara inni.", items = ["eg_verd_tha_bara_inni"] },
+  { who = "partner", say = "Já, það er best.", meaning = "Yes, that's best.", meaning_ja = "ええ、それが一番です。", variants = [
+      { say = "Já, það er skynsamlegt.", meaning = "Yes, that's sensible.", meaning_ja = "ええ、それが賢明です。" },
+    ] },
+  { who = "you", cue = "Ask her when the wind will drop.", cue_ja = "風はいつおさまるか宿の人に聞いてください。", aim = "ask when the wind will drop", aim_ja = "風はいつおさまるか聞く", say = "Hvenær lægir?", items = ["hvenaer_laegir"] },
+  { who = "partner", say = "Annað kvöld, held ég.", meaning = "Tomorrow evening, I think.", meaning_ja = "明日の夜だと思います。" },
+  { who = "you", cue = "Thank her for letting you know.", cue_ja = "教えてくれたお礼を言ってください。", aim = "thank her for letting you know", aim_ja = "教えてくれたお礼を言う", say = "Takk fyrir að láta mig vita.", items = ["takk_fyrir_ad_lata_mig_vita"] },
+]

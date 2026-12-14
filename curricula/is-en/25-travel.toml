@@ -553,3 +553,99 @@ topics = ["travel", "shopping"]
 prereqs = ["eg_aetla_ad"]
 situation = "A friend recommends the cheapest supermarket, Bónus. Say you'll pop in there."
 situation_ja = "友達がいちばん安いスーパー、ボーナスをすすめてくれました。寄ってみると言ってください。"
+
+# #759 batch 1: the museum levels' new items (museum levels 3 and 4; B1's cloakroom). Candidates until native-checked (#209).
+[[items]]
+id = "fatahengid"
+kind = "vocab"
+noun = "fatahengi"
+form = "nom_def"
+gender = "neut"
+target = "fatahengið"
+meaning = "the cloakroom"
+meaning_ja = "クローク"
+difficulty = 3
+tags = ["nom_place"]
+topics = ["travel"]
+
+[[items]]
+id = "hvar_er_fatahengid"
+kind = "phrase"
+instance_of = "hvar_er"
+instance_fill = { place = "fatahengid" }
+target = "Hvar er fatahengið?"
+meaning = "Where is the cloakroom?"
+meaning_ja = "クロークはどこですか？"
+difficulty = 3
+topics = ["travel", "directions"]
+prereqs = ["hvar_er", "fatahengid"]
+situation = "You're at the museum in a heavy parka. Ask where the cloakroom is."
+situation_ja = "分厚い防寒コートを着て博物館にいます。クロークはどこか聞いてください。"
+
+[[items]]
+id = "safnbudin"
+kind = "vocab"
+noun = "safnbúð"
+form = "nom_def"
+gender = "fem"
+target = "safnbúðin"
+meaning = "the museum shop"
+meaning_ja = "ミュージアムショップ"
+difficulty = 3
+tags = ["nom_place"]
+topics = ["travel"]
+
+[[items]]
+id = "hvar_er_safnbudin"
+kind = "phrase"
+instance_of = "hvar_er"
+instance_fill = { place = "safnbudin" }
+target = "Hvar er safnbúðin?"
+meaning = "Where is the museum shop?"
+meaning_ja = "ミュージアムショップはどこですか？"
+difficulty = 3
+topics = ["travel", "directions"]
+prereqs = ["hvar_er", "safnbudin"]
+situation = "You'd like a postcard from the museum. Ask where the museum shop is."
+situation_ja = "博物館の絵はがきがほしいです。ミュージアムショップはどこか聞いてください。"
+
+[[items]]
+id = "er_leidsogn_a_ensku"
+kind = "phrase"
+target = "Er leiðsögn á ensku?"
+meaning = "Is there a guided tour in English?"
+meaning_ja = "英語のガイドツアーはありますか？"
+literal = "Is (there) guidance in English?"
+literal_ja = "英語での案内はありますか？"
+difficulty = 4
+topics = ["travel"]
+chunks = ["leiðsögn", "Er leiðsögn á ensku?"]
+prereqs = ["ensku"]
+situation = "At the museum desk, you'd like someone to show you around. Ask if there's a guided tour in English."
+situation_ja = "博物館の窓口で、案内してもらいたいです。英語のガイドツアーがあるか聞いてください。"
+
+[[items]]
+id = "hvad_er_thetta_gamalt"
+kind = "phrase"
+target = "Hvað er þetta gamalt?"
+meaning = "How old is this?"
+meaning_ja = "これはどのくらい古いものですか？"
+literal = "What is this old?"
+literal_ja = "これは何歳ですか？"
+difficulty = 3
+topics = ["travel"]
+prereqs = ["gamalt"]
+situation = "In the exhibition you stop at an old wooden bowl. Ask the guide how old it is."
+situation_ja = "展示室で古い木の器の前に立ち止まりました。ガイドにどのくらい古いものか聞いてください。"
+
+[[items]]
+id = "thetta_er_mjog_ahugavert"
+kind = "phrase"
+target = "Þetta er mjög áhugavert."
+meaning = "This is very interesting."
+meaning_ja = "これはとても興味深いです。"
+difficulty = 3
+topics = ["travel", "adjectives"]
+prereqs = ["ahugavert"]
+situation = "The guide tells you the bowl is a thousand years old. Say this is very interesting."
+situation_ja = "ガイドがその器は千年前のものだと教えてくれました。とても興味深いと言ってください。"
