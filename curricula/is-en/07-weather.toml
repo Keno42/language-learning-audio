@@ -564,17 +564,16 @@ situation = "There's a storm warning for tomorrow, and you planned to drive. Ask
 situation_ja = "明日は嵐の警報が出ていて、あなたは車で出かける予定でした。運転するのは危ないか聞いてください。"
 
 [[items]]
-id = "hvenaer_laegir"
+id = "hvenaer_lagast_vedrid"
 kind = "phrase"
-target = "Hvenær lægir?"
-meaning = "When will the wind drop?"
-meaning_ja = "風はいつおさまりますか？"
-literal = "When does it calm?"
-literal_ja = "いつ静まりますか？"
+target = "Hvenær lagast veðrið?"
+meaning = "When will the weather get better?"
+meaning_ja = "天気はいつよくなりますか？"
 difficulty = 3
 topics = ["weather"]
-situation = "A storm is blowing outside. Ask when the wind will drop."
-situation_ja = "外は嵐です。風はいつおさまるか聞いてください。"
+chunks = ["lagast", "Hvenær lagast veðrið?"]
+situation = "A storm is blowing outside. Ask your host when the weather will get better."
+situation_ja = "外は嵐です。天気はいつよくなるか宿の人に聞いてください。"
 
 [[items]]
 id = "eg_verd_tha_bara_inni"

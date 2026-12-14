@@ -125,7 +125,7 @@ turns = [
   { who = "you", cue = "Say no, but you want to taste it.", cue_ja = "いいえ、でも味見したいと言ってください。", aim = "say you want to taste it", aim_ja = "味見したいと言う", say = "Nei, en ég vil smakka.", items = ["nei", "en", "eg_vil_smakka"] },
   { who = "partner", say = "Gjörðu svo vel. Hvernig er hann?", meaning = "Here you go. How is it?", meaning_ja = "はい、どうぞ。どう？" },
   { who = "you", cue = "Say it's not so bad.", cue_ja = "そんなに悪くないと言ってください。", aim = "say what you think of it", aim_ja = "感想を言う", say = "Þetta er ekki svo slæmt.", items = ["thetta_er_ekki_svo_slaemt"] },
-  { who = "partner", say = "Ha ha! Smakkaðu plokkfiskinn líka.", meaning = "Ha ha! Taste the fish stew too.", meaning_ja = "あはは！魚の煮込みも食べてみて。", word_glosses = { "plokkfiskinn" = { en = "the fish stew", ja = "魚の煮込み" } } },
+  { who = "partner", say = "Ha ha! Fáðu þér plokkfisk líka.", meaning = "Ha ha! Have some fish stew too.", meaning_ja = "あはは！魚の煮込みも食べてね。", word_glosses = { "plokkfisk" = { en = "fish stew", ja = "魚の煮込み" } } },
   { who = "you", cue = "Say it's very good.", cue_ja = "とてもおいしいと言ってください。", aim = "say the stew is very good", aim_ja = "煮込みがとてもおいしいと言う", say = "Þetta er mjög gott.", items = ["thetta_er_mjog_gott"] },
   { who = "partner", say = "Gott að heyra!", meaning = "Good to hear!", meaning_ja = "よかった！", variants = [
       { say = "Frábært!", meaning = "Great!", meaning_ja = "最高！" },
