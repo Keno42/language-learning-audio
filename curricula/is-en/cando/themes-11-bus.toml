@@ -103,3 +103,23 @@ turns = [
     ] },
   { who = "you", cue = "Thank him.", cue_ja = "お礼を言ってください。", aim = "thank him", aim_ja = "お礼を言う", say = "Takk.", items = ["takk"] },
 ]
+
+[[themes.levels]]
+# #759 batch 3: the wrong bus: whether it goes to the centre, which number does (heard, with two other values), where it stops. Candidates until
+# native-checked (#209).
+goal = "Ask a driver if the bus goes to the town centre, catch which bus does, and ask where it stops."
+goal_ja = "運転手にバスが町の中心に行くか聞き、どのバスが行くか聞き取り、どこに止まるか聞く。"
+scene_line = "A bus pulls up at the stop, and the driver opens the door."
+scene_line_ja = "バスが停留所に着き、運転手がドアを開けます。"
+turns = [
+  { who = "you", cue = "Ask the driver if this bus goes to the town centre.", cue_ja = "このバスが町の中心に行くか運転手に聞いてください。", aim = "ask if the bus goes to the centre", aim_ja = "町の中心に行くか聞く", say = "Fer þessi strætó í miðbæinn?", items = ["fer_thessi_straeto_i_midbaeinn"] },
+  { who = "partner", say = "Nei, þú þarft að taka strætó númer þrjú.", meaning = "No, you need to take bus number three.", meaning_ja = "いいえ、3番のバスに乗る必要があります。", probes = [{ kind = "number", answer = "númer þrjú", meanings = { en = "number three", ja = "3番" } }], variants = [
+      { say = "Nei, þú þarft að taka strætó númer fjórtán.", meaning = "No, you need to take bus number fourteen.", meaning_ja = "いいえ、14番のバスに乗る必要があります。", probes = [{ kind = "number", answer = "númer fjórtán", meanings = { en = "number fourteen", ja = "14番" } }] },
+      { say = "Nei, þú þarft að taka strætó númer sex.", meaning = "No, you need to take bus number six.", meaning_ja = "いいえ、6番のバスに乗る必要があります。", probes = [{ kind = "number", answer = "númer sex", meanings = { en = "number six", ja = "6番" } }] },
+    ] },
+  { who = "you", cue = "Ask the driver where it stops.", cue_ja = "そのバスがどこに止まるか運転手に聞いてください。", aim = "ask where it stops", aim_ja = "どこに止まるか聞く", say = "Hvar stoppar hann?", items = ["hvar_stoppar_hann"] },
+  { who = "partner", say = "Hinum megin við götuna.", meaning = "On the other side of the street.", meaning_ja = "道の向こう側です。", variants = [
+      { say = "Þarna, við kirkjuna.", meaning = "Over there, by the church.", meaning_ja = "あそこの、教会のそばです。" },
+    ] },
+  { who = "you", cue = "Thank him very much.", cue_ja = "丁寧にお礼を言ってください。", aim = "thank him", aim_ja = "お礼を言う", say = "Takk kærlega.", items = ["takk_kaerlega"] },
+]

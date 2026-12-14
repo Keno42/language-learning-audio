@@ -73,3 +73,25 @@ turns = [
   { who = "you", cue = "Say you'll be there in ten minutes.", cue_ja = "10分後に着くと言ってください。", aim = "say you'll be there in ten minutes", aim_ja = "10分後に着くと伝える", say = "Ég kem eftir tíu mínútur.", items = ["eg_kem_eftir_tiu_minutur"] },
   { who = "partner", say = "Allt í lagi, ég bíð hérna.", meaning = "All right, I'll wait here.", meaning_ja = "わかった、ここで待ってるね。", word_glosses = { "bíð" = { en = "wait", ja = "待って" } } },
 ]
+
+[[themes.levels]]
+# #759 batch 3: Anna wants to meet: where, what time (heard, with two other values), it suits you. Candidates until native-checked (#209).
+goal = "Anna wants to meet tomorrow: ask where, ask what time, and say it suits you."
+goal_ja = "アンナが明日会いたいと言っています。どこで会うか、何時か聞き、都合がいいと言う。"
+partner_speaker = "native_a"
+turns = [
+  { who = "partner", say = "Hæ! Viltu hittast á morgun?", meaning = "Hi! Do you want to meet tomorrow?", meaning_ja = "やあ！明日会わない？", variants = [
+      { say = "Hæ! Eigum við að hittast á morgun?", meaning = "Hi! Shall we meet tomorrow?", meaning_ja = "やあ！明日会おうか？" },
+    ] },
+  { who = "you", cue = "Say yes, and ask her where you should meet.", cue_ja = "はいと言って、どこで会うかアンナに聞いてください。", aim = "ask where to meet", aim_ja = "どこで会うか聞く", say = "Já! Hvar eigum við að hittast?", items = ["ja", "hvar_eigum_vid_ad_hittast"] },
+  { who = "partner", say = "Á kaffihúsinu við höfnina.", meaning = "At the café by the harbour.", meaning_ja = "港のそばのカフェで。", variants = [
+      { say = "Á kaffihúsinu við kirkjuna.", meaning = "At the café by the church.", meaning_ja = "教会のそばのカフェで。" },
+    ] },
+  { who = "you", cue = "Ask her what time.", cue_ja = "何時かアンナに聞いてください。", aim = "ask what time", aim_ja = "何時か聞く", say = "Klukkan hvað?", items = ["klukkan_hvad"] },
+  { who = "partner", say = "Klukkan tvö?", meaning = "At two o'clock?", meaning_ja = "2時はどう？", probes = [{ kind = "time", answer = "klukkan tvö", meanings = { en = "two o'clock", ja = "2時" } }], variants = [
+      { say = "Klukkan þrjú?", meaning = "At three o'clock?", meaning_ja = "3時はどう？", probes = [{ kind = "time", answer = "klukkan þrjú", meanings = { en = "three o'clock", ja = "3時" } }] },
+      { say = "Klukkan fjögur?", meaning = "At four o'clock?", meaning_ja = "4時はどう？", probes = [{ kind = "time", answer = "klukkan fjögur", meanings = { en = "four o'clock", ja = "4時" } }] },
+    ] },
+  { who = "you", cue = "Say that suits you well.", cue_ja = "都合がいいと言ってください。", aim = "say it suits you", aim_ja = "都合がいいと言う", say = "Það hentar vel.", items = ["thad_hentar_vel"] },
+  { who = "partner", say = "Frábært, sjáumst!", meaning = "Great, see you!", meaning_ja = "よかった、またね！" },
+]

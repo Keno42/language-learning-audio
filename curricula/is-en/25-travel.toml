@@ -763,3 +763,91 @@ topics = ["travel"]
 chunks = ["á leiðinni", "Er stopp á leiðinni?"]
 situation = "The drive is long and you'd like a break. Ask the guide if there's a stop on the way."
 situation_ja = "移動が長いので休憩したいです。ガイドに途中で休憩があるか聞いてください。"
+
+# #759 batch 3: the new items of supermarket 5, cafe 6, bus 6 and meet 4. Candidates until native-checked (#209).
+[[items]]
+id = "erud_thid_med_laktosafria_mjolk"
+kind = "phrase"
+target = "Eruð þið með laktósafría mjólk?"
+meaning = "Do you have lactose-free milk?"
+meaning_ja = "乳糖不使用の牛乳はありますか？"
+literal = "Are you (all) with lactose-free milk?"
+literal_ja = "あなたたちは乳糖不使用の牛乳を持っていますか？"
+difficulty = 4
+topics = ["shopping", "food"]
+chunks = ["laktósafría", "laktósafría mjólk", "Eruð þið með laktósafría mjólk?"]
+situation = "You can't drink ordinary milk. Ask the shop assistant if they have lactose-free milk."
+situation_ja = "普通の牛乳は飲めません。店員に乳糖不使用の牛乳があるか聞いてください。"
+
+[[items]]
+id = "er_thetta_glutenlaust"
+kind = "phrase"
+target = "Er þetta glútenlaust?"
+meaning = "Is this gluten-free?"
+meaning_ja = "これはグルテンフリーですか？"
+difficulty = 3
+topics = ["shopping", "food"]
+chunks = ["glútenlaust", "Er þetta glútenlaust?"]
+situation = "You hold up a loaf of bread. Ask the shop assistant if it's gluten-free."
+situation_ja = "パンを手に取りました。店員にグルテンフリーか聞いてください。"
+
+[[items]]
+id = "ma_eg_fa_abot"
+kind = "phrase"
+target = "Má ég fá ábót?"
+meaning = "Can I have a refill?"
+meaning_ja = "コーヒーのおかわりをもらえますか？"
+difficulty = 3
+topics = ["cafe"]
+chunks = ["ábót", "Má ég fá ábót?"]
+situation = "Your coffee cup is empty. Ask the woman at the counter if you can have a refill."
+situation_ja = "コーヒーのカップが空になりました。カウンターの女性におかわりをもらえるか聞いてください。"
+
+[[items]]
+id = "hvenaer_lokid_thid"
+kind = "phrase"
+target = "Hvenær lokið þið?"
+meaning = "When do you close?"
+meaning_ja = "何時に閉まりますか？"
+literal = "When do you (all) close?"
+literal_ja = "あなたたちは何時に閉めますか？"
+difficulty = 3
+topics = ["cafe", "time"]
+situation = "You'd like to stay and read a while. Ask the woman at the counter when they close."
+situation_ja = "しばらく座って読書したいです。カウンターの女性に何時に閉まるか聞いてください。"
+
+[[items]]
+id = "er_klosett_herna"
+kind = "phrase"
+target = "Er klósett hérna?"
+meaning = "Is there a toilet here?"
+meaning_ja = "ここにトイレはありますか？"
+difficulty = 2
+topics = ["cafe", "directions"]
+situation = "You've had two coffees. Ask the woman at the counter if there's a toilet here."
+situation_ja = "コーヒーを2杯飲みました。カウンターの女性にここにトイレがあるか聞いてください。"
+
+[[items]]
+id = "hvar_stoppar_hann"
+kind = "phrase"
+target = "Hvar stoppar hann?"
+meaning = "Where does it stop?"
+meaning_ja = "それはどこに止まりますか？"
+literal = "Where does he stop?"
+literal_ja = "彼はどこに止まりますか？"
+difficulty = 3
+topics = ["transport"]
+situation = "The driver tells you which bus you need. Ask him where it stops."
+situation_ja = "運転手が乗るべきバスを教えてくれました。そのバスがどこに止まるか運転手に聞いてください。"
+
+[[items]]
+id = "hvar_eigum_vid_ad_hittast"
+kind = "phrase"
+target = "Hvar eigum við að hittast?"
+meaning = "Where should we meet?"
+meaning_ja = "どこで会いましょうか？"
+difficulty = 4
+topics = ["arrangements"]
+chunks = ["að hittast", "eigum við að hittast", "Hvar eigum við að hittast?"]
+situation = "Your friend wants to meet tomorrow. Ask her where you should meet."
+situation_ja = "友達が明日会いたいと言っています。どこで会うか友達に聞いてください。"

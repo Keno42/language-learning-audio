@@ -119,3 +119,22 @@ turns = [
   { who = "partner", say = "Súkkulaðið er við kassann.", meaning = "The chocolate is by the till.", meaning_ja = "チョコレートはレジのそばです。", word_glosses = { "kassann" = { en = "the till", ja = "レジ" } } },
   { who = "you", cue = "Thank her.", cue_ja = "お礼を言ってください。", aim = "thank her", aim_ja = "お礼を言う", say = "Takk.", items = ["takk"] },
 ]
+
+[[themes.levels]]
+# #759 batch 3: lactose-free milk and gluten-free bread, asked of the staff. Candidates until native-checked (#209).
+goal = "Ask staff for lactose-free milk, say you're lactose intolerant, and ask if a bread is gluten-free."
+goal_ja = "店員に乳糖不使用の牛乳があるか聞き、乳糖不耐症だと言い、パンがグルテンフリーか聞く。"
+partner_speaker = "native_a"  # the partner is a woman
+turns = [
+  { who = "you", cue = "Ask the shop assistant if they have lactose-free milk.", cue_ja = "乳糖不使用の牛乳があるか店員に聞いてください。", aim = "ask for lactose-free milk", aim_ja = "乳糖不使用の牛乳があるか聞く", say = "Afsakið, eruð þið með laktósafría mjólk?", items = ["afsakid", "erud_thid_med_laktosafria_mjolk"] },
+  { who = "partner", say = "Já, í kælinum þarna.", meaning = "Yes, in the fridge over there.", meaning_ja = "はい、あそこの冷蔵棚にあります。", word_glosses = { "kælinum" = { en = "the fridge", ja = "冷蔵棚" } }, variants = [
+      { say = "Já, í kælinum við hliðina á skyrinu.", meaning = "Yes, in the fridge next to the skyr.", meaning_ja = "はい、スキールの隣の冷蔵棚にあります。", word_glosses = { "kælinum" = { en = "the fridge", ja = "冷蔵棚" } } },
+    ] },
+  { who = "you", cue = "Tell her you're lactose intolerant.", cue_ja = "乳糖不耐症だと店員に伝えてください。", aim = "say you're lactose intolerant", aim_ja = "乳糖不耐症だと言う", say = "Ég er með mjólkuróþol.", items = ["eg_er_med_matarofnaemi"] },
+  { who = "partner", say = "Allt í lagi. Haframjólkin er líka þarna.", meaning = "All right. The oat milk is there too.", meaning_ja = "わかりました。オーツミルクもそこにありますよ。", word_glosses = { "haframjólkin" = { en = "the oat milk", ja = "オーツミルク" } } },
+  { who = "you", cue = "Hold up a bread and ask her if it's gluten-free.", cue_ja = "パンを見せて、グルテンフリーか店員に聞いてください。", aim = "ask if it's gluten-free", aim_ja = "グルテンフリーか聞く", say = "Er þetta glútenlaust?", items = ["er_thetta_glutenlaust"] },
+  { who = "partner", say = "Nei, en glútenlausa brauðið er þarna.", meaning = "No, but the gluten-free bread is over there.", meaning_ja = "いいえ、でもグルテンフリーのパンはあそこです。", variants = [
+      { say = "Já, það er glútenlaust.", meaning = "Yes, it's gluten-free.", meaning_ja = "はい、グルテンフリーです。" },
+    ] },
+  { who = "you", cue = "Say great, thanks.", cue_ja = "よかった、ありがとうと言ってください。", aim = "say great, thanks", aim_ja = "よかった、ありがとうと言う", say = "Frábært, takk.", items = ["frabaert", "takk"] },
+]
