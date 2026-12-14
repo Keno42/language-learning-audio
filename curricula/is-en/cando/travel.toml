@@ -99,7 +99,7 @@ title = "Excuse me, sorry, the toilet"
 title_ja = "すみません・ごめんなさい・トイレ"
 setting = "Getting past someone, bumping into someone, finding the toilet."
 success = "Uses Afsakið / Fyrirgefðu appropriately, says Mér þykir það leitt when sorry for something, and finds the toilet by asking or by the sign."
-items = ["afsakid", "fyrirgefdu", "thvi_midur", "hvar_er", "klosettid", "mer_thykir_thad_leitt"]
+items = ["afsakid", "fyrirgefdu", "thvi_midur", "hvar_er", "klosettid", "mer_thykir_thad_leitt", "er_posthusid_opid_i_dag", "hvar_get_eg_keypt_frimerki"]
 reading = ["Snyrting", "Salerni", "Karlar", "Konur"]
 respect = ["politeness"]
 
@@ -183,7 +183,7 @@ title = "Winter talk and safety"
 title_ja = "冬の話題と安全"
 setting = "Cold, wind, ice, darkness, closed roads."
 success = "Comments on the weather, understands warnings about ice, storms and closures, and asks where and how to watch the northern lights."
-items = ["kalt", "rok", "snjor", "halka", "thad_snjoar", "thad_er_svo_kalt", "mer_er_kalt", "thad_er_dimmt_uti", "thad_er_halka", "er_vegurinn_opinn", "vegurinn_er_lokadur", "eg_tharf_ulpu", "hvar_er_best_ad_sja_thau", "tharf_eg_ad_klaeda_mig_vel", "er_haettulegt_ad_keyra", "hvenaer_lagast_vedrid", "eg_verd_tha_bara_inni", "takk_fyrir_ad_lata_mig_vita"]
+items = ["kalt", "rok", "snjor", "halka", "thad_snjoar", "thad_er_svo_kalt", "mer_er_kalt", "thad_er_dimmt_uti", "thad_er_halka", "er_vegurinn_opinn", "vegurinn_er_lokadur", "eg_tharf_ulpu", "hvar_er_best_ad_sja_thau", "tharf_eg_ad_klaeda_mig_vel", "er_haettulegt_ad_keyra", "hvenaer_lagast_vedrid", "eg_verd_tha_bara_inni", "takk_fyrir_ad_lata_mig_vita", "er_halt_uti", "eg_er_ekki_med_brodda", "eg_fer_thangad"]
 
 [[scenarios]]
 id = "B7"
@@ -192,7 +192,7 @@ title = "Hotel desk"
 title_ja = "ホテルのフロント"
 setting = "Checking in and out: the room, the floor, breakfast, the Wi-Fi password, a phone charger."
 success = "Checks in under a booking, catches the room number and breakfast hours, asks the check-out time and the Wi-Fi password, and takes the code down; asks for a charger when the phone is dead."
-items = ["eg_er_med_bokun", "a_nafninu_yuki", "get_eg_fengid_lykilinn", "hvenaer_er_utritun", "hvad_er_lykilordid", "herbergi_numer_tolf", "siminn_minn_er_daudur", "attu_hledslutaeki", "hvar_get_eg_hladid_simann"]
+items = ["eg_er_med_bokun", "a_nafninu_yuki", "get_eg_fengid_lykilinn", "hvenaer_er_utritun", "hvad_er_lykilordid", "herbergi_numer_tolf", "siminn_minn_er_daudur", "attu_hledslutaeki", "hvar_get_eg_hladid_simann", "thad_er_mikill_havadi_i_herberginu", "ja_takk_ef_thad_er_haegt", "geturdu_pantad_leigubil_fyrir_mig"]
 clerk_lines = ["Á hvaða nafni?", "Herbergið er á annarri hæð.", "Útritun er klukkan ellefu."]
 respect = ["greet", "thanks"]
 
