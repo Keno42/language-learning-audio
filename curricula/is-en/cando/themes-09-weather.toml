@@ -108,3 +108,21 @@ turns = [
   { who = "partner", say = "Annað kvöld, held ég.", meaning = "Tomorrow evening, I think.", meaning_ja = "明日の夜だと思います。" },
   { who = "you", cue = "Thank her for letting you know.", cue_ja = "教えてくれたお礼を言ってください。", aim = "thank her for letting you know", aim_ja = "教えてくれたお礼を言う", say = "Takk fyrir að láta mig vita.", items = ["takk_fyrir_ad_lata_mig_vita"] },
 ]
+
+[[themes.levels]]
+# #759 batch 4 (#142's ice): slippery outside, no ice spikes, where to get them. Candidates until native-checked (#209).
+goal = "Ask your host if it's slippery outside, say you have no ice spikes, and say you'll go and buy some."
+goal_ja = "宿の人に外が滑りやすいか聞き、靴用のスパイクを持っていないと言い、買いに行くと言う。"
+partner_speaker = "native_a"  # the partner is a woman
+scene_line = "After a frosty night, you're putting on your shoes at the guesthouse door."
+scene_line_ja = "冷え込んだ夜の翌朝、ゲストハウスの玄関で靴を履いています。"
+turns = [
+  { who = "you", cue = "Ask your host if it's slippery outside.", cue_ja = "外は滑りやすいか宿の人に聞いてください。", aim = "ask if it's slippery", aim_ja = "外が滑りやすいか聞く", say = "Er hált úti?", items = ["er_halt_uti"] },
+  { who = "partner", say = "Já, mjög. Ertu með brodda?", meaning = "Yes, very. Do you have ice spikes?", meaning_ja = "ええ、とても。靴用のスパイクは持っていますか？", word_glosses = { "brodda" = { en = "ice spikes", ja = "スパイク" } }, variants = [
+      { say = "Já, það er mikil hálka. Ertu með brodda?", meaning = "Yes, it's very icy. Do you have ice spikes?", meaning_ja = "ええ、ひどく凍っています。靴用のスパイクは持っていますか？", word_glosses = { "brodda" = { en = "ice spikes", ja = "スパイク" } } },
+    ] },
+  { who = "you", cue = "Say you don't have ice spikes.", cue_ja = "スパイクは持っていないと言ってください。", aim = "say you have no ice spikes", aim_ja = "スパイクを持っていないと言う", say = "Ég er ekki með brodda.", items = ["eg_er_ekki_med_brodda"] },
+  { who = "partner", say = "Þú getur keypt þá í búðinni á horninu.", meaning = "You can buy them in the shop on the corner.", meaning_ja = "角の店で買えますよ。" },
+  { who = "you", cue = "Say you'll go there.", cue_ja = "そこに行きますと言ってください。", aim = "say you'll go there", aim_ja = "そこに行くと言う", say = "Ég fer þangað.", items = ["eg_fer_thangad"] },
+  { who = "partner", say = "Farðu varlega!", meaning = "Be careful!", meaning_ja = "気をつけてね！" },
+]

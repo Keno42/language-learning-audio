@@ -189,3 +189,30 @@ turns = [
   { who = "you", cue = "Thank him very much.", cue_ja = "丁寧にお礼を言ってください。", aim = "thank him", aim_ja = "お礼を言う", say = "Takk kærlega!", items = ["takk_kaerlega"] },
   { who = "partner", say = "Ekkert að þakka.", meaning = "You're welcome.", meaning_ja = "どういたしまして。" },  # a reaction: no gloss, so no catch takes it out of the exchange
 ]
+
+[[themes.levels]]
+# #759 batch 4: a noisy room, another room (its number heard, with two other values), a taxi ordered for the time the learner says.
+# Candidates until native-checked (#209).
+goal = "Say the room is noisy, accept another room, and ask the receptionist to order a taxi for seven tomorrow morning."
+goal_ja = "部屋がうるさいと言い、別の部屋を受け入れ、受付の人に明朝7時のタクシーを頼む。"
+partner_speaker = "native_a"  # the partner is a woman
+scene_line = "Late in the evening, you go down to the front desk."
+scene_line_ja = "夜遅く、フロントに下りていきます。"
+turns = [
+  { who = "you", cue = "Tell the receptionist it's very noisy in the room.", cue_ja = "部屋がとてもうるさいと受付の人に伝えてください。", aim = "say the room is noisy", aim_ja = "部屋がうるさいと言う", say = "Það er mikill hávaði í herberginu.", items = ["thad_er_mikill_havadi_i_herberginu"] },
+  { who = "partner", say = "Æ, leiðinlegt. Viltu fá annað herbergi?", meaning = "Oh, I'm sorry. Would you like another room?", meaning_ja = "あら、すみません。別の部屋にしますか？", variants = [
+      { say = "Æ, því miður. Viltu fá annað herbergi?", meaning = "Oh, I'm sorry. Would you like another room?", meaning_ja = "あら、申し訳ありません。別の部屋にしますか？" },
+    ] },
+  { who = "you", cue = "Say yes please, if that's possible.", cue_ja = "できればお願いしますと言ってください。", aim = "accept another room", aim_ja = "別の部屋をお願いする", say = "Já takk, ef það er hægt.", items = ["ja_takk_ef_thad_er_haegt"] },
+  { who = "partner", say = "Herbergi númer tuttugu er laust.", meaning = "Room number twenty is free.", meaning_ja = "20号室が空いています。", probes = [{ kind = "number", answer = "númer tuttugu", meanings = { en = "number twenty", ja = "20号室" } }], variants = [
+      { say = "Herbergi númer fimmtán er laust.", meaning = "Room number fifteen is free.", meaning_ja = "15号室が空いています。", probes = [{ kind = "number", answer = "númer fimmtán", meanings = { en = "number fifteen", ja = "15号室" } }] },
+      { say = "Herbergi númer átta er laust.", meaning = "Room number eight is free.", meaning_ja = "8号室が空いています。", probes = [{ kind = "number", answer = "númer átta", meanings = { en = "number eight", ja = "8号室" } }] },
+    ] },
+  { who = "you", cue = "Ask her if she can order a taxi for you.", cue_ja = "タクシーを呼んでもらえるか受付の人に聞いてください。", aim = "ask for a taxi", aim_ja = "タクシーを頼む", say = "Geturðu pantað leigubíl fyrir mig?", items = ["geturdu_pantad_leigubil_fyrir_mig"] },
+  { who = "partner", say = "Já, ekkert mál. Klukkan hvað?", meaning = "Yes, no problem. What time?", meaning_ja = "はい、大丈夫です。何時にしますか？", variants = [
+      { say = "Já, auðvitað. Hvenær viltu fara?", meaning = "Yes, of course. When do you want to leave?", meaning_ja = "はい、もちろん。何時に出発しますか？" },
+    ] },
+  { who = "you", cue = "Say at seven tomorrow morning.", cue_ja = "明日の朝7時にと言ってください。", aim = "say when you need it", aim_ja = "必要な時刻を言う", say = "Klukkan sjö í fyrramálið.", items = ["klukkan_time", "sjo", "i_fyrramalid"] },
+  { who = "partner", say = "Allt í lagi, ég panta hann.", meaning = "All right, I'll book it.", meaning_ja = "わかりました、手配しておきます。", variants = [{ say = "Ekkert mál, ég panta hann fyrir þig.", meaning = "No problem, I'll book it for you.", meaning_ja = "大丈夫です、手配しておきますね。" }] },
+  { who = "you", cue = "Thank her very much.", cue_ja = "丁寧にお礼を言ってください。", aim = "thank her", aim_ja = "お礼を言う", say = "Takk kærlega.", items = ["takk_kaerlega"] },
+]

@@ -851,3 +851,105 @@ topics = ["arrangements"]
 chunks = ["að hittast", "eigum við að hittast", "Hvar eigum við að hittast?"]
 situation = "Your friend wants to meet tomorrow. Ask her where you should meet."
 situation_ja = "友達が明日会いたいと言っています。どこで会うか友達に聞いてください。"
+
+# #759 batch 4: the new items of hotel 8, town 7 and weather 6. Candidates until native-checked (#209).
+[[items]]
+id = "thad_er_mikill_havadi_i_herberginu"
+kind = "phrase"
+target = "Það er mikill hávaði í herberginu."
+meaning = "It's very noisy in the room."
+meaning_ja = "部屋がとてもうるさいです。"
+literal = "There is a lot of noise in the room."
+literal_ja = "部屋に大きな騒音があります。"
+difficulty = 4
+topics = ["accommodation"]
+chunks = ["mikill hávaði", "í herberginu", "Það er mikill hávaði í herberginu."]
+situation = "Music from the bar downstairs keeps you awake. Tell the receptionist it's very noisy in the room."
+situation_ja = "下のバーの音楽で眠れません。受付の人に部屋がとてもうるさいと伝えてください。"
+
+[[items]]
+id = "ja_takk_ef_thad_er_haegt"
+kind = "phrase"
+target = "Já takk, ef það er hægt."
+meaning = "Yes please, if that's possible."
+meaning_ja = "はい、できればお願いします。"
+difficulty = 3
+topics = ["accommodation", "social"]
+chunks = ["ef það er hægt", "Já takk, ef það er hægt."]
+situation = "The receptionist offers you another room. Say yes please, if that's possible."
+situation_ja = "受付の人が別の部屋を勧めてくれました。できればお願いしますと言ってください。"
+
+[[items]]
+id = "geturdu_pantad_leigubil_fyrir_mig"
+kind = "phrase"
+target = "Geturðu pantað leigubíl fyrir mig?"
+meaning = "Can you order a taxi for me?"
+meaning_ja = "タクシーを手配してもらえますか？"
+difficulty = 4
+topics = ["accommodation", "transport"]
+chunks = ["pantað leigubíl", "leigubíl fyrir mig", "Geturðu pantað leigubíl fyrir mig?"]
+prereqs = ["leigubil"]
+situation = "You have an early bus to catch tomorrow. Ask the receptionist if she can order a taxi for you."
+situation_ja = "明日は早いバスに乗ります。受付の人にタクシーを呼んでもらえるか聞いてください。"
+
+[[items]]
+id = "er_posthusid_opid_i_dag"
+kind = "phrase"
+target = "Er pósthúsið opið í dag?"
+meaning = "Is the post office open today?"
+meaning_ja = "郵便局は今日開いていますか？"
+difficulty = 3
+topics = ["directions", "time"]
+prereqs = ["posthusid"]
+situation = "You want to send postcards home. Ask a passer-by if the post office is open today."
+situation_ja = "絵はがきを家に送りたいです。通りがかりの人に郵便局が今日開いているか聞いてください。"
+
+[[items]]
+id = "hvar_get_eg_keypt_frimerki"
+kind = "phrase"
+target = "Hvar get ég keypt frímerki?"
+meaning = "Where can I buy stamps?"
+meaning_ja = "切手はどこで買えますか？"
+difficulty = 3
+topics = ["directions", "shopping"]
+chunks = ["keypt frímerki", "Hvar get ég keypt frímerki?"]
+situation = "The post office is closed, and you have postcards to send. Ask where you can buy stamps."
+situation_ja = "郵便局は閉まっていますが、送りたい絵はがきがあります。切手はどこで買えるか聞いてください。"
+
+[[items]]
+id = "er_halt_uti"
+kind = "phrase"
+target = "Er hált úti?"
+meaning = "Is it slippery outside?"
+meaning_ja = "外は滑りやすいですか？"
+difficulty = 3
+topics = ["weather"]
+chunks = ["hált", "Er hált úti?"]
+situation = "It froze last night. Ask your host if it's slippery outside."
+situation_ja = "昨夜は凍りました。宿の人に外は滑りやすいか聞いてください。"
+
+[[items]]
+id = "eg_er_ekki_med_brodda"
+kind = "phrase"
+not_instance = true  # «Ég er með {condition}» says an illness; ice spikes are only the same words (#333)
+target = "Ég er ekki með brodda."
+meaning = "I don't have ice spikes."
+meaning_ja = "靴用のスパイクは持っていません。"
+literal = "I am not with spikes."
+literal_ja = "スパイクを持っていません。"
+difficulty = 4
+topics = ["weather"]
+chunks = ["brodda", "með brodda", "Ég er ekki með brodda."]
+situation = "Your host asks if you have spikes for your shoes. Say you don't have ice spikes."
+situation_ja = "宿の人が靴用のスパイクを持っているか聞きました。持っていないと言ってください。"
+
+[[items]]
+id = "eg_fer_thangad"
+kind = "phrase"
+target = "Ég fer þangað."
+meaning = "I'll go there."
+meaning_ja = "そこに行きます。"
+difficulty = 2
+topics = ["directions"]
+situation = "Your host tells you the shop on the corner sells ice spikes. Say you'll go there."
+situation_ja = "宿の人が角の店でスパイクを売っていると教えてくれました。そこに行きますと言ってください。"

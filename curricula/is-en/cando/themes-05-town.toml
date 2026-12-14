@@ -141,3 +141,23 @@ turns = [
   { who = "partner", say = "Gangi þér vel!", meaning = "Good luck!", meaning_ja = "お気をつけて！", variants = [{ say = "Góða ferð!", meaning = "Have a good trip!", meaning_ja = "よい旅を！" }] },
   { who = "you", cue = "Thank him.", cue_ja = "お礼を言ってください。", aim = "thank him", aim_ja = "お礼を言う", say = "Takk.", items = ["takk"] },
 ]
+
+[[themes.levels]]
+# #759 batch 4: postcards to send: the cash machine, the post office closed, where to buy stamps. Candidates until native-checked (#209).
+goal = "Ask where the nearest cash machine is, whether the post office is open today, and where you can buy stamps."
+goal_ja = "一番近いATMの場所、郵便局が今日開いているか、切手をどこで買えるか聞く。"
+scene_line = "You're in town with postcards to send, and you stop a passer-by."
+scene_line_ja = "送りたい絵はがきを持って町にいます。通りがかりの人に声をかけます。"
+turns = [
+  { who = "you", cue = "Ask the passer-by where the nearest cash machine is.", cue_ja = "一番近いATMはどこか通りがかりの人に聞いてください。", aim = "ask where the nearest cash machine is", aim_ja = "一番近いATMの場所を聞く", say = "Afsakið, hvar er næsti hraðbanki?", items = ["afsakid", "hvar_er_naesti_hradbanki"] },
+  { who = "partner", say = "Í bankanum, hinum megin við götuna.", meaning = "At the bank, on the other side of the street.", meaning_ja = "道の向こう側の銀行にあります。", variants = [
+      { say = "Við hliðina á kirkjunni.", meaning = "Next to the church.", meaning_ja = "教会の隣です。" },
+    ] },
+  { who = "you", cue = "Ask him if the post office is open today.", cue_ja = "郵便局が今日開いているか聞いてください。", aim = "ask if the post office is open", aim_ja = "郵便局が開いているか聞く", say = "Er pósthúsið opið í dag?", items = ["er_posthusid_opid_i_dag"] },
+  { who = "partner", say = "Nei, það er lokað á sunnudögum.", meaning = "No, it's closed on Sundays.", meaning_ja = "いいえ、日曜日は閉まっています。", word_glosses = { "sunnudögum" = { en = "Sundays", ja = "日曜日" } } },
+  { who = "you", cue = "Ask him where you can buy stamps.", cue_ja = "切手はどこで買えるか聞いてください。", aim = "ask where to buy stamps", aim_ja = "切手をどこで買えるか聞く", say = "Hvar get ég keypt frímerki?", items = ["hvar_get_eg_keypt_frimerki"] },
+  { who = "partner", say = "Í bókabúðinni við torgið.", meaning = "In the bookshop on the square.", meaning_ja = "広場の本屋さんで買えます。", word_glosses = { "bókabúðinni" = { en = "the bookshop", ja = "本屋" } }, variants = [
+      { say = "Í búðinni á horninu.", meaning = "In the shop on the corner.", meaning_ja = "角の店で買えます。" },
+    ] },
+  { who = "you", cue = "Thank him.", cue_ja = "お礼を言ってください。", aim = "thank him", aim_ja = "お礼を言う", say = "Takk.", items = ["takk"] },
+]
