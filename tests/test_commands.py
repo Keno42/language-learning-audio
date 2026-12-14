@@ -805,6 +805,41 @@ class CommandTests(unittest.TestCase):
         b._intro_command(sc, becomes)
         self.assertEqual([g.text for g in sc.segments if g.type == "narrate" and g.text.startswith("It means")], ["It means: Becomes."])
 
+    def test_a_noun_choice_says_the_form_it_names_in_icelandic_once_taught(self):
+        """#429 step 30: the form a noun choice names after its sentence, «Here it is «bankanum».», is said «Hér er það» and the form once taught,
+        the English line after it in the lesson that teaches it and the next; before, the English line alone. Its teaching says what it means
+        without the slot («It means: Here it is.»)."""
+        item = next(i for i in self.cur.items if i.command == "noun_choice_form")
+        bank = [(self.cur.by_id["bankinn"], "nom", "Hvar er bankinn?", "How do you say: Where is the bank?", None),
+                (self.cur.by_id["bankanum"], "dat", "Ég er að leita að bankanum.", "How do you say: I'm looking for the bank.", None)]
+
+        def said(taught_in):
+            learner = LearnerState("is", "en", "A1")
+            learner.lessons_completed = 60
+            if taught_in is not None:
+                learner.items[item.id] = ItemState(stage="meaning", successes=2, recalled=2, last_outcome="recalled", introduced_lesson=taught_in)
+            b = builder(self.cur, learner=learner)
+            sc = Script(61, "t", "is", "en")
+            b.noun_choice(sc, bank)
+            return [(g.type, g.text) for g in sc.segments if g.type != "pause"]
+
+        got = said(50)
+        k = got.index(("speak", "Ég er að leita að bankanum."))
+        self.assertEqual(got[k + 1:k + 3], [("speak", item.target), ("speak", "bankanum")], "«Hér er það» «bankanum»")
+        self.assertEqual(sum(1 for g in got if g == ("speak", item.target)), 2, "once for each form")
+        self.assertFalse(any(t == "narrate" and x.startswith("Here it is") for t, x in got), "taught two lessons ago: no English")
+        got = said(60)
+        k = got.index(("speak", "Hvar er bankinn?"))
+        self.assertEqual(got[k + 1:k + 3], [("speak", item.target), ("narrate", "Here it is")], "the lesson after: the English line after it")
+        got = said(None)
+        self.assertNotIn(("speak", item.target), got, "not taught: the English as before")
+        self.assertIn(("narrate", "Here it is"), got)
+
+        b = builder(self.cur, learner=LearnerState("is", "en", "A1"))
+        sc = Script(61, "t", "is", "en")
+        b._intro_command(sc, item)
+        self.assertEqual([g.text for g in sc.segments if g.type == "narrate" and g.text.startswith("It means")], ["It means: Here it is."])
+
     def test_a_framed_cue_keeps_its_claim_about_the_sentence(self):
         """Review of #557: once «Segðu:» had played, «Now something you haven't heard yet.» «Segðu:» «I need a taxi.» failed the novelty check,
         the instruction taken for the sentence the claim points at. An instruction said in Icelandic is not a line of the lesson."""
@@ -1284,7 +1319,7 @@ class CommandTests(unittest.TestCase):
                                  "komid_ad_ther_command", "bua_til_setninguna_command", "setning_sem_thu_kannt_command",
                                  "sem_karlmadur_command", "sem_kona_command", "ein_tala_olikar_myndir_command",
                                  "eitt_nafnord_tvaer_myndir_command", "ein_sogn_adrir_gerendur_command", "sognin_er_command", "med_ordinu_command",
-                                 "breytist_i_command"],
+                                 "breytist_i_command", "her_er_thad_command"],
                          "lesson 54's then lesson 57's, by how often the lessons say them")
         learner = LearnerState("is", "en", "A1")
         for i in ("endurtaktu", "hlustadu"):

@@ -1423,7 +1423,7 @@ class Builder:
         for it, case, sentence, _, frame in lines:
             self._speak(sc, ex, sentence)
             self._beat(sc, ex)
-            self._speak_note_text(sc, ex, self.prompts.get("noun_choice_form", form=it.target))
+            self._here_line(sc, ex, it.target)
             if not (sc.segments and sc.segments[-1].type == "pause"):
                 self._beat(sc, ex)
             if frame is not None and frame.form_reason and frame.id not in self.form_reasons_said:
@@ -1508,6 +1508,20 @@ class Builder:
         English line after it while ``command_support`` holds; the same form kept («The verb stays «fer».») is said in the learner's language."""
         line = self.prompts.get("subject_verb_same" if same else "subject_verb", form=form)
         item = None if same else self.command_item("subject_verb")
+        if item is None:
+            self._speak_note_text(sc, ex, line)
+            return
+        self._speak(sc, ex, item.target, speaker=COMMAND_VOICE, role="command")
+        if self.command_support(item):
+            self._speak_note_text(sc, ex, line)
+        else:
+            self._speak(sc, ex, form)
+
+    def _here_line(self, sc: Script, ex: Exercise, form: str) -> None:
+        """The form a noun choice names after its sentence, «Here it is «bókum».», said «Hér er það» and the form once taught (#429 step 30), a
+        sentence, not a heading (lesson 85's remark), with the English line after it while ``command_support`` holds."""
+        line = self.prompts.get("noun_choice_form", form=form)
+        item = self.command_item("noun_choice_form")
         if item is None:
             self._speak_note_text(sc, ex, line)
             return

@@ -157,7 +157,7 @@ with_word = "With the word «{word}»:"  # #429 step 28: «Með orðinu:», said
 form_becomes = "becomes «{form}»."  # #429 step 29: «breytist í», said once taught between the two forms of «With «miða», «þrír» becomes «þrjá».»
 # #528 step 2: the noun by its frame
 noun_choice_intro = "One noun, different forms: its form follows the words around it."
-noun_choice_form = "Here it is «{form}»."  # the owner, 2026-11-16: the form, no grammatical term
+noun_choice_form = "Here it is «{form}»."  # the owner, 2026-11-16: the form, no grammatical term; #429 step 30: «Hér er það» and the form, once taught
 contrast_intro = "One noun, two forms."  # lesson 62: the contrast opens with a line of its own, as the other form work does; said as «Eitt nafnorð, tvær myndir.» once taught (#429 step 26)
 contrast_like = "Like «{like}»."  # #548: the sentence a contrast's line is like, one the learner knows
 contrast_answer = "Answer now."  # #429 step 17: said as «Svaraðu núna.» once taught

@@ -760,3 +760,18 @@ meaning_spoken_ja = "指示：…になります"
 difficulty = 1
 topics = ["instructions"]
 command = "form_becomes"
+
+# #429 step 30: the form a noun choice names after its sentence, said once taught in place of the English «Here it is «bókum».» (18 lines in
+# lessons 86–115 on the replay of lesson 86's export, the most frequent English line with a slot left after step 29's): «Hér er það» and the
+# form, a sentence, not a heading. Candidates until native-checked (#209).
+[[items]]
+id = "her_er_thad_command"
+kind = "phrase"
+target = "Hér er það"
+meaning = "the instruction \"Here it is\""
+meaning_ja = "指示の「ここでは」"
+meaning_spoken = "An instruction: Here it is"
+meaning_spoken_ja = "指示：ここでは"
+difficulty = 1
+topics = ["instructions"]
+command = "noun_choice_form"
