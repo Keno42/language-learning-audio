@@ -112,11 +112,14 @@ In order:
    («With «miða»: «tvo».») and the subject choice («With «við», we:»), 141 times in lessons 84–113 on the replay of lesson 84's export, said «Með
    orðinu:» and the word (then the form the line names) once taught; taught in lesson 101 on the replay, 41 of the 52 «With» lines of lessons 103–113
    in Icelandic. Lesson 85 (LLA `7d16ae2`) taught «Að lokum: nýtt efni dagsins.» and said 161 instructor lines in Icelandic; its remark, that «To
-   finish: today's new material» sounds unnatural read aloud, names the instructions written as headings (#429). **Step 29 (#752):** the number
+   finish: today's new material» sounds unnatural read aloud, names the instructions written as headings (#429). **Built, step 29 (#752):** the number
    choice's changed form, «With «miða», «þrír» becomes «þrjá».» (48 times in lessons 85–114 on the replay of lesson 85's export), said «Með orðinu:»
    «miða», then «þrír» «breytist í» «þrjá», the change as a sentence, once taught; taught in lesson 102 on the replay, the 11 changed forms of lessons
-   104–114 in Icelandic. **Then (step 30):** the noun choice's «Here it is «…».», 20 times in lessons 85–114, the most frequent English line with a slot
-   left once step 29 is built.
+   104–114 in Icelandic. Lesson 86 (LLA `fcbea0e`) taught the closing's announcement reworded as a sentence, «Að lokum förum við yfir nýja efnið.»
+   (#756), and said 150 instructor lines in Icelandic, with no remark. **Step 30 (#758):** the noun choice's «Here it is «…».» (18 times in lessons
+   86–115 on the replay of lesson 86's export), said «Hér er það» and the form once taught; taught in lesson 104 on the replay, the 8 lines of lessons
+   110–113 in Icelandic, lessons 86–103 byte-identical to main. **Then (step 31):** «Now another situation.», the most frequent fixed instruction
+   left in English (22 times in lessons 86–115).
 2. **Forms as choices (#528, owner 2026-11-12).** «New material should not be more numbers, colours and words to memorise; I want to feel a
    coach who makes me choose the right case and the right verb form.» The course itself is one-sided: of 256 sentences that open with a
    subject pronoun, 207 say «ég»; «vilja», «þurfa» and «eiga» exist in one form; the learner has two forms of three nouns. **Built, step 1 (#531):** the

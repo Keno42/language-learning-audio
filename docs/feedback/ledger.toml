@@ -1378,7 +1378,7 @@ who = "main"
 text = "«To finish: today's new material», thought about, sounds unnatural read aloud. (The closing's announcement, «Að lokum: nýtt efni dagsins.», #429 step 18, taught in this lesson as «It means: To finish: today's new material.»: an instruction written as a heading, a label and a colon, as «Markmið dagsins:», «Sögnin er:» and «Með orðinu:» are. Its English and its Icelandic say the same words, so both are headings read aloud.)"
 family = "note-by-ear"
 class = "precision"
-answered_by = []
+answered_by = ["#756"]
 
 [[lesson.remarks]]
 who = "main"
@@ -1392,7 +1392,14 @@ who = "main"
 text = "How «gaman» and «skemmtilegt» are used differently is unclear. (Lesson 85 said «Ég hef gaman af …» eleven times, «Mér finnst gaman að …» and «Gaman að heyra.», and the partner's «Hvað finnst þér skemmtilegt?» answered with «Ég hef gaman af fótbolta.»; nothing says that «gaman» comes in set frames («Það er gaman», «Ég hef gaman af …», «Mér finnst gaman að …») and «skemmtilegt» says what a thing is like («Þetta er skemmtilegt.»).)"
 family = "form-why"
 class = "twenty"
-answered_by = []
+answered_by = ["#755"]
+
+[[lesson]]
+n = 86
+form = true
+load = "right"
+built = ["#752", "#756"]
+long_run = ["#752"]
 
 # Built changes: the rows of the §8 table after lesson 50, in its order
 
@@ -2725,7 +2732,7 @@ issue = ["#327"]
 pr = ["#726"]
 family = "scene-first"
 first_heard = 83
-heard = "lesson 83 played the family's first level and the farewell's first, lesson 84 the pool's second, lesson 85 the family's second; none held the day's new items"
+heard = "lesson 83 played the family's first level and the farewell's first, lesson 84 the pool's second, lesson 85 the family's second, lesson 86 the restaurant's second; none held the day's new items"
 
 [[change]]
 title = "a form-work block's opening, «One number, different forms: …» / «One noun, two forms.», in Icelandic once taught (#429 step 26: #730)"
@@ -2758,3 +2765,17 @@ title = "the word a form choice turns on, «With «…»», said «Með orðinu:
 issue = ["#429"]
 pr = ["#747"]
 family = "instruction-language"
+
+[[change]]
+title = "a number's changed form, «With «miða», «þrír» becomes «þrjá».», said «Með orðinu:» «miða», «þrír» «breytist í» «þrjá» once taught (#429 step 29: #752)"
+issue = ["#429"]
+pr = ["#752"]
+family = "instruction-language"
+
+[[change]]
+title = "the closing's announcement as a sentence, «Að lokum förum við yfir nýja efnið.», taught again (#429: #756)"
+issue = ["#429"]
+pr = ["#756"]
+family = "note-by-ear"
+first_heard = 86
+heard = "taught at the start of lesson 86 and said before its closing review; no remark"
