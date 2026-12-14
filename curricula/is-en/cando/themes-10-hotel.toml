@@ -191,10 +191,10 @@ turns = [
 ]
 
 [[themes.levels]]
-# #759 batch 4: a noisy room, another room (its number heard, with two other values), a taxi ordered for the morning (its time heard, with
-# two other values). Candidates until native-checked (#209).
-goal = "Say the room is noisy, accept another room, and ask the receptionist to order a taxi."
-goal_ja = "部屋がうるさいと言い、別の部屋を受け入れ、受付の人にタクシーを呼んでもらう。"
+# #759 batch 4: a noisy room, another room (its number heard, with two other values), a taxi ordered for the time the learner says.
+# Candidates until native-checked (#209).
+goal = "Say the room is noisy, accept another room, and ask the receptionist to order a taxi for seven tomorrow morning."
+goal_ja = "部屋がうるさいと言い、別の部屋を受け入れ、受付の人に明朝7時のタクシーを頼む。"
 partner_speaker = "native_a"  # the partner is a woman
 scene_line = "Late in the evening, you go down to the front desk."
 scene_line_ja = "夜遅く、フロントに下りていきます。"
@@ -209,9 +209,10 @@ turns = [
       { say = "Herbergi númer átta er laust.", meaning = "Room number eight is free.", meaning_ja = "8号室が空いています。", probes = [{ kind = "number", answer = "númer átta", meanings = { en = "number eight", ja = "8号室" } }] },
     ] },
   { who = "you", cue = "Ask her if she can order a taxi for you.", cue_ja = "タクシーを呼んでもらえるか受付の人に聞いてください。", aim = "ask for a taxi", aim_ja = "タクシーを頼む", say = "Geturðu pantað leigubíl fyrir mig?", items = ["geturdu_pantad_leigubil_fyrir_mig"] },
-  { who = "partner", say = "Já, ekkert mál. Hann kemur klukkan sjö í fyrramálið.", meaning = "Yes, no problem. It comes at seven tomorrow morning.", meaning_ja = "はい、大丈夫です。明朝7時に来ます。", probes = [{ kind = "time", answer = "klukkan sjö", meanings = { en = "seven o'clock", ja = "7時" } }], variants = [
-      { say = "Já, ekkert mál. Hann kemur klukkan sex í fyrramálið.", meaning = "Yes, no problem. It comes at six tomorrow morning.", meaning_ja = "はい、大丈夫です。明朝6時に来ます。", probes = [{ kind = "time", answer = "klukkan sex", meanings = { en = "six o'clock", ja = "6時" } }] },
-      { say = "Já, ekkert mál. Hann kemur klukkan átta í fyrramálið.", meaning = "Yes, no problem. It comes at eight tomorrow morning.", meaning_ja = "はい、大丈夫です。明朝8時に来ます。", probes = [{ kind = "time", answer = "klukkan átta", meanings = { en = "eight o'clock", ja = "8時" } }] },
+  { who = "partner", say = "Já, ekkert mál. Klukkan hvað?", meaning = "Yes, no problem. What time?", meaning_ja = "はい、大丈夫です。何時にしますか？", variants = [
+      { say = "Já, auðvitað. Hvenær viltu fara?", meaning = "Yes, of course. When do you want to leave?", meaning_ja = "はい、もちろん。何時に出発しますか？" },
     ] },
+  { who = "you", cue = "Say at seven tomorrow morning.", cue_ja = "明日の朝7時にと言ってください。", aim = "say when you need it", aim_ja = "必要な時刻を言う", say = "Klukkan sjö í fyrramálið.", items = ["klukkan_time", "sjo", "i_fyrramalid"] },
+  { who = "partner", say = "Allt í lagi, ég panta hann.", meaning = "All right, I'll book it.", meaning_ja = "わかりました、手配しておきます。", variants = [{ say = "Ekkert mál, ég panta hann fyrir þig.", meaning = "No problem, I'll book it for you.", meaning_ja = "大丈夫です、手配しておきますね。" }] },
   { who = "you", cue = "Thank her very much.", cue_ja = "丁寧にお礼を言ってください。", aim = "thank her", aim_ja = "お礼を言う", say = "Takk kærlega.", items = ["takk_kaerlega"] },
 ]
