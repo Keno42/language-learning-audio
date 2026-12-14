@@ -133,7 +133,7 @@ turns = [
   { who = "you", cue = "Tell her you're lactose intolerant.", cue_ja = "乳糖不耐症だと店員に伝えてください。", aim = "say you're lactose intolerant", aim_ja = "乳糖不耐症だと言う", say = "Ég er með mjólkuróþol.", items = ["eg_er_med_matarofnaemi"] },
   { who = "partner", say = "Allt í lagi. Haframjólkin er líka þarna.", meaning = "All right. The oat milk is there too.", meaning_ja = "わかりました。オーツミルクもそこにありますよ。", word_glosses = { "haframjólkin" = { en = "the oat milk", ja = "オーツミルク" } } },
   { who = "you", cue = "Hold up a bread and ask her if it's gluten-free.", cue_ja = "パンを見せて、グルテンフリーか店員に聞いてください。", aim = "ask if it's gluten-free", aim_ja = "グルテンフリーか聞く", say = "Er þetta glútenlaust?", items = ["er_thetta_glutenlaust"] },
-  { who = "partner", say = "Nei, en glútenlausa brauðið er þarna.", meaning = "No, but the gluten-free bread is over there.", meaning_ja = "いいえ、でもグルテンフリーのパンはあそこです。", variants = [
+  { who = "partner", say = "Nei, en það er glútenlaust brauð þarna.", meaning = "No, but there's gluten-free bread over there.", meaning_ja = "いいえ、でもあそこにグルテンフリーのパンがありますよ。", variants = [
       { say = "Já, það er glútenlaust.", meaning = "Yes, it's gluten-free.", meaning_ja = "はい、グルテンフリーです。" },
     ] },
   { who = "you", cue = "Say great, thanks.", cue_ja = "よかった、ありがとうと言ってください。", aim = "say great, thanks", aim_ja = "よかった、ありがとうと言う", say = "Frábært, takk.", items = ["frabaert", "takk"] },
