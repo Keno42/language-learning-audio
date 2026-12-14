@@ -521,3 +521,83 @@ requires = ["hvernig_verdur_vedrid_a_morgun", "thetta_reddast", "eg_tharf_ulpu",
   partner = "Gott. Góða nótt!"
   partner_meaning = "Good. Good night!"
   partner_meaning_ja = "いいね。おやすみ！"
+
+# #759 batch 1: the winter levels' new items (weather levels 4 and 5). Candidates until native-checked (#209).
+[[items]]
+id = "hvar_er_best_ad_sja_thau"
+kind = "phrase"
+target = "Hvar er best að sjá þau?"
+meaning = "Where is the best place to see them?"
+meaning_ja = "どこで見るのが一番いいですか？"
+literal = "Where is it best to see them?"
+literal_ja = "どこでそれらを見るのが一番いいですか？"
+difficulty = 4
+topics = ["weather", "nature"]
+chunks = ["að sjá þau", "best að sjá þau", "Hvar er best að sjá þau?"]
+situation = "Your host says the northern lights are forecast tonight. Ask her where the best place to see them is."
+situation_ja = "宿の人が今夜はオーロラの予報だと言いました。どこで見るのが一番いいか聞いてください。"
+
+[[items]]
+id = "tharf_eg_ad_klaeda_mig_vel"
+kind = "phrase"
+target = "Þarf ég að klæða mig vel?"
+meaning = "Do I need to dress warmly?"
+meaning_ja = "暖かい服装が必要ですか？"
+literal = "Do I need to dress myself well?"
+literal_ja = "よく服を着る必要がありますか？"
+difficulty = 4
+topics = ["weather"]
+chunks = ["klæða mig", "klæða mig vel", "Þarf ég að klæða mig vel?"]
+situation = "You're going out to watch the northern lights at night. Ask your host if you need to dress warmly."
+situation_ja = "夜にオーロラを見に出かけます。暖かい服装が必要か聞いてください。"
+
+[[items]]
+id = "er_haettulegt_ad_keyra"
+kind = "phrase"
+target = "Er hættulegt að keyra?"
+meaning = "Is it dangerous to drive?"
+meaning_ja = "運転するのは危ないですか？"
+difficulty = 3
+topics = ["weather", "transport"]
+chunks = ["hættulegt", "Er hættulegt að keyra?"]
+situation = "There's a storm warning for tomorrow, and you planned to drive. Ask your host if it's dangerous to drive."
+situation_ja = "明日は嵐の警報が出ていて、あなたは車で出かける予定でした。運転するのは危ないか聞いてください。"
+
+[[items]]
+id = "hvenaer_laegir"
+kind = "phrase"
+target = "Hvenær lægir?"
+meaning = "When will the wind drop?"
+meaning_ja = "風はいつおさまりますか？"
+literal = "When does it calm?"
+literal_ja = "いつ静まりますか？"
+difficulty = 3
+topics = ["weather"]
+situation = "A storm is blowing outside. Ask when the wind will drop."
+situation_ja = "外は嵐です。風はいつおさまるか聞いてください。"
+
+[[items]]
+id = "eg_verd_tha_bara_inni"
+kind = "phrase"
+target = "Ég verð þá bara inni."
+meaning = "Then I'll just stay in."
+meaning_ja = "じゃあ、中にいることにします。"
+literal = "I'll then just be inside."
+literal_ja = "それなら、ただ中にいます。"
+difficulty = 4
+topics = ["weather"]
+chunks = ["bara inni", "Ég verð þá bara inni."]
+situation = "Your host says it's best not to drive in the storm. Say that then you'll just stay in."
+situation_ja = "宿の人が嵐の中は運転しない方がいいと言いました。じゃあ中にいることにすると言ってください。"
+
+[[items]]
+id = "takk_fyrir_ad_lata_mig_vita"
+kind = "phrase"
+target = "Takk fyrir að láta mig vita."
+meaning = "Thanks for letting me know."
+meaning_ja = "教えてくれてありがとう。"
+difficulty = 4
+topics = ["weather", "social"]
+chunks = ["láta mig vita", "Takk fyrir að láta mig vita."]
+situation = "Your host has told you about tomorrow's storm warning. Thank her for letting you know."
+situation_ja = "宿の人が明日の嵐の警報を教えてくれました。教えてくれたお礼を言ってください。"

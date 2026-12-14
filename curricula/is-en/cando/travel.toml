@@ -131,9 +131,8 @@ tier = "B"
 title = "Museum"
 title_ja = "博物館"
 setting = "The ticket desk and the exhibition."
-success = "Buys tickets, asks about photos and closing time, and whether a guide or a text is in English."
-items = ["safnid", "fara_a_safnid", "kaupa_mida", "mida", "count_mida_takk", "einn_mida_takk", "thrja_mida", "ma_eg_taka_mynd", "hvenaer_lokar", "er_thetta_a_ensku"]
-missing = ["the cloakroom"]
+success = "Buys tickets, finds the cloakroom, asks about photos and closing time and whether a guide or a text is in English, and asks a guide how old a thing is."
+items = ["safnid", "fara_a_safnid", "kaupa_mida", "mida", "count_mida_takk", "einn_mida_takk", "thrja_mida", "ma_eg_taka_mynd", "hvenaer_lokar", "er_thetta_a_ensku", "hvar_er_fatahengid", "er_leidsogn_a_ensku", "hvad_er_thetta_gamalt", "thetta_er_mjog_ahugavert", "hvar_er_safnbudin"]
 respect = ["greet", "thanks"]
 
 [[scenarios]]
@@ -183,8 +182,8 @@ tier = "B"
 title = "Winter talk and safety"
 title_ja = "冬の話題と安全"
 setting = "Cold, wind, ice, darkness, closed roads."
-success = "Comments on the weather and understands warnings about ice and closures."
-items = ["kalt", "rok", "snjor", "halka", "thad_snjoar", "thad_er_svo_kalt", "mer_er_kalt", "thad_er_dimmt_uti", "thad_er_halka", "er_vegurinn_opinn", "vegurinn_er_lokadur", "eg_tharf_ulpu"]
+success = "Comments on the weather, understands warnings about ice, storms and closures, and asks where and how to watch the northern lights."
+items = ["kalt", "rok", "snjor", "halka", "thad_snjoar", "thad_er_svo_kalt", "mer_er_kalt", "thad_er_dimmt_uti", "thad_er_halka", "er_vegurinn_opinn", "vegurinn_er_lokadur", "eg_tharf_ulpu", "hvar_er_best_ad_sja_thau", "tharf_eg_ad_klaeda_mig_vel", "er_haettulegt_ad_keyra", "hvenaer_laegir", "eg_verd_tha_bara_inni", "takk_fyrir_ad_lata_mig_vita"]
 
 [[scenarios]]
 id = "B7"
