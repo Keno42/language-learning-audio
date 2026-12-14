@@ -209,3 +209,24 @@ turns = [
   { who = "partner", say = "Já, auðvitað!", meaning = "Yes, of course!", meaning_ja = "ええ、もちろん！" },
   { who = "you", cue = "Thank him very much.", cue_ja = "丁寧にお礼を言ってください。", aim = "thank him", aim_ja = "お礼を言う", say = "Takk kærlega!", items = ["takk_kaerlega"] },
 ]
+
+[[themes.levels]]
+# #759 batch 2: on the coach, when you get back (a time heard, with two other values) and a stop on the way. Candidates until native-checked
+# (#209).
+goal = "On the coach, ask the guide when you get back and if there's a stop on the way."
+goal_ja = "ツアーバスで、ガイドにいつ戻るか、途中で休憩があるか聞く。"
+partner_speaker = "native_a"  # the partner is a woman
+scene_line = "On the coach, the guide walks down the aisle."
+scene_line_ja = "ツアーバスの中で、ガイドが通路を歩いてきます。"
+turns = [
+  { who = "you", cue = "Ask the guide when you get back.", cue_ja = "いつ戻るかガイドに聞いてください。", aim = "ask when you get back", aim_ja = "いつ戻るか聞く", say = "Hvenær komum við til baka?", items = ["hvenaer_komum_vid_til_baka"] },
+  { who = "partner", say = "Um klukkan sjö.", meaning = "At about seven o'clock.", meaning_ja = "7時ごろです。", probes = [{ kind = "time", answer = "klukkan sjö", meanings = { en = "seven o'clock", ja = "7時" } }], variants = [
+      { say = "Um klukkan sex.", meaning = "At about six o'clock.", meaning_ja = "6時ごろです。", probes = [{ kind = "time", answer = "klukkan sex", meanings = { en = "six o'clock", ja = "6時" } }] },
+      { say = "Um klukkan átta.", meaning = "At about eight o'clock.", meaning_ja = "8時ごろです。", probes = [{ kind = "time", answer = "klukkan átta", meanings = { en = "eight o'clock", ja = "8時" } }] },
+    ] },
+  { who = "you", cue = "Ask her if there's a stop on the way.", cue_ja = "途中で休憩があるかガイドに聞いてください。", aim = "ask about a stop on the way", aim_ja = "途中で休憩があるか聞く", say = "Er stopp á leiðinni?", items = ["er_stopp_a_leidinni"] },
+  { who = "partner", say = "Já, við stoppum á bensínstöð.", meaning = "Yes, we stop at a petrol station.", meaning_ja = "はい、ガソリンスタンドで止まります。", variants = [
+      { say = "Já, við stoppum á kaffihúsi.", meaning = "Yes, we stop at a café.", meaning_ja = "はい、カフェで止まります。" },
+    ] },
+  { who = "you", cue = "Say great, thanks.", cue_ja = "よかった、ありがとうと言ってください。", aim = "say great, thanks", aim_ja = "よかった、ありがとうと言う", say = "Frábært, takk.", items = ["frabaert", "takk"] },
+]

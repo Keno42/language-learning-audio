@@ -649,3 +649,117 @@ topics = ["travel", "adjectives"]
 prereqs = ["ahugavert"]
 situation = "The guide tells you the bowl is a thousand years old. Say this is very interesting."
 situation_ja = "ガイドがその器は千年前のものだと教えてくれました。とても興味深いと言ってください。"
+
+# #759 batch 2: the new items of pool 4, bar 4, clothes 4 and tour 10. Candidates until native-checked (#209).
+[[items]]
+id = "eg_gleymdi_handklaedinu"
+kind = "phrase"
+target = "Ég gleymdi handklæðinu."
+meaning = "I forgot my towel."
+meaning_ja = "タオルを忘れました。"
+literal = "I forgot the towel."
+literal_ja = "そのタオルを忘れました。"
+difficulty = 3
+topics = ["practical"]
+prereqs = ["eg_gleymdi"]
+chunks = ["handklæðinu", "Ég gleymdi handklæðinu."]
+situation = "You're at the pool desk and your towel is still at the guesthouse. Tell the woman at the desk you forgot your towel."
+situation_ja = "プールの受付にいますが、タオルは宿に置いてきました。受付の女性にタオルを忘れたと伝えてください。"
+
+[[items]]
+id = "hvad_kostar_ad_leigja_handklaedi"
+kind = "phrase"
+target = "Hvað kostar að leigja handklæði?"
+meaning = "How much is it to rent a towel?"
+meaning_ja = "タオルを借りるのはいくらですか？"
+difficulty = 4
+topics = ["practical", "money"]
+chunks = ["leigja handklæði", "að leigja handklæði", "Hvað kostar að leigja handklæði?"]
+situation = "The pool rents towels. Ask the woman at the desk how much it is to rent one."
+situation_ja = "プールでタオルを貸してくれます。受付の女性にいくらか聞いてください。"
+
+[[items]]
+id = "hvar_eru_skaparnir"
+kind = "phrase"
+target = "Hvar eru skáparnir?"
+meaning = "Where are the lockers?"
+meaning_ja = "ロッカーはどこですか？"
+difficulty = 3
+topics = ["practical", "directions"]
+chunks = ["skáparnir", "Hvar eru skáparnir?"]
+situation = "You need somewhere to put your clothes at the pool. Ask the woman at the desk where the lockers are."
+situation_ja = "プールで服を入れる場所が必要です。受付の女性にロッカーはどこか聞いてください。"
+
+[[items]]
+id = "hvad_er_a_krana"
+kind = "phrase"
+target = "Hvað er á krana?"
+meaning = "What's on tap?"
+meaning_ja = "生ビールは何がありますか？"
+literal = "What is on the tap?"
+literal_ja = "蛇口には何がありますか？"
+difficulty = 3
+topics = ["food", "cafe"]
+situation = "At the bar you'd like a draught beer. Ask the bartender what's on tap."
+situation_ja = "バーで生ビールが飲みたいです。バーテンダーに生ビールは何があるか聞いてください。"
+
+[[items]]
+id = "einn_litinn_takk"
+kind = "phrase"
+target = "Einn lítinn, takk."
+meaning = "A small one, please."
+meaning_ja = "小さいのを一つお願いします。"
+difficulty = 3
+topics = ["food", "cafe"]
+situation = "The bartender asks if you want a large or a small beer. Ask for a small one."
+situation_ja = "バーテンダーが大きいビールか小さいビールか聞きました。小さいのを頼んでください。"
+
+[[items]]
+id = "er_thetta_a_utsolu"
+kind = "phrase"
+target = "Er þetta á útsölu?"
+meaning = "Is this on sale?"
+meaning_ja = "これはセール品ですか？"
+difficulty = 3
+topics = ["shopping"]
+chunks = ["á útsölu", "Er þetta á útsölu?"]
+situation = "You hold up a scarf with a red tag. Ask the assistant if it's on sale."
+situation_ja = "赤い札のついたマフラーを手に取りました。店員にセール品か聞いてください。"
+
+[[items]]
+id = "nei_takk_eg_er_med_poka"
+kind = "phrase"
+target = "Nei takk, ég er með poka."
+meaning = "No thanks, I have a bag."
+meaning_ja = "いいえ、結構です。袋は持っています。"
+difficulty = 3
+topics = ["shopping"]
+prereqs = ["poka"]
+situation = "At the till the assistant offers you a bag, but you brought your own. Say no thanks, you have a bag."
+situation_ja = "レジで店員が袋を勧めますが、自分の袋を持ってきました。いいえ結構です、袋は持っていますと言ってください。"
+
+[[items]]
+id = "hvenaer_komum_vid_til_baka"
+kind = "phrase"
+target = "Hvenær komum við til baka?"
+meaning = "When do we get back?"
+meaning_ja = "いつ戻りますか？"
+literal = "When do we come back?"
+literal_ja = "私たちはいつ戻って来ますか？"
+difficulty = 4
+topics = ["travel", "time"]
+chunks = ["til baka", "komum við til baka", "Hvenær komum við til baka?"]
+situation = "You're on a day tour and want to know if you'll be back for dinner. Ask the guide when you get back."
+situation_ja = "日帰りツアー中で、夕食までに戻れるか知りたいです。ガイドにいつ戻るか聞いてください。"
+
+[[items]]
+id = "er_stopp_a_leidinni"
+kind = "phrase"
+target = "Er stopp á leiðinni?"
+meaning = "Is there a stop on the way?"
+meaning_ja = "途中で休憩はありますか？"
+difficulty = 3
+topics = ["travel"]
+chunks = ["á leiðinni", "Er stopp á leiðinni?"]
+situation = "The drive is long and you'd like a break. Ask the guide if there's a stop on the way."
+situation_ja = "移動が長いので休憩したいです。ガイドに途中で休憩があるか聞いてください。"
