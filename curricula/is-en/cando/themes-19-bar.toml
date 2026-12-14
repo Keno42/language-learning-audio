@@ -65,14 +65,14 @@ turns = [
 ]
 
 [[themes.levels]]
-# #759 batch 2: what's on tap, a small one and its price, a glass of water. Candidates until native-checked (#209).
+# #759 batch 2: what's on tap, a small one and its price, a glass of water. The bartender offers one beer, so «Einn lítinn» says which. Candidates until native-checked (#209).
 goal = "Ask what's on tap, order a small one, and ask for a glass of water."
 goal_ja = "生ビールは何があるか聞き、小さいのを頼み、水を一杯頼む。"
 turns = [
   { who = "partner", say = "Gott kvöld! Hvað má bjóða þér?", meaning = "Good evening! What can I get you?", meaning_ja = "こんばんは！何にしますか？" },
   { who = "you", cue = "Ask the bartender what's on tap.", cue_ja = "生ビールは何があるかバーテンダーに聞いてください。", aim = "ask what's on tap", aim_ja = "生ビールは何があるか聞く", say = "Hvað er á krana?", items = ["hvad_er_a_krana"] },
-  { who = "partner", say = "Lager og IPA. Stóran eða lítinn?", meaning = "Lager and IPA. A large one or a small one?", meaning_ja = "ラガーとIPAです。大きいのと小さいの、どちらにしますか？", variants = [
-      { say = "Bara lager í dag. Stóran eða lítinn?", meaning = "Just lager today. A large one or a small one?", meaning_ja = "今日はラガーだけです。大きいのと小さいの、どちらにしますか？" },
+  { who = "partner", say = "Bara lager í dag. Stóran eða lítinn?", meaning = "Just lager today. A large one or a small one?", meaning_ja = "今日はラガーだけです。大きいのと小さいの、どちらにしますか？", variants = [
+      { say = "Við erum bara með lager. Stóran eða lítinn?", meaning = "We only have lager. A large one or a small one?", meaning_ja = "ラガーしかありません。大きいのと小さいの、どちらにしますか？" },
     ] },
   { who = "you", cue = "Ask for a small one.", cue_ja = "小さいのを頼んでください。", aim = "order a small one", aim_ja = "小さいのを頼む", say = "Einn lítinn, takk.", items = ["einn_litinn_takk"] },
   { who = "partner", say = "Gjörðu svo vel. Það eru þúsund krónur.", meaning = "Here you are. That's a thousand krónur.", meaning_ja = "どうぞ。1000クローナです。", probes = [{ kind = "price", answer = "þúsund krónur", meanings = { en = "a thousand krónur", ja = "1000クローナ" } }], variants = [
