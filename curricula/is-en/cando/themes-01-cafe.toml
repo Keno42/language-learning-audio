@@ -116,3 +116,27 @@ turns = [
     ] },
   { who = "you", cue = "Hand over your card.", cue_ja = "カードを渡します。", aim = "hand over your card", aim_ja = "カードを渡す", say = "Gjörðu svo vel.", items = ["gjordu_svo_vel"] },
 ]
+
+[[themes.levels]]
+# #759 batch 3: staying a while: a refill, the closing time (heard, with two other values), the toilet. Candidates until native-checked (#209).
+goal = "Ask for a refill, ask when the café closes, and ask if there's a toilet."
+goal_ja = "おかわりを頼み、カフェが何時に閉まるか聞き、トイレがあるか聞く。"
+partner_speaker = "native_a"  # the partner is a woman
+scene_line = "You've been reading at the café for a while, and your cup is empty."
+scene_line_ja = "カフェでしばらく本を読んでいて、カップが空になりました。"
+turns = [
+  { who = "you", cue = "Ask the woman at the counter if you can have a refill.", cue_ja = "カウンターの女性にコーヒーのおかわりをもらえるか聞いてください。", aim = "ask for a refill", aim_ja = "コーヒーのおかわりを頼む", say = "Má ég fá ábót?", items = ["ma_eg_fa_abot"] },
+  { who = "partner", say = "Já, ábótin er ókeypis.", meaning = "Yes, the refill is free.", meaning_ja = "はい、おかわりは無料です。", word_glosses = { "ókeypis" = { en = "free", ja = "無料" } }, variants = [
+      { say = "Já, auðvitað. Gjörðu svo vel.", meaning = "Yes, of course. Here you are.", meaning_ja = "はい、もちろん。どうぞ。" },
+    ] },
+  { who = "you", cue = "Ask her when they close.", cue_ja = "何時に閉まるかカウンターの女性に聞いてください。", aim = "ask when they close", aim_ja = "何時に閉まるか聞く", say = "Hvenær lokið þið?", items = ["hvenaer_lokid_thid"] },
+  { who = "partner", say = "Klukkan sex.", meaning = "At six o'clock.", meaning_ja = "6時です。", probes = [{ kind = "time", answer = "klukkan sex", meanings = { en = "six o'clock", ja = "6時" } }], variants = [
+      { say = "Klukkan fimm.", meaning = "At five o'clock.", meaning_ja = "5時です。", probes = [{ kind = "time", answer = "klukkan fimm", meanings = { en = "five o'clock", ja = "5時" } }] },
+      { say = "Klukkan sjö.", meaning = "At seven o'clock.", meaning_ja = "7時です。", probes = [{ kind = "time", answer = "klukkan sjö", meanings = { en = "seven o'clock", ja = "7時" } }] },
+    ] },
+  { who = "you", cue = "Ask her if there's a toilet here.", cue_ja = "ここにトイレがあるかカウンターの女性に聞いてください。", aim = "ask if there's a toilet", aim_ja = "トイレがあるか聞く", say = "Er klósett hérna?", items = ["er_klosett_herna"] },
+  { who = "partner", say = "Já, niðri, til hægri.", meaning = "Yes, downstairs, on the right.", meaning_ja = "はい、下の階の右側です。", variants = [
+      { say = "Já, þarna inn til vinstri.", meaning = "Yes, in there on the left.", meaning_ja = "はい、あちらの奥の左側です。" },
+    ] },
+  { who = "you", cue = "Thank her.", cue_ja = "お礼を言ってください。", aim = "thank her", aim_ja = "お礼を言う", say = "Takk.", items = ["takk"] },
+]
