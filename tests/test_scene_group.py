@@ -283,6 +283,24 @@ class ClosingOrderTests(unittest.TestCase):
                          "outside the scene first; then the turns' order, not the difficulty")
         self.assertEqual([i.id for i in Planner.closing_order([takk, kaffi, langt], None)], ["langt", "takk", "kaffi"], "no theme: hardest first, as before")
 
+    def test_a_sentence_just_asked_waits_its_minute(self):
+        """#273 in the closing (lesson 87's remark): the item asked just before the closing is not its first question; it comes once its
+        minute has passed, the others keep their order, and with nothing else left it is still asked."""
+        by = town_cur().by_id
+        kaffi, langt, takk = by["kaffi"], by["langt"], by["takk"]
+        asked: list[str] = []
+
+        def queue(order, minute_after):
+            asked.clear()
+            for item in Planner.closing_queue(order, {"kaffi"}, lambda i: i.id == "kaffi" and len(asked) < minute_after):
+                asked.append(item.id)
+            return asked[:]
+
+        self.assertEqual(queue([kaffi, langt, takk], 1), ["langt", "kaffi", "takk"], "after one question its minute has passed: it comes next")
+        self.assertEqual(queue([kaffi, langt, takk], 9), ["langt", "takk", "kaffi"], "its minute not passed: last, the scene's order then given way")
+        self.assertEqual(queue([kaffi], 9), ["kaffi"], "nothing else to ask: still asked")
+        self.assertEqual(queue([kaffi, langt, takk], 0), ["kaffi", "langt", "takk"], "not asked lately: the order as it was")
+
     def test_a_lesson_ends_on_its_scene(self):
         l = LearnerState("is", "en", "A1")
         l.lessons_completed = 6
@@ -294,8 +312,12 @@ class ClosingOrderTests(unittest.TestCase):
         self.assertTrue(asked, "the closing asked something")
         level_items = town_theme().levels[0].items
         self.assertIn(asked[-1], level_items, f"the last question is a line of the exchange: {asked}")
-        inside = [i for i in asked if i in level_items]
-        self.assertEqual(inside, sorted(inside, key=level_items.index), "in the order of the turns")
+        closing_at = sc.exercises[start].start
+        lately = {e.item_ids[0] for e in sc.exercises[:start] if e.kind == "recall" and e.item_ids and e.start >= closing_at - 60}
+        self.assertTrue(lately, "this lesson asks new items in the minute before its closing")
+        self.assertNotIn(asked[0], lately, f"#273: not the first question once more: {asked}")
+        inside = [i for i in asked if i in level_items and i not in lately]
+        self.assertEqual(inside, sorted(inside, key=level_items.index), "in the order of the turns, but for an item still in its minute (#273)")
 
 
 def bill_cur():
