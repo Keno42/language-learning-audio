@@ -1420,7 +1420,7 @@ who = "main"
 text = "The closing review seemed to have the same exercise twice. (Exercise 100, the last before the closing, asked «Hvað er þetta gamalt?» in its situation, and the closing's first question asked it again 20 seconds later; the closing's 104 said exercise 85's situation word for word. The closing's order never looks at what the stretch before it has just asked: on the replay of the export, the item asked just before the closing is among its first two questions in 6 of lessons 87–116, #769.)"
 family = "repeat-in-lesson"
 class = "mechanism"
-answered_by = ["#CLOSING"]
+answered_by = ["#771"]
 
 # Built changes: the rows of the §8 table after lesson 50, in its order
 

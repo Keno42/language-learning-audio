@@ -52,7 +52,7 @@ In order (each step's record, PR by PR and lesson by lesson, is in `docs/history
    myndir: …», #730), the subject choice's own lines («Sögnin er:», «Ein sögn, aðrir gerendur: …», #740), the word a form choice turns on («Með
    orðinu:», #747), a number's changed form («þrír» «breytist í» «þrjá», #752), the noun choice's «Hér er það» and the form (#758). Lesson 87 said 170 instructor
    lines in Icelandic. **This round (step 31, #770):** the goal's lead as a sentence, «Þetta lærum við í dag.», in place of the heading
-   «Markmið dagsins:», which lesson 87 taught and its remark found written language read aloud; taught once again under a new id. **Next (step 32):**
+   «Markmið dagsins:», which lesson 87 taught and its remark found written language read aloud; taught once again under a new id, in lesson 88 if it merges first. **Next (step 32):**
    «Now another situation.», the most frequent fixed instruction left in English (13 times in lessons 87–116 on the replay of lesson 87's export).
    **Headings (#429's rule):** the closing's announcement (#756) and the goal's lead (#770) are sentences; another taught heading («Æfing dagsins:»,
    «Sögnin er:», «Með orðinu:» …) is reworded, as a long-run step, once it draws a remark.
@@ -65,7 +65,7 @@ In order (each step's record, PR by PR and lesson by lesson, is in `docs/history
 4. **The learner's own details (#428)** in what they say about themselves, in place of fictional ones.
 5. **The listening pool's variety (#339)** and **a fluent speaker's review of the most-heard exchanges (#209)**.
 
-**This round:** after lesson 87, two behaviour PRs: the long run's step 31 (#770), which answers the heading remark, and #CLOSING, the closing
+**This round:** after lesson 87, two behaviour PRs: the long run's step 31 (#770), which answers the heading remark, and #771, the closing
 that no longer opens with the item just asked before it (#769). Lesson 87 was «right», the first built with #758 (which did not play) and with
 #762–#766's levels; museum 3 held 5 of its 10 new items. Its two remarks: «Markmið dagsins:» as written language (`note-by-ear`, the second heading
 remarked) and the same question twice around the closing (`repeat-in-lesson`).
@@ -80,7 +80,7 @@ what a fix costs. The latest export is lesson 87's; the next lesson is 88. Lesso
    bring («Before the trip» item 1), and the owner's choice on #759's option 2, what a lesson does once nothing new is left, before lesson ~105.
 2. **The same question twice around the closing (#769, `repeat-in-lesson`).** Lesson 87 asked «Hvað er þetta gamalt?» as its last exercise and again
    as the closing's first, 20 seconds later; on the replay the item asked just before the closing is among its first two questions in 6 of lessons
-   87–116. **Built this round:** #CLOSING. **Next:** whether the next three feedbacks bring the remark back. The situation said word for word a second
+   87–116. **Built this round:** #771. **Next:** whether the next three feedbacks bring the remark back. The situation said word for word a second
    time in the closing (lesson 87's 85 and 104) is the smaller cause, left until a remark names it.
 3. **Next-day recall and the «sooner» marks (H9, #579, #326).** Lesson 86's new items were recalled 8 of 8. Two of lesson 87's three marks are its own
    new items, marked the day they were taught. Recall after a gap holds at 90% / 94% / 90% (3–6 / 7–13 / 14+ days), above #579's 85%. Lesson 87

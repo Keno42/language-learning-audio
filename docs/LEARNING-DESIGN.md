@@ -413,7 +413,7 @@ which did not play («Hér er það» is taught in lesson 104 on the replay of l
   before the closing, asked «Hvað er þetta gamalt?», and the closing's first question asked it again 20 seconds later; the closing's 104 also said
   exercise 85's situation word for word. The closing's order (#327) never looks at what the stretch before it has just asked. On the replay of the
   export the item asked just before the closing is among its first two questions in 6 of lessons 87–116 (87, 89, 90, 102, 103, 105); the daily
-  read's «a sentence asked again within a minute» row counts 0, since it stops at the closing. Opened as #769, answered by #CLOSING.
+  read's «a sentence asked again within a minute» row counts 0, since it stops at the closing. Opened as #769, answered by #771.
 - **The pace (H9):** lesson 86's new items, at a target of 7 and a «right» rating, were recalled 8 of 8 the next day. Two of lesson 87's three
   «sooner» marks are its own new items, marked the day they were taught; the third, lesson 72's, was recalled at its last review. Confirmed recall
   after a gap: 90% at 3–6 days (65 of 72), 94% at 7–13 (82 of 87), 90% at 14+ (94 of 104), above #579's 85%. Lesson 87 was «right» at a target of
@@ -426,7 +426,7 @@ which did not play («Hér er það» is taught in lesson 104 on the replay of l
   «Now another situation.», comes 13 times in lessons 87–116 on this replay (22 on lesson 86's): the remarked heading comes first (#770).
 - **The other learner:** no new export since lesson 32 (2026-11-14).
 
-**This round:** the long run's step 31 (#770), the goal's lead as a sentence, which answers the heading remark; and #CLOSING, the closing's
+**This round:** the long run's step 31 (#770), the goal's lead as a sentence, which answers the heading remark; and #771, the closing's
 order (#769).
 
 ---
@@ -552,7 +552,7 @@ lessons 21–23 (§5.18–§5.20) have had their three.
 | small talk's fourth level (#327: #383) | lesson 40 (the day's exchange in lesson 40, played twice) | **done**: 48 (40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87) |
 | a gendered learner line in a level said in the voice's form, named in the cue (#382) | lesson 38 («As a woman: Stop someone and say you're lost.» in the town's third level; «As a man: Say you're Japanese.» in small talk's third (lesson 39)) | **done**: 50 (38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87) |
 | the allergy line's scene, the café's fourth level, and its pattern (#326: #379, #380) | lesson 34 (the pattern; the scene not yet) | 15 (34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48); its family remarked in 49 |
-| an authored dialogue that repeats the lesson's scene is not played (#384) | lesson 34 | 15 (34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48); its family remarked in 49 (#490), 87 (#CLOSING) |
+| an authored dialogue that repeats the lesson's scene is not played (#384) | lesson 34 | 15 (34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48); its family remarked in 49 (#490), 87 (#771) |
 | a hard item practised through its connections; «sooner» marks it hard (#326: #330, #332) | lesson 27 (the «sooner» items of lesson 26 are its first real case; lesson 26 had one hard item, practised once) | 16 (33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48; 27–32 no record); its family remarked in 49 |
 | a recall at a real gap extends the interval (#220: #331); the bot's ranked seats, at most a third (site_update_notifier#139) | lesson 26 | **done**: 56 (26, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87; 27–32 no record) |
 | gender and form for every case-tagged noun (#270 step 1: #317) | no remark expected; read in the nouns row | – |
