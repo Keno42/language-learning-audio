@@ -1401,6 +1401,27 @@ load = "right"
 built = ["#752", "#756"]
 long_run = ["#752"]
 
+[[lesson]]
+n = 87
+form = true
+load = "right"
+built = ["#758"]
+long_run = ["#758"]
+
+[[lesson.remarks]]
+who = "main"
+text = "A colon as in «Markmið dagsins:» is odd mixed into spoken material: it is written language. (The goal's lead, #429 step 18, taught in this lesson as its new instruction, «It means: Today's goal.», and the learner asked to say it: a label and a colon, the second taught heading remarked after lesson 85's «Að lokum: nýtt efni dagsins.» (#756). #429's rule: another heading is reworded once it draws a remark, as a long-run step.)"
+family = "note-by-ear"
+class = "precision"
+answered_by = ["#STEP31"]
+
+[[lesson.remarks]]
+who = "main"
+text = "The closing review seemed to have the same exercise twice. (Exercise 100, the last before the closing, asked «Hvað er þetta gamalt?» in its situation, and the closing's first question asked it again 20 seconds later; the closing's 104 said exercise 85's situation word for word. The closing's order never looks at what the stretch before it has just asked: on the replay of the export, the item asked just before the closing is among its first two questions in 6 of lessons 87–116, #769.)"
+family = "repeat-in-lesson"
+class = "mechanism"
+answered_by = ["#CLOSING"]
+
 # Built changes: the rows of the §8 table after lesson 50, in its order
 
 [[change]]
@@ -2732,7 +2753,7 @@ issue = ["#327"]
 pr = ["#726"]
 family = "scene-first"
 first_heard = 83
-heard = "lesson 83 played the family's first level and the farewell's first, lesson 84 the pool's second, lesson 85 the family's second, lesson 86 the restaurant's second; none held the day's new items"
+heard = "lesson 83 played the family's first level and the farewell's first, lesson 84 the pool's second, lesson 85 the family's second, lesson 86 the restaurant's second, lesson 87 the farewell's second; none held the day's new items"
 
 [[change]]
 title = "a form-work block's opening, «One number, different forms: …» / «One noun, two forms.», in Icelandic once taught (#429 step 26: #730)"
@@ -2778,4 +2799,10 @@ issue = ["#429"]
 pr = ["#756"]
 family = "note-by-ear"
 first_heard = 86
-heard = "taught at the start of lesson 86 and said before its closing review; no remark"
+heard = "taught at the start of lesson 86 and said before its closing review, and said again before lesson 87's; no remark"
+
+[[change]]
+title = "the noun choice's «Here it is «…».» said «Hér er það» and the form once taught (#429 step 30: #758)"
+issue = ["#429"]
+pr = ["#758"]
+family = "instruction-language"

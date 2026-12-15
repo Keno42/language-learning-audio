@@ -1,6 +1,6 @@
 # Evidence of older lessons (archive of LEARNING-DESIGN §5)
 
-This file holds §5.1–§5.72 (lessons 1–83), moved from `docs/LEARNING-DESIGN.md` §5 since 2026-10-15 with only their
+This file holds §5.1–§5.73 (lessons 1–84), moved from `docs/LEARNING-DESIGN.md` §5 since 2026-10-15 with only their
 references fixed. Older subsections move here as new ones are written (LEARNING-DESIGN §10 "Documents"), under their
 own numbers, so a reference such as "§5.14" in any document finds it here. These are a dated record: a statement about what was built or open holds for its
 lesson. Where things stand now is in LEARNING-DESIGN §4, §7 and §8.
@@ -3012,3 +3012,52 @@ the trip» (owner, 2026-12-04), against §9's two a round. The #281 refactoring 
 - **The other learner:** no new export since lesson 32 (2026-11-14).
 
 **This round:** the long run's step 27 (#740). No remark to answer: the «sooner» marks are the owner's rule on #579 at work.
+
+### 5.73 Lesson 84: the first lesson built with #740
+
+Lesson 84 was generated with LLA `8b36368` (main with #739–#741), the bot at site_update_notifier `b307bd5`, `--instructions gradual` and
+`--background ja`. Rebuilt from its export on that revision with a stand-in trip profile in the scenario order the lesson used, it is the same
+lesson: 114 of 114 exercises, 29.8 minutes, the same transcript but for the pronunciation notes the replay's transcript leaves out. On main
+(`c22542b`, with #742–#746: a #281 step and trust data) it is the same lesson. It is the first built with the long run's step 27 (#740), which did
+not play: its two phrases are taught in lessons 99 and 100 on the replay.
+
+| | lesson 84 |
+|---|---|
+| length | 29.8 min, 114 exercises |
+| new items; new components, weighted (target) | 8; 7 (7), «Svaraðu núna.» taught among them |
+| theme (level) | holidays (1), C2, and the pool's second level as the second new level (#726); **none of the 7 new items inside either**: hobbies («gönguferðum», «dansi») and the home («svefnherbergið», «ísskápurinn», «rúm», «borð», «Hvað er leigan há?») |
+| the last lesson's new items in the review | lesson 83's: **8 of 10 recalled** (the instruction included), «bókum» hesitated; «ljósmyndun», lesson 83's «sooner» mark, not recalled |
+| items reviewed / due | 1 of the 44 askable due at the start not fitted (80 due by date) |
+| instruction lines in Icelandic | 157 (lesson 83: 158) |
+| feedback form: load; friction; note | **right**; none; no note |
+| «sooner» | «alltaf» (lesson 44), the reason «to remember» |
+
+- **The pace (H9):** lesson 83's new items, at a target of 7 and a «right» rating, were recalled 8 of 10 the next day (80%; 8.5 with the hesitation).
+  Its one failure is its «sooner» mark, as in lessons 67, 68, 71 and 80–82. Lessons 81's and 82's marked items («matreiðslu», «Hvað finnst þér
+  skemmtilegt?», «ferðalögum», «kvikmyndum») were each recalled at their latest ask, and none was marked again: the owner's rule on #579 (the mark
+  keeps a hard item coming) at work. «matreiðslu» has not yet met a gap of a week or more, #579's reopening condition. The one mark is «alltaf»,
+  an item of lesson 44 recalled at a gap of 24 days and said in lesson 84 inside «Ég fer alltaf í sund.». Confirmed recall after a gap is unchanged:
+  91% at 3–6 days (61 of 67), 94% at 7–13 (78 of 83), 90% at 14+ (81 of 90), above #579's 85%. Lesson 84 was «right» at a target of 7, the ninth
+  «right» in a row, and asked 43 of its 44 askable due items.
+- **New material in its scene (H4, H5, #327):** the holidays' first level and the pool's second played, and neither held any of the 7 new items:
+  hobbies and the home, the third lesson in a row («Now» item 1). On the replay of the export on main the played level holds the day's new items in
+  lessons 86 (3 of 9), 88 (3 of 22), 90 (1 of 20) and 93 (2 of 10) only of 84–98. With levels that hold lessons 82–84's home and hobby lines (likes
+  6–7, visit 4–5, #748, data), the rebuilt lesson 84 plays visit 4 with 4 of its 7 new items inside it: the level that holds the day's
+  material is the one a lesson plays, once it exists. It does not carry forward: lessons 85–98 hold 2 (main: 9), since the material they bring (the
+  home's rest, food and cooking, question words) has no level, and the levels' order shifts.
+- **The bot's candidates:** it showed «Svaraðu núna.» (last heard at 31 seconds of the lesson) and «svefnherbergið» (no recall after minute 18);
+  the learner confirmed neither.
+- **The instruction's voice (`instruction-voice`, #678):** no remark. #707's takes played nine times; its row is done.
+- **#732:** «Word order: Me seem it sad.» was said once after a cue, with no remark. **#726:** its second new level held none of the day's items again.
+- **An English cue heard in another tense (#704):** «I read.» did not play; #705 is not heard yet.
+- **The long run, #429:** step 27 (#740) did not play. Lesson 84 taught «Svaraðu núna.» (step 17) and said 157 instructor lines in Icelandic. On
+  the replay of its export the lines that open on «With «…»» in the number and subject choices are the most frequent English lines with a slot left:
+  141 in lessons 84–113. This round's step 28 (#747) says their lead «Með orðinu:» and the word (then the form the line names) once taught: taught in
+  lesson 101 on the replay, lessons 84–99 byte-identical to main, and in lessons 103–113 41 of the 52 «With» lines in Icelandic; the other 11, a form
+  that changes («With «miða», «þrír» becomes «þrjá».»), stay in English. The same PR makes a taught instruction's «It means: …» leave out the slot
+  the lessons fill: on the replay, lesson 100 taught «Sögnin er:» as «It means: The verb is «{form}».».
+- **The other learner:** no new export since lesson 32 (2026-11-14).
+
+**This round:** the long run's step 28 (#747), and the home and hobby levels (#748, data). No remark to answer.
+
+---
