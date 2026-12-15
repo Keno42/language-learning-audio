@@ -1417,10 +1417,10 @@ answered_by = ["#770"]
 
 [[lesson.remarks]]
 who = "main"
-text = "The closing review seemed to have the same exercise twice. (Exercise 100, the last before the closing, asked «Hvað er þetta gamalt?» in its situation, and the closing's first question asked it again 20 seconds later; the closing's 104 said exercise 85's situation word for word. The closing's order never looks at what the stretch before it has just asked: on the replay of the export, the item asked just before the closing is among its first two questions in 6 of lessons 87–116, #769.)"
-family = "repeat-in-lesson"
+text = "The review seemed to have the same exercise twice. (The owner, on #771: the remark is on the written review the learner did in the bot's text session before lesson 87 was generated, not on the lesson; the lesson itself had no remarkable issue. The review lesson 86 handed over (74 questions) has no question, answer or item twice, so the repeat came from what the bot's session added or asked again; its cause is not found yet, #769.)"
+family = "review-repeats"
 class = "mechanism"
-answered_by = ["#771"]
+answered_by = []
 
 # Built changes: the rows of the §8 table after lesson 50, in its order
 

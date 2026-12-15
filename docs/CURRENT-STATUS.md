@@ -66,9 +66,9 @@ In order (each step's record, PR by PR and lesson by lesson, is in `docs/history
 5. **The listening pool's variety (#339)** and **a fluent speaker's review of the most-heard exchanges (#209)**.
 
 **This round:** after lesson 87, two behaviour PRs: the long run's step 31 (#770), which answers the heading remark, and #771, the closing
-that no longer opens with the item just asked before it (#769). Lesson 87 was «right», the first built with #758 (which did not play) and with
+that no longer opens with the item just asked before it (#769, found on the replay, no remark behind it). Lesson 87 was «right», the first built with #758 (which did not play) and with
 #762–#766's levels; museum 3 held 5 of its 10 new items. Its two remarks: «Markmið dagsins:» as written language (`note-by-ear`, the second heading
-remarked) and the same question twice around the closing (`repeat-in-lesson`).
+remarked) and the same exercise twice in the bot's written review before the lesson (`review-repeats`, the owner on #771).
 
 ## Now (updated 2026-12-15, after lesson 87), in order
 
@@ -78,10 +78,10 @@ what a fix costs. The latest export is lesson 87's; the next lesson is 88. Lesso
    lesson 69. On the replay of lesson 87's export the played level holds the day's new items in 10 of lessons 87–116, **none in lessons 97–108**,
    no new level is left after lesson 110, and from lesson 115 the course brings 2–3 new items a lesson. **Next:** the levels for what lessons 97–108
    bring («Before the trip» item 1), and the owner's choice on #759's option 2, what a lesson does once nothing new is left, before lesson ~105.
-2. **The same question twice around the closing (#769, `repeat-in-lesson`).** Lesson 87 asked «Hvað er þetta gamalt?» as its last exercise and again
-   as the closing's first, 20 seconds later; on the replay the item asked just before the closing is among its first two questions in 6 of lessons
-   87–116. **Built this round:** #771. **Next:** whether the next three feedbacks bring the remark back. The situation said word for word a second
-   time in the closing (lesson 87's 85 and 104) is the smaller cause, left until a remark names it.
+2. **The same exercise twice in the written review (#769, `review-repeats`).** Lesson 87's remark is on the bot's text session before the lesson
+   (the owner, on #771). The review lesson 86 handed over has no question twice, so the repeat came from the bot's session; **next:** find it in
+   the bot's records of that session (site_update_notifier) before building anything. Separately, the lesson's closing opened with the item asked
+   just before it in 6 of lessons 87–116 on the replay; #771 orders it so that item waits a minute, with no remark behind it.
 3. **Next-day recall and the «sooner» marks (H9, #579, #326).** Lesson 86's new items were recalled 8 of 8. Two of lesson 87's three marks are its own
    new items, marked the day they were taught. Recall after a gap holds at 90% / 94% / 90% (3–6 / 7–13 / 14+ days), above #579's 85%. Lesson 87
    fitted all 36 askable due items at a target of 8. **Next:** whether «prjóni» and «matreiðslu» fail at their next gap of a week or more (#579's
