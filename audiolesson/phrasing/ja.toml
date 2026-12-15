@@ -2,11 +2,11 @@
 
 lesson_open = "レッスン{n}です。"
 lesson_intro = "質問のあとに少し間があります。その間に、声に出して答えてください。間違えても大丈夫です。"  # «無音» was read «むいん» by the voice
-lesson_goal = "今日の目標：{goal}"
+lesson_goal = "今日はこれを学びます。{goal}"
 lesson_goal_parts = "{said}。「{listen}」の言い方は、今日は聞くだけです。"
 lesson_goal_listen_only = "「{listen}」の言い方を聞き取る。"
 lesson_close = "レッスン{n}はこれで終わりです。お疲れさまでした。"
-lesson_goal_lead = "今日の目標："  # 目標の前置き。教えた後は «Markmið dagsins:» (#429 step 18)
+lesson_goal_lead = "今日はこれを学びます。"  # 目標の前置き。教えた後は «Þetta lærum við í dag.» (#429 step 31)
 final_block = "最後に、新しい表現をおさらいします。"  # #429 step 18: 教えた後は «Að lokum förum við yfir nýja efnið.»
 final_block_some = "最後に、新しい表現のいくつかをおさらいします。"
 

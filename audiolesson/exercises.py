@@ -803,7 +803,7 @@ class Builder:
 
     def theme_goal(self, sc: Script, level) -> Exercise:
         """#327: the lesson's goal, said once right after the opening: what the exchange the lesson builds to does, from the played level's
-        ``goal`` in the learner's language («Today's goal: Ask where a place is, and understand the way.»). The learner hears at the start what
+        ``goal`` in the learner's language («This is what we learn today. Ask where a place is, and understand the way.»). The learner hears at the start what
         they will be able to do by the end; the exchange, the new lines and the closing are what make it true."""
         ex = sc.new_exercise("opening", None, [], "lesson goal")
         self._say_goal(sc, ex, self.prompts.get("lesson_goal", goal=self.goal_text(level)))
@@ -811,11 +811,11 @@ class Builder:
         return ex
 
     def _say_goal(self, sc: Script, ex: Exercise, text: str, lead_key: str = "lesson_goal_lead", body_key: str | None = None) -> None:
-        """The goal sentence by sentence, a beat between them, as a note's prose is (#259; lesson 48: «Today's goal: Ask about tomorrow's weather and
-        say you need an umbrella. Listen for how to say the weather is good today.» in one breath was hard to follow). «Today's goal:» is a sentence
-        of its own (``_SENTENCE_BREAK`` breaks at «: » before a capital); the Japanese goal breaks at «。». #429 step 18: the lead is said as
-        «Markmið dagsins:» once the learner met it in an earlier lesson (the goal comes before the day's new instruction is taught), the goal
-        itself in their language, as a cue's frame is. ``lead_key``: the lead said so, «Today's goal:» or the form work's «Today's form work:»
+        """The goal sentence by sentence, a beat between them, as a note's prose is (#259; lesson 48: a goal of several sentences in one breath was
+        hard to follow). The lead, «This is what we learn today.», is a sentence of its own (``_SENTENCE_BREAK``); the Japanese goal breaks at «。».
+        #429 step 18: the lead is said as «Þetta lærum við í dag.» once the learner met it in an earlier lesson (the goal comes before the day's new
+        instruction is taught; #429 step 31: a sentence, not a heading), the goal itself in their language, as a cue's frame is. ``lead_key``: the
+        lead said so, «This is what we learn today.» or the form work's «Today's form work:»
         («Æfing dagsins:», #429 step 20). ``body_key``: what follows the lead, said so once met, as the lead is («A sentence you know, about
         someone else.» as «Setning sem þú kannt, um einhvern annan.», #429 step 24)."""
         body = self.prompts.get(body_key) if body_key else ""
@@ -843,8 +843,8 @@ class Builder:
         """#327: the goal said after the opening names the whole exchange, but the learner's turns ``heard`` (indices into ``you``) are only heard in its
         last play (an item of theirs is not taught yet: lesson 42, «Say you can't tomorrow …», whose «Ég get ekki á morgun.» waits for «á morgun» to be
         learned). Once the lesson is built and the plays are known, the goal is said again from the turns' authored aims: the lines the learner says, then
-        the ones to listen to («Today's goal: Say you'll come this evening and say see you this evening. Listen for how to say you can't tomorrow.»). Returns
-        the goal as said, without «Today's goal:», for ``plan.json`` ``theme.goal``."""
+        the ones to listen to («This is what we learn today. Say you'll come this evening and say see you this evening. Listen for how to say you can't
+        tomorrow.»). Returns the goal as said, without its lead, for ``plan.json`` ``theme.goal``."""
         ja = self.cur.known_lang.split("-")[0].lower() == "ja"
         aim = lambda t: (t.aim_ja if ja and t.aim_ja else t.aim) or (t.cue_ja if ja and t.cue_ja else t.cue).rstrip(".。")  # the curriculum's turns all have aims (``load_themes``)
         said = [aim(t) for k, t in enumerate(you) if k not in heard]

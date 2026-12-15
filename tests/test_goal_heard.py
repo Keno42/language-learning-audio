@@ -54,13 +54,13 @@ class GoalHeardTests(unittest.TestCase):
             cues_heard = [narr[k - 1] for k, t in enumerate(narr) if t == Prompts.load("en").get("listening_line")]
             self.assertEqual(len(cues_heard), theme["goal_heard"], f"lesson {sc.lesson_number}: as many lines heard as the goal names")
             self.assertTrue(heard, f"lesson {sc.lesson_number}: the lines to listen to are named")
-            self.assertTrue(said.lower().startswith("today's goal: "), line)
+            self.assertTrue(said.startswith("This is what we learn today. "), line)
         self.assertGreater(narrowed, 0, "the simulated course has a lesson whose exchange leaves a line heard")
 
     def test_lesson_42s_goal_said_from_the_aims_in_both_languages(self):
         for lang, want in (
-            ("en", "Today's goal: Say you'll come this evening and say see you this evening. Listen for how to say you can't tomorrow."),
-            ("ja", "今日の目標：今夜行くと言う。じゃあ今夜、と言う。「明日は無理だと伝える」の言い方は、今日は聞くだけです。"),
+            ("en", "This is what we learn today. Say you'll come this evening and say see you this evening. Listen for how to say you can't tomorrow."),
+            ("ja", "今日はこれを学びます。今夜行くと言う。じゃあ今夜、と言う。「明日は無理だと伝える」の言い方は、今日は聞くだけです。"),
         ):
             cur = load_curriculum(ROOT / "curricula" / "is-en", known_lang=lang)
             from audiolesson.themes import load_themes
@@ -85,7 +85,7 @@ class GoalHeardTests(unittest.TestCase):
         b.goal_heard(sc, ex, [t for t in meet.levels[1].turns if t.who == "you"], {0})
         segs = [g for g in sc.segments if g.exercise == ex.index]
         self.assertEqual([g.text for g in segs if g.type == "narrate"],
-                         ["Today's goal:", "Say you'll come this evening and say see you this evening.", "Listen for how to say you can't tomorrow."])
+                         ["This is what we learn today.", "Say you'll come this evening and say see you this evening.", "Listen for how to say you can't tomorrow."])
         kinds = [(g.type, g.role) if g.type == "pause" else g.type for g in segs]
         self.assertEqual(kinds, ["narrate", ("pause", "beat"), "narrate", ("pause", "beat"), "narrate", ("pause", "beat")], "a beat between the sentences, the gap after")
         self.assertEqual(len(sc.segments), len(segs), "the goal said again replaces the first wording, nothing is left over")

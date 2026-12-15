@@ -3,11 +3,11 @@
 
 lesson_open = "Lesson {n}."
 lesson_intro = "Speak your answers out loud during the silences. Don't worry about mistakes."
-lesson_goal = "Today's goal: {goal}"
+lesson_goal = "This is what we learn today. {goal}"
 lesson_goal_parts = "{said}. Listen for how to {listen}."
 lesson_goal_listen_only = "Listen for how to {listen}."
 lesson_close = "That's the end of lesson {n}. Well done."
-lesson_goal_lead = "Today's goal:"  # the goal's lead, said as «Markmið dagsins:» once taught (#429 step 18); ``lesson_goal`` starts with it
+lesson_goal_lead = "This is what we learn today."  # #429 step 31: said as «Þetta lærum við í dag.» once taught, the same words; ``lesson_goal`` starts with it
 final_block = "Finally, we go over the new material."  # #429 step 18: said as «Að lokum förum við yfir nýja efnið.» once taught, the same words
 final_block_some = "Finally, we go over some of the new material."  # the closing leaves some of today's new items out (lesson 35)
 
