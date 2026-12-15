@@ -15,7 +15,7 @@ import math
 import random
 import re
 from collections import Counter, deque
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
 from dataclasses import dataclass, field
 from functools import partial
 from datetime import date, timedelta
@@ -1266,6 +1266,23 @@ class Planner:
         theme, level, _ = theme_pick
         rank = {item_id: n for n, item_id in enumerate(theme.levels[level].items)}
         return sorted(introduced, key=lambda i: (1, rank[i.id]) if i.id in rank else (0, -i.difficulty))
+
+    @staticmethod
+    def closing_queue(order: list[Item], waiting: set[str], lately: Callable[[Item], bool]) -> Iterator[Item]:
+        """``order`` as the closing asks it, read one item at a time as the closing is built: an item in ``waiting`` (its sentence asked in the
+        last minute before the closing) waits while ``lately`` still holds for it, then comes before the next item, or last when nothing else
+        is left: the minute between two askings of a sentence (#273) holds in the closing too (lesson 87's remark: the item asked just before
+        it was the closing's first question)."""
+        held: list[Item] = []
+        for item in order:
+            for h in [h for h in held if not lately(h)]:
+                held.remove(h)
+                yield h
+            if item.id in waiting and lately(item):
+                held.append(item)
+                continue
+            yield item
+        yield from held
 
     def _new_in_scene(self, theme_pick: tuple | None, introduced: list[Item], asked: set[str] = frozenset()) -> dict | None:
         """#327's daily-read rows: of the items taught new today (parts of a frame apart), how many belong to the scene the lesson plays
@@ -4911,6 +4928,10 @@ class Planner:
             order = [i for i in self.closing_order(closing_new, state.theme_pick) if i.id not in state.b.from_known or not plain_number(i, self.cur)]
             closed: set[str] = set()  # every item a closing recall made the learner say: its holder (#238), and the pattern or the filler in it, is not asked again
             closing_from = len(state.sc.exercises)
+            # #273: a sentence asked in the last minute before the closing waits in it until that minute has passed (lesson 87's remark); not
+            # a part, whose sentence asked lately counts for it (#280)
+            lately = lambda i: self.sentence_lately(state, i)
+            waiting = {i.id for i in order if i.kind != "vocab" and lately(i)}
 
             def closing_holder(item: Item):
                 """A recall of the closing whose sentence says ``item`` («Hvenær?» in «Hvenær leggjum við af stað?», «Í miðbæinn, takk.» asked for its pattern):
@@ -4924,7 +4945,7 @@ class Planner:
                         return e  # «Ég skil ekki.» says the opposite of «Ég skil.»: not its recall (as ``containing_items``)
                 return None
 
-            for item in order:
+            for item in self.closing_queue(order, waiting, lately):
                 if item.id in closed:
                     continue
                 if (holder := closing_holder(item)) is not None:
