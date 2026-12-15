@@ -407,7 +407,7 @@ which did not play («Hér er það» is taught in lesson 104 on the replay of l
 - **A heading read aloud, again (`note-by-ear`, precision):** «Markmið dagsins: のようなコロンは喋る教材内に混ざっているのは変、書き言葉でしょ». Lesson 87
   taught the goal's lead, «Markmið dagsins:» (step 18), as its new instruction and had the learner say it. It is the second taught heading remarked,
   after lesson 85's closing announcement, which #756 made a sentence and lesson 86 taught again with no remark. #429's rule, merged with #756:
-  another heading is reworded once it draws a remark, as a long-run step. This round's step 31 (#STEP31) makes the goal's lead a sentence,
+  another heading is reworded once it draws a remark, as a long-run step. This round's step 31 (#770) makes the goal's lead a sentence,
   «Þetta lærum við í dag.», taught once again in the long run's slot; «Æfing dagsins:» and the other headings wait for a remark of their own.
 - **The same question twice around the closing (`repeat-in-lesson`, mechanism):** «振り返りに同じ練習問題が二つあった気がする». Exercise 100, the last
   before the closing, asked «Hvað er þetta gamalt?», and the closing's first question asked it again 20 seconds later; the closing's 104 also said
@@ -423,10 +423,10 @@ which did not play («Hér er það» is taught in lesson 104 on the replay of l
   levels that hold none of theirs, **new levels run out after lesson 110**, and from lesson 115 the course brings 2–3 new items a lesson (#759).
 - **The bot's candidates:** «Markmið dagsins:» (heard last at 35 seconds) and «Hvar er safnbúðin?» (no late recall); neither confirmed.
 - **The long run, #429:** step 30 (#758) did not play. Lesson 87 said 170 instructor lines in Icelandic. The fixed English line step 31 was to take,
-  «Now another situation.», comes 13 times in lessons 87–116 on this replay (22 on lesson 86's): the remarked heading comes first (#STEP31).
+  «Now another situation.», comes 13 times in lessons 87–116 on this replay (22 on lesson 86's): the remarked heading comes first (#770).
 - **The other learner:** no new export since lesson 32 (2026-11-14).
 
-**This round:** the long run's step 31 (#STEP31), the goal's lead as a sentence, which answers the heading remark; and #CLOSING, the closing's
+**This round:** the long run's step 31 (#770), the goal's lead as a sentence, which answers the heading remark; and #CLOSING, the closing's
 order (#769).
 
 ---
@@ -539,7 +539,7 @@ lessons 21–23 (§5.18–§5.20) have had their three.
 | the written review in its own words, no lesson cue (#312: #314, with the bot's `REFINE_VERSION` 3, site_update_notifier#137) | lesson 26 | 1 (26; 27–32 no record); its family remarked in 33 (#375), 34 (#385) |
 | the review backlog: a first 言えた waits 3 days, answered-once entries deferred (site_update_notifier#133: site_update_notifier#134) | lesson 26 | **done**: 56 (26, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87; 27–32 no record) |
 | a new scene or reading card every review (site_update_notifier#132: site_update_notifier#135) | lesson 26 | **done**: 56 (26, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87; 27–32 no record) |
-| a grammar note's endings said piece by piece; no lone «.» narrated (#198: #323) | lesson 26 | 14 (26, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45; 27–32 no record); its family remarked in 46 (#481), 48 (#488), 75, 85 (#756), 87 (#STEP31) |
+| a grammar note's endings said piece by piece; no lone «.» narrated (#198: #323) | lesson 26 | 14 (26, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45; 27–32 no record); its family remarked in 46 (#481), 48 (#488), 75, 85 (#756), 87 (#770) |
 | new material grouped by scene, the played scene matched (#327 part 1, without its scene line: #329) | lesson 26 (a replayed level: 0 of 10 inside it) | **done**: 56 (26, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87; 27–32 no record) |
 | the town scene, two levels; a level played in the lesson that teaches its lines (#327) | lesson 33 (the rule, on small talk; in lesson 34 on the clothes shop; the town's levels not yet) | **done**: 55 (33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87) |
 | a known noun's other form taught in its frame, named against the known form, with the frame's reason (#270) | lesson 36 («Ég er að leita að bankanum.»: «You know it as: bankinn», «This form comes after leita að», the sentence asked; «hótelinu» the same way) | 13 (36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48); its family remarked in 49 (#495), 52, 57 (#547), 58 (#550, #552), 67 (#601, #601), 85 (#755) |
@@ -606,7 +606,7 @@ lessons 21–23 (§5.18–§5.20) have had their three.
 | two different answers never share a cue meaning, written or spoken, in any language: validate checks it, nine told apart (lesson 47: #484) | lesson 48 («I'll come soon.» for «Ég kem fljótlega.», «Tell her it's raining.» for «Það rignir.») | 3 (48, 49, 50); its family remarked in 51 (#500), 60 (#559), 65 (#583), 68 (#621), 69 (#629), 70 (#633), 72 (#647), 73 (#659), 74 (#663), 80 (#705) |
 | the theme levels heard again take turns, the one played or heard longest ago first (#483: #486) | lesson 49 (no record before lesson 49, so small talk 5 and town 4 were heard again as in lesson 47; the turns read from lesson 50) | 4 (49, 50, 51, 52); its family remarked in 53 (#519) |
 | the supermarket asks about other things: price lines about other items, a third level for lamb (#483: #487, data) | lesson 49 (the lamb level played twice, its goal said after the opening) | 4 (49, 50, 51, 52); its family remarked in 53 (#519) |
-| the lesson's goal said sentence by sentence, a beat between them (lesson 48: #488) | lesson 49 («Today's goal:», a beat, then the goal's one sentence) | 26 (49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74); its family remarked in 75, 85 (#756), 87 (#STEP31) |
+| the lesson's goal said sentence by sentence, a beat between them (lesson 48: #488) | lesson 49 («Today's goal:», a beat, then the goal's one sentence) | 26 (49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74); its family remarked in 75, 85 (#756), 87 (#770) |
 | a slow model that plays a line by ear settles its listening support too (lesson 49: #490) | not yet | – |
 | a plain number introduced plainly, asked once more, never moved to new sentences (#439: #492) | lesson 51 («átján» introduced plainly in «Ég er átján ára.»; «fimm þúsund krónur» and «tíu þúsund krónur», every word known, still announced new) | 0; its family remarked in 51 (#502), 54 (#523) |
 | the forms of 1–4 practised as a choice: one number's known lines of different genders side by side (#439: #493) | lesson 50 («Þrjá miða, takk.» / «Það kostar þrjú þúsund krónur.») | 1 (50); its family remarked in 51 (#502), 54 (#523) |
@@ -719,7 +719,7 @@ lessons 21–23 (§5.18–§5.20) have had their three.
 | the subject choice's «One verb, other subjects: …» and «The verb is «…».» in Icelandic once taught (#429 step 27: #740) | not yet | – |
 | the word a form choice turns on, «With «…»», said «Með orðinu:» and the word once taught (#429 step 28: #747) | not yet | – |
 | a number's changed form, «With «miða», «þrír» becomes «þrjá».», said «Með orðinu:» «miða», «þrír» «breytist í» «þrjá» once taught (#429 step 29: #752) | not yet | – |
-| the closing's announcement as a sentence, «Að lokum förum við yfir nýja efnið.», taught again (#429: #756) | lesson 86 (taught at the start of lesson 86 and said before its closing review, and said again before lesson 87's; no remark) | 1 (86); its family remarked in 87 (#STEP31) |
+| the closing's announcement as a sentence, «Að lokum förum við yfir nýja efnið.», taught again (#429: #756) | lesson 86 (taught at the start of lesson 86 and said before its closing review, and said again before lesson 87's; no remark) | 1 (86); its family remarked in 87 (#770) |
 | the noun choice's «Here it is «…».» said «Hér er það» and the form once taught (#429 step 30: #758) | not yet | – |
 
 Read from rows, not from remarks: the second half kept when an item counted toward the target is not taught (#294: #308);

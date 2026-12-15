@@ -120,7 +120,7 @@ In order:
    lessons 86–115 on the replay of lesson 86's export), said «Hér er það» and the form once taught; taught in lesson 104 on the replay, the 8 lines of
    lessons 110–113 in Icelandic, lessons 86–103 byte-identical to main. Lesson 87 (LLA `3e6ce73`) taught «Markmið dagsins:» and said 170 instructor
    lines in Icelandic; its remark, that a colon as in «Markmið dagsins:» is written language mixed into speech, is the second taught heading remarked,
-   which #429's rule (merged with #756) answers with a long-run step. **Step 31 (#STEP31):** the goal's lead as a sentence, «Þetta lærum við í dag.»,
+   which #429's rule (merged with #756) answers with a long-run step. **Step 31 (#770):** the goal's lead as a sentence, «Þetta lærum við í dag.»,
    under a new id, so it is taught once again in the long run's slot. «Now another situation.», named as step 31 after lesson 86, comes 13 times in
    lessons 87–116 on the replay of lesson 87's export, and waits for a later step.
 2. **Forms as choices (#528, owner 2026-11-12).** «New material should not be more numbers, colours and words to memorise; I want to feel a

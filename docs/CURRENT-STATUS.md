@@ -51,10 +51,10 @@ In order (each step's record, PR by PR and lesson by lesson, is in `docs/history
    conversations' openings and ways back, a pick-out's needs, the speaker's form («Sem kona:», #710), a form-work block's opening («Ein tala, ólíkar
    myndir: …», #730), the subject choice's own lines («Sögnin er:», «Ein sögn, aðrir gerendur: …», #740), the word a form choice turns on («Með
    orðinu:», #747), a number's changed form («þrír» «breytist í» «þrjá», #752), the noun choice's «Hér er það» and the form (#758). Lesson 87 said 170 instructor
-   lines in Icelandic. **This round (step 31, #STEP31):** the goal's lead as a sentence, «Þetta lærum við í dag.», in place of the heading
+   lines in Icelandic. **This round (step 31, #770):** the goal's lead as a sentence, «Þetta lærum við í dag.», in place of the heading
    «Markmið dagsins:», which lesson 87 taught and its remark found written language read aloud; taught once again under a new id. **Next (step 32):**
    «Now another situation.», the most frequent fixed instruction left in English (13 times in lessons 87–116 on the replay of lesson 87's export).
-   **Headings (#429's rule):** the closing's announcement (#756) and the goal's lead (#STEP31) are sentences; another taught heading («Æfing dagsins:»,
+   **Headings (#429's rule):** the closing's announcement (#756) and the goal's lead (#770) are sentences; another taught heading («Æfing dagsins:»,
    «Sögnin er:», «Með orðinu:» …) is reworded, as a long-run step, once it draws a remark.
 2. **Forms as choices (#528, closed).** The verb by its subject (#531), the noun by its frame and the authored contrasts (#539, #548), a form
    the choice could set brought in as new material (#541), what the lesson trains said in its goal (#535). More nouns with a second form
@@ -65,7 +65,7 @@ In order (each step's record, PR by PR and lesson by lesson, is in `docs/history
 4. **The learner's own details (#428)** in what they say about themselves, in place of fictional ones.
 5. **The listening pool's variety (#339)** and **a fluent speaker's review of the most-heard exchanges (#209)**.
 
-**This round:** after lesson 87, two behaviour PRs: the long run's step 31 (#STEP31), which answers the heading remark, and #CLOSING, the closing
+**This round:** after lesson 87, two behaviour PRs: the long run's step 31 (#770), which answers the heading remark, and #CLOSING, the closing
 that no longer opens with the item just asked before it (#769). Lesson 87 was «right», the first built with #758 (which did not play) and with
 #762–#766's levels; museum 3 held 5 of its 10 new items. Its two remarks: «Markmið dagsins:» as written language (`note-by-ear`, the second heading
 remarked) and the same question twice around the closing (`repeat-in-lesson`).

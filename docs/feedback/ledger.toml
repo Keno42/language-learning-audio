@@ -1413,7 +1413,7 @@ who = "main"
 text = "A colon as in «Markmið dagsins:» is odd mixed into spoken material: it is written language. (The goal's lead, #429 step 18, taught in this lesson as its new instruction, «It means: Today's goal.», and the learner asked to say it: a label and a colon, the second taught heading remarked after lesson 85's «Að lokum: nýtt efni dagsins.» (#756). #429's rule: another heading is reworded once it draws a remark, as a long-run step.)"
 family = "note-by-ear"
 class = "precision"
-answered_by = ["#STEP31"]
+answered_by = ["#770"]
 
 [[lesson.remarks]]
 who = "main"
