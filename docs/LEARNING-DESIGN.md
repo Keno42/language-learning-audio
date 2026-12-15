@@ -409,11 +409,12 @@ which did not play («Hér er það» is taught in lesson 104 on the replay of l
   after lesson 85's closing announcement, which #756 made a sentence and lesson 86 taught again with no remark. #429's rule, merged with #756:
   another heading is reworded once it draws a remark, as a long-run step. This round's step 31 (#770) makes the goal's lead a sentence,
   «Þetta lærum við í dag.», taught once again in the long run's slot; «Æfing dagsins:» and the other headings wait for a remark of their own.
-- **The same question twice around the closing (`repeat-in-lesson`, mechanism):** «振り返りに同じ練習問題が二つあった気がする». Exercise 100, the last
-  before the closing, asked «Hvað er þetta gamalt?», and the closing's first question asked it again 20 seconds later; the closing's 104 also said
-  exercise 85's situation word for word. The closing's order (#327) never looks at what the stretch before it has just asked. On the replay of the
-  export the item asked just before the closing is among its first two questions in 6 of lessons 87–116 (87, 89, 90, 102, 103, 105); the daily
-  read's «a sentence asked again within a minute» row counts 0, since it stops at the closing. Opened as #769, answered by #771.
+- **The same exercise twice in the review (`review-repeats`, mechanism):** «振り返りに同じ練習問題が二つあった気がする». The owner placed it (on #771):
+  it is on the written review in the bot's text session before lesson 87 was generated, not on the lesson, which had no remarkable issue. The
+  review lesson 86 handed over (74 questions) has no question, answer or item twice, so the repeat came from what the bot's session added or asked
+  again; the cause is open on #769. Read first as the lesson's closing, it found a mechanism of its own: lesson 87's last exercise and its closing's
+  first both asked «Hvað er þetta gamalt?», 20 seconds apart, and on the replay the item asked just before the closing is among the closing's
+  first two questions in 6 of lessons 87–116. #771 orders the closing so an item asked in the minute before it waits; it answers no remark.
 - **The pace (H9):** lesson 86's new items, at a target of 7 and a «right» rating, were recalled 8 of 8 the next day. Two of lesson 87's three
   «sooner» marks are its own new items, marked the day they were taught; the third, lesson 72's, was recalled at its last review. Confirmed recall
   after a gap: 90% at 3–6 days (65 of 72), 94% at 7–13 (82 of 87), 90% at 14+ (94 of 104), above #579's 85%. Lesson 87 was «right» at a target of
@@ -427,7 +428,7 @@ which did not play («Hér er það» is taught in lesson 104 on the replay of l
 - **The other learner:** no new export since lesson 32 (2026-11-14).
 
 **This round:** the long run's step 31 (#770), the goal's lead as a sentence, which answers the heading remark; and #771, the closing's
-order (#769).
+order, a mechanism the replay found (#769). The written review's repeat waits for its cause.
 
 ---
 
@@ -537,8 +538,8 @@ lessons 21–23 (§5.18–§5.20) have had their three.
 | the pick-out names what to listen for first (#303: #306) | lesson 25 | 1 (25); its family remarked in 26 (#343), 28 (#353), 34 (#387), 36 (#411), 37, 38, 39 (#425), 44 (#473, #472), 55 (#538), 62 (#573) |
 | a pattern-linked phrase with a new word teaches the word in other frames; no phrase introduced twice (#311: #316, #318) | lesson 26 | 0; its family remarked in 26 (#346, #344, #350), 37 (#417), 49, 52 (#515, #516) |
 | the written review in its own words, no lesson cue (#312: #314, with the bot's `REFINE_VERSION` 3, site_update_notifier#137) | lesson 26 | 1 (26; 27–32 no record); its family remarked in 33 (#375), 34 (#385) |
-| the review backlog: a first 言えた waits 3 days, answered-once entries deferred (site_update_notifier#133: site_update_notifier#134) | lesson 26 | **done**: 56 (26, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87; 27–32 no record) |
-| a new scene or reading card every review (site_update_notifier#132: site_update_notifier#135) | lesson 26 | **done**: 56 (26, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87; 27–32 no record) |
+| the review backlog: a first 言えた waits 3 days, answered-once entries deferred (site_update_notifier#133: site_update_notifier#134) | lesson 26 | 55 (26, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86; 27–32 no record); its family remarked in 87 |
+| a new scene or reading card every review (site_update_notifier#132: site_update_notifier#135) | lesson 26 | 55 (26, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86; 27–32 no record); its family remarked in 87 |
 | a grammar note's endings said piece by piece; no lone «.» narrated (#198: #323) | lesson 26 | 14 (26, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45; 27–32 no record); its family remarked in 46 (#481), 48 (#488), 75, 85 (#756), 87 (#770) |
 | new material grouped by scene, the played scene matched (#327 part 1, without its scene line: #329) | lesson 26 (a replayed level: 0 of 10 inside it) | **done**: 56 (26, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87; 27–32 no record) |
 | the town scene, two levels; a level played in the lesson that teaches its lines (#327) | lesson 33 (the rule, on small talk; in lesson 34 on the clothes shop; the town's levels not yet) | **done**: 55 (33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87) |
@@ -552,9 +553,9 @@ lessons 21–23 (§5.18–§5.20) have had their three.
 | small talk's fourth level (#327: #383) | lesson 40 (the day's exchange in lesson 40, played twice) | **done**: 48 (40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87) |
 | a gendered learner line in a level said in the voice's form, named in the cue (#382) | lesson 38 («As a woman: Stop someone and say you're lost.» in the town's third level; «As a man: Say you're Japanese.» in small talk's third (lesson 39)) | **done**: 50 (38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87) |
 | the allergy line's scene, the café's fourth level, and its pattern (#326: #379, #380) | lesson 34 (the pattern; the scene not yet) | 15 (34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48); its family remarked in 49 |
-| an authored dialogue that repeats the lesson's scene is not played (#384) | lesson 34 | 15 (34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48); its family remarked in 49 (#490), 87 (#771) |
+| an authored dialogue that repeats the lesson's scene is not played (#384) | lesson 34 | 15 (34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48); its family remarked in 49 (#490) |
 | a hard item practised through its connections; «sooner» marks it hard (#326: #330, #332) | lesson 27 (the «sooner» items of lesson 26 are its first real case; lesson 26 had one hard item, practised once) | 16 (33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48; 27–32 no record); its family remarked in 49 |
-| a recall at a real gap extends the interval (#220: #331); the bot's ranked seats, at most a third (site_update_notifier#139) | lesson 26 | **done**: 56 (26, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87; 27–32 no record) |
+| a recall at a real gap extends the interval (#220: #331); the bot's ranked seats, at most a third (site_update_notifier#139) | lesson 26 | 55 (26, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86; 27–32 no record); its family remarked in 87 |
 | gender and form for every case-tagged noun (#270 step 1: #317) | no remark expected; read in the nouns row | – |
 | a pattern sentence stored with the pattern alone names its form; a sentence to the person spoken to names none (#385, with the bot's REFINE_VERSION 6, site_update_notifier#168) | not yet | – |
 | an embed's «other sentence» is never the phrase it is taken out of (#386) | lesson 35 («In another sentence» before «Ég verð að borga með korti.», «borga með korti» taken out of another line) | 0; its family remarked in 35 (#407), 36 (#411), 43 (#463), 44 (#474) |
