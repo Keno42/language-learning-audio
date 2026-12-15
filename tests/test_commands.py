@@ -1187,12 +1187,12 @@ class CommandTests(unittest.TestCase):
         self.assertEqual(milestone, [("narrate", en.get("milestone_intro")), ("narrate", "Some cultural fact."), ("narrate", en.get("milestone_end"))])
 
     def test_the_closing_and_the_goal_say_their_leads_in_icelandic_once_taught(self):
-        """#429 step 18 (lessons 74–81 on the replay of lesson 74's export: the closing's announcement and «Today's goal:» in every lesson, the most
-        frequent English instructions no phrase said): the closing opens on «Að lokum förum við yfir nýja efnið.», the English line the same words,
-        «some of» in it when the closing leaves an item out; the goal's lead is «Markmið dagsins:» from the lesson after the one that teaches
-        it (the goal comes before the day's new instruction), the goal itself in the learner's language."""
+        """#429 step 18: the closing's announcement and the goal's lead, said in every lesson, in Icelandic once taught: the closing opens on «Að lokum
+        förum við yfir nýja efnið.», the English line the same words, «some of» in it when the closing leaves an item out; the goal's lead is «Þetta
+        lærum við í dag.» (#429 step 31: a sentence, not a heading) from the lesson after the one that teaches it (the goal comes before the day's new
+        instruction), the goal itself in the learner's language as a sentence of its own."""
         en = Prompts.load("en")
-        ids = {"final_block": "ad_lokum_forum_command", "lesson_goal_lead": "markmid_dagsins_command"}
+        ids = {"final_block": "ad_lokum_forum_command", "lesson_goal_lead": "thetta_laerum_vid_command"}
 
         def said(introduced, call):
             learner = LearnerState("is", "en", "A1")
@@ -1218,9 +1218,9 @@ class CommandTests(unittest.TestCase):
         self.assertEqual(said(80, closing(True)), [("speak", "Að lokum förum við yfir nýja efnið."), ("narrate", en.get("final_block_some"))])
         self.assertEqual(said(None, closing(False)), [("narrate", "Finally, we go over the new material.")], "before it is taught, the same words")
         self.assertEqual(said(None, closing(True)), [("narrate", "Finally, we go over some of the new material.")])
-        self.assertEqual(said(70, goal), [("speak", "Markmið dagsins:"), ("narrate", "Ask the way.")])
-        self.assertEqual(said(80, goal), [("speak", "Markmið dagsins:"), ("narrate", "Today's goal:"), ("narrate", "Ask the way.")])
-        self.assertEqual(said(None, goal), [("narrate", "Today's goal:"), ("narrate", "Ask the way.")], "before it is taught, as always")
+        self.assertEqual(said(70, goal), [("speak", "Þetta lærum við í dag."), ("narrate", "Ask the way.")])
+        self.assertEqual(said(80, goal), [("speak", "Þetta lærum við í dag."), ("narrate", "This is what we learn today."), ("narrate", "Ask the way.")])
+        self.assertEqual(said(None, goal), [("narrate", "This is what we learn today."), ("narrate", "Ask the way.")], "before it is taught, the same words")
 
     def test_the_form_work_says_its_lead_and_its_closing_line_in_icelandic_once_taught(self):
         """#429 step 20 (lessons 76–82 on the replay of lesson 76's export: the form work's «Today's form work:» in the goal and «Today's form work
@@ -1314,7 +1314,7 @@ class CommandTests(unittest.TestCase):
                                  "hlustadu_og_segdu_command", "hvada_numer_command", "hvad_er_hitinn_command", "hlustadu_tima_command", "hlustadu_verd_command", "hlustadu_numer_command", "hlustadu_klukkan_command", "hlustadu_hiti_command",
                                  "fyrsta_ordid_command", "her_segir_madur_command", "notadu_thad_i_setningu_command",
                                  "hluti_af_samtali_command", "nog_af_samtali_command", "svaradu_nuna_command",
-                                 "ad_lokum_forum_command", "markmid_dagsins_command", "hann_svarar_command", "hun_svarar_command",
+                                 "ad_lokum_forum_command", "thetta_laerum_vid_command", "hann_svarar_command", "hun_svarar_command",
                                  "aefing_dagsins_command", "aefing_dagsins_aftur_command", "annad_stutt_samtal_command",
                                  "komid_ad_ther_command", "bua_til_setninguna_command", "setning_sem_thu_kannt_command",
                                  "sem_karlmadur_command", "sem_kona_command", "ein_tala_olikar_myndir_command",

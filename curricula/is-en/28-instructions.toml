@@ -515,16 +515,18 @@ difficulty = 1
 topics = ["instructions"]
 command = "final_block"
 
-# #429 step 18: the goal's lead after the opening, in every lesson with a theme (8 of lessons 74–81 on the replay of lesson 74's export).
-# «Markmið dagsins:» ('the day's goal:'); the goal itself stays in the learner's language, as a cue's frame does. Candidates until native-checked (#209).
+# #429 step 18: the goal's lead after the opening, in every lesson with a theme; the goal itself follows in the learner's language, as a cue's frame
+# does. A sentence, not a heading (#429 step 31, lesson 87's remark: a label and a colon are written language): «Þetta lærum við í dag.» ('this we
+# learn today'), the English line the same words. A new id, so a learner who had the heading is taught the sentence once. Candidates until
+# native-checked (#209).
 [[items]]
-id = "markmid_dagsins_command"
+id = "thetta_laerum_vid_command"
 kind = "phrase"
-target = "Markmið dagsins:"
-meaning = "the instruction \"Today's goal\""
-meaning_ja = "指示の「今日の目標」"
-meaning_spoken = "An instruction: Today's goal"
-meaning_spoken_ja = "指示：今日の目標"
+target = "Þetta lærum við í dag."
+meaning = "the instruction \"This is what we learn today\""
+meaning_ja = "指示の「今日はこれを学びます」"
+meaning_spoken = "An instruction: This is what we learn today"
+meaning_spoken_ja = "指示：今日はこれを学びます"
 difficulty = 1
 topics = ["instructions"]
 command = "lesson_goal_lead"
@@ -560,7 +562,7 @@ command = "catch_told_she"
 
 # #429 step 20: the form work's lead in the lesson's goal, «Today's form work:», said in every lesson (7 of lessons 76–82 on the replay of lesson 76's
 # export, with the closing's line below the most frequent English instructions no phrase says). «Æfing dagsins:» ('the day's exercise:') builds on
-# «Markmið dagsins:» and «Æfingunni er lokið.», the form work's way back; what the form work is stays in the learner's language, as the goal does.
+# «Æfingunni er lokið.», the form work's way back; what the form work is stays in the learner's language, as the goal does.
 # Candidates until native-checked (#209).
 [[items]]
 id = "aefing_dagsins_command"

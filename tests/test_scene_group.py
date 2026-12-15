@@ -257,12 +257,12 @@ class LessonGoalTests(unittest.TestCase):
     def test_the_goal_is_said_right_after_the_opening(self):
         sc = self.lesson()
         self.assertEqual([e.label for e in sc.exercises[:2]], ["opening", "lesson goal"])
-        self.assertEqual(self.narrated(sc, sc.exercises[1]), ["Today's goal:", "Ask the way."], "each sentence its own narration (lesson 48)")
+        self.assertEqual(self.narrated(sc, sc.exercises[1]), ["This is what we learn today.", "Ask the way."], "each sentence its own narration (lesson 48)")
         self.assertEqual(sc.meta["theme"]["goal"], "Ask the way.")
 
     def test_the_goal_is_in_the_learners_language(self):
         sc = self.lesson("ja")
-        self.assertEqual(self.narrated(sc, sc.exercises[1]), ["今日の目標：道を尋ねる。"])
+        self.assertEqual(self.narrated(sc, sc.exercises[1]), ["今日はこれを学びます。", "道を尋ねる。"])
         self.assertEqual(sc.meta["theme"]["goal"], "道を尋ねる。", "plan.json keeps the goal as it was said (review of #369)")
 
     def test_a_lesson_with_no_theme_has_no_goal(self):
