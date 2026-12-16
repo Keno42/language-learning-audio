@@ -1,6 +1,6 @@
 # Evidence of older lessons (archive of LEARNING-DESIGN §5)
 
-This file holds §5.1–§5.73 (lessons 1–84), moved from `docs/LEARNING-DESIGN.md` §5 since 2026-10-15 with only their
+This file holds §5.1–§5.74 (lessons 1–85), moved from `docs/LEARNING-DESIGN.md` §5 since 2026-10-15 with only their
 references fixed. Older subsections move here as new ones are written (LEARNING-DESIGN §10 "Documents"), under their
 own numbers, so a reference such as "§5.14" in any document finds it here. These are a dated record: a statement about what was built or open holds for its
 lesson. Where things stand now is in LEARNING-DESIGN §4, §7 and §8.
@@ -3059,5 +3059,61 @@ not play: its two phrases are taught in lessons 99 and 100 on the replay.
 - **The other learner:** no new export since lesson 32 (2026-11-14).
 
 **This round:** the long run's step 28 (#747), and the home and hobby levels (#748, data). No remark to answer.
+
+---
+
+### 5.74 Lesson 85: the first lesson built with #747
+
+Lesson 85 was generated with LLA `7d16ae2` (main with #747–#750), the bot at site_update_notifier `cf432fb`, `--instructions gradual` and
+`--background ja`. Rebuilt from its export on that revision with a stand-in trip profile, it is the same lesson: 120 of 120 exercises, 29.8
+minutes, the same transcript but for the pronunciation notes the replay's transcript leaves out. It is the first built with the long run's step 28
+(#747), which did not play: «Með orðinu:» is taught in lesson 101 on the replay. #748's visit 4 played once, as a conversation that holds lesson
+84's open item «Hvað er leigan há?».
+
+| | lesson 85 |
+|---|---|
+| length | 29.8 min, 120 exercises |
+| new items; new components, weighted (target) | 9; 7 (7), «Að lokum: nýtt efni dagsins.» taught among them |
+| theme (level) | bar (2), A5, and the family's second level as the second new level (#726); **none of the 8 new items inside either**: hobbies («skíðum», «prjóni») and the home («þvottavélin», «ljósrofinn», «stóll», «hurð», «loka hurðinni», «Má ég loka hurðinni?») |
+| the last lesson's new items in the review | lesson 84's: **7 of 8 recalled** (the instruction included); «Hvað er leigan há?» not recalled, practised in lesson 85 as its open item |
+| items reviewed / due | all 50 askable due at the start fitted (81 due by date) |
+| instruction lines in Icelandic | 161 (lesson 84: 157) |
+| feedback form: load; friction; note | **right**; «other»; three remarks (below) |
+| «sooner» | «prjóni» (new that day), «trefil» and «buxur» (lesson 53, due that day at a gap of 19 days), «Ég fer á fætur.» and «ruslið» (lesson 73, due that day at 7 days); the reason «to remember» |
+
+- **The remarks** (the note, in Japanese):
+  - **«To finish: today's new material» sounds unnatural read aloud** (`note-by-ear`, precision). The closing's announcement «Að lokum: nýtt efni
+    dagsins.» (#429 step 18) was taught that day, as «It means: To finish: today's new material.». The cause is shared: the long run's instructions
+    are written as headings, a label and a colon («Markmið dagsins:», «Æfing dagsins:», «Sögnin er:», «Með orðinu:»), and a heading read aloud is
+    not speech. Rewording an instruction already taught costs the learner a second learning, so the choice is the owner's (#429); this round's step 29
+    says its change as a sentence («þrír breytist í þrjá»).
+  - **Liking to close the door, or not bothering to, is odd** (`scene-plausibility`, precision): «Mér finnst ekki gaman að loka hurðinni.», «Mér finnst
+    leiðinlegt að loka hurðinni.» and «Ég nenni ekki að loka hurðinni.». The day's «loka hurðinni» went through every pattern with an infinitive's
+    place; the fills tagged after «Mér finnst gaman að …» was judged, and every fill of «Mér finnst leiðinlegt að …», had no verdict (G6: 47 pattern
+    sentences with none in lesson 85), and the scene line «Ég nenni ekki að …» had for it did not make it believable. A moment's errand is not
+    something one likes, finds boring or can't be bothered with (#753, data).
+  - **«gaman» against «skemmtilegt» is unclear** (`form-why`, twenty): the lesson said «Ég hef gaman af …» eleven times, «Mér finnst gaman að …» and
+    «Gaman að heyra.», and the partner's «Hvað finnst þér skemmtilegt?» was answered «Ég hef gaman af fótbolta.»; nothing says that «gaman» comes
+    in set frames and «skemmtilegt» says what a thing is like. #751.
+- **The pace (H9):** lesson 84's new items, at a target of 7 and a «right» rating, were recalled 7 of 8 the next day (88%). Its one failure, «Hvað er
+  leigan há?», is not among the «sooner» marks: for the first time since lesson 80 the failure and the mark differ. The five marks are items due that
+  day and asked in lesson 85, each recalled at its latest review: the learner asks to keep what is slipping coming, as #579 decided. «matreiðslu»
+  was recalled on its next ask, still at a gap of a day. Confirmed recall after a gap: 91% at 3–6 days (61 of 67), 94% at 7–13 (81 of 86), 91% at 14+
+  (87 of 96), above #579's 85%. Lesson 85 was «right» at a target of 7, the tenth «right» in a row, and fitted all 50 askable due items.
+- **New material in its scene (H4, H5, #327):** none of the 8 new items was in either played level, the fourth lesson in a row. On the replay of the
+  export, lessons 85–98 hold the day's new items in the played level in lessons 86 (3 of 9) and 91 (1 of 17) only; **from lesson 100 no new level is
+  left**: the second new level stops, and the theme turns between café 5, bar 3 and supermarket 3. The lines lessons 85–88 bring with no level
+  (the home's rest, food and cooking, the book flood) are «Before the trip» item 1's next batch.
+- **The bot's candidate:** «Að lokum: nýtt efni dagsins.», last heard at 40 seconds; not confirmed.
+- **#705:** «Ég les.» played once, cued «Say you read.», which #705's respelling does not cover (the cue is not «I read.» alone); no remark.
+- **The long run, #429:** step 28 (#747) did not play. Lesson 85 said 161 instructor lines in Icelandic. On the replay of its export, the number
+  choice's changed form («With «miða», «þrír» becomes «þrjá».») is the most frequent English line with a slot left: 48 in lessons 85–114. This round's
+  step 29 (#752) says it «Með orðinu:» «miða», then «þrír» «breytist í» «þrjá» once taught: taught in lesson 102 on the replay, lessons 85–101
+  byte-identical to main, and the 11 changed forms of lessons 104–114 said in Icelandic. Next (step 30): the noun choice's «Here it is «…».», 20 times
+  in lessons 85–114.
+- **The other learner:** no new export since lesson 32 (2026-11-14).
+
+**This round:** the long run's step 29 (#752), and the scene check's verdicts for liking, boredom and «can't be bothered» (#753, data), the
+answer to the remark on the door.
 
 ---
