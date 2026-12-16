@@ -614,6 +614,14 @@ def catchable_lines(level) -> list:
     return [(k, v, ln) for k, turn in enumerate(level.turns) if turn.who == "partner" for v, ln in enumerate(turn.lines())]
 
 
+def rest_tired(heard_in: int, now: int, rested: int) -> int:
+    """#775: how tired a pick-out turn is by its rest, added to its numbers' (``number_tired``): the lessons it lacks of three times ``rested``
+    since it was last heard (``heard_in``, 0 for never), counted from the lesson being built (``now``). Tired by its numbers alone, a turn with
+    none was never tired and came back the lesson its rest ended: lesson 88's learner heard «Ég er frá Akureyri, en ég bý í Reykjavík.» every
+    fourth lesson and was bored by it."""
+    return max(0, 3 * rested - (now - heard_in)) if heard_in > 0 else 0
+
+
 def pick_out_answer_key(turn: str, answer: str) -> str:
     """A pick-out's answer as its value within its turn (#339, review of #417): «klukkan tíu» and «tíu», «þrjú þúsund» and «þrjú þúsund
     krónur» are one value; the listening log keys it beside the turn."""
@@ -4020,11 +4028,10 @@ class Planner:
         an echo and is not a pick-out."""
         known = self.known_now(state)
         cands = []
-        # #451 step 3: how tired a line's number words are: each counts the times the lesson has said it so far (below), and one more when it was in a
-        # pick-out line in the last ``number_rest_lessons``. #339's turn rotation keeps a turn's own values in turn but not the same word across turns and scenes, and a lesson
-        # asks some sixteen pick-outs, most of them numbers. Among the turns not heard in the last ``pick_out_rested_lessons``, the least tired comes first;
-        # a turn heard that recently comes after all of them, whatever its numbers (review of #515: ordered by tiredness alone, a turn with no number,
-        # «Reykjavík», was asked six lessons running)
+        # How tired a turn is: its line's number words (#451 step 3: each counts the times the lesson has said it so far, below, and one more when it
+        # was in a pick-out line in the last ``number_rest_lessons``), and its rest (``rest_tired``, #775). Among the turns not heard in the last
+        # ``pick_out_rested_lessons``, the least tired comes first; a turn heard that recently comes after all of them, whatever its numbers (review of
+        # #515: ordered by its numbers alone, a turn with no number was asked six lessons running)
         # in this lesson: every time a number word was said so far, by any voice and in any exercise (the reviews' prices, the number choice, a
         # dialogue), not only as a pick-out's answer: the pick-outs are the part of the lesson that can choose, so they avoid what the rest has said
         tired_of = state.scenes.number_tired()
@@ -4073,7 +4080,8 @@ class Planner:
         for c, task in sorted(tasks, key=lambda ct: (ct[0][0][1], within(ct[0]))):
             if task is not None:
                 turn_tired.setdefault(c[0][1], (c[0][0], c[0][5]))  # the value the turn would give: how tired, and what form of 1–4 it says
-        rested_from = self.learner.next_lesson_number() - self.cfg.pick_out_rested_lessons
+        now = self.learner.next_lesson_number()
+        rested_from = now - self.cfg.pick_out_rested_lessons
 
         def turn_heard_lately(heard_in: int) -> bool:
             return heard_in > 0 and heard_in >= rested_from
@@ -4083,6 +4091,7 @@ class Planner:
             if turn_heard_lately(key[2]):
                 return (1, (0, (1, 0)), key[2], within(ct[0]), *key[6:])  # all heard lately: #339's order alone, least recently heard first
             tired, need = turn_tired.get(key[1], (0, (1, 0)))
+            tired += rest_tired(key[2], now, self.cfg.pick_out_rested_lessons)
             return (0, tired, key[2], need, within(ct[0]), *key[6:])  # the form a turn says only after #339's recency between turns
 
         for c, task in sorted(tasks, key=order):
