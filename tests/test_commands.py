@@ -861,6 +861,11 @@ class CommandTests(unittest.TestCase):
         got = said(50)
         self.assertIn(("speak", "Nú kemur annað."), got)
         self.assertNotIn(("narrate", "Now another one."), got, "taught two lessons ago: no English")
+        answers = [k for k, (kind, _) in enumerate(got) if kind == "answer"]
+        k = got.index(("speak", "Nú kemur annað."))
+        self.assertEqual(len(answers), 2)
+        self.assertTrue(answers[0] < k < answers[1] and got[k + 1][0] == "narrate",
+                        "between the first answer and the second situation's cue, which follows it at once (review of #777)")
         got = said(60)
         k = got.index(("speak", "Nú kemur annað."))
         self.assertEqual(got[k + 1], ("narrate", "Now another one."), "the lesson after: the English line after it")
