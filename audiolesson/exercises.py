@@ -2684,7 +2684,7 @@ class Builder:
                 self._narr(sc, ex, self.prompts.get("dialogue_partner_said", meaning=second.partner_cue_meaning))
                 self._beat(sc, ex)
         else:
-            self._narr(sc, ex, self.prompts.get("connect_next"))
+            self._instruct(sc, ex, "connect_next")  # #429 step 32: «Nú kemur annað.» once taught
         self._narr(sc, ex, self._as(second_gender, second.partner_cue_situation if bridged else self._cue(second, second_meaning)))  # type: ignore[arg-type]
         self._answer_pause(sc, ex, second_target, second, generative=True)
         self._answer(sc, ex, second_target, speaker=learner_voice)

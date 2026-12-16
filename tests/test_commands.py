@@ -840,6 +840,34 @@ class CommandTests(unittest.TestCase):
         b._intro_command(sc, item)
         self.assertEqual([g.text for g in sc.segments if g.type == "narrate" and g.text.startswith("It means")], ["It means: Here it is."])
 
+    def test_a_mixed_review_goes_to_its_second_situation_in_icelandic_once_taught(self):
+        """#429 step 32: a mixed review's «Now another one.», between its two situations, is said «Nú kemur annað.» once taught, the English line
+        after it in the lesson that teaches it and the next; before, the English line alone."""
+        item = next(i for i in self.cur.items if i.command == "connect_next")
+        self.assertEqual(item.target, "Nú kemur annað.")
+        pair = [self.cur.by_id["eg_er_fra_japan"], self.cur.by_id["eg_heiti"]]
+
+        def said(taught_in):
+            learner = LearnerState("is", "en", "A1")
+            learner.lessons_completed = 60
+            if taught_in is not None:
+                learner.items[item.id] = ItemState(stage="meaning", successes=2, recalled=2, last_outcome="recalled", introduced_lesson=taught_in)
+            b = builder(self.cur, learner=learner)
+            sc = Script(61, "t", "is", "en")
+            ex = b.connect(sc, pair)
+            self.assertTrue(ex.label.startswith("mixed review"), ex.label)
+            return [(g.type, g.text) for g in sc.segments if g.type != "pause"]
+
+        got = said(50)
+        self.assertIn(("speak", "Nú kemur annað."), got)
+        self.assertNotIn(("narrate", "Now another one."), got, "taught two lessons ago: no English")
+        got = said(60)
+        k = got.index(("speak", "Nú kemur annað."))
+        self.assertEqual(got[k + 1], ("narrate", "Now another one."), "the lesson after: the English line after it")
+        got = said(None)
+        self.assertNotIn(("speak", "Nú kemur annað."), got, "not taught: the English as before")
+        self.assertIn(("narrate", "Now another one."), got)
+
     def test_a_framed_cue_keeps_its_claim_about_the_sentence(self):
         """Review of #557: once «Segðu:» had played, «Now something you haven't heard yet.» «Segðu:» «I need a taxi.» failed the novelty check,
         the instruction taken for the sentence the claim points at. An instruction said in Icelandic is not a line of the lesson."""
@@ -1319,7 +1347,7 @@ class CommandTests(unittest.TestCase):
                                  "komid_ad_ther_command", "bua_til_setninguna_command", "setning_sem_thu_kannt_command",
                                  "sem_karlmadur_command", "sem_kona_command", "ein_tala_olikar_myndir_command",
                                  "eitt_nafnord_tvaer_myndir_command", "ein_sogn_adrir_gerendur_command", "sognin_er_command", "med_ordinu_command",
-                                 "breytist_i_command", "her_er_thad_command"],
+                                 "breytist_i_command", "her_er_thad_command", "nu_kemur_annad_command"],
                          "lesson 54's then lesson 57's, by how often the lessons say them")
         learner = LearnerState("is", "en", "A1")
         for i in ("endurtaktu", "hlustadu"):
