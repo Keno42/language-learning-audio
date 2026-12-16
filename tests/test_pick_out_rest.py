@@ -26,6 +26,7 @@ class RestTiredTests(unittest.TestCase):
         self.assertEqual(rest_tired(83, 92, 3), 0)
         self.assertEqual(rest_tired(60, 92, 3), 0)
         self.assertEqual(rest_tired(0, 92, 3), 0, "never heard")
+        self.assertEqual(rest_tired(0, 5, 3), 0, "never heard, early in the course: 0 is no lesson, not a recent one")
 
     def test_rested_once_it_waits_behind_a_turn_with_a_number_said_once(self):
         """The case lesson 88 found: a turn with no number, rested its three lessons, against a turn whose number the lesson said once and rested
