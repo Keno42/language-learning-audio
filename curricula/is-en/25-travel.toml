@@ -953,3 +953,121 @@ difficulty = 2
 topics = ["directions"]
 situation = "Your host tells you the shop on the corner sells ice spikes. Say you'll go there."
 situation_ja = "宿の人が角の店でスパイクを売っていると教えてくれました。そこに行きますと言ってください。"
+
+# #759 batch 5: lines from the native teacher's lesson notes (#673), in town 8–9 (a parcel home), small talk 10 (plans) and daily 7 (the time
+# at home). Written by the teacher, so confirmed (trust/confirmed.toml); the English and the situations are ours.
+[[items]]
+id = "eg_er_med_pakka_sem_eg_aetla_ad_senda_til_japan"
+kind = "phrase"
+target = "Ég er með pakka sem ég ætla að senda til Japan."
+meaning = "I have a parcel I'm going to send to Japan."
+meaning_ja = "日本に送る小包があります。"
+literal = "I am with a parcel that I intend to send to Japan."
+literal_ja = "日本へ送るつもりの小包を持っています。"
+difficulty = 4
+topics = ["practical"]
+chunks = ["pakka", "senda til Japan", "sem ég ætla að senda til Japan", "Ég er með pakka sem ég ætla að senda til Japan."]
+situation = "At the post office counter, you hold a parcel for home. Tell the clerk you have a parcel you're going to send to Japan."
+situation_ja = "郵便局の窓口で、家に送る小包を持っています。窓口の人に日本に送る小包があると伝えてください。"
+
+[[items]]
+id = "hann_er_frekar_litill"
+kind = "phrase"
+target = "Hann er frekar lítill."
+meaning = "It's fairly small."
+meaning_ja = "わりと小さいです。"
+literal = "He is rather small."
+literal_ja = "彼はわりと小さいです。"
+difficulty = 3
+topics = ["practical"]
+situation = "The clerk asks if your parcel is big or small. Say it's fairly small."
+situation_ja = "窓口の人が小包は大きいか小さいか聞きました。わりと小さいと言ってください。"
+
+[[items]]
+id = "get_eg_fengid_pappakassa_undir_hann"
+kind = "phrase"
+target = "Get ég fengið pappakassa undir hann?"
+meaning = "Can I have a cardboard box for it?"
+meaning_ja = "それを入れる段ボール箱をもらえますか？"
+literal = "Can I get a cardboard box under it?"
+literal_ja = "その下に段ボール箱をもらえますか？"
+difficulty = 4
+topics = ["practical"]
+chunks = ["pappakassa", "undir hann", "Get ég fengið pappakassa undir hann?"]
+situation = "Your parcel is only wrapped in paper. Ask the clerk if you can have a cardboard box for it."
+situation_ja = "小包は紙で包んだだけです。窓口の人にそれを入れる段ボール箱をもらえるか聞いてください。"
+
+[[items]]
+id = "eg_held_ad_thessi_passi"
+kind = "phrase"
+target = "Ég held að þessi passi."
+meaning = "I think this one fits."
+meaning_ja = "これが合うと思います。"
+difficulty = 3
+topics = ["practical"]
+situation = "You pick up one of the boxes and look at your parcel. Say you think this one fits."
+situation_ja = "箱をひとつ手に取って小包と見比べます。これが合うと思うと言ってください。"
+
+[[items]]
+id = "hvad_kostar_ad_senda_pakkann"
+kind = "phrase"
+target = "Hvað kostar að senda pakkann?"
+meaning = "How much is it to send the parcel?"
+meaning_ja = "小包を送るのはいくらですか？"
+difficulty = 3
+topics = ["practical", "money"]
+chunks = ["senda pakkann", "Hvað kostar að senda pakkann?"]
+situation = "The parcel is in its box. Ask the clerk how much it is to send the parcel."
+situation_ja = "小包を箱に入れました。窓口の人に送るのはいくらか聞いてください。"
+
+[[items]]
+id = "takk_kaerlega_fyrir_adstodina"
+kind = "phrase"
+target = "Takk kærlega fyrir aðstoðina."
+meaning = "Thank you very much for your help."
+meaning_ja = "手伝ってくださってありがとうございました。"
+literal = "Thanks dearly for the assistance."
+literal_ja = "その手助けに心からありがとう。"
+difficulty = 3
+topics = ["social", "practical"]
+situation = "The clerk has helped you send your parcel. Thank her very much for her help."
+situation_ja = "窓口の人が小包の発送を手伝ってくれました。手伝ってくれたことに心からお礼を言ってください。"
+
+[[items]]
+id = "mer_finnst_spennandi_ad_vera_a_islandi"
+kind = "phrase"
+target = "Mér finnst spennandi að vera á Íslandi."
+meaning = "I find it exciting to be in Iceland."
+meaning_ja = "アイスランドにいるのはわくわくします。"
+difficulty = 4
+topics = ["feelings", "travel"]
+chunks = ["spennandi", "að vera á Íslandi", "Mér finnst spennandi að vera á Íslandi."]
+situation = "A friend asks if it isn't exciting, being here. Say you find it exciting to be in Iceland."
+situation_ja = "友達がここにいるのはわくわくしないかと聞きます。アイスランドにいるのはわくわくすると言ってください。"
+
+[[items]]
+id = "hun_er_half_atta"
+kind = "phrase"
+target = "Hún er hálf átta."
+meaning = "It's half past seven."
+meaning_ja = "7時半です。"
+literal = "She is half eight."
+literal_ja = "彼女は8時の半分です。"
+difficulty = 3
+topics = ["time"]
+prereqs = ["half_atta"]
+situation = "Your friend at home asks what time it is where you are. Say it's half past seven."
+situation_ja = "家にいる友達が、そっちは何時か聞きます。7時半だと言ってください。"
+
+[[items]]
+id = "en_hja_ther"
+kind = "phrase"
+target = "En hjá þér?"
+meaning = "And where you are?"
+meaning_ja = "そっちは？"
+literal = "But at yours?"
+literal_ja = "でもあなたのところでは？"
+difficulty = 2
+topics = ["social", "time"]
+situation = "You've told your friend at home the time here. Ask her what it is where she is."
+situation_ja = "家にいる友達にこちらの時刻を言いました。そっちは何時か友達に聞いてください。"

@@ -377,3 +377,79 @@ source = "#700"
 pattern = "hvað gerirðu þar"
 by = "learner"
 source = "#700"
+
+# The native teacher's lesson notes (#673).
+[[attested]]
+pattern = "ég er ekki viss um að …"
+by = "native"
+source = "#673"
+
+[[attested]]
+pattern = "ætlar þú að fara í bíó"
+by = "native"
+source = "#673"
+
+[[attested]]
+pattern = "hvaða dagur er í dag"
+by = "native"
+source = "#673"
+
+[[attested]]
+pattern = "hvenær átt þú afmæli"
+by = "native"
+source = "#673"
+
+[[attested]]
+pattern = "á afmæli …"
+by = "native"
+source = "#673"
+
+[[attested]]
+pattern = "það eru … dagar í …"
+by = "native"
+source = "#673"
+
+[[attested]]
+pattern = "ég fæ far í …"
+by = "native"
+source = "#673"
+
+[[attested]]
+pattern = "ég fer með strætó og lest í …"
+by = "native"
+source = "#673"
+
+[[attested]]
+pattern = "ég er með pakka sem …"
+by = "native"
+source = "#673"
+
+[[attested]]
+pattern = "megnið af tímanum"
+by = "native"
+source = "#673"
+
+[[attested]]
+pattern = "ertu orðinn spenntur"
+by = "native"
+source = "#673"
+
+[[attested]]
+pattern = "mér finnst spennandi að …"
+by = "native"
+source = "#673"
+
+[[attested]]
+pattern = "ég er mjög spennt fyrir þína hönd"
+by = "native"
+source = "#673"
+
+[[attested]]
+pattern = "þú stendur þig mjög vel"
+by = "native"
+source = "#673"
+
+[[attested]]
+pattern = "ég er bara að segja sannleikann"
+by = "native"
+source = "#673"

@@ -8,3 +8,52 @@
 [[confirmed]]
 line = "Hvar er rútustöðin?"
 source = "#566"
+
+# The native teacher's lesson notes (#673): lines the course says as the teacher wrote them.
+[[confirmed]]
+line = "Ég er með pakka sem ég ætla að senda til Japan."
+source = "#673"
+
+[[confirmed]]
+line = "Ertu með stóran eða lítinn pakka?"
+source = "#673"
+
+[[confirmed]]
+line = "Hann er frekar lítill."
+source = "#673"
+
+[[confirmed]]
+line = "Get ég fengið pappakassa undir hann?"
+source = "#673"
+
+[[confirmed]]
+line = "Ég held að þessi passi."
+source = "#673"
+
+[[confirmed]]
+line = "Hvað kostar að senda pakkann?"
+source = "#673"
+
+[[confirmed]]
+line = "Já, settu það bara hingað."
+source = "#673"
+
+[[confirmed]]
+line = "Takk kærlega fyrir aðstoðina."
+source = "#673"
+
+[[confirmed]]
+line = "Hvað er planið þitt?"
+source = "#673"
+
+[[confirmed]]
+line = "Það hljómar mjög vel. Góða skemmtun og gangi þér vel!"
+source = "#673"
+
+[[confirmed]]
+line = "Hún er hálf átta. En hjá þér?"
+source = "#673"
+
+[[confirmed]]
+line = "Hún er hálf ellefu um kvöld."
+source = "#673"
