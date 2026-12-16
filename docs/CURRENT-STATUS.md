@@ -20,7 +20,7 @@ packet or a check does not. An item leaves the list when its PR merges or its pa
    talk (#715; only on a winter-holidays trip, `themes.in_season`), daily 4–5 (#716), the tour desk and a photo stop (tour 7–9, #718,
    #721), the family (#719, #721) and the dead phone (hotel 7, #720). A lesson plays two new levels, its own and another theme's in a spare-time slot (owner: more new
    scenes, the old ones were heard too often): on the replay of lesson 81's export with a winter-holidays profile, lessons 81–95 play 30 new
-   levels (15 with one a lesson), up to tour 7 and hotel 7, and hear 1–3 old levels a lesson again. Lesson 81's hobbies are in likes 4–5 and its day in daily 6 (#724); lessons 82–84's hobbies and home in likes 6–7 and visit 4–5 (#748): on the replay of lesson 84's export the rebuilt lesson 84 plays visit 4 with 4 of its 7 new items inside it. Lessons 85–97's home, dinner, shopping and small talk are in visit 6–7, supermarket 4 and small talk 9 (#757). #759's option 1 has brought four batches of new material written with its scenes (#762, #764, #766, #767): lesson 87 played museum 3 with 5 of its 10 new items inside it. Lesson 88 played clothes 4 with 4 of its 9 new items inside it. On the replay of lesson 88's export the played level holds the day's new items in 11 of lessons 88–117 (88–94, 100, 101, 113), none in lessons 95–99 and 102–112, and no new level is left after lesson 112. Next: levels for what lessons 95–112 bring that no level plays, before they come.
+   levels (15 with one a lesson), up to tour 7 and hotel 7, and hear 1–3 old levels a lesson again. Lesson 81's hobbies are in likes 4–5 and its day in daily 6 (#724); lessons 82–84's hobbies and home in likes 6–7 and visit 4–5 (#748): on the replay of lesson 84's export the rebuilt lesson 84 plays visit 4 with 4 of its 7 new items inside it. Lessons 85–97's home, dinner, shopping and small talk are in visit 6–7, supermarket 4 and small talk 9 (#757). #759's option 1 has brought four batches of new material written with its scenes (#762, #764, #766, #767): lesson 87 played museum 3 with 5 of its 10 new items inside it. Lesson 88 played clothes 4 with 4 of its 9 new items inside it. On the replay of lesson 88's export the played level holds the day's new items in 10 of lessons 88–117 (88–94, 100, 101, 113), none in lessons 95–99 and 102–112, and no new level is left after lesson 112. Next: levels for what lessons 95–112 bring that no level plays, before they come.
 2. **Theme levels the trust check holds back (#631).** A level with one line whose word pair no corpus has is passed over, as a
    new level and as one played again: smalltalk 7 («Saknarðu fjölskyldunnar?»), hotel 2 and 6 («Hvenær er útritun?»), hotel 4,
    town 5, tour 1 and 5, weather 1 and 3. The native session's questions (#673, handed over) cover every one: the hotel desk's
@@ -33,7 +33,7 @@ packet or a check does not. An item leaves the list when its PR merges or its pa
 
 **The long run continues until the trip** (owner, 2026-12-04: «#429を続ける»): each round builds #429's next step, as lesson 77's
 round builds step 21 (#692). **For the owner to decide:** #657's and #662's
-choices, and booking the native session; and #759's option 2, what a lesson does once the course's new material runs out (no new level after lesson 112 on the replay of lesson 88's export), before lesson ~105. **Also for the owner:** site_update_notifier#291 (the bot's LLA update to `821e79b`) is open, so lesson 88 was built without #770 and #771; merging it before lesson 89 makes lesson 89 the first built with them.
+choices, and booking the native session; and #759's option 2, what a lesson does once the course's new material runs out (no new level after lesson 112 on the replay of lesson 88's export), before lesson ~105. **Also for the owner:** site_update_notifier#292 (the bot's LLA update to `0f1bd39`, with #770, #771 and #774's withdrawal of retired instruction cards) is open, so lesson 88 was built without #770 and #771; merging it, rather than Renovate's #291 (`821e79b`, without #774), before lesson 89 makes lesson 89 the first built with them.
 
 ## The long run: one step every round
 
@@ -67,7 +67,7 @@ In order (each step's record, PR by PR and lesson by lesson, is in `docs/history
 5. **The listening pool's variety (#339)** and **a fluent speaker's review of the most-heard exchanges (#209)**.
 
 **This round:** after lesson 88, two behaviour PRs: the long run's step 32 (#777) and #776, a pick-out turn tired by its rest, which answers the
-lesson's remark (#775). Lesson 88 was «right» and built with no new behaviour PR (LLA `3fe1c52`: #770 and #771 wait for site_update_notifier#291), so
+lesson's remark (#775). Lesson 88 was «right» and built with no new behaviour PR (LLA `3fe1c52`: #770 and #771 wait for site_update_notifier#292), so
 both should reach lesson 90 at the earliest. Its remark: the same pick-out, Akureyri or Reykjavík, heard dozens of times (`one-version`, twenty).
 
 ## Now (updated 2026-12-16, after lesson 88), in order
@@ -75,11 +75,11 @@ both should reach lesson 90 at the earliest. Its remark: the same pick-out, Akur
 The remarks' half of each round (LD §9 "Governance"): each remark ranked by how often its cause recurs on the replay of the latest export and
 what a fix costs. The latest export is lesson 88's; the next lesson is 89. Lessons 56–69, 71, 73 and 76–88 were rated «right», lessons 70, 72, 74 and 75 «light».
 1. **New material ahead of its scene (#579, #327, #759, H4, H5).** Lesson 88 played clothes 4 with 4 of its 9 new items inside it. On the replay of
-   lesson 88's export the played level holds the day's new items in 11 of lessons 88–117, **none in lessons 95–99 and 102–112**, and no new level is
+   lesson 88's export the played level holds the day's new items in 10 of lessons 88–117, **none in lessons 95–99 and 102–112**, and no new level is
    left after lesson 112. **Next:** the levels for what lessons 95–112 bring («Before the trip» item 1), and the owner's choice on #759's option 2,
    what a lesson does once nothing new is left, before lesson ~105.
-2. **The same pick-out every fourth lesson (#775, `one-version`).** Lesson 88's remark: small talk 1's Akureyri/Reykjavík turn, every fourth lesson
-   from 62. A turn was tired only by its numbers, so one with none came back the lesson its rest ended; on the replay 36 turns gave 160 pick-outs in
+2. **The same pick-out every three to four lessons (#775, `one-version`).** Lesson 88's remark: small talk 1's Akureyri/Reykjavík turn, every three to four
+   lessons from 62. A turn was tired only by its numbers, so one with none came back the lesson its rest ended; on the replay 36 turns gave 160 pick-outs in
    lessons 88–117, the most-asked 8 times. #776 adds the rest it lacks: 6 at most, a median gap of 7 lessons. **Next:** the towns' values (an item
    for another town), once #776 has played.
 3. **Next-day recall and the «sooner» marks (H9, #579, #326).** Lesson 87's 12 new items were recalled 4 of 10 the next day, the lowest since lesson

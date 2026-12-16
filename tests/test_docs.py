@@ -105,6 +105,24 @@ def ledger_tool():
     return sys.modules["ledger_tool"]
 
 
+class CountTests(unittest.TestCase):
+    def test_a_count_of_lessons_matches_the_lessons_it_lists(self):
+        """Review of #778: «in 11 of lessons 88–117 (88–94, 100, 101, 113)» listed 10. A brief that counts lessons and lists them says the
+        same number twice."""
+        number = r"\d+(?:–\d+)?"
+        pattern = re.compile(rf"in (\d+) of lessons \d+–\d+(?:[,:] | \()({number}(?:, {number})*(?:,? and {number})?)")
+        found = 0
+        for name in ("CURRENT-STATUS.md", "LEARNING-DESIGN.md"):
+            for m in pattern.finditer((DOCS / name).read_text(encoding="utf-8")):
+                listed = 0
+                for part in re.split(r",? and |, ", m.group(2)):
+                    a, _, b = part.partition("–")
+                    listed += int(b) - int(a) + 1 if b else 1
+                self.assertEqual(int(m.group(1)), listed, (name, m.group(0)))
+                found += 1
+        self.assertGreater(found, 0, "the pattern still reads the briefs")
+
+
 class LedgerTests(unittest.TestCase):
     """`docs/feedback/ledger.toml`, from which `tools/ledger.py` computes §8's "done": a remark or a change that names no
     family, or a lesson missing from the run, would count a change clean that is not."""

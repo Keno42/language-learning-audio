@@ -1430,7 +1430,7 @@ built = []
 
 [[lesson.remarks]]
 who = "main"
-text = "Hearing the two-choice question on Akureyri and Reykjavík dozens of times is really boring. (Small talk 1's place turn, «Ég er frá Akureyri, en ég bý í Reykjavík.» and its listening line with the two towns swapped, every fourth lesson from 62 and in 36 lessons since 13: a pick-out turn was tired only by its number words, so one with none came back the lesson its three-lesson rest ended, #775. Lesson 88 was built with LLA 3fe1c52, without #770 and #771: the bot's update, site_update_notifier#291, is open.)"
+text = "Hearing the two-choice question on Akureyri and Reykjavík dozens of times is really boring. (Small talk 1's place turn, «Ég er frá Akureyri, en ég bý í Reykjavík.» and its listening line with the two towns swapped, every three to four lessons from 62 and in 36 lessons since 13: a pick-out turn was tired only by its number words, so one with none came back the lesson its three-lesson rest ended, #775. Lesson 88 was built with LLA 3fe1c52, without #770 and #771: the bot's update, site_update_notifier#292, is open.)"
 family = "one-version"
 class = "twenty"
 answered_by = ["#776"]
