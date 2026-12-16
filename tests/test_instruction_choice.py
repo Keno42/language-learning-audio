@@ -99,7 +99,20 @@ class InstructionChoiceTests(unittest.TestCase):
         out = io.StringIO()
         with contextlib.redirect_stdout(out):
             self.assertEqual(main(["instructions", str(ROOT / "curricula" / "is-en")]), 0)
-        self.assertEqual(json.loads(out.getvalue()), {"items": COMMANDS})
+        self.assertEqual(json.loads(out.getvalue()), {"items": COMMANDS + ["ad_lokum_command", "markmid_dagsins_command"]})
+
+    def test_a_retired_instruction_is_withdrawn_and_never_a_live_item(self):
+        """site_update_notifier#291: «Markmið dagsins:» became «Þetta lærum við í dag.» under another id, and a learner who chose «off» kept the
+        old card in the written review, since the bot withdraws only the ids the CLI lists. A retired id is listed; a live one can't be retired."""
+        from audiolesson.content import CurriculumError, curriculum_from_dict
+
+        cur = load_curriculum(ROOT / "curricula" / "is-en")
+        self.assertIn("markmid_dagsins_command", cur.retired_commands)
+        self.assertFalse(set(cur.retired_commands) & set(cur.by_id))
+        raw = {"curriculum": {"name": "t", "target_lang": "is", "known_lang": "en", "retired_commands": ["ja"]},
+               "items": [{"id": "ja", "kind": "vocab", "target": "já", "meaning": "yes"}]}
+        with self.assertRaises(CurriculumError):
+            curriculum_from_dict(raw)
 
 
 if __name__ == "__main__":

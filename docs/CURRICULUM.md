@@ -13,6 +13,7 @@ name = "French A1 — café, street, hotel"
 target_lang = "fr"     # what is being learned (voice / speech-rate language code)
 known_lang = "en"      # the learner's language; needs audiolesson/phrasing/<known_lang>.toml
 level = "A1"           # default pause level for a new learner
+retired_commands = []  # optional: ids of instruction items renamed or removed; `audiolesson instructions` still lists them (site_update_notifier#291)
 ```
 
 ### Unknown-word pointers (#248)
