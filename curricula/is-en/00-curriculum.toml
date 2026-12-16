@@ -14,3 +14,6 @@ name_ja = "アイスランド語 A1–A2 — 27モジュール"
 target_lang = "is"
 known_lang = "en"
 level = "A1"
+# site_update_notifier#291: instruction items a rewording replaced; their written-review cards are withdrawn with the others under
+# --instructions off. Add an id here when an instruction item is renamed or removed
+retired_commands = ["ad_lokum_command", "markmid_dagsins_command"]

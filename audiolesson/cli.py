@@ -980,9 +980,10 @@ def cmd_questions(args) -> int:
 
 def cmd_instructions(args) -> int:
     """#429: the items ``--instructions off`` withdraws, before any lesson is generated with it: the bot reads them at the start of
-    ``/lesson``, ahead of its written review (review of site_update_notifier#224: the cards stayed until the next plan.json said so)."""
+    ``/lesson``, ahead of its written review (review of site_update_notifier#224: the cards stayed until the next plan.json said so). The ids a
+    rewording retired come too (``Curriculum.retired_commands``, site_update_notifier#291): their cards are still in the learners' queues."""
     cur = load_curriculum(args.curriculum)
-    print(json.dumps({"items": [i.id for i in cur.items if i.command]}))
+    print(json.dumps({"items": [i.id for i in cur.items if i.command] + cur.retired_commands}))
     return 0
 
 

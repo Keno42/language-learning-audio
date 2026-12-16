@@ -498,6 +498,9 @@ class Curriculum:
     # the owner, 2026-11-28: the pairs of neighbouring words looked up in Icelandic texts (``trust/pairs.json``, ``audiolesson.trust``); None for a
     # course without the table. The planner says only lines none of whose pairs is missing from every text (``PlanConfig.trusted``)
     trust: object | None = None
+    # site_update_notifier#291: the ids of instruction items a rewording replaced («Markmið dagsins:» → «Þetta lærum við í dag.»). A learner's
+    # written-review queue still holds their cards, so ``--instructions off`` withdraws them too (``cli instructions``)
+    retired_commands: list[str] = field(default_factory=list)
 
     def __post_init__(self) -> None:
         self.by_id: dict[str, Item] = {i.id: i for i in self.items}
@@ -859,7 +862,10 @@ def curriculum_from_dict(raw: dict, source: str = "", known_lang: str | None = N
         contrasts=contrasts,
         known_langs=langs,
         missing_glosses=missing,
+        retired_commands=list(meta.get("retired_commands", [])),
     )
+    if live := [i for i in cur.retired_commands if i in cur.by_id]:
+        raise CurriculumError(f"[curriculum] retired_commands lists items the course still has: {live}")
     validate(cur)
     return cur
 
