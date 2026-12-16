@@ -9,7 +9,7 @@ from pathlib import Path
 from audiolesson.cando import load_cando
 from audiolesson.content import load_curriculum
 from audiolesson.learner import LearnerState
-from audiolesson.planner import PlanConfig, Planner, apply_to_learner, rest_tired
+from audiolesson.planner import PlanConfig, Planner, apply_to_learner, pick_out_turn_order, rest_tired
 from audiolesson.prompts import Prompts
 from audiolesson.themes import load_themes, scenario_order
 from audiolesson.timing import Timing
@@ -34,6 +34,15 @@ class RestTiredTests(unittest.TestCase):
         no_number = 0 + rest_tired(88, 92, 3)
         one_number = 1 + rest_tired(80, 92, 3)
         self.assertGreater(no_number, one_number)
+
+    def test_the_turn_order_puts_a_numberless_turn_rested_once_behind_a_long_rested_one(self):
+        """Review of #776: the planner's own sort key, at lesson 92 with a rest of 3. A turn with no number, last heard in lesson 88, against a turn
+        last heard in lesson 80 whose value says one number the lesson has said: the second comes first. Without the rest's penalty the first did."""
+        no_number = pick_out_turn_order(88, (0, (1, 0)), (), (), 92, 3)
+        one_number = pick_out_turn_order(80, (1, (1, 0)), (), (), 92, 3)
+        self.assertLess(one_number, no_number)
+        self.assertLess(pick_out_turn_order(0, (0, (1, 0)), (), (), 92, 3), pick_out_turn_order(80, (1, (1, 0)), (), (), 92, 3), "never heard first")
+        self.assertGreater(pick_out_turn_order(90, (0, (1, 0)), (), (), 92, 3), one_number, "heard in the last three lessons: after every other")
 
 
 class PickOutRestTests(unittest.TestCase):

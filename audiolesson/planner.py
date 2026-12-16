@@ -622,6 +622,16 @@ def rest_tired(heard_in: int, now: int, rested: int) -> int:
     return max(0, 3 * rested - (now - heard_in)) if heard_in > 0 else 0
 
 
+def pick_out_turn_order(heard_in: int, turn_tired: tuple, within: tuple, rest: tuple, now: int, rested: int) -> tuple:
+    """The sort key of a pick-out turn's candidate line (#339, #451, #775): a turn heard in the last ``rested`` lessons comes after every other, in
+    #339's order alone (least recently heard first); among the others the least tired first, tired by the value it would give (``turn_tired``:
+    how tired, and the form of 1–4 it says) and by the lessons it lacks of three rests (``rest_tired``), then the least recently heard."""
+    if heard_in > 0 and heard_in >= now - rested:
+        return (1, (0, (1, 0)), heard_in, within, *rest)
+    tired, need = turn_tired
+    return (0, tired + rest_tired(heard_in, now, rested), heard_in, need, within, *rest)
+
+
 def pick_out_answer_key(turn: str, answer: str) -> str:
     """A pick-out's answer as its value within its turn (#339, review of #417): «klukkan tíu» and «tíu», «þrjú þúsund» and «þrjú þúsund
     krónur» are one value; the listening log keys it beside the turn."""
@@ -4081,18 +4091,10 @@ class Planner:
             if task is not None:
                 turn_tired.setdefault(c[0][1], (c[0][0], c[0][5]))  # the value the turn would give: how tired, and what form of 1–4 it says
         now = self.learner.next_lesson_number()
-        rested_from = now - self.cfg.pick_out_rested_lessons
-
-        def turn_heard_lately(heard_in: int) -> bool:
-            return heard_in > 0 and heard_in >= rested_from
 
         def order(ct) -> tuple:
             key = ct[0][0]
-            if turn_heard_lately(key[2]):
-                return (1, (0, (1, 0)), key[2], within(ct[0]), *key[6:])  # all heard lately: #339's order alone, least recently heard first
-            tired, need = turn_tired.get(key[1], (0, (1, 0)))
-            tired += rest_tired(key[2], now, self.cfg.pick_out_rested_lessons)
-            return (0, tired, key[2], need, within(ct[0]), *key[6:])  # the form a turn says only after #339's recency between turns
+            return pick_out_turn_order(key[2], turn_tired.get(key[1], (0, (1, 0))), within(ct[0]), tuple(key[6:]), now, self.cfg.pick_out_rested_lessons)
 
         for c, task in sorted(tasks, key=order):
             yield task
