@@ -33,7 +33,7 @@ packet or a check does not. An item leaves the list when its PR merges or its pa
 
 **The long run continues until the trip** (owner, 2026-12-04: «#429を続ける»): each round builds #429's next step, as lesson 77's
 round builds step 21 (#692). **For the owner to decide:** #657's and #662's
-choices, and booking the native session; and #759's option 2, what a lesson does once the course's new material runs out (no new level after lesson 110 on the replay of lesson 89's export), before lesson ~105. **Also for the owner:** site_update_notifier#292 (the bot's LLA update to `0f1bd39`, with #770, #771 and #774's withdrawal of retired instruction cards) is open, so lessons 88 and 89 were built without #770 and #771; merging it before lesson 90 makes lesson 90 the first built with them (Renovate's #291, now at the same `0f1bd39`, is redundant).
+choices, and booking the native session; #759's option 2 is chosen («as recommended», 2026-12-17): once no new level is left, the lesson's scene is the played level with the most of the learner's weak items. **Also for the owner:** site_update_notifier#292 (the bot's LLA update to `0f1bd39`, with #770, #771 and #774's withdrawal of retired instruction cards) is open, so lessons 88 and 89 were built without #770 and #771; merging it before lesson 90 makes lesson 90 the first built with them (Renovate's #291, now at the same `0f1bd39`, is redundant).
 
 ## The long run: one step every round
 
@@ -76,8 +76,9 @@ The remarks' half of each round (LD §9 "Governance"): each remark ranked by how
 what a fix costs. The latest export is lesson 89's; the next lesson is 90. Lessons 56–69, 71, 73 and 76–89 were rated «right», lessons 70, 72, 74 and 75 «light».
 1. **New material ahead of its scene (#579, #327, #759, H4, H5).** Lesson 89 played café 6 with 5 of its 8 new items inside it. On the replay of
    lesson 89's export the played level holds the day's new items in 8 of lessons 89–118, **none in lessons 95–98, 100–102 and 104–110**, and no new
-   level is left after lesson 110. **Next:** the levels for what lessons 95–110 bring («Before the trip» item 1; #779 is open), and the owner's choice
-   on #759's option 2, what a lesson does once nothing new is left, before lesson ~105.
+   level is left after lesson 110. **Next:** the levels for what lessons 95–110 bring («Before the trip» item 1; #779 is open), Once nothing new is left, the
+   scene is the played level with the most weak items (#759's option 2): on that replay from lesson 114, town 3, tour 2, likes 1, visit 4 and museum 1
+   in place of supermarket 5, café 6 and bar 4 in turn.
 2. **The same pick-out every three to four lessons (#775, `one-version`).** Lesson 88's remark: small talk 1's Akureyri/Reykjavík turn, every three to four
    lessons from 62. A turn was tired only by its numbers, so one with none came back the lesson its rest ended; on the replay 36 turns gave 160 pick-outs in
    lessons 88–117, the most-asked 8 times. #776 adds the rest it lacks: 6 at most, a median gap of 7 lessons. None of lesson 89's 9 pick-outs was on a line heard
