@@ -2760,24 +2760,24 @@ class Planner:
 
     def _weakest_played_level(self, rank: dict, now: int) -> tuple | None:
         """#759 option 2 (the owner, 2026-12-17: «as recommended»): once every ranked theme has played all its levels, no new level is left
-        to bring new material, and the lesson's scene is one played before. It is the played level that says the most of the learner's
-        weak items, among the themes rested ``theme_rest_lessons``, then the one played longest ago: what is left of the course goes to what
-        the learner holds least well, in its scene. A level played in the last ``weak_level_rest`` lessons waits. None when no other played level
-        holds a weak item (the usual replay order then holds)."""
+        to bring new material, and the lesson's scene is one played before: the level that says the most of the learner's weak items, then the
+        one played longest ago, so what is left of the course goes to what the learner holds least well, in its scene. A level, or a theme,
+        played in the last ``weak_level_rest`` lessons waits, whether or not it holds a weak item (review of #782: with the only weak level
+        resting, the usual replay order took its theme again three lessons on). A theme that plays the day's topic comes first, after
+        ``theme_match_rest`` (#327). None only when nothing has rested that long."""
         best = None
         for order, theme in enumerate(self.cfg.themes):
             if theme.scenario not in rank:
                 continue
             since = now - self.learner.themes_last.get(theme.id, 0)
-            if since < self.cfg.theme_rest_lessons:
+            # #327: the scene of the day's new material comes first, after its own shorter rest, as in the usual replay order
+            matched = self.day_topic is not None and self.day_topic in theme.topics and since >= self.cfg.theme_match_rest
+            if not matched and since < max(self.cfg.theme_rest_lessons, self.cfg.weak_level_rest):
                 continue
             for n in range(min(self.learner.themes_done.get(theme.id, 0), len(theme.levels))):
                 if not self.usual_level(theme, n) or now - self.learner.levels_last.get(f"{theme.id}:{n + 1}", 0) < self.cfg.weak_level_rest:
                     continue
-                weak = self.level_weakness(theme, n)
-                if weak == 0:
-                    continue
-                key = (-weak, self.learner.levels_last.get(f"{theme.id}:{n + 1}", -1), order, n)
+                key = (not matched, -self.level_weakness(theme, n), self.learner.levels_last.get(f"{theme.id}:{n + 1}", -1), order, n)
                 if best is None or key < best[0]:
                     best = (key, theme, n)
         return None if best is None else (best[1], best[2])

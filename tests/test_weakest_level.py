@@ -8,7 +8,7 @@ from pathlib import Path
 from audiolesson.cando import load_cando
 from audiolesson.content import load_curriculum
 from audiolesson.learner import ItemState, LearnerState
-from audiolesson.planner import PlanConfig, Planner
+from audiolesson.planner import PlanConfig, Planner, _Scenes
 from audiolesson.prompts import Prompts
 from audiolesson.themes import load_themes, scenario_order
 from audiolesson.timing import Timing
@@ -50,6 +50,38 @@ class WeakestLevelTests(unittest.TestCase):
         l.levels_last["town:3"] = l.next_lesson_number() - 2
         theme, n, _ = self.planner(l).pick_theme()
         self.assertNotEqual((theme.id, n), ("town", 2))
+
+    def test_the_only_weak_level_resting_another_rested_level_plays(self):
+        """Review of #782: at lesson 121, supermarket 5 is the only level with a weak item and was played in lesson 118. It rests its six lessons:
+        the scene is a level played at least six lessons ago, not supermarket 5 again by the usual replay order."""
+        l = LearnerState("is", "en", "A1")
+        l.lessons_completed = 120
+        for t in self.themes:
+            l.themes_done[t.id] = len(t.levels)
+            l.themes_last[t.id] = 110
+            for n in range(len(t.levels)):
+                l.levels_last[f"{t.id}:{n + 1}"] = 110
+        market = next(t for t in self.themes if t.id == "supermarket")
+        l.themes_last["supermarket"] = l.levels_last["supermarket:5"] = 118
+        elsewhere = {i for t in self.themes for k, lv in enumerate(t.levels) if (t.id, k) != ("supermarket", 4) for i in lv.items}
+        only_there = [i for i in market.levels[4].items if i not in elsewhere]
+        self.assertTrue(only_there)
+        for i in only_there:
+            l.items[i] = ItemState(stage="meaning", failures=1, last_outcome="not_recalled")
+        theme, n, _ = self.planner(l).pick_theme()
+        self.assertNotEqual(theme.id, "supermarket", "the supermarket was played three lessons ago")
+        self.assertGreaterEqual(121 - l.levels_last[f"{theme.id}:{n + 1}"], 6)
+
+    def test_spare_time_hears_the_level_with_the_weak_items_again(self):
+        """Review of #782: the level heard again in spare time is the one with the weak items (town 3), not the one played longest ago (café 1)."""
+        l = self.learner(done_all=True)
+        for t in self.themes:
+            for n in range(len(t.levels)):
+                l.levels_last[f"{t.id}:{n + 1}"] = 110
+        l.levels_last["cafe:1"] = 60
+        scenes = _Scenes(self.planner(l), None, None, ())
+        theme, n = scenes.pick_heard_theme()
+        self.assertEqual((theme.id, n), ("town", 2))
 
     def test_what_makes_an_item_weak(self):
         l = LearnerState("is", "en", "A1")
