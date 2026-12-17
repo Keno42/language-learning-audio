@@ -44,13 +44,27 @@ class SceneNumberTests(unittest.TestCase):
         átta»), so the rotation of #520 had nothing to rotate outside the hotel desk and the bus. Every partner turn that says a number has a line
         with another, except the one that says the learner's own order back (three hot dogs stay three); a `repeat` says the line before it,
         as picked."""
-        echo = {("cafe", 5, "Þrjár með öllu. Eitthvað að drekka?")}
+        echo = {("cafe", 5, "Þrjár með öllu. Eitthvað að drekka?"), ("daily", 7, "Hún er hálf ellefu um kvöld.")}
         one_value = [
             (t.id, n + 1, turn.say) for t in self.themes for n, level in enumerate(t.levels) for turn in level.turns
             if turn.who == "partner" and not turn.repeat and number_words(turn.say)
             and len({tuple(number_words(ln.say)) for ln in turn.lines()}) < 2
         ]
         self.assertEqual(set(one_value), echo)
+
+    def test_a_call_from_iceland_is_nine_hours_behind(self):
+        """Review of #779, as in the native teacher's lesson (#673): Japan is nine hours ahead of Iceland, on GMT all year. The learner at home says
+        half past seven in the morning, so the friend in Iceland says half past ten the evening before (her time follows from the learner's, so it
+        has no other value), and the call ends with a good night."""
+        hours = {"eitt": 1, "tvö": 2, "þrjú": 3, "fjögur": 4, "fimm": 5, "sex": 6, "sjö": 7, "átta": 8, "níu": 9, "tíu": 10, "ellefu": 11, "tólf": 12}
+        level = self.level("daily", 6)
+        you = next(t for t in level.turns if t.who == "you" and "En hjá þér?" in t.say)
+        iceland = next(t for t in level.turns if t.who == "partner" and "hálf" in t.say)
+        home = hours[you.say.split("hálf ")[1].split(".")[0]] - 0.5  # «hálf átta» is 7:30, in the morning (the scene line)
+        there = hours[iceland.say.split("hálf ")[1].split()[0].rstrip(".")] - 0.5 + (12 if "kvöld" in iceland.say or "síðdegis" in iceland.say else 0)
+        self.assertIn("morning", level.scene_line)
+        self.assertEqual((home - there) % 24, 9)
+        self.assertEqual(level.turns[-1].say, "Góða nótt.")
 
     def test_the_cheaper_hat_is_cheaper_whatever_the_two_prices_said(self):
         """The clothes shop's two prices rotate apart: «Þessi er ódýrari» must hold for every pair, so the first hat is six thousand or more and the

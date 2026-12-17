@@ -99,7 +99,7 @@ title = "Excuse me, sorry, the toilet"
 title_ja = "すみません・ごめんなさい・トイレ"
 setting = "Getting past someone, bumping into someone, finding the toilet."
 success = "Uses Afsakið / Fyrirgefðu appropriately, says Mér þykir það leitt when sorry for something, and finds the toilet by asking or by the sign."
-items = ["afsakid", "fyrirgefdu", "thvi_midur", "hvar_er", "klosettid", "mer_thykir_thad_leitt", "er_posthusid_opid_i_dag", "hvar_get_eg_keypt_frimerki"]
+items = ["afsakid", "fyrirgefdu", "thvi_midur", "hvar_er", "klosettid", "mer_thykir_thad_leitt"]
 reading = ["Snyrting", "Salerni", "Karlar", "Konur"]
 respect = ["politeness"]
 
@@ -153,7 +153,7 @@ title = "Small talk"
 title_ja = "雑談"
 setting = "A clerk, a guide or someone in the hot tub asks where you're from."
 success = "Answers where from, first visit, how long, what it likes, and comments on the weather; talks about the day's tour and how it feels (tired, hungry, looking forward to it), keeps the other person talking (Einmitt. Er það? Í alvöru?), and says it will come back."
-items = ["hvad_segirdu_gott", "allt_gott", "en_thu", "gaman_ad_kynnast_ther", "hvadan_ert_thu", "eg_er_fra_japan", "eg_er_i_frii", "eg_er_her_i_fyrsta_sinn", "eg_er_her_i_viku", "mer_finnst_island_fallegt", "hvernig_er_vedrid", "thad_er_svo_kalt", "thad_er_dimmt_uti", "eg_fer_i_rutuferd", "hun_tekur_allan_daginn", "hvad_er_gott_ad_taka_med_i_nesti", "eg_aetla_ad_kikja_i_bonus", "eg_er_state", "threytt_state", "svong_state", "eg_hlakka_til", "thad_var_gaman", "einmitt", "er_thad", "i_alvoru", "eg_mun_koma_aftur", "hvar_eigum_vid_ad_hittast"]
+items = ["hvad_segirdu_gott", "allt_gott", "en_thu", "gaman_ad_kynnast_ther", "hvadan_ert_thu", "eg_er_fra_japan", "eg_er_i_frii", "eg_er_her_i_fyrsta_sinn", "eg_er_her_i_viku", "mer_finnst_island_fallegt", "hvernig_er_vedrid", "thad_er_svo_kalt", "thad_er_dimmt_uti", "eg_fer_i_rutuferd", "hun_tekur_allan_daginn", "hvad_er_gott_ad_taka_med_i_nesti", "eg_aetla_ad_kikja_i_bonus", "eg_er_state", "threytt_state", "svong_state", "eg_hlakka_til", "thad_var_gaman", "einmitt", "er_thad", "i_alvoru", "eg_mun_koma_aftur", "hvar_eigum_vid_ad_hittast", "mer_finnst_spennandi_ad_vera_a_islandi", "hun_er_half_atta", "en_hja_ther"]
 respect = ["greet"]
 
 [[scenarios]]
@@ -194,6 +194,17 @@ setting = "Checking in and out: the room, the floor, breakfast, the Wi-Fi passwo
 success = "Checks in under a booking, catches the room number and breakfast hours, asks the check-out time and the Wi-Fi password, and takes the code down; asks for a charger when the phone is dead."
 items = ["eg_er_med_bokun", "a_nafninu_yuki", "get_eg_fengid_lykilinn", "hvenaer_er_utritun", "hvad_er_lykilordid", "herbergi_numer_tolf", "siminn_minn_er_daudur", "attu_hledslutaeki", "hvar_get_eg_hladid_simann", "thad_er_mikill_havadi_i_herberginu", "ja_takk_ef_thad_er_haegt", "geturdu_pantad_leigubil_fyrir_mig"]
 clerk_lines = ["Á hvaða nafni?", "Herbergið er á annarri hæð.", "Útritun er klukkan ellefu."]
+respect = ["greet", "thanks"]
+
+[[scenarios]]
+# Review of #779: the post office was in A8 (sorry, the toilet), whose success it is no part of
+id = "B8"
+tier = "B"
+title = "Post office"
+title_ja = "郵便局"
+setting = "Postcards and a parcel home: opening hours, stamps, a box, the price."
+success = "Asks if the post office is open and where to buy stamps; sends a parcel home: says where it goes, how big it is, asks for a box and the price, and pays by card."
+items = ["er_posthusid_opid_i_dag", "hvar_get_eg_keypt_frimerki", "eg_er_med_pakka_sem_eg_aetla_ad_senda_til_japan", "hann_er_frekar_litill", "get_eg_fengid_pappakassa_undir_hann", "eg_held_ad_thessi_passi", "hvad_kostar_ad_senda_pakkann", "ma_eg_borga_med_korti", "takk_kaerlega_fyrir_adstodina"]
 respect = ["greet", "thanks"]
 
 # ---------------------------------------------------------------- Tier C: nice to have

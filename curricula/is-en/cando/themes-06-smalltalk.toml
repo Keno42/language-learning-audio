@@ -194,3 +194,21 @@ turns = [
   { who = "you", cue = "Say they're your friends.", cue_ja = "友達だと言ってください。", aim = "say who's with you", aim_ja = "一緒にいる人を紹介する", say = "Þau eru vinir mínir.", items = ["thau_eru_vinir_minir"] },
   { who = "partner", say = "Gaman að kynnast ykkur!", meaning = "Nice to meet you all!", meaning_ja = "はじめまして！" },
 ]
+
+[[themes.levels]]
+# #759 batch 5: a friend asks about your plans: it's exciting, a coach tour, her good wishes. Lines from the native teacher's notes (#673).
+goal = "Say it's exciting to be in Iceland, say you're going on a coach tour, and thank your friend for her wishes."
+goal_ja = "アイスランドにいるのはわくわくすると言い、バスツアーに行くと言い、友達の励ましにお礼を言う。"
+partner_speaker = "native_a"
+scene_line = "Over coffee, your friend asks about your stay."
+scene_line_ja = "コーヒーを飲みながら、友達が滞在について聞いてきます。"
+turns = [
+  { who = "partner", say = "Er þetta ekki spennandi?", meaning = "Isn't this exciting?", meaning_ja = "わくわくしない？", variants = [{ say = "Þetta er spennandi, er það ekki?", meaning = "This is exciting, isn't it?", meaning_ja = "わくわくするね、でしょ？" }] },
+  { who = "you", cue = "Say yes, you find it exciting to be in Iceland.", cue_ja = "はい、アイスランドにいるのはわくわくすると言ってください。", aim = "say it's exciting to be here", aim_ja = "アイスランドにいるのはわくわくすると言う", say = "Já, mér finnst spennandi að vera á Íslandi.", items = ["ja", "mer_finnst_spennandi_ad_vera_a_islandi"] },
+  { who = "partner", say = "Hvað er planið þitt?", meaning = "What's your plan?", meaning_ja = "予定はどうなってるの？" },
+  { who = "you", cue = "Say you're going on a coach tour.", cue_ja = "バスツアーに行くと言ってください。", aim = "say you're going on a coach tour", aim_ja = "バスツアーに行くと言う", say = "Ég fer í rútuferð.", items = ["eg_fer_i_rutuferd"] },
+  { who = "partner", say = "Það hljómar mjög vel. Góða skemmtun og gangi þér vel!", meaning = "That sounds very good. Have fun, and good luck!", meaning_ja = "すごくいいね。楽しんで、がんばってね！", variants = [
+      { say = "Það hljómar vel. Góða ferð, farðu varlega!", meaning = "That sounds good. Have a good trip, take care!", meaning_ja = "いいね。よい旅を、気をつけてね！" },
+    ] },
+  { who = "you", cue = "Thank her very much.", cue_ja = "心からお礼を言ってください。", aim = "thank her", aim_ja = "お礼を言う", say = "Takk kærlega.", items = ["takk_kaerlega"] },
+]
