@@ -204,7 +204,7 @@ title = "Post office"
 title_ja = "郵便局"
 setting = "Postcards and a parcel home: opening hours, stamps, a box, the price."
 success = "Asks if the post office is open and where to buy stamps; sends a parcel home: says where it goes, how big it is, asks for a box and the price, and pays by card."
-items = ["er_posthusid_opid_i_dag", "hvar_get_eg_keypt_frimerki", "eg_er_med_pakka_sem_eg_aetla_ad_senda_til_japan", "hann_er_frekar_litill", "get_eg_fengid_pappakassa_undir_hann", "eg_held_ad_thessi_passi", "hvad_kostar_ad_senda_pakkann", "takk_kaerlega_fyrir_adstodina"]
+items = ["er_posthusid_opid_i_dag", "hvar_get_eg_keypt_frimerki", "eg_er_med_pakka_sem_eg_aetla_ad_senda_til_japan", "hann_er_frekar_litill", "get_eg_fengid_pappakassa_undir_hann", "eg_held_ad_thessi_passi", "hvad_kostar_ad_senda_pakkann", "ma_eg_borga_med_korti", "takk_kaerlega_fyrir_adstodina"]
 respect = ["greet", "thanks"]
 
 # ---------------------------------------------------------------- Tier C: nice to have
