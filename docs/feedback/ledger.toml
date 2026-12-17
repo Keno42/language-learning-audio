@@ -1435,6 +1435,12 @@ family = "one-version"
 class = "twenty"
 answered_by = ["#776"]
 
+[[lesson]]
+n = 89
+form = true
+load = "right"
+built = []
+
 # Built changes: the rows of the §8 table after lesson 50, in its order
 
 [[change]]

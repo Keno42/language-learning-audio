@@ -1,6 +1,6 @@
 # Evidence of older lessons (archive of LEARNING-DESIGN §5)
 
-This file holds §5.1–§5.74 (lessons 1–85), moved from `docs/LEARNING-DESIGN.md` §5 since 2026-10-15 with only their
+This file holds §5.1–§5.75 (lessons 1–86), moved from `docs/LEARNING-DESIGN.md` §5 since 2026-10-15 with only their
 references fixed. Older subsections move here as new ones are written (LEARNING-DESIGN §10 "Documents"), under their
 own numbers, so a reference such as "§5.14" in any document finds it here. These are a dated record: a statement about what was built or open holds for its
 lesson. Where things stand now is in LEARNING-DESIGN §4, §7 and §8.
@@ -3115,5 +3115,49 @@ minutes, the same transcript but for the pronunciation notes the replay's transc
 
 **This round:** the long run's step 29 (#752), and the scene check's verdicts for liking, boredom and «can't be bothered» (#753, data), the
 answer to the remark on the door.
+
+---
+
+### 5.75 Lesson 86: the first lesson built with #752 and #756
+
+Lesson 86 was generated with LLA `fcbea0e` (main with #752–#757), the bot at site_update_notifier `669c3fd`, `--instructions gradual` and
+`--background ja`. Rebuilt from its export on that revision with a stand-in trip profile, it is the same lesson: 126 of 126 exercises, 31.1
+minutes. It is the first built with the long run's step 29 (#752), which did not play («breytist í» is taught in lesson 103 on the replay), and
+with #756, the closing's announcement as a sentence, taught at its start. It is also the first with #753's verdicts, #755's aside and #757's levels.
+
+| | lesson 86 |
+|---|---|
+| length | 31.1 min, 126 exercises |
+| new items; new components, weighted (target) | 8; 7 (7), «Að lokum förum við yfir nýja efnið.» taught among them |
+| theme (level) | supermarket (4), A3, a #757 level, with **2 of the 8 new items inside it** («banana» said as a turn of the exchange), and the restaurant's second level as the second new level (#726), with none |
+| the last lesson's new items in the review | lesson 85's: **7 of 9 recalled** (the instruction included); «prjóni» and «loka hurðinni» not recalled, both practised in lesson 86 as open items |
+| items reviewed / due | all 53 askable due at the start fitted (84 due by date) |
+| instruction lines in Icelandic | 150 (lesson 85: 161) |
+| feedback form: load; friction; note | **right**; none; no note |
+| «sooner» | «prjóni» (lesson 85, the second time in a row), «skýjað» (lesson 48, due that day at 24 days) and «Sofðu vel.» (lesson 81, hesitated at its last review, due that day); the reason «to remember» |
+
+- **Lesson 85's remarks, heard again:** no remark on any. «Að lokum förum við yfir nýja efnið.» (#756) was taught at the start and said before the
+  closing review; #755's aside on «gaman» and «skemmtilegt» played at minute 1, with «Hvað finnst þér skemmtilegt?» and «Ég hef gaman af …» around it;
+  «loka hurðinni» was said four times, each with «vil», «verð að» or «Viltu», none with liking, boredom or «nenni» (#753). One quiet feedback of three each.
+- **A question to the bot:** a grammar question on «Heita vatnið er næstum ókeypis.» (why «heita», and the form of «næstum»), through the bot's
+  support request, not the note. The item's aside explains «heita»; «næstum» has none. It is not a remark on the lesson.
+- **The pace (H9):** lesson 85's new items, at a target of 7 and a «right» rating, were recalled 7 of 9 the next day (78%). One failure, «prjóni», is a
+  «sooner» mark again, as in lessons 67, 68, 71 and 80–83; the other, «loka hurðinni», the phrase lesson 85's remark found in odd sentences, was not
+  marked. The two other marks are items due that day, as in lesson 85: the mark keeps what is slipping coming (#579). Confirmed recall after a gap:
+  90% at 3–6 days (62 of 69), 94% at 7–13 (82 of 87), 90% at 14+ (92 of 102), above #579's 85%. Lesson 86 was «right» at a target of 7, the
+  eleventh «right» in a row, and fitted all 53 askable due items.
+- **New material in its scene (H4, H5, #327):** the played level held more than one of the day's new items for the first time since lesson 76:
+  #757's supermarket 4, 2 of 8, «banana» said as a turn. The rest («Ég er heima.», «Ég þarf að þrífa.», «Heita vatnið er næstum ókeypis.») are the home's lines, which visit 6
+  plays later. On the replay of the export the played level holds the day's new items in lessons 86 (2 of 8), 88 (7 of 19), 90 (2 of 12), 91 (1 of 19),
+  93 (1 of 14) and 104 (1 of 9) of 86–115; **from lesson 104 no new level is left**, and from lesson 111 the course brings 0–3 new items a lesson: the
+  trip's material and the course's order end there on this path.
+- **The bot's candidates:** «Að lokum förum við yfir nýja efnið.» (heard last at 48 seconds) and «Ég er heima.» (no late recall); neither confirmed.
+- **The long run, #429:** step 29 (#752) did not play. Lesson 86 said 150 instructor lines in Icelandic. On the replay of its export, with step 29
+  taught in lesson 103, the noun choice's «Here it is «…».» is the most frequent English line with a slot left: 18 times in lessons 86–115. This round's
+  step 30 (#758) says it «Hér er það» and the form once taught: taught in lesson 104 on the replay, lessons 86–103 byte-identical to main, and the 8
+  lines of lessons 110–113 in Icelandic.
+- **The other learner:** no new export since lesson 32 (2026-11-14).
+
+**This round:** the long run's step 30 (#758). No remark to answer.
 
 ---
