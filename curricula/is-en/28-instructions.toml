@@ -777,3 +777,17 @@ meaning_spoken_ja = "指示：ここでは"
 difficulty = 1
 topics = ["instructions"]
 command = "noun_choice_form"
+
+# #429 step 32: a mixed review's way to its second situation, «Now another one.», said «Nú kemur annað.» once taught: the words of «Nú kemur annað
+# stutt samtal.», which the learner has, and a sentence, not a heading. Candidates until native-checked (#209).
+[[items]]
+id = "nu_kemur_annad_command"
+kind = "phrase"
+target = "Nú kemur annað."
+meaning = "the instruction \"Now another one\""
+meaning_ja = "指示の「次は、もう一つです」"
+meaning_spoken = "An instruction: Now another one"
+meaning_spoken_ja = "指示：次は、もう一つです"
+difficulty = 1
+topics = ["instructions"]
+command = "connect_next"
