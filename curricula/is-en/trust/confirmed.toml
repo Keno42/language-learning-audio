@@ -57,3 +57,19 @@ source = "#673"
 [[confirmed]]
 line = "Hún er hálf ellefu um kvöld."
 source = "#673"
+
+[[confirmed]]
+line = "Hvaða dagur er í dag?"
+source = "#673"
+
+[[confirmed]]
+line = "Í dag er miðvikudagur."
+source = "#673"
+
+[[confirmed]]
+line = "Í dag er miðvikudagurinn sextándi desember."
+source = "#673"
+
+[[confirmed]]
+line = "Hvenær átt þú afmæli?"
+source = "#673"

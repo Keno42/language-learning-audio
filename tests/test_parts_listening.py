@@ -736,9 +736,10 @@ class ListeningTaskTests(unittest.TestCase):
 
     def test_a_scene_unit_before_the_target_takes_only_a_scene_already_played(self):
         """#273 (it replaces #248's "no pick-out before the target"): a pick-out or a catch task may come before the target is delivered, but only in a scene the
-        learner has played: not the lesson's own, until its exchange has been played in the lesson."""
+        learner has played: not the lesson's own, until its exchange has been played in the lesson. Read over the course's 30 lessons: where
+        the first such unit falls moves with the content."""
         before = 0
-        for _, _, sc in self._course(21):
+        for _, _, sc in self._course(30):
             m = sc.meta
             reached = m["target_reached_at"]
             own = m.get("theme")
