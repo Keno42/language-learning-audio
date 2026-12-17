@@ -33,7 +33,7 @@ packet or a check does not. An item leaves the list when its PR merges or its pa
 
 **The long run continues until the trip** (owner, 2026-12-04: «#429を続ける»): each round builds #429's next step, as lesson 77's
 round builds step 21 (#692). **For the owner to decide:** #657's and #662's
-choices, and booking the native session; and #759's option 2, what a lesson does once the course's new material runs out (no new level after lesson 112 on the replay of lesson 88's export), before lesson ~105. **Also for the owner:** site_update_notifier#292 (the bot's LLA update to `0f1bd39`, with #770, #771 and #774's withdrawal of retired instruction cards) is open, so lesson 88 was built without #770 and #771; merging it, rather than Renovate's #291 (`821e79b`, without #774), before lesson 89 makes lesson 89 the first built with them.
+choices, and booking the native session; and #759's option 2, what a lesson does once the course's new material runs out (no new level after lesson 112 on the replay of lesson 88's export), before lesson ~105. **Also for the owner:** site_update_notifier#292 (the bot's LLA update to `0f1bd39`, with #770, #771 and #774's withdrawal of retired instruction cards) is open, so lesson 88 was built without #770 and #771; merging it before lesson 89 makes lesson 89 the first built with them (Renovate's #291, now at the same `0f1bd39`, is redundant).
 
 ## The long run: one step every round
 

@@ -380,8 +380,8 @@ order, a mechanism the replay found (#769). The written review's repeat waits fo
 
 Lesson 88 was generated with LLA `3fe1c52`, the bot at site_update_notifier `e67d86a`, `--instructions gradual` and `--background ja`. This is the
 revision lesson 87's rebuild used: main with #767 and #768, two data PRs. **The bot's submodule was not updated to `821e79b`**, so lesson 88 was built
-without the previous round's #770 (step 31) and #771. The bot's update with them and #774 is site_update_notifier#292, which supersedes Renovate's #291
-(`821e79b`, without #774). Lesson 88 is the first built with no behaviour PR since lesson 87.
+without the previous round's #770 (step 31) and #771. The bot's update with them and #774 is site_update_notifier#292 (Renovate's #291, now at the same
+revision, is redundant). Lesson 88 is the first built with no behaviour PR since lesson 87.
 
 **The rebuild.** On `3fe1c52`, with a stand-in trip profile in the scenario order the lesson used, it is the same lesson: 115 of 115
 exercises and 31.4 minutes, with the same transcript except for the pronunciation notes the replay leaves out. On main (`0f1bd39`) it is 115

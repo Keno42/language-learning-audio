@@ -114,11 +114,12 @@ class CountTests(unittest.TestCase):
         found = 0
         for name in ("CURRENT-STATUS.md", "LEARNING-DESIGN.md"):
             for m in pattern.finditer((DOCS / name).read_text(encoding="utf-8")):
-                listed = 0
+                lessons: list[int] = []
                 for part in re.split(r",? and |, ", m.group(2)):
                     a, _, b = part.partition("–")
-                    listed += int(b) - int(a) + 1 if b else 1
-                self.assertEqual(int(m.group(1)), listed, (name, m.group(0)))
+                    lessons += range(int(a), int(b or a) + 1)
+                self.assertEqual(lessons, sorted(set(lessons)), ("each lesson once, in order", name, m.group(0)))
+                self.assertEqual(int(m.group(1)), len(lessons), (name, m.group(0)))
                 found += 1
         self.assertGreater(found, 0, "the pattern still reads the briefs")
 
