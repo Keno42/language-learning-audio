@@ -126,7 +126,8 @@ In order:
    merged) taught «Hann svarar:» and said 164 instructor lines in Icelandic, with no remark on them. **Step 32 (#777):** a mixed review's way to its
    second situation, «Now another situation.» (6 times in lessons 88–117 on the replay of lesson 88's export), said «Nú kemur annað.» («Now another
    one.»), words the learner has from «Nú kemur annað stutt samtal.»; taught in lesson 106 on the replay, lessons 88–105 unchanged but for the
-   English wording.
+   English wording. Lesson 89 (LLA `3fe1c52` again) taught «Hún svarar:» and said 157 instructor lines in Icelandic, with no
+   remark; no step was opened after it, #776 and #777 being open.
 2. **Forms as choices (#528, owner 2026-11-12).** «New material should not be more numbers, colours and words to memorise; I want to feel a
    coach who makes me choose the right case and the right verb form.» The course itself is one-sided: of 256 sentences that open with a
    subject pronoun, 207 say «ég»; «vilja», «þurfa» and «eiga» exist in one form; the learner has two forms of three nouns. **Built, step 1 (#531):** the
