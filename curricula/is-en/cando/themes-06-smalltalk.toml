@@ -212,3 +212,24 @@ turns = [
     ] },
   { who = "you", cue = "Thank her very much.", cue_ja = "心からお礼を言ってください。", aim = "thank her", aim_ja = "お礼を言う", say = "Takk kærlega.", items = ["takk_kaerlega"] },
 ]
+
+[[themes.levels]]
+# #759 batch 6: the day and birthdays with a friend, from the native teacher's notes (#673). Her birthday is heard two or three days, or a
+# week, after the learner's.
+goal = "Tell your friend what day it is, ask when her birthday is, and say when yours is."
+goal_ja = "友達に今日が何曜日か言い、誕生日を聞き、自分の誕生日を言う。"
+partner_speaker = "native_a"
+scene_line = "Your friend is planning a party."
+scene_line_ja = "友達がパーティーを計画しています。"
+turns = [
+  { who = "partner", say = "Hvaða dagur er í dag?", meaning = "What day is it today?", meaning_ja = "今日って何曜日だっけ？", variants = [{ say = "Hvaða dagur er eiginlega í dag?", meaning = "What day is it today, anyway?", meaning_ja = "今日っていったい何曜日？" }] },
+  { who = "you", cue = "Say today is Wednesday.", cue_ja = "今日は水曜日だと言ってください。", aim = "say it's Wednesday", aim_ja = "水曜日だと言う", say = "Í dag er miðvikudagur.", items = ["i_dag_er_midvikudagur"] },
+  { who = "partner", say = "Takk! Ég er að skipuleggja afmælið mitt.", meaning = "Thanks! I'm planning my birthday.", meaning_ja = "ありがとう！誕生日の計画をしてるの。", word_glosses = { "skipuleggja" = { en = "planning", ja = "計画" } } },
+  { who = "you", cue = "Ask her when her birthday is.", cue_ja = "誕生日はいつか友達に聞いてください。", aim = "ask when her birthday is", aim_ja = "誕生日はいつか聞く", say = "Hvenær átt þú afmæli?", items = ["hvenaer_att_thu_afmaeli"] },
+  { who = "partner", say = "Á laugardaginn. En þú?", meaning = "On Saturday. And you?", meaning_ja = "土曜日。あなたは？" },
+  { who = "you", cue = "Say your birthday is on the tenth of May.", cue_ja = "自分の誕生日は5月10日だと言ってください。", aim = "say when your birthday is", aim_ja = "自分の誕生日を言う", say = "Ég á afmæli tíunda maí.", items = ["eg_a_afmaeli_tiunda_mai"] },
+  { who = "partner", say = "Vá! Mamma mín á afmæli tveimur dögum á eftir þér.", meaning = "Wow! My mum's birthday is two days after yours.", meaning_ja = "わあ！うちの母の誕生日はあなたの2日後だよ。", variants = [
+      { say = "Vá! Mamma mín á afmæli þremur dögum á eftir þér.", meaning = "Wow! My mum's birthday is three days after yours.", meaning_ja = "わあ！うちの母の誕生日はあなたの3日後だよ。" },
+      { say = "Vá! Mamma mín á afmæli viku á eftir þér.", meaning = "Wow! My mum's birthday is a week after yours.", meaning_ja = "わあ！うちの母の誕生日はあなたの1週間後だよ。" },
+    ] },
+]

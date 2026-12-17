@@ -1071,3 +1071,57 @@ difficulty = 2
 topics = ["social", "time"]
 situation = "You've told your friend in Iceland the time at home. Ask her what it is where she is."
 situation_ja = "アイスランドの友達にこちらの時刻を言いました。そっちは何時か友達に聞いてください。"
+
+# #759 batch 6: the day, the date and birthdays, from the native teacher's lesson notes (#673), in daily 8 and small talk 11. The teacher wrote the
+# lines (trust/confirmed.toml); the learner's birthday is the persona's, not the owner's. The English and the situations are ours.
+[[items]]
+id = "hvada_dagur_er_i_dag"
+kind = "phrase"
+target = "Hvaða dagur er í dag?"
+meaning = "What day is it today?"
+meaning_ja = "今日は何日ですか？"
+difficulty = 3
+topics = ["time"]
+chunks = ["hvaða dagur", "Hvaða dagur er í dag?"]
+situation = "You've lost track of the days on your trip. Ask your host what day it is today."
+situation_ja = "旅行中に日にちがわからなくなりました。宿の人に今日は何日か聞いてください。"
+
+[[items]]
+id = "i_dag_er_midvikudagur"
+kind = "phrase"
+target = "Í dag er miðvikudagur."
+meaning = "Today is Wednesday."
+meaning_ja = "今日は水曜日です。"
+difficulty = 3
+topics = ["time"]
+chunks = ["miðvikudagur", "Í dag er miðvikudagur."]
+situation = "Your friend asks what day it is. Say today is Wednesday."
+situation_ja = "友達が今日は何曜日か聞きます。今日は水曜日だと言ってください。"
+
+[[items]]
+id = "hvenaer_att_thu_afmaeli"
+kind = "phrase"
+target = "Hvenær átt þú afmæli?"
+meaning = "When is your birthday?"
+meaning_ja = "誕生日はいつですか？"
+literal = "When do you have a birthday?"
+literal_ja = "あなたはいつ誕生日を持っていますか？"
+difficulty = 3
+topics = ["social", "time"]
+chunks = ["afmæli", "átt þú afmæli", "Hvenær átt þú afmæli?"]
+situation = "Your friend mentions she's having a party soon. Ask her when her birthday is."
+situation_ja = "友達がもうすぐパーティーをすると言います。友達に誕生日はいつか聞いてください。"
+
+[[items]]
+id = "eg_a_afmaeli_tiunda_mai"
+kind = "phrase"
+target = "Ég á afmæli tíunda maí."
+meaning = "My birthday is on the tenth of May."
+meaning_ja = "私の誕生日は5月10日です。"
+literal = "I have a birthday on the tenth of May."
+literal_ja = "私は5月10日に誕生日を持っています。"
+difficulty = 4
+topics = ["social", "time"]
+chunks = ["tíunda maí", "á afmæli tíunda maí", "Ég á afmæli tíunda maí."]
+situation = "Your friend asks when your birthday is. Say your birthday is on the tenth of May."
+situation_ja = "友達が誕生日はいつか聞きます。5月10日だと言ってください。"
