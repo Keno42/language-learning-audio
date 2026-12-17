@@ -359,7 +359,10 @@ Each of these was a real regression once; `docs/history/sessions.md` has the det
   ready, `pick_theme` replays the last level done of the highest-ranked theme rested `theme_rest_lessons` (3) lessons
   (`LearnerState.themes_last`: theme → lesson that last played it), else the longest rested; a replay is not assisted, and its early play says only partner wordings already heard with their meaning
   (`LearnerState.themes_heard`: `theme:level` → `turn:line`, recorded from `theme.heard` of the assisted first play;
-  none heard: the line as written). The fallback can replay a theme heard two lessons ago when none has rested enough.
+  none heard: the line as written). The fallback can replay a theme heard two lessons ago when none has rested enough. Once no new level is
+  left (`themes_exhausted`, #759 option 2), the replayed level, and a level heard again in spare time, is the played level that says the most of
+  the learner's weak items (`Planner.item_weak`: open, reported hard, hesitated at its latest ask, or with an ease below the start),
+  then the one played longest ago; a level or theme played in the last `weak_level_rest` (6) lessons waits (`tests/test_weakest_level.py`).
   New material is chosen for the theme (#149 step 2): `Planner.theme_target()` is the lowest next level, then the scenario
   rank, whether or not the learner can say it yet (`pick_theme`'s order without its first key, a level whose lines are coming: the target decides which lines come), `theme_wants()` the items its turns lack, each behind its unmet
   prerequisites, and `select_new` puts them first in its pool, ahead of the trip order (a promoted cheap construction keeps

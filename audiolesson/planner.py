@@ -26,7 +26,7 @@ from .claims import unkept_claims
 from .content import SUBJECTS, Curriculum, Dialogue, Item
 from .exercises import NOUN_CASES, Builder, NoAllowedSentence, _norm_utterance, cue_is_answer
 from .sounds import hard_sounds, hard_words_of
-from .learner import REPORTED_HARD_DAYS, LearnerState
+from .learner import REPORTED_HARD_DAYS, ItemState, LearnerState
 from .lines import familiarity
 from .numbers import choice_lines, form_genders, noun_gender, number_in, number_words, pick_choice, plain_number, value_of
 from .review_wholes import whole_for
@@ -163,6 +163,9 @@ class PlanConfig:
     scene_window: int = 150  # #327: the next unmet items a scene may take its items from
     theme_match_rest: int = 2  # #327: a level whose scene is the topic of the day's new material comes back after this many lessons
     theme_rest_lessons: int = 3  # a level already played comes back no sooner than this many lessons later (#149 step 1)
+    # #759 option 2: once no new level is left, a level chosen for its weak items rests this many lessons, so the weak items' scenes take turns
+    # rather than the weakest come back at every theme's rest (lesson 88's remark, #775: one line heard again and again is boring)
+    weak_level_rest: int = 6
     # #149 step 2 (H5): a semantic set is not introduced as a block: at most ``max_set_items`` new items a lesson share
     # one of these sets (numbers, colours, languages...); the others wait for another lesson, and the pool goes on. A set
     # is a tag, or several tags joined by «|» that count as one: the adjectives, whatever gender their form is (owner)
@@ -548,6 +551,13 @@ class _Scenes:
         cands = self.heard_candidates()
         if not cands:
             return None
+        if p.themes_exhausted():  # #759 option 2: with no new level left, spare time goes to the level saying the most weak items, rested
+            now = p.learner.next_lesson_number()
+            rested = [(t, n) for t, n in cands if now - p.learner.levels_last.get(f"{t.id}:{n + 1}", 0) >= p.cfg.weak_level_rest]
+            cands = rested or cands
+            weak = [p.level_weakness(t, n) for t, n in cands]
+            if max(weak) > 0:
+                cands = [c for c, w in zip(cands, weak) if w == max(weak)]
         age = [p.learner.levels_last.get(f"{t.id}:{n + 1}", -1) for t, n in cands]
         oldest = min(age)
         return p.rng.choice([c for c, a in zip(cands, age) if a == oldest])
@@ -2710,6 +2720,12 @@ class Planner:
             return best
         rank = {sid: n for n, sid in enumerate(self.cfg.theme_scenarios)}
         now = self.learner.next_lesson_number()
+        if self.themes_exhausted():
+            weakest = self._weakest_played_level(rank, now)
+            if weakest is not None:
+                theme, level = weakest
+                you = [t for t in theme.levels[level].turns if t.who == "you"]
+                return theme, level, self._untaught_turns(you)
         again = None
         for order, theme in enumerate(self.cfg.themes):
             done = min(self.learner.themes_done.get(theme.id, 0), len(theme.levels))
@@ -2729,6 +2745,42 @@ class Planner:
         _, theme, level = again
         you = [t for t in theme.levels[level].turns if t.who == "you"]
         return theme, level, self._untaught_turns(you)
+
+    def item_weak(self, item_id: str) -> bool:
+        """#759 option 2: an item the learner holds least well: open (its latest outcome a failure), reported hard, hesitated at its latest ask, or
+        with an ease fallen below the starting one (failures lower it, recalls at a real gap raise it)."""
+        st = self.learner.items.get(item_id)
+        if st is None:
+            return False
+        return self.learner.is_open(item_id) or bool(st.reported_hard) or st.last_outcome == "hesitated" or st.ease < ItemState().ease
+
+    def level_weakness(self, theme, n: int) -> int:
+        """How many of the items a level's learner lines say are weak (``item_weak``)."""
+        return sum(self.item_weak(i) for i in theme.levels[n].items)
+
+    def _weakest_played_level(self, rank: dict, now: int) -> tuple | None:
+        """#759 option 2 (the owner, 2026-12-17: «as recommended»): once every ranked theme has played all its levels, no new level is left
+        to bring new material, and the lesson's scene is one played before: the level that says the most of the learner's weak items, then the
+        one played longest ago, so what is left of the course goes to what the learner holds least well, in its scene. A level, or a theme,
+        played in the last ``weak_level_rest`` lessons waits, whether or not it holds a weak item (review of #782: with the only weak level
+        resting, the usual replay order took its theme again three lessons on). A theme that plays the day's topic comes first, after
+        ``theme_match_rest`` (#327). None only when nothing has rested that long."""
+        best = None
+        for order, theme in enumerate(self.cfg.themes):
+            if theme.scenario not in rank:
+                continue
+            since = now - self.learner.themes_last.get(theme.id, 0)
+            # #327: the scene of the day's new material comes first, after its own shorter rest, as in the usual replay order
+            matched = self.day_topic is not None and self.day_topic in theme.topics and since >= self.cfg.theme_match_rest
+            if not matched and since < max(self.cfg.theme_rest_lessons, self.cfg.weak_level_rest):
+                continue
+            for n in range(min(self.learner.themes_done.get(theme.id, 0), len(theme.levels))):
+                if not self.usual_level(theme, n) or now - self.learner.levels_last.get(f"{theme.id}:{n + 1}", 0) < self.cfg.weak_level_rest:
+                    continue
+                key = (not matched, -self.level_weakness(theme, n), self.learner.levels_last.get(f"{theme.id}:{n + 1}", -1), order, n)
+                if best is None or key < best[0]:
+                    best = (key, theme, n)
+        return None if best is None else (best[1], best[2])
 
     def _bonus_review(self) -> list[dict]:
         """Up to ``max_bonus_questions`` of the lines tried this lesson, as bonus questions for the next review
