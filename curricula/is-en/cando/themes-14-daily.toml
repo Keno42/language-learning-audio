@@ -108,19 +108,19 @@ turns = [
 ]
 
 [[themes.levels]]
-# #759 batch 5: a call from home across the time difference: your time said, «En hjá þér?», hers heard. Iceland is on GMT all year and Japan nine
-# hours ahead (review of #779), so her time follows from yours: it has no other value and is no pick-out (tests/test_scene_numbers.py). Lines from the native
-# teacher's notes (#673).
-goal = "Your friend at home calls: say what time it is here, ask what time it is there, and say goodbye."
-goal_ja = "家にいる友達から電話。こちらの時刻を言い、向こうは何時か聞き、さようならと言う。"
+# #759 batch 5: before the trip, an Icelandic friend calls you at home: your time said, «En hjá þér?», hers heard. Japan is nine hours ahead of
+# Iceland, on GMT all year: half past seven in your morning is half past ten the evening before in Iceland, as in the native teacher's lesson
+# (#673), so her time follows from yours, has no other value and is no pick-out, and «Góða nótt.» ends her day (tests/test_scene_numbers.py).
+goal = "An Icelandic friend calls you at home: say what time it is where you are, ask what time it is in Iceland, and say good night."
+goal_ja = "アイスランドの友達から家に電話。こちらの時刻を言い、アイスランドは何時か聞き、おやすみと言う。"
 partner_speaker = "native_a"  # the partner is a woman
-scene_line = "In the morning, a friend calls you from home."
-scene_line_ja = "朝、家にいる友達から電話がかかってきます。"
+scene_line = "Before your trip, an Icelandic friend calls you at home. It's morning where you are."
+scene_line_ja = "旅行の前、アイスランドの友達から家に電話がかかってきます。こちらは朝です。"
 turns = [
   { who = "partner", say = "Hæ! Hvað er klukkan hjá þér?", meaning = "Hi! What time is it where you are?", meaning_ja = "もしもし！そっちは何時？", variants = [
       { say = "Hæ! Hvað er klukkan hjá þér núna?", meaning = "Hi! What time is it where you are now?", meaning_ja = "もしもし！そっちは今何時？" },
     ] },
   { who = "you", cue = "Say it's half past seven, and ask her what time it is where she is.", cue_ja = "7時半だと言って、そっちは何時か友達に聞いてください。", aim = "say your time and ask hers", aim_ja = "こちらの時刻を言い、向こうの時刻を聞く", say = "Hún er hálf átta. En hjá þér?", items = ["hun_er_half_atta", "en_hja_ther"] },
-  { who = "partner", say = "Hún er hálf fimm síðdegis.", meaning = "It's half past four in the afternoon.", meaning_ja = "午後4時半だよ。" },
-  { who = "you", cue = "Say goodbye.", cue_ja = "さようならと言ってください。", aim = "say goodbye", aim_ja = "さようならと言う", say = "Bless.", items = ["bless"] },
+  { who = "partner", say = "Hún er hálf ellefu um kvöld.", meaning = "It's half past ten in the evening.", meaning_ja = "夜の10時半だよ。" },
+  { who = "you", cue = "Say good night.", cue_ja = "おやすみと言ってください。", aim = "say good night", aim_ja = "おやすみと言う", say = "Góða nótt.", items = ["goda_nott"] },
 ]

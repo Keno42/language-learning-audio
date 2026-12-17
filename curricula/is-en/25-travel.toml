@@ -954,8 +954,8 @@ topics = ["directions"]
 situation = "Your host tells you the shop on the corner sells ice spikes. Say you'll go there."
 situation_ja = "宿の人が角の店でスパイクを売っていると教えてくれました。そこに行きますと言ってください。"
 
-# #759 batch 5: lines from the native teacher's lesson notes (#673), in town 8–9 (a parcel home), small talk 10 (plans) and daily 7 (the time
-# at home). Written by the teacher, so confirmed (trust/confirmed.toml); the English and the situations are ours.
+# #759 batch 5: lines from the native teacher's lesson notes (#673), in town 8–9 (a parcel home), small talk 10 (plans) and daily 7 (a call
+# from Iceland). Written by the teacher, so confirmed (trust/confirmed.toml); the English and the situations are ours.
 [[items]]
 id = "eg_er_med_pakka_sem_eg_aetla_ad_senda_til_japan"
 kind = "phrase"
@@ -1056,8 +1056,8 @@ literal_ja = "彼女は8時の半分です。"
 difficulty = 3
 topics = ["time"]
 prereqs = ["half_atta"]
-situation = "Your friend at home asks what time it is where you are. Say it's half past seven."
-situation_ja = "家にいる友達が、そっちは何時か聞きます。7時半だと言ってください。"
+situation = "A friend in Iceland calls you at home and asks what time it is there. Say it's half past seven."
+situation_ja = "アイスランドの友達から家に電話があり、そっちは何時か聞かれます。7時半だと言ってください。"
 
 [[items]]
 id = "en_hja_ther"
@@ -1069,5 +1069,5 @@ literal = "But at yours?"
 literal_ja = "でもあなたのところでは？"
 difficulty = 2
 topics = ["social", "time"]
-situation = "You've told your friend at home the time here. Ask her what it is where she is."
-situation_ja = "家にいる友達にこちらの時刻を言いました。そっちは何時か友達に聞いてください。"
+situation = "You've told your friend in Iceland the time at home. Ask her what it is where she is."
+situation_ja = "アイスランドの友達にこちらの時刻を言いました。そっちは何時か友達に聞いてください。"
