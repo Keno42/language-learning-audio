@@ -453,3 +453,38 @@ source = "#673"
 pattern = "ég er bara að segja sannleikann"
 by = "native"
 source = "#673"
+
+[[attested]]
+pattern = "ég ætla að kaupa …"
+by = "learner"
+source = "#700"
+
+[[attested]]
+pattern = "og kannski meira …"
+by = "learner"
+source = "#700"
+
+[[attested]]
+pattern = "mig langar líka í …"
+by = "learner"
+source = "#700"
+
+[[attested]]
+pattern = "við hvað vinnurðu"
+by = "learner"
+source = "#700"
+
+[[attested]]
+pattern = "ég vinn í … fyrir …"
+by = "native"
+source = "#700"
+
+[[attested]]
+pattern = "það verður mjög jólalegt í …"
+by = "native"
+source = "#700"
+
+[[attested]]
+pattern = "fullkomið að fá sér …"
+by = "native"
+source = "#700"
