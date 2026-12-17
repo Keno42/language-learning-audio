@@ -122,7 +122,12 @@ In order:
    lines in Icelandic; its remark, that a colon as in «Markmið dagsins:» is written language mixed into speech, is the second taught heading remarked,
    which #429's rule (merged with #756) answers with a long-run step. **Step 31 (#770):** the goal's lead as a sentence, «Þetta lærum við í dag.»,
    under a new id, so it is taught once again in the long run's slot. «Now another situation.», named as step 31 after lesson 86, comes 13 times in
-   lessons 87–116 on the replay of lesson 87's export, and waits for a later step.
+   lessons 87–116 on the replay of lesson 87's export, and waits for a later step. Lesson 88 (LLA `3fe1c52`, the bot's update to #770 not yet
+   merged) taught «Hann svarar:» and said 164 instructor lines in Icelandic, with no remark on them. **Step 32 (#777):** a mixed review's way to its
+   second situation, «Now another situation.» (6 times in lessons 88–117 on the replay of lesson 88's export), said «Nú kemur annað.» («Now another
+   one.»), words the learner has from «Nú kemur annað stutt samtal.»; taught in lesson 106 on the replay, lessons 88–105 unchanged but for the
+   English wording. Lesson 89 (LLA `3fe1c52` again) taught «Hún svarar:» and said 157 instructor lines in Icelandic, with no
+   remark; no step was opened after it, #776 and #777 being open.
 2. **Forms as choices (#528, owner 2026-11-12).** «New material should not be more numbers, colours and words to memorise; I want to feel a
    coach who makes me choose the right case and the right verb form.» The course itself is one-sided: of 256 sentences that open with a
    subject pronoun, 207 say «ég»; «vilja», «þurfa» and «eiga» exist in one form; the learner has two forms of three nouns. **Built, step 1 (#531):** the

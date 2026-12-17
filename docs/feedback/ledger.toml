@@ -1422,6 +1422,25 @@ family = "review-repeats"
 class = "mechanism"
 answered_by = []
 
+[[lesson]]
+n = 88
+form = true
+load = "right"
+built = []
+
+[[lesson.remarks]]
+who = "main"
+text = "Hearing the two-choice question on Akureyri and Reykjavík dozens of times is really boring. (Small talk 1's place turn, «Ég er frá Akureyri, en ég bý í Reykjavík.» and its listening line with the two towns swapped, every three to four lessons from 62 and in 36 lessons since 13: a pick-out turn was tired only by its number words, so one with none came back the lesson its three-lesson rest ended, #775. Lesson 88 was built with LLA 3fe1c52, without #770 and #771: the bot's update, site_update_notifier#292, is open.)"
+family = "one-version"
+class = "twenty"
+answered_by = ["#776"]
+
+[[lesson]]
+n = 89
+form = true
+load = "right"
+built = []
+
 # Built changes: the rows of the §8 table after lesson 50, in its order
 
 [[change]]
@@ -2805,4 +2824,28 @@ heard = "taught at the start of lesson 86 and said before its closing review, an
 title = "the noun choice's «Here it is «…».» said «Hér er það» and the form once taught (#429 step 30: #758)"
 issue = ["#429"]
 pr = ["#758"]
+family = "instruction-language"
+
+[[change]]
+title = "the goal's lead as a sentence, «Þetta lærum við í dag.», taught again (#429 step 31: #770)"
+issue = ["#429"]
+pr = ["#770"]
+family = "note-by-ear"
+
+[[change]]
+title = "the closing does not open with the item asked in the minute before it (#769: #771)"
+issue = ["#769"]
+pr = ["#771"]
+family = "repeat-in-lesson"
+
+[[change]]
+title = "a pick-out turn is tired by its rest as well as its numbers (#775: #776)"
+issue = ["#775"]
+pr = ["#776"]
+family = "one-version"
+
+[[change]]
+title = "a mixed review's «Now another one.» said «Nú kemur annað.» once taught (#429 step 32: #777)"
+issue = ["#429"]
+pr = ["#777"]
 family = "instruction-language"
