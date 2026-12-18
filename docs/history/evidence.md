@@ -3161,3 +3161,50 @@ with #756, the closing's announcement as a sentence, taught at its start. It is 
 **This round:** the long run's step 30 (#758). No remark to answer.
 
 ---
+
+### 5.76 Lesson 87: the first lesson built with #758
+
+Lesson 87 was generated with LLA `3e6ce73` (main with #758–#766), the bot at site_update_notifier `dfbb8dc`, `--instructions gradual` and
+`--background ja`. Rebuilt from its export on that revision with a stand-in trip profile in the scenario order the lesson used, it is the same
+lesson: 110 of 110 exercises, 30.0 minutes, the same transcript but for the pronunciation notes the replay's transcript leaves out; on main
+(`3fe1c52`, with #767 and #768: scene levels and trust data) it is the same lesson. It is the first built with the long run's step 30 (#758),
+which did not play («Hér er það» is taught in lesson 104 on the replay of lesson 86's export), and the first with #762–#766's levels.
+
+| | lesson 87 |
+|---|---|
+| length | 30.0 min, 110 exercises |
+| new items; new components, weighted (target) | 12; 8 (8), «Markmið dagsins:» taught among them |
+| theme (level) | museum (3), B1, with **5 of its 10 new items inside it** («Er leiðsögn á ensku?» and «Hvar er fatahengið?» said as turns), and the farewell's second level as the second new level (#726), with none |
+| the last lesson's new items in the review | lesson 86's: **8 of 8 recalled** (the instruction included) |
+| items reviewed / due | all 36 askable due at the start fitted (72 due by date) |
+| instruction lines in Icelandic | 170 (lesson 86: 150) |
+| feedback form: load; friction; note | **right**; «other»; two remarks |
+| «sooner» | «Er leiðsögn á ensku?» and «Hvar er fatahengið?» (both lesson 87's own) and «Uppáhaldsmaturinn minn er fiskur.» (lesson 72's, asked in the lesson as a situation); the reason «to remember» |
+
+- **A heading read aloud, again (`note-by-ear`, precision):** «Markmið dagsins: のようなコロンは喋る教材内に混ざっているのは変、書き言葉でしょ». Lesson 87
+  taught the goal's lead, «Markmið dagsins:» (step 18), as its new instruction and had the learner say it. It is the second taught heading remarked,
+  after lesson 85's closing announcement, which #756 made a sentence and lesson 86 taught again with no remark. #429's rule, merged with #756:
+  another heading is reworded once it draws a remark, as a long-run step. This round's step 31 (#770) makes the goal's lead a sentence,
+  «Þetta lærum við í dag.», taught once again in the long run's slot; «Æfing dagsins:» and the other headings wait for a remark of their own.
+- **The same exercise twice in the review (`review-repeats`, mechanism):** «振り返りに同じ練習問題が二つあった気がする». The owner placed it (on #771):
+  it is on the written review in the bot's text session before lesson 87 was generated, not on the lesson, which had no remarkable issue. The
+  review lesson 86 handed over (74 questions) has no question, answer or item twice, so the repeat came from what the bot's session added or asked
+  again; the cause is open on #769. Read first as the lesson's closing, it found a mechanism of its own: lesson 87's last exercise and its closing's
+  first both asked «Hvað er þetta gamalt?», 20 seconds apart, and on the replay the item asked just before the closing is among the closing's
+  first two questions in 6 of lessons 87–116. #771 orders the closing so an item asked in the minute before it waits; it answers no remark.
+- **The pace (H9):** lesson 86's new items, at a target of 7 and a «right» rating, were recalled 8 of 8 the next day. Two of lesson 87's three
+  «sooner» marks are its own new items, marked the day they were taught; the third, lesson 72's, was recalled at its last review. Confirmed recall
+  after a gap: 90% at 3–6 days (65 of 72), 94% at 7–13 (82 of 87), 90% at 14+ (94 of 104), above #579's 85%. Lesson 87 was «right» at a target of
+  8, the twelfth «right» in a row, and fitted all 36 askable due items.
+- **New material in its scene (H4, H5, #327):** museum 3 held 5 of the day's 10 new items, the most since lesson 69. With #762–#767's levels, on the
+  replay of the export the played level holds the day's new items in 10 of lessons 87–116 (87–90, 92, 93, 96 and 109–111); lessons 97–108 play
+  levels that hold none of theirs, **new levels run out after lesson 110**, and from lesson 115 the course brings 2–3 new items a lesson (#759).
+- **The bot's candidates:** «Markmið dagsins:» (heard last at 35 seconds) and «Hvar er safnbúðin?» (no late recall); neither confirmed.
+- **The long run, #429:** step 30 (#758) did not play. Lesson 87 said 170 instructor lines in Icelandic. The fixed English line step 31 was to take,
+  «Now another situation.», comes 13 times in lessons 87–116 on this replay (22 on lesson 86's): the remarked heading comes first (#770).
+- **The other learner:** no new export since lesson 32 (2026-11-14).
+
+**This round:** the long run's step 31 (#770), the goal's lead as a sentence, which answers the heading remark; and #771, the closing's
+order, a mechanism the replay found (#769). The written review's repeat waits for its cause.
+
+---

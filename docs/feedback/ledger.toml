@@ -1441,6 +1441,13 @@ form = true
 load = "right"
 built = []
 
+[[lesson]]
+n = 90
+form = true
+load = "right"
+built = ["#770", "#771", "#776", "#777", "#782"]
+long_run = ["#770", "#777"]
+
 # Built changes: the rows of the §8 table after lesson 50, in its order
 
 [[change]]
@@ -2831,21 +2838,39 @@ title = "the goal's lead as a sentence, «Þetta lærum við í dag.», taught a
 issue = ["#429"]
 pr = ["#770"]
 family = "note-by-ear"
+first_heard = 90
+heard = "taught at the start of lesson 90 and said before the goal; the bot's candidate, its last appearance at 43 seconds, not confirmed; no remark"
 
 [[change]]
 title = "the closing does not open with the item asked in the minute before it (#769: #771)"
 issue = ["#769"]
 pr = ["#771"]
 family = "repeat-in-lesson"
+first_heard = 90
+heard = "the closing opened with «Hann er frekar lítill.», not «Ég kem á miðvikudaginn.», asked before it; no remark"
 
 [[change]]
 title = "a pick-out turn is tired by its rest as well as its numbers (#775: #776)"
 issue = ["#775"]
 pr = ["#776"]
 family = "one-version"
+first_heard = 90
+heard = "none of lesson 90's 12 pick-outs was small talk 1's town turn, 1 was on a line heard in the three lessons before; no remark"
 
 [[change]]
 title = "a mixed review's «Now another one.» said «Nú kemur annað.» once taught (#429 step 32: #777)"
 issue = ["#429"]
 pr = ["#777"]
+family = "instruction-language"
+
+[[change]]
+title = "with no new level left, the lesson plays the level with the learner's weak items (#759 option 2: #782)"
+issue = ["#759"]
+pr = ["#782"]
+family = "scene-first"
+
+[[change]]
+title = "the line before a known sentence, «You know this.», said «Þú kannt þetta.» once taught (#429 step 33: #786)"
+issue = ["#429"]
+pr = ["#786"]
 family = "instruction-language"
