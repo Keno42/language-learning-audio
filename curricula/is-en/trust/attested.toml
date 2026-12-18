@@ -488,3 +488,28 @@ source = "#700"
 pattern = "fullkomið að fá sér …"
 by = "native"
 source = "#700"
+
+[[attested]]
+pattern = "hversu lengi eru … uppi"
+by = "learner"
+source = "#700"
+
+[[attested]]
+pattern = "eru þau bara uppi til …"
+by = "learner"
+source = "#700"
+
+[[attested]]
+pattern = "ég held að þau eru …"
+by = "native"
+source = "#700"
+
+[[attested]]
+pattern = "við erum með dag sem heitir …"
+by = "native"
+source = "#700"
+
+[[attested]]
+pattern = "þá tekur fólk skrautið niður"
+by = "native"
+source = "#700"
