@@ -126,7 +126,8 @@ turns = [
 ]
 
 [[themes.levels]]
-# #759 batch 6: the day and the date at breakfast, as the native teacher wrote them (#673); the date heard, with two other days.
+# #759 batch 6: the day and the date at breakfast, in the native teacher's two forms (#673): with the weekday, and the date alone for the two
+# other days (a weekday beside a date is in no text the trust check reads, so only the teacher's own line says one).
 goal = "At breakfast, ask your host what day it is today, and catch the date."
 goal_ja = "朝食で宿の人に今日は何日か聞き、日付を聞き取る。"
 partner_speaker = "native_a"  # the partner is a woman
@@ -135,8 +136,8 @@ scene_line_ja = "ゲストハウスの朝食で、日にちがわからなくな
 turns = [
   { who = "you", cue = "Ask your host what day it is today.", cue_ja = "今日は何日か宿の人に聞いてください。", aim = "ask what day it is", aim_ja = "今日は何日か聞く", say = "Hvaða dagur er í dag?", items = ["hvada_dagur_er_i_dag"] },
   { who = "partner", say = "Í dag er miðvikudagurinn sextándi desember.", meaning = "Today is Wednesday the sixteenth of December.", meaning_ja = "今日は12月16日の水曜日です。", variants = [
-      { say = "Í dag er fimmtudagurinn sautjándi desember.", meaning = "Today is Thursday the seventeenth of December.", meaning_ja = "今日は12月17日の木曜日です。" },
-      { say = "Í dag er föstudagurinn átjándi desember.", meaning = "Today is Friday the eighteenth of December.", meaning_ja = "今日は12月18日の金曜日です。" },
+      { say = "Í dag er sautjándi desember.", meaning = "Today is the seventeenth of December.", meaning_ja = "今日は12月17日です。" },
+      { say = "Í dag er átjándi desember.", meaning = "Today is the eighteenth of December.", meaning_ja = "今日は12月18日です。" },
     ] },
   { who = "you", cue = "Thank her.", cue_ja = "お礼を言ってください。", aim = "thank her", aim_ja = "お礼を言う", say = "Takk.", items = ["takk"] },
 ]
