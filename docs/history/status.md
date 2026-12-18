@@ -127,7 +127,10 @@ In order:
    second situation, «Now another situation.» (6 times in lessons 88–117 on the replay of lesson 88's export), said «Nú kemur annað.» («Now another
    one.»), words the learner has from «Nú kemur annað stutt samtal.»; taught in lesson 106 on the replay, lessons 88–105 unchanged but for the
    English wording. Lesson 89 (LLA `3fe1c52` again) taught «Hún svarar:» and said 157 instructor lines in Icelandic, with no
-   remark; no step was opened after it, #776 and #777 being open.
+   remark; no step was opened after it, #776 and #777 being open. Lesson 90 (LLA `d864dec`, the first built with #770 and #777) taught «Þetta lærum
+   við í dag.» and said 140 instructor lines in Icelandic, with no remark. **Step 33 (#786):** «You know this:», before a known sentence a part or a
+   pattern is taken from (23 times in lessons 90–119 on the replay of lesson 90's export), said as a sentence, «Þú kannt þetta.» («You know this.»);
+   taught in lesson 107 on the replay, lessons 90–106 unchanged but for the English full stop.
 2. **Forms as choices (#528, owner 2026-11-12).** «New material should not be more numbers, colours and words to memorise; I want to feel a
    coach who makes me choose the right case and the right verb form.» The course itself is one-sided: of 256 sentences that open with a
    subject pronoun, 207 say «ég»; «vilja», «þurfa» and «eiga» exist in one form; the learner has two forms of three nouns. **Built, step 1 (#531):** the
