@@ -513,3 +513,43 @@ source = "#700"
 pattern = "tekur … niður"
 by = "native"
 source = "#700"
+
+[[attested]]
+pattern = "ég fer heim nokkrum dögum fyrir …"
+by = "learner"
+source = "#700"
+
+[[attested]]
+pattern = "hvað borðar fólk á …"
+by = "learner"
+source = "#700"
+
+[[attested]]
+pattern = "er þetta frá því í …"
+by = "learner"
+source = "#700"
+
+[[attested]]
+pattern = "sumir borða …"
+by = "native"
+source = "#700"
+
+[[attested]]
+pattern = "það fer bara eftir …"
+by = "native"
+source = "#700"
+
+[[attested]]
+pattern = "borða ekkert sérstakt"
+by = "native"
+source = "#700"
+
+[[attested]]
+pattern = "er síðan í gær"
+by = "native"
+source = "#700"
+
+[[attested]]
+pattern = "engin ský"
+by = "native"
+source = "#700"
