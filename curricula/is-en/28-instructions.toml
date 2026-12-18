@@ -791,3 +791,18 @@ meaning_spoken_ja = "指示：次は、もう一つです"
 difficulty = 1
 topics = ["instructions"]
 command = "connect_next"
+
+# #429 step 33: the line before a known sentence a new part or a pattern is taken from, «You know this.», said «Þú kannt þetta.» once taught: «þú
+# kannt» from «Setning sem þú kannt, um einhvern annan.», which the learner has, and a sentence, not a heading («You know this:»). Candidates until
+# native-checked (#209).
+[[items]]
+id = "thu_kannt_thetta_command"
+kind = "phrase"
+target = "Þú kannt þetta."
+meaning = "the instruction \"You know this\""
+meaning_ja = "指示の「これは知っています」"
+meaning_spoken = "An instruction: You know this"
+meaning_spoken_ja = "指示：これは知っています"
+difficulty = 1
+topics = ["instructions"]
+command = "embed_known"

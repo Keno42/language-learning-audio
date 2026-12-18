@@ -1323,7 +1323,7 @@ class EmbeddedPartTests(unittest.TestCase):
         self.assertIn("Þetta er opið.", text)
         block = text.split("embed:")[1].split("##")[0]
         self.assertNotIn("Something new", block)
-        self.assertIn("You know this:", block)
+        self.assertIn("You know this.", block)
         self.assertIn("Er opið?", block, "it names the phrase it is taken out of")
         self.assertNotIn("opid", sc.meta["exposures"], "nothing is recorded for it: the review decides")
 

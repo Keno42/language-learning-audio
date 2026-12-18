@@ -636,7 +636,10 @@ class Builder:
 
     def command_words(self, key: str) -> str:
         """What the instruction ``key`` says in the learner's language, for «It means: …»: its line without the colon that leads on («It means: The
-        answer.», not «The answer:.») and without the slot a lesson fills (#429 step 28: «The verb is «{form}».» is taught as «The verb is»)."""
+        answer.», not «The answer:.») and without the slot a lesson fills (#429 step 28: «The verb is «{form}».» is taught as «The verb is»).
+        ``<key>_words``, where the line says what to do rather than what the instruction says (ja ``embed_known``), is its meaning instead (#786)."""
+        if f"{key}_words" in self.prompts.data:
+            return self.prompts.get(f"{key}_words")
         line = self.prompts.get(key)
         words = line.split("«{", 1)[0].rstrip(" :：、")
         return words or NOTE_TARGET_RE.sub("", line).strip(" :：、。")
@@ -898,7 +901,7 @@ class Builder:
     def embed(self, sc: Script, item: Item, source: Item) -> Exercise | None:
         """Introduce a vocab part inside an easy sentence instead of on its own (#149, lesson 13
         feedback: parts of phrases the learner can already say kept coming back as single
-        words), as taken out of what they know: «You know this:» ``source``, «This word is in
+        words), as taken out of what they know: «You know this.» ``source`` («Þú kannt þetta.» once taught, #429 step 33), «This word is in
         it:» the part, «In another sentence. Listen, then repeat.», the sentence, what it means,
         the sentence again and a pause to repeat it. Nothing is recorded for the part: the next
         review asks the sentence, and what the learner says decides whether it counts as learned
@@ -917,7 +920,7 @@ class Builder:
         gender, target = self._filled(gen.construction, gen.fills)
         voice = VOICE_OF[gender or "f"]
         ex = sc.new_exercise("embed", "embed", [item.id], f"embed: {target}")
-        self._frame(sc, ex, self.prompts.get("embed_known"))
+        self._instruct(sc, ex, "embed_known", frame=True)  # #429 step 33: «Þú kannt þetta.» once taught
         self._speak(sc, ex, source.target, speaker=voice)
         self._beat(sc, ex)
         self._instruct(sc, ex, "embed_part", frame=True)  # #429 step 8: «Þetta orð er í setningunni:» once taught
@@ -1142,7 +1145,7 @@ class Builder:
         return self._intro_out_of(sc, item, self.whole_of(phrase))
 
     def _intro_out_of(self, sc: Script, item: Item, whole: dict) -> Exercise:
-        """A new part taken out of a sentence the learner has just heard in this lesson: «You know this:» the sentence, «This word is in the sentence:» the part, the part
+        """A new part taken out of a sentence the learner has just heard in this lesson: «You know this.» the sentence, «This word is in the sentence:» the part, the part
         repeated, and a retrieval of the sentence from its meaning, so the next day's question asks the sentence. ``whole`` is ``{through, answer, meaning,
         gender}``: a phrase taught earlier, the worked example of a pattern that was given with this part, or a line the learner knows that no known pattern
         can rebuild with the part (#262)."""
@@ -1154,7 +1157,7 @@ class Builder:
         ex = sc.new_exercise("intro", "intro", [item.id], f"new: {target} ({item.target})")
         ex.item_ids.extend(p.id for p in parts[1:])
         self.said[_norm_utterance(item.target)] += 1
-        self._frame(sc, ex, self.prompts.get("embed_known"))
+        self._instruct(sc, ex, "embed_known", frame=True)  # #429 step 33: «Þú kannt þetta.» once taught
         self._speak(sc, ex, target, speaker=voice)
         self._beat(sc, ex)
         for n, part in enumerate(parts):
@@ -1831,7 +1834,8 @@ class Builder:
         known_example = not self.is_new_utterance(target)  # #239: «Eigðu góðan dag.» is known: the pattern is that phrase with other words, not news
         self._intro_scene(sc, ex, item, fills)
         if known_example:
-            self._frame(sc, ex, self.prompts.get("pattern_known_example"))
+            # #429 step 33: the same line as a known sentence a part is taken from, «Þú kannt þetta.» once taught
+            self._instruct(sc, ex, "embed_known" if self.command_item("embed_known") else "pattern_known_example", frame=True)
             self._speak(sc, ex, target)
             self._beat(sc, ex)
             # «you can say it with other words» is shown at once by a second sentence with another known filler; with none yet, the same sentence
