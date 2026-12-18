@@ -99,7 +99,7 @@ class PartsLiveInsideTheirWholeTests(unittest.TestCase):
         self.assertNotIn(self.en.get("build_up"), narr)
 
     def test_a_part_after_the_phrase_it_is_in_is_taken_out_of_it(self):
-        """#262: «matinn» right after «Takk fyrir matinn.» in the same lesson is not a new bare word: «You know this: …», «This word is in the sentence: …»."""
+        """#262: «matinn» right after «Takk fyrir matinn.» in the same lesson is not a new bare word: «You know this. …», «This word is in the sentence: …»."""
         b = self._builder(met=["takk"])
         sc = Script(1, "t", "is", "en")
         b.intro(sc, self.cur.by_id["takk_fyrir_matinn"])
@@ -231,13 +231,39 @@ class PartsLiveInsideTheirWholeTests(unittest.TestCase):
         b.heard.add(_norm_utterance("Takk fyrir hjálpina."))
         self.assertIsNone(b.whole_home(self.cur.by_id["hjalpina"]), "the sentence was already heard whole")
 
+    def test_the_line_before_a_known_sentence_is_said_in_icelandic_once_taught(self):
+        """#429 step 33: «You know this.», before the known sentence a pattern (or a part) is taken from, is said «Þú kannt þetta.» once taught, the
+        English after it in the lesson that teaches it and the next; before, the English alone."""
+        item = next(i for i in self.cur.items if i.command == "embed_known")
+        self.assertEqual(item.target, "Þú kannt þetta.")
+
+        def said(taught_in):
+            b = self._builder(met=["eigdu_godan_dag", "godan_daginn", "goda_nott", "gott_kvold", "dag_acc"])
+            b.learner.lessons_completed = 60
+            if taught_in is not None:
+                b.learner.items[item.id] = ItemState(stage="meaning", successes=2, recalled=2, last_outcome="recalled", introduced_lesson=taught_in)
+            sc = Script(61, "t", "is", "en")
+            b.intro(sc, self.cur.by_id["eigdu_godur"])
+            return [(g.type, g.text) for g in sc.segments if g.type != "pause"]
+
+        got = said(50)
+        k = got.index(("speak", "Þú kannt þetta."))
+        self.assertNotIn(("narrate", "You know this."), got, "taught two lessons ago: no English")
+        self.assertEqual(got[k + 1][0], "speak", "the known sentence follows it")
+        got = said(60)
+        k = got.index(("speak", "Þú kannt þetta."))
+        self.assertEqual(got[k + 1], ("narrate", "You know this."), "the lesson after: the English line after it")
+        got = said(None)
+        self.assertNotIn(("speak", "Þú kannt þetta."), got, "not taught: the English as before")
+        self.assertIn(("narrate", "You know this."), got)
+
     def test_a_pattern_whose_example_is_known_is_not_announced_as_new(self):
         """Lesson 20: «Eigðu {adj} {time}.» was introduced as "new pattern" with «Eigðu góðan dag.», which the learner already knew."""
         b = self._builder(met=["eigdu_godan_dag", "godan_daginn", "goda_nott", "gott_kvold", "dag_acc"])
         sc = Script(1, "t", "is", "en")
         b.intro(sc, self.cur.by_id["eigdu_godur"])
         text = sc.transcript()
-        self.assertIn("You know this:", text)
+        self.assertIn("You know this.", text)
         # no other filler is known, so no other sentence follows: the swap is promised for later (lesson 34, «hnetum»)
         self.assertIn("It is a pattern: other words can go in its place. You will meet them later.", text)
         self.assertNotIn("Here is a useful pattern", text)
