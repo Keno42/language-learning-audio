@@ -103,6 +103,7 @@ reply = "答えてください。"
 reply_example = "例えば「{meaning}」。"  # after «Reply.» and the partner's line: what to answer, as one possible answer (lesson 29)
 # a part heard in a sentence instead of being introduced on its own (LearnerState.embedded)
 embed_known = "この文から、新しい言葉を覚えます："  # say what to do with the line, not only that it is known (owner, 2026-11-28)
+embed_known_words = "これは知っています"  # #786: what «Þú kannt þetta.» means, for «意味は：…» when it is taught; the line above is the guidance said with it
 pattern_known_example = "この文を使います："  # a new pattern whose worked example the learner knows
 embed_part = "この単語が文の中にあります："
 embed_part_words = "この言葉が文の中にあります："

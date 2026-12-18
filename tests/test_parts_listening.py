@@ -232,30 +232,64 @@ class PartsLiveInsideTheirWholeTests(unittest.TestCase):
         self.assertIsNone(b.whole_home(self.cur.by_id["hjalpina"]), "the sentence was already heard whole")
 
     def test_the_line_before_a_known_sentence_is_said_in_icelandic_once_taught(self):
-        """#429 step 33: «You know this.», before the known sentence a pattern (or a part) is taken from, is said «Þú kannt þetta.» once taught, the
-        English after it in the lesson that teaches it and the next; before, the English alone."""
+        """#429 step 33: «You know this.», before the known sentence a pattern, a part or another sentence is taken from, is said «Þú kannt þetta.» once
+        taught, the English after it in the lesson that teaches it and the next; before, the English alone. Each of the three places says it."""
         item = next(i for i in self.cur.items if i.command == "embed_known")
         self.assertEqual(item.target, "Þú kannt þetta.")
 
-        def said(taught_in):
-            b = self._builder(met=["eigdu_godan_dag", "godan_daginn", "goda_nott", "gott_kvold", "dag_acc"])
+        def pattern(b, sc):
+            b.intro(sc, self.cur.by_id["eigdu_godur"])
+
+        def part(b, sc):
+            b.intro(sc, self.cur.by_id["takk_fyrir_matinn"])
+            b.in_lesson.add("takk_fyrir_matinn")
+            self.assertEqual(b.phrase_home(self.cur.by_id["matinn"]).id, "takk_fyrir_matinn")
+            sc.segments.clear()
+            b.intro(sc, self.cur.by_id["matinn"])
+
+        def embed(b, sc):
+            self.assertIsNotNone(b.embed(sc, self.cur.by_id["gott"], self.cur.by_id["allt_gott"]))
+
+        met = {pattern: ["eigdu_godan_dag", "godan_daginn", "goda_nott", "gott_kvold", "dag_acc"], part: ["takk"], embed: ["allt_gott", "thetta_er_adj"]}
+
+        def said(path, taught_in):
+            b = self._builder(met=met[path])
             b.learner.lessons_completed = 60
             if taught_in is not None:
                 b.learner.items[item.id] = ItemState(stage="meaning", successes=2, recalled=2, last_outcome="recalled", introduced_lesson=taught_in)
             sc = Script(61, "t", "is", "en")
-            b.intro(sc, self.cur.by_id["eigdu_godur"])
+            path(b, sc)
             return [(g.type, g.text) for g in sc.segments if g.type != "pause"]
 
-        got = said(50)
-        k = got.index(("speak", "Þú kannt þetta."))
-        self.assertNotIn(("narrate", "You know this."), got, "taught two lessons ago: no English")
-        self.assertEqual(got[k + 1][0], "speak", "the known sentence follows it")
-        got = said(60)
-        k = got.index(("speak", "Þú kannt þetta."))
-        self.assertEqual(got[k + 1], ("narrate", "You know this."), "the lesson after: the English line after it")
-        got = said(None)
-        self.assertNotIn(("speak", "Þú kannt þetta."), got, "not taught: the English as before")
-        self.assertIn(("narrate", "You know this."), got)
+        for path in (pattern, part, embed):
+            with self.subTest(path.__name__):
+                got = said(path, 50)
+                k = got.index(("speak", "Þú kannt þetta."))
+                self.assertNotIn(("narrate", "You know this."), got, "taught two lessons ago: no English")
+                self.assertEqual(got[k + 1][0], "speak", "the known sentence follows it")
+                got = said(path, 60)
+                k = got.index(("speak", "Þú kannt þetta."))
+                self.assertEqual(got[k + 1], ("narrate", "You know this."), "the lesson after: the English line after it")
+                got = said(path, None)
+                self.assertNotIn(("speak", "Þú kannt þetta."), got, "not taught: the English as before")
+                self.assertIn(("narrate", "You know this."), got)
+
+    def test_the_known_line_is_taught_with_what_it_means_not_what_to_do(self):
+        """#786: the Japanese line before a known sentence says what to do with it («この文から、新しい言葉を覚えます：»); «Þú kannt þetta.» is taught
+        as what it means, the same as its retrieval question."""
+        from audiolesson.exercises import Builder
+        ja = Prompts.load("ja")
+        cur = load_curriculum(ROOT / "curricula" / "is-en", "ja")
+        item = next(i for i in cur.items if i.command == "embed_known")
+        b = Builder(cur, ja, Timing(level="A1"), LearnerState("is", "ja", "A1"))
+        self.assertEqual(b.command_words("embed_known"), "これは知っています")
+        self.assertEqual(item.meaning, "指示の「これは知っています」")
+        sc = Script(1, "t", "is", "ja")
+        b.intro(sc, item)
+        said = [g.text for g in sc.segments if g.type == "narrate"]
+        self.assertIn(ja.get("command_means", meaning="これは知っています"), said)
+        self.assertNotIn(ja.get("command_means", meaning="この文から、新しい言葉を覚えます"), said)
+        self.assertEqual(Builder(self.cur, self.en, Timing(level="A1"), LearnerState("is", "en", "A1")).command_words("embed_known"), "You know this.")
 
     def test_a_pattern_whose_example_is_known_is_not_announced_as_new(self):
         """Lesson 20: «Eigðu {adj} {time}.» was introduced as "new pattern" with «Eigðu góðan dag.», which the learner already knew."""

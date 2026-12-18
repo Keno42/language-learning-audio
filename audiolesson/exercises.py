@@ -636,7 +636,10 @@ class Builder:
 
     def command_words(self, key: str) -> str:
         """What the instruction ``key`` says in the learner's language, for «It means: …»: its line without the colon that leads on («It means: The
-        answer.», not «The answer:.») and without the slot a lesson fills (#429 step 28: «The verb is «{form}».» is taught as «The verb is»)."""
+        answer.», not «The answer:.») and without the slot a lesson fills (#429 step 28: «The verb is «{form}».» is taught as «The verb is»).
+        ``<key>_words``, where the line says what to do rather than what the instruction says (ja ``embed_known``), is its meaning instead (#786)."""
+        if f"{key}_words" in self.prompts.data:
+            return self.prompts.get(f"{key}_words")
         line = self.prompts.get(key)
         words = line.split("«{", 1)[0].rstrip(" :：、")
         return words or NOTE_TARGET_RE.sub("", line).strip(" :：、。")
