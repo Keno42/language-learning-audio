@@ -1,6 +1,6 @@
 # Evidence of older lessons (archive of LEARNING-DESIGN §5)
 
-This file holds §5.1–§5.75 (lessons 1–86), moved from `docs/LEARNING-DESIGN.md` §5 since 2026-10-15 with only their
+This file holds §5.1–§5.77 (lessons 1–88), moved from `docs/LEARNING-DESIGN.md` §5 since 2026-10-15 with only their
 references fixed. Older subsections move here as new ones are written (LEARNING-DESIGN §10 "Documents"), under their
 own numbers, so a reference such as "§5.14" in any document finds it here. These are a dated record: a statement about what was built or open holds for its
 lesson. Where things stand now is in LEARNING-DESIGN §4, §7 and §8.
@@ -3206,5 +3206,48 @@ which did not play («Hér er það» is taught in lesson 104 on the replay of l
 
 **This round:** the long run's step 31 (#770), the goal's lead as a sentence, which answers the heading remark; and #771, the closing's
 order, a mechanism the replay found (#769). The written review's repeat waits for its cause.
+
+---
+
+### 5.77 Lesson 88: built with no new behaviour PR
+
+Lesson 88 was generated with LLA `3fe1c52`, the bot at site_update_notifier `e67d86a`, `--instructions gradual` and `--background ja`. This is the
+revision lesson 87's rebuild used: main with #767 and #768, two data PRs. **The bot's submodule was not updated to `821e79b`**, so lesson 88 was built
+without the previous round's #770 (step 31) and #771. The bot's update with them and #774 is site_update_notifier#292 (Renovate's #291, now at the same
+revision, is redundant). Lesson 88 is the first built with no behaviour PR since lesson 87.
+
+**The rebuild.** On `3fe1c52`, with a stand-in trip profile in the scenario order the lesson used, it is the same lesson: 115 of 115
+exercises and 31.4 minutes, with the same transcript except for the pronunciation notes the replay leaves out. On main (`0f1bd39`) it is 115
+exercises and 31.1 minutes: «Þetta lærum við í dag.» is taught in place of «Hann svarar:».
+
+| | lesson 88 |
+|---|---|
+| length | 31.4 min, 115 exercises |
+| new items; new components, weighted (target) | 9; 7 (7: the target fell from 8), «Hann svarar:» taught among them |
+| theme (level) | clothes (4), with **4 of its 9 new items inside it** («Er þetta á útsölu?» and «Nei takk, ég er með poka.» said as turns), and the holidays' second level as the second new level |
+| the last lesson's new items in the review | lesson 87's: **4 of 10 asked recalled**, 1 hesitated, 5 not recalled; 2 not asked |
+| items reviewed / due | 33 of the 48 askable due at the start fitted (79 due by date); 15 did not fit, the home and hotel lines among them |
+| instruction lines in Icelandic | 164 (lesson 87: 170) |
+| feedback form: load; friction; note | **right**; «other»; one remark |
+| «sooner» | «Hvar eru skáparnir?» (lesson 88's own) and «ferðalögum» (lesson 82's, recalled at its last review); the reason «to remember» |
+
+- **The same pick-out every three to four lessons (`one-version`, twenty):** «アークレイリとレイキャビクの2択問題を何十回も聞いていてさすがに飽きる».
+  - **What it is.** Small talk 1's place turn: «Ég er frá Akureyri, en ég bý í Reykjavík.» and its listening line, the same two towns swapped. Its four questions have two answers.
+  - **How often.** The line played in 36 of the exported lessons from 13 to 88, and every three to four lessons from 62 (62, 66, 69, 73, 76, 80, 84, 88).
+  - **The cause (#775).** A pick-out turn rests three lessons. Among the rested turns the least tired comes first, and tiredness counted only number words. A turn with no number was never tired, so it came back the lesson its rest ended. On the replay of this export, 160 pick-outs in lessons 88–117 come from 36 turns: `smalltalk:1:4` is asked in 8 of them, every fourth lesson, and town 6's first turn the same.
+  - **The answer (#776).** A turn is also tired by the lessons it lacks of three rests. It brings the most-asked turn to 6 and the median gap to 7 lessons. Number words repeated within a lesson's pick-outs fall from 5 to 2; across lessons they rise from 46 to 61.
+  - **The family.** The fourth remark of `one-version` on pick-outs, after lessons 37 (#417), 49 and 52 (#515, #516). The towns' values are data, and wait for an item for another town.
+- **The pace (H9).** Lesson 87's new items, 12 at a target of 8 with museum 3's lines, were recalled 4 of 10 the next day: the lowest since lesson 58's 2 of 12 (§5.49).
+  - **What failed.** The museum's «fatahengið», «safnbúðin», «áhugavert» and «Er leiðsögn á ensku?», and «Ég gleymdi handklæðinu.». Both of lesson 87's own «sooner» marks («Er leiðsögn á ensku?», «Hvar er fatahengið?») are among them, so the learner knew which were weak.
+  - **The rule held.** The target fell to 7 for lesson 88, and lesson 88 was «right», the thirteenth «right» in a row.
+  - **Recall after a gap** stays above #579's 85%: 91% at 3–6 days (67 of 74), 94% at 7–13 (83 of 88), 90% at 14+ (97 of 108).
+  - **Next.** Whether lesson 87's failures are recalled at their next ask, which lesson 88's review answers, as lessons 58–60's were.
+- **New material in its scene (H4, H5, #327).** Clothes 4 held 4 of the day's 9 new items. On the replay of this export the played level holds the day's new items in 10 of lessons 88–117: 88–94, 100, 101 and 113. **New levels run out after lesson 112** (#759).
+- **The bot's candidates.** «Hann svarar:» (heard last at 36 seconds) and «Hvað kostar að leigja handklæði?» (no late recall); neither confirmed.
+- **The long run, #429.** Step 31 (#770) did not play, because the bot's LLA is not updated (above). The fixed English line step 32 was to take, «Now another situation.», comes 6 times in lessons 88–117 on this replay (13 on lesson 87's). Its step (#777) makes it «Nú kemur annað.» («Now another one.»): every word of it is in «Nú kemur annað stutt samtal.», and both its word pairs are found in Icelandic texts. On the replay it is taught in lesson 106, after the 17 instructions queued before it. The heading «You know this:» comes 20 times and is the next candidate.
+- **The other learner.** No new export since lesson 32 (2026-11-14).
+
+**This round:** the long run's step 32 (#777), and #776, the pick-out turn's rest, which answers the remark. Both should reach lesson 90 at the
+earliest: if site_update_notifier#292 merges first, lesson 89 is the first built with #770 and #771.
 
 ---
