@@ -130,7 +130,10 @@ In order:
    remark; no step was opened after it, #776 and #777 being open. Lesson 90 (LLA `d864dec`, the first built with #770 and #777) taught «Þetta lærum
    við í dag.» and said 140 instructor lines in Icelandic, with no remark. **Step 33 (#786):** «You know this:», before a known sentence a part or a
    pattern is taken from (23 times in lessons 90–119 on the replay of lesson 90's export), said as a sentence, «Þú kannt þetta.» («You know this.»);
-   taught in lesson 107 on the replay, lessons 90–106 unchanged but for the English full stop.
+   taught in lesson 107 on the replay, lessons 90–106 unchanged but for the English full stop. Lesson 91 (LLA `16cdc3b`, the first built with
+   #786, which did not play) taught «Æfing dagsins:» and said 143 instructor lines in Icelandic; its remark: the colon is odd said aloud. **Step 34
+   (#790):** the form work's lead in the goal (30 of lessons 91–120 on the replay of lesson 91's export), said as a sentence, «Þetta æfum við í dag.»
+   («This is what we practise today.»), the goal's lead with «æfum»; a new id, taught in lesson 92 to the learner who has the heading.
 2. **Forms as choices (#528, owner 2026-11-12).** «New material should not be more numbers, colours and words to memorise; I want to feel a
    coach who makes me choose the right case and the right verb form.» The course itself is one-sided: of 256 sentences that open with a
    subject pronoun, 207 say «ég»; «vilja», «þurfa» and «eiga» exist in one form; the learner has two forms of three nouns. **Built, step 1 (#531):** the

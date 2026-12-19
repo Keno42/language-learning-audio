@@ -121,7 +121,7 @@ cause = "A cue to ask a person named no one after «ask», so «she» read as a 
 cause = "A pick-out's answer is authored as the bare value of the line, so what qualifies it is dropped: «svona tíu mínútur» answered «tíu mínútur» (#477)."
 
 [families.review-unmarkable]
-cause = "The feedback form's «sooner» menu is one Discord select of 25 options: today's new items, then the first of the items the lesson asked again; an item asked later in a 30-minute lesson cannot be marked (lesson 65: 15 of 59 offered, #585)."
+cause = "The feedback form cannot offer every line the lesson made the learner say: its «sooner» menu is one Discord select of 25 options (lesson 65: 15 of 59 offered, #585), and neither it nor «他の表現を追加» counts a conversation's turns as asked (lesson 91, #791)."
 
 [families.instruction-language]
 cause = "Every instruction is in the known language: the Icelandic the learner will hear as instructions is never practised (#429)."
@@ -1447,6 +1447,27 @@ form = true
 load = "right"
 built = ["#770", "#771", "#776", "#777", "#782"]
 long_run = ["#770", "#777"]
+
+[[lesson]]
+n = 91
+form = true
+load = "right"
+built = ["#786"]
+long_run = ["#786"]
+
+[[lesson.remarks]]
+who = "main"
+text = "«Æfing dagsins:» with a colon is odd as something said aloud. (The form work's lead in the goal, #429 step 20, taught in this lesson as its new instruction and said in every lesson after it: a label and a colon, the third taught heading remarked, after lesson 85's «Að lokum: …» (#756) and lesson 87's «Markmið dagsins:» (#770). #429's rule: a heading is reworded once it draws a remark, as a long-run step: step 34, «Þetta æfum við í dag.».)"
+family = "note-by-ear"
+class = "precision"
+answered_by = ["#790"]
+
+[[lesson.remarks]]
+who = "main"
+text = "«Across the street» did not come to mind, and it was not among the form's choices. («Það er hinum megin við götuna.», asked once as a turn of town 4 played again: the bot offers in the «sooner» list and «他の表現を追加» only the items of recall, connect and generative exercises, so a line asked only in a conversation cannot be marked; #791 holds the options for the owner.)"
+family = "review-unmarkable"
+class = "mechanism"
+answered_by = []
 
 # Built changes: the rows of the §8 table after lesson 50, in its order
 
@@ -2874,3 +2895,9 @@ title = "the line before a known sentence, «You know this.», said «Þú kannt
 issue = ["#429"]
 pr = ["#786"]
 family = "instruction-language"
+
+[[change]]
+title = "the form work's lead, «This is what we practise today.», said «Þetta æfum við í dag.» once taught, a sentence (#429 step 34: #790)"
+issue = ["#429"]
+pr = ["#790"]
+family = "note-by-ear"
