@@ -22,7 +22,7 @@ COMMANDS = ["endurtaktu", "hlustadu", "haegt_command", "hlustadu_aftur", "edlile
             "fyrsta_ordid_command", "her_segir_madur_command", "notadu_thad_i_setningu_command",
             "hluti_af_samtali_command", "nog_af_samtali_command", "svaradu_nuna_command",
             "ad_lokum_forum_command", "thetta_laerum_vid_command", "hann_svarar_command", "hun_svarar_command",
-            "aefing_dagsins_command", "aefing_dagsins_aftur_command", "annad_stutt_samtal_command",
+            "thetta_aefum_vid_command", "aefing_dagsins_aftur_command", "annad_stutt_samtal_command",
             "komid_ad_ther_command", "bua_til_setninguna_command", "setning_sem_thu_kannt_command",
             "sem_karlmadur_command", "sem_kona_command", "ein_tala_olikar_myndir_command",
             "eitt_nafnord_tvaer_myndir_command", "ein_sogn_adrir_gerendur_command", "sognin_er_command", "med_ordinu_command", "breytist_i_command",

@@ -818,8 +818,8 @@ class Builder:
         hard to follow). The lead, «This is what we learn today.», is a sentence of its own (``_SENTENCE_BREAK``); the Japanese goal breaks at «。».
         #429 step 18: the lead is said as «Þetta lærum við í dag.» once the learner met it in an earlier lesson (the goal comes before the day's new
         instruction is taught; #429 step 31: a sentence, not a heading), the goal itself in their language, as a cue's frame is. ``lead_key``: the
-        lead said so, «This is what we learn today.» or the form work's «Today's form work:»
-        («Æfing dagsins:», #429 step 20). ``body_key``: what follows the lead, said so once met, as the lead is («A sentence you know, about
+        lead said so, «This is what we learn today.» or the form work's «This is what we practise today.»
+        («Þetta æfum við í dag.», #429 steps 20 and 34). ``body_key``: what follows the lead, said so once met, as the lead is («A sentence you know, about
         someone else.» as «Setning sem þú kannt, um einhvern annan.», #429 step 24)."""
         body = self.prompts.get(body_key) if body_key else ""
         body_item = self.command_item(body_key) if body_key else None
@@ -1573,8 +1573,8 @@ class Builder:
 
     def goal_form_work(self, sc: Script, ex: Exercise) -> None:
         """#528 step 3 (the owner, 2026-11-12: «a coach who applies the right load»; the intent is said, not only practised): the lesson's goal names
-        the form work of the day after the scene's («Today's form work: A sentence you know, about someone else.»; its lead «Æfing dagsins:»
-        once met, #429 step 20, the rest «Setning sem þú kannt, um einhvern annan.», step 24). Said in place once the lesson is built and a subject choice has played, as ``goal_heard`` says the goal again:
+        the form work of the day after the scene's («This is what we practise today. A sentence you know, about someone else.»; its lead «Þetta æfum
+        við í dag.» once met, #429 steps 20 and 34, the rest «Setning sem þú kannt, um einhvern annan.», step 24). Said in place once the lesson is built and a subject choice has played, as ``goal_heard`` says the goal again:
         before the goal exercise's closing gap."""
         last = max(k for k, g in enumerate(sc.segments) if g.exercise == ex.index)
         start = len(sc.segments)
