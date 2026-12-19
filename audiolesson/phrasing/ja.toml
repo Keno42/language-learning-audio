@@ -140,8 +140,8 @@ number_choice_say = "それぞれの文を言ってください。"
 # #528 step 1: «ég» で言える文を、ほかの主語で言う。動詞の形は主語で決まる
 subjects_intro = "同じことでも、誰がするかで言い方が変わります。自分のことを言うときは："
 # #528 step 3: the goal names the day's form work, and the closing asks it once more
-lesson_goal_subjects = "今日の形の練習：知っている文を、ほかの人のこととして言います。"
-lesson_goal_form_lead = "今日の形の練習："  # 形の練習の前置き。教えた後は «Æfing dagsins:» (#429 step 20)
+lesson_goal_subjects = "今日はこれを練習します。知っている文を、ほかの人のこととして言います。"
+lesson_goal_form_lead = "今日はこれを練習します。"  # 形の練習の前置き。教えた後は «Þetta æfum við í dag.» (#429 step 34)
 form_work_subjects = "知っている文を、ほかの人のこととして言います。"  # #429 step 24: 形の練習の中身。教えた後は «Setning sem þú kannt, um einhvern annan.»
 closing_form_work = "今日の形の練習を、もう一度。"  # #429 step 20: 教えた後は «Æfing dagsins aftur.»
 subject_we = "«við»、私たちのときは："
