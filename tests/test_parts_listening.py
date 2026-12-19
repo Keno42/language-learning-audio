@@ -794,12 +794,18 @@ class ListeningTaskTests(unittest.TestCase):
         self.assertGreaterEqual(len(asked), 2, asked)
         self.assertTrue(all(q.endswith("?") for q in asked), asked)
 
+    SCENE_UNIT_INTERVAL = 240.0  # #273, the owner's: a scene unit is due after four minutes of single exercises
+
     def test_scene_units_are_spread_before_the_target_too(self):
-        """#273: scene units are spread through the lesson, not saved for after the target: within the course's first 21 lessons, some scene unit (a
-        pick-out, a catch task or a scene heard again) is placed before the target is delivered."""
-        before = sum(1 for _, _, sc in self._course(21) for at in sc.meta["scene_units_placed"]
-                     if sc.meta["target_delivered"] and at < sc.meta["target_reached_s"] - 1)  # a unit begun as the target ends is not before it
-        self.assertGreater(before, 0, "scene units are spread through the lesson, not saved for after the target")
+        """#273: a scene unit (a pick-out, a catch task or a scene heard again) is due every four minutes, before the target is delivered too. Once
+        the course has scenes to draw on (lessons 13 to 21), every lesson places one before its target, and none goes more than two intervals
+        without a scene (#789 review: one unit somewhere in 21 lessons let a ten-minute cadence through)."""
+        self.assertEqual(PlanConfig().scene_unit_interval, self.SCENE_UNIT_INTERVAL)
+        for _, _, sc in list(self._course(21))[12:]:
+            m = sc.meta
+            before = [at for at in m["scene_units_placed"] if m["target_delivered"] and at < m["target_reached_s"] - 1]  # a unit begun as the target ends is not before it
+            self.assertTrue(before, f"lesson {sc.lesson_number}: no scene unit before the target: {m['scene_units_placed']}")
+            self.assertLessEqual(m["longest_without_scene_s"], 2 * self.SCENE_UNIT_INTERVAL, f"lesson {sc.lesson_number}")
 
     def test_a_scene_unit_before_the_target_takes_only_a_scene_already_played(self):
         """#273 (it replaces #248's "no pick-out before the target"): a pick-out or a catch task may come before the target is delivered, but only in a scene the
