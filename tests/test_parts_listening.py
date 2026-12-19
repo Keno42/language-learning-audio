@@ -794,11 +794,18 @@ class ListeningTaskTests(unittest.TestCase):
         self.assertGreaterEqual(len(asked), 2, asked)
         self.assertTrue(all(q.endswith("?") for q in asked), asked)
 
+    def test_scene_units_are_spread_before_the_target_too(self):
+        """#273: scene units are spread through the lesson, not saved for after the target: within the course's first 21 lessons, some scene unit (a
+        pick-out, a catch task or a scene heard again) is placed before the target is delivered."""
+        before = sum(1 for _, _, sc in self._course(21) for at in sc.meta["scene_units_placed"]
+                     if sc.meta["target_delivered"] and at < sc.meta["target_reached_s"] - 1)  # a unit begun as the target ends is not before it
+        self.assertGreater(before, 0, "scene units are spread through the lesson, not saved for after the target")
+
     def test_a_scene_unit_before_the_target_takes_only_a_scene_already_played(self):
         """#273 (it replaces #248's "no pick-out before the target"): a pick-out or a catch task may come before the target is delivered, but only in a scene the
-        learner has played: not the lesson's own, until its exchange has been played in the lesson. Read over the course's 30 lessons: where
-        the first such unit falls moves with the content."""
-        before = 0
+        learner has played: not the lesson's own, until its exchange has been played in the lesson. Read over the course's 30 lessons, and it must
+        meet at least one such task, so the rule is checked on something."""
+        checked = 0
         for _, _, sc in self._course(30):
             m = sc.meta
             reached = m["target_reached_at"]
@@ -806,11 +813,11 @@ class ListeningTaskTests(unittest.TestCase):
             for e in sc.exercises:
                 if e.kind not in ("pick_out", "catch_unknown") or not (reached and e.start + 0.01 < reached - 1):
                     continue
-                before += 1
+                checked += 1
                 if own and not own.get("replay"):  # a level played in an earlier lesson is a scene already played
                     played = any(x.kind == "dialogue" and x.label.startswith(f"dialogue: theme:{own['id']}:{own['level']}") and x.start < e.start for x in sc.exercises)
                     self.assertTrue(played or not e.label.startswith(f"theme:{own['id']}:{own['level']}:"), f"lesson {sc.lesson_number}: {e.label} is from a scene not played yet")
-        self.assertGreater(before, 0, "scene units are spread through the lesson, not saved for after the target")
+        self.assertGreater(checked, 0, "no pick-out or catch task came before the target: the rule was checked on nothing")
 
     def test_the_interleave_step_places_units_at_least_an_interval_apart(self):
         """#275 review: the last scene's end is read from the segments (an exercise's start and duration are only filled in when the lesson is done), so the step
