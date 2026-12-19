@@ -1256,12 +1256,12 @@ class CommandTests(unittest.TestCase):
         self.assertEqual(said(None, goal), [("narrate", "This is what we learn today."), ("narrate", "Ask the way.")], "before it is taught, the same words")
 
     def test_the_form_work_says_its_lead_and_its_closing_line_in_icelandic_once_taught(self):
-        """#429 step 20 (lessons 76–82 on the replay of lesson 76's export: the form work's «Today's form work:» in the goal and «Today's form work
-        again.» in the closing, in every lesson, the most frequent English instructions no phrase said): the goal's form work opens on «Æfing
-        dagsins:» from the lesson after the one that teaches it, what the form work is in the learner's language; the closing's question opens on
+        """#429 step 20 (lessons 76–82 on the replay of lesson 76's export: the form work's lead in the goal and «Today's form work again.» in the
+        closing, in every lesson, the most frequent English instructions no phrase said): the goal's form work opens on «Þetta æfum við í dag.»
+        (step 34: a sentence, not a heading) from the lesson after the one that teaches it, what the form work is in the learner's language; the closing's question opens on
         «Æfing dagsins aftur.», the English line the same words, with it in the lesson that teaches it and the next and alone from the third."""
         en = Prompts.load("en")
-        ids = ("aefing_dagsins_command", "aefing_dagsins_aftur_command")
+        ids = ("thetta_aefum_vid_command", "aefing_dagsins_aftur_command")
         item = next(i for i in self.cur.items if i.subjects)
         key = next(iter(item.subjects))
 
@@ -1280,21 +1280,21 @@ class CommandTests(unittest.TestCase):
                                          lead_key="lesson_goal_form_lead")
         again = lambda b, sc: b.subject_again(sc, item, key)  # noqa: E731
         what = "A sentence you know, about someone else."
-        self.assertEqual(said(70, goal), [("speak", "Æfing dagsins:"), ("narrate", what)], "from the third lesson, the Icelandic alone")
-        self.assertEqual(said(80, goal), [("speak", "Æfing dagsins:"), ("narrate", "Today's form work:"), ("narrate", what)])
-        self.assertEqual(said(None, goal), [("narrate", "Today's form work:"), ("narrate", what)], "before it is taught, as always")
+        self.assertEqual(said(70, goal), [("speak", "Þetta æfum við í dag."), ("narrate", what)], "from the third lesson, the Icelandic alone")
+        self.assertEqual(said(80, goal), [("speak", "Þetta æfum við í dag."), ("narrate", "This is what we practise today."), ("narrate", what)])
+        self.assertEqual(said(None, goal), [("narrate", "This is what we practise today."), ("narrate", what)], "before it is taught, as always")
         self.assertEqual(said(70, again)[0], ("speak", "Æfing dagsins aftur."))
         self.assertEqual(said(80, again)[:2], [("speak", "Æfing dagsins aftur."), ("narrate", "Today's form work again.")])
         self.assertEqual(said(None, again)[0], ("narrate", "Today's form work again."), "before it is taught, the same words")
 
     def test_the_form_work_says_what_it_is_in_icelandic_once_taught(self):
         """#429 step 24 (the goal's form work in every lesson that plays a subject choice, in English after its lead): what the form work is,
-        «A sentence you know, about someone else.», is said «Setning sem þú kannt, um einhvern annan.» (the same words) after «Æfing dagsins:»
+        «A sentence you know, about someone else.», is said «Setning sem þú kannt, um einhvern annan.» (the same words) after «Þetta æfum við í dag.»
         from the lesson after the one that teaches it, as the lead is (the goal comes before the day's new instruction), the English after it
         in the lesson that teaches it and the next."""
         en = Prompts.load("en")
         self.assertTrue(en.get("lesson_goal_subjects").endswith(" " + en.get("form_work_subjects")), "the goal ends on the phrase's own words")
-        lead, body = "aefing_dagsins_command", "setning_sem_thu_kannt_command"
+        lead, body = "thetta_aefum_vid_command", "setning_sem_thu_kannt_command"
 
         def said(introduced, taught=(lead, body)):
             learner = LearnerState("is", "en", "A1")
@@ -1309,11 +1309,11 @@ class CommandTests(unittest.TestCase):
             return [(g.type, g.text) for g in sc.segments if g.type != "pause"]
 
         what = "A sentence you know, about someone else."
-        self.assertEqual(said(70), [("speak", "Æfing dagsins:"), ("speak", "Setning sem þú kannt, um einhvern annan.")],
+        self.assertEqual(said(70), [("speak", "Þetta æfum við í dag."), ("speak", "Setning sem þú kannt, um einhvern annan.")],
                          "from the third lesson, the Icelandic alone")
-        self.assertEqual(said(80), [("speak", "Æfing dagsins:"), ("speak", "Setning sem þú kannt, um einhvern annan."), ("narrate", what)],
+        self.assertEqual(said(80), [("speak", "Þetta æfum við í dag."), ("speak", "Setning sem þú kannt, um einhvern annan."), ("narrate", what)],
                          "the lesson after the one that teaches it: the English follows")
-        self.assertEqual(said(70, taught=(lead,)), [("speak", "Æfing dagsins:"), ("narrate", what)], "not taught: the English as before")
+        self.assertEqual(said(70, taught=(lead,)), [("speak", "Þetta æfum við í dag."), ("narrate", what)], "not taught: the English as before")
 
     def test_an_instruction_is_asked_as_an_instruction_by_name(self):
         """#583: an instruction's meaning, the cue the lesson and the written review ask it by, names it an instruction, in every language: «Say:
@@ -1348,7 +1348,7 @@ class CommandTests(unittest.TestCase):
                                  "fyrsta_ordid_command", "her_segir_madur_command", "notadu_thad_i_setningu_command",
                                  "hluti_af_samtali_command", "nog_af_samtali_command", "svaradu_nuna_command",
                                  "ad_lokum_forum_command", "thetta_laerum_vid_command", "hann_svarar_command", "hun_svarar_command",
-                                 "aefing_dagsins_command", "aefing_dagsins_aftur_command", "annad_stutt_samtal_command",
+                                 "thetta_aefum_vid_command", "aefing_dagsins_aftur_command", "annad_stutt_samtal_command",
                                  "komid_ad_ther_command", "bua_til_setninguna_command", "setning_sem_thu_kannt_command",
                                  "sem_karlmadur_command", "sem_kona_command", "ein_tala_olikar_myndir_command",
                                  "eitt_nafnord_tvaer_myndir_command", "ein_sogn_adrir_gerendur_command", "sognin_er_command", "med_ordinu_command",
