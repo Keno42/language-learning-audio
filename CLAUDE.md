@@ -30,6 +30,10 @@
   repository, issues, PRs or exports.
 - One PR per change; the owner merges. Checks: `python tools/partest.py` (the tests `python -m unittest` runs, on every
   core: minutes, not tens of minutes) and `python -m audiolesson.cli validate curricula/is-en`.
+- **A test's expected value is the owner's** (owner, 2026-12-19): never change an expected value, a threshold or a horizon (how many
+  lessons a test reads) to make a change pass, since a test passed that way no longer checks what was decided. When a change breaks a test,
+  fix the change. If the test itself should change, leave it as it is and ask in the PR: name the test, its old and new value, and what the
+  learner would get. A rewrite that leaves what a test checks unchanged (a renamed id, a moved helper) is not such a change.
 
 ## Read for the task
 
