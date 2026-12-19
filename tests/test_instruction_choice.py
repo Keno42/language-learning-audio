@@ -99,7 +99,7 @@ class InstructionChoiceTests(unittest.TestCase):
         out = io.StringIO()
         with contextlib.redirect_stdout(out):
             self.assertEqual(main(["instructions", str(ROOT / "curricula" / "is-en")]), 0)
-        self.assertEqual(json.loads(out.getvalue()), {"items": COMMANDS + ["ad_lokum_command", "markmid_dagsins_command"]})
+        self.assertEqual(json.loads(out.getvalue()), {"items": COMMANDS + ["ad_lokum_command", "markmid_dagsins_command", "aefing_dagsins_command"]})
 
     def test_a_retired_instruction_is_withdrawn_and_never_a_live_item(self):
         """site_update_notifier#291: «Markmið dagsins:» became «Þetta lærum við í dag.» under another id, and a learner who chose «off» kept the
@@ -108,6 +108,7 @@ class InstructionChoiceTests(unittest.TestCase):
 
         cur = load_curriculum(ROOT / "curricula" / "is-en")
         self.assertIn("markmid_dagsins_command", cur.retired_commands)
+        self.assertIn("aefing_dagsins_command", cur.retired_commands, "#790: «Æfing dagsins:» became «Þetta æfum við í dag.» under another id")
         self.assertFalse(set(cur.retired_commands) & set(cur.by_id))
         raw = {"curriculum": {"name": "t", "target_lang": "is", "known_lang": "en", "retired_commands": ["ja"]},
                "items": [{"id": "ja", "kind": "vocab", "target": "já", "meaning": "yes"}]}
