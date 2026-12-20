@@ -1449,7 +1449,7 @@ class Builder:
     def contrast_choice(self, sc: Script, contrast, likes: list) -> Exercise:
         """#548 (lesson 58: «why the dative in «Fluginu er seinkað.»?»; the owner, 2026-11-16: «going there and being there change the form», no
         grammatical term, linked to what the learner knows): what changes the form (``Contrast.lead``), each sentence, and after it the sentence
-        it is like when the learner knows it («Like «Ég er að leita að flugvellinum.».»); then each line asked by its meaning («Where are you
+        it is like when the learner knows it («Like «Ég er að leita að flugvellinum.».», «Eins og» and the sentence once taught: ``_like_line``); then each line asked by its meaning («Where are you
         going?» «Á flugvöllinn.»), in another order, so the form is chosen by what the question means. A form-work block, as the noun choice."""
         ex = sc.new_exercise("model", "noun_choice", list(contrast.requires), "contrast: " + " / ".join(ln.target for ln in contrast.lines))
         # lesson 62 («the explanation of the forms seemed to start abruptly»): the block opens with a line of its own, as the number, noun and
@@ -1461,7 +1461,7 @@ class Builder:
             self._speak(sc, ex, ln.target)
             self._beat(sc, ex)
             if like:
-                self._speak_note_text(sc, ex, self.prompts.get("contrast_like", like=like))
+                self._like_line(sc, ex, like)
                 if not (sc.segments and sc.segments[-1].type == "pause"):
                     self._beat(sc, ex)
             self.heard.add(_norm_utterance(ln.target))
@@ -1533,6 +1533,20 @@ class Builder:
             self._speak_note_text(sc, ex, line)
         else:
             self._speak(sc, ex, form)
+
+    def _like_line(self, sc: Script, ex: Exercise, like: str) -> None:
+        """The known sentence a contrast's line is like, «Like «Ég er að leita að flugvellinum.».», said «Eins og» and the sentence once taught
+        (#429 step 35: the most frequent English line left after step 34), with the English line after it while ``command_support`` holds."""
+        line = self.prompts.get("contrast_like", like=like)
+        item = self.command_item("contrast_like")
+        if item is None:
+            self._speak_note_text(sc, ex, line)
+            return
+        self._speak(sc, ex, item.target, speaker=COMMAND_VOICE, role="command")
+        if self.command_support(item):
+            self._speak_note_text(sc, ex, line)
+        else:
+            self._speak(sc, ex, like)
 
     def _with_line(self, sc: Script, ex: Exercise, word: str, line: str, form: str | None = None) -> None:
         """The word a form choice turns on, before the sentence or the form it decides: «With «hún», she:», «With «miða»: «tvo».», said «Með

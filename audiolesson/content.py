@@ -962,7 +962,8 @@ def _slot_names(text: str) -> list[str]:
 # «With «miða», «þrír» becomes «þrjá».», said «Með orðinu:» «miða», «þrír» «breytist í» «þrjá» (``Builder._change_line``); step 30: the form a noun
 # choice names, «Here it is «bókum».», said «Hér er það» and the form (``Builder._here_line``); step 32: a mixed review's way to its second
 # situation, «Now another one.», «Nú kemur annað.» (``Builder.connect``); step 33: the line before a known sentence a new part or pattern is
-# taken from, «You know this.», «Þú kannt þetta.» (``Builder.embed``, ``Builder._intro_out_of``, ``Builder._intro_construction``)
+# taken from, «You know this.», «Þú kannt þetta.» (``Builder.embed``, ``Builder._intro_out_of``, ``Builder._intro_construction``); step 35: the known
+# sentence a contrast's line is like, «Like «…».», «Eins og» and the sentence (``Builder._like_line``)
 COMMAND_KEYS = ("repeat", "listen", "slowly", "pick_out_again", "natural", "pick_out_answer", "listening_back", "conversation_back", "dialogue_start",
                 "say_frame", "how_say_frame", "cloze_frame", "new_frame", "number_choice_say", "form_back", "aside", "aside_end",
                 "embed_part_words", "build_up_lead", "embed_part", "from_known", "listening_intro_known",
@@ -972,7 +973,8 @@ COMMAND_KEYS = ("repeat", "listen", "slowly", "pick_out_again", "natural", "pick
                 "need_question_number", "need_question_temperature", "catch_told_he", "catch_told_she",
                 "lesson_goal_form_lead", "closing_form_work", "dialogue_start_another", "recombine_turn_lead",
                 "recombine_build_lead", "form_work_subjects", "speak_as_m_lead", "speak_as_f_lead", "number_choice_intro", "contrast_intro",
-                "subjects_intro", "subject_verb", "with_word", "form_becomes", "noun_choice_form", "connect_next", "embed_known")
+                "subjects_intro", "subject_verb", "with_word", "form_becomes", "noun_choice_form", "connect_next", "embed_known",
+                "contrast_like")
 PROBE_KINDS = ("price", "time", "count", "place", "duration", "number", "temperature")  # what an information probe asks to listen for (#248); "number": a number used as a name, a room, a bus, a code (#451 step 2c); "temperature" (#451 step 2d)
 # #548 step 2: the anchor frames a form points to (``Item.like``), as a native teacher gave the cases: one noun, the small word in front changed
 CASE_FRAMES = ("um", "frá", "til")
