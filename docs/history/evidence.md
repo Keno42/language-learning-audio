@@ -1,6 +1,6 @@
 # Evidence of older lessons (archive of LEARNING-DESIGN §5)
 
-This file holds §5.1–§5.77 (lessons 1–88), moved from `docs/LEARNING-DESIGN.md` §5 since 2026-10-15 with only their
+This file holds §5.1–§5.78 (lessons 1–89), moved from `docs/LEARNING-DESIGN.md` §5 since 2026-10-15 with only their
 references fixed. Older subsections move here as new ones are written (LEARNING-DESIGN §10 "Documents"), under their
 own numbers, so a reference such as "§5.14" in any document finds it here. These are a dated record: a statement about what was built or open holds for its
 lesson. Where things stand now is in LEARNING-DESIGN §4, §7 and §8.
@@ -3249,5 +3249,47 @@ exercises and 31.1 minutes: «Þetta lærum við í dag.» is taught in place of
 
 **This round:** the long run's step 32 (#777), and #776, the pick-out turn's rest, which answers the remark. Both should reach lesson 90 at the
 earliest: if site_update_notifier#292 merges first, lesson 89 is the first built with #770 and #771.
+
+---
+
+### 5.78 Lesson 89: built with no new behaviour PR, again
+
+Lesson 89 was generated with LLA `3fe1c52`, the bot at site_update_notifier `e67d86a`, `--instructions gradual` and `--background ja`: the revision
+lesson 88 used. The bot's update (site_update_notifier#292) is still open, so lesson 89 is the second lesson built without #770 and #771.
+
+**The rebuild.** On `3fe1c52`, with a stand-in trip profile in the scenario order the lesson used, it is the same lesson: 115 of 115 exercises and
+30.8 minutes, with the same transcript except for the pronunciation notes the replay leaves out. On main (`0f1bd39`) it is 114 exercises and 30.7
+minutes: «Þetta lærum við í dag.» is taught in place of «Hún svarar:».
+
+| | lesson 89 |
+|---|---|
+| length | 30.8 min, 115 exercises |
+| new items; new components, weighted (target) | 8; 6 (6: the target fell from 7), «Hún svarar:» taught among them |
+| theme (level) | café (6), with **5 of its 8 new items inside it** («Má ég fá ábót?», «Hvenær lokið þið?» and «Er klósett hérna?» said as turns), and the pool's third level as the second new level |
+| the last lesson's new items in the review | lesson 88's: **8 of 9 recalled**; «Er stopp á leiðinni?» not recalled |
+| lesson 87's failures at their next ask | 1 of 5 recalled («safnbúðin»), 3 hesitated, «Ég gleymdi handklæðinu.» not recalled again |
+| items reviewed / due | all 41 askable due at the start fitted (80 due by date) |
+| instruction lines in Icelandic | 157 (lesson 88: 164) |
+| feedback form: load; friction; note | **right**; none; none |
+| «sooner» | «Hvar get ég keypt frímerki?» (lesson 89's own), «Ég gleymdi handklæðinu.» (lesson 87's, not recalled at its last two asks) and «ágætlega» (lesson 64's, recalled at its last review); the reasons «to remember» and «hard to hear» |
+
+- **No remark.** The fourteenth «right» in a row, and a settled lesson.
+- **The pace (H9).** Lesson 88's new items, at a target of 7, were recalled 8 of 9 the next day, back from lesson 87's 4 of 10. The three-lesson
+  window still holds lesson 87, so the target fell to 6 for lesson 89, and lesson 89 fitted every askable due item.
+  - **Lesson 87's failures.** At their next ask (the review before lesson 89) one was recalled and three hesitated; «Ég gleymdi handklæðinu.» failed
+    a second time and is the learner's «sooner» mark. Lesson 88's prediction, that they are recalled at their next ask as lessons 58–60's were, holds
+    only in part: the museum's lines are reached, not yet held.
+  - **Recall after a gap** stays above #579's 85%: 91% at 3–6 days (68 of 75), 94% at 7–13 (83 of 88), 90% at 14+ (97 of 108).
+  - **Next.** «Ég gleymdi handklæðinu.» at its third ask, and «prjóni» and «matreiðslu» at their next gap of a week or more.
+- **New material in its scene (H4, H5, #327).** Café 6 held 5 of the day's 8 new items, the most since lesson 87. On the replay of this export, on
+  main, the played level holds the day's new items in 8 of lessons 89–118 (89–92, 94, 99, 103, 111). **New levels run out after lesson 110**, and from
+  lesson 116 the course brings 2–4 new items a lesson (#759).
+- **The bot's candidates.** «Hún svarar:» (heard last at 32 seconds) and «Er pósthúsið opið í dag?» (no late recall); neither confirmed.
+- **The long run, #429.** Step 31 (#770) has not played: the bot's LLA is not updated. On the replay of this export on main, «Now another situation.»,
+  which step 32 (#777) says in Icelandic once taught, comes 10 times in lessons 89–118; «You know this:», step 33's candidate, comes 23 times.
+- **The other learner.** No new export since lesson 32 (2026-11-14).
+
+**This round:** no new behaviour PR: lesson 88's round's #776 and #777 are open, and neither has played. The round's long-run step stays step 32
+(#777). If site_update_notifier#292 merges before lesson 90, lesson 90 is the first built with #770 and #771.
 
 ---

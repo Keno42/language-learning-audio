@@ -1469,6 +1469,13 @@ family = "review-unmarkable"
 class = "mechanism"
 answered_by = []
 
+[[lesson]]
+n = 92
+form = true
+load = "right"
+built = ["#790"]
+long_run = ["#790"]
+
 # Built changes: the rows of the §8 table after lesson 50, in its order
 
 [[change]]
@@ -2901,3 +2908,11 @@ title = "the form work's lead, «This is what we practise today.», said «Þett
 issue = ["#429"]
 pr = ["#790"]
 family = "note-by-ear"
+first_heard = 92
+heard = "taught at the start of lesson 92 and said in its goal; the bot's candidate, its last appearance at 39 seconds, not confirmed; no remark"
+
+[[change]]
+title = "a contrast's «Like «…».», said «Eins og» and the known sentence once taught (#429 step 35: #793)"
+issue = ["#429"]
+pr = ["#793"]
+family = "instruction-language"
