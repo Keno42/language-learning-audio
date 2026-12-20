@@ -840,6 +840,42 @@ class CommandTests(unittest.TestCase):
         b._intro_command(sc, item)
         self.assertEqual([g.text for g in sc.segments if g.type == "narrate" and g.text.startswith("It means")], ["It means: Here it is."])
 
+    def test_a_contrast_names_the_sentence_its_line_is_like_in_icelandic_once_taught(self):
+        """#429 step 35: the known sentence a contrast's line is like, «Like «fyrir framan hótelið».», is said «Eins og» and the sentence once
+        taught, the English line after it in the lesson that teaches it and the next; before, the English line alone. Its teaching says what it
+        means without the slot («It means: Like.»)."""
+        item = next(i for i in self.cur.items if i.command == "contrast_like")
+        self.assertEqual(item.target, "Eins og")
+        c = next(c for c in self.cur.contrasts if c.id == "hotel_going_being")
+        likes = ["fyrir framan hótelið", "Ég er að leita að hótelinu."]
+
+        def said(taught_in):
+            learner = LearnerState("is", "en", "A1")
+            learner.lessons_completed = 60
+            if taught_in is not None:
+                learner.items[item.id] = ItemState(stage="meaning", successes=2, recalled=2, last_outcome="recalled", introduced_lesson=taught_in)
+            sc = Script(61, "t", "is", "en")
+            builder(self.cur, learner=learner).contrast_choice(sc, c, likes)
+            return [(g.type, g.text) for g in sc.segments if g.type != "pause"]
+
+        got = said(50)
+        for like in likes:
+            k = got.index(("speak", like))
+            self.assertEqual(got[k - 1], ("speak", item.target), f"«Eins og» «{like}»")
+        self.assertEqual(sum(1 for g in got if g == ("speak", item.target)), 2, "once for each line")
+        self.assertFalse(any(t == "narrate" and x.startswith("Like") for t, x in got), "taught two lessons ago: no English")
+        got = said(60)
+        k = got.index(("speak", item.target))
+        self.assertEqual(got[k + 1], ("narrate", "Like"), "the lesson after: the English line after it")
+        got = said(None)
+        self.assertNotIn(("speak", item.target), got, "not taught: the English as before")
+        self.assertIn(("narrate", "Like"), got)
+
+        b = builder(self.cur, learner=LearnerState("is", "en", "A1"))
+        sc = Script(61, "t", "is", "en")
+        b._intro_command(sc, item)
+        self.assertEqual([g.text for g in sc.segments if g.type == "narrate" and g.text.startswith("It means")], ["It means: Like."])
+
     def test_a_mixed_review_goes_to_its_second_situation_in_icelandic_once_taught(self):
         """#429 step 32: a mixed review's «Now another one.», between its two situations, is said «Nú kemur annað.» once taught, the English line
         after it in the lesson that teaches it and the next; before, the English line alone."""
@@ -1352,7 +1388,7 @@ class CommandTests(unittest.TestCase):
                                  "komid_ad_ther_command", "bua_til_setninguna_command", "setning_sem_thu_kannt_command",
                                  "sem_karlmadur_command", "sem_kona_command", "ein_tala_olikar_myndir_command",
                                  "eitt_nafnord_tvaer_myndir_command", "ein_sogn_adrir_gerendur_command", "sognin_er_command", "med_ordinu_command",
-                                 "breytist_i_command", "her_er_thad_command", "nu_kemur_annad_command", "thu_kannt_thetta_command"],
+                                 "breytist_i_command", "her_er_thad_command", "nu_kemur_annad_command", "thu_kannt_thetta_command", "eins_og_command"],
                          "lesson 54's then lesson 57's, by how often the lessons say them")
         learner = LearnerState("is", "en", "A1")
         for i in ("endurtaktu", "hlustadu"):

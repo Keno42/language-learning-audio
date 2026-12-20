@@ -158,6 +158,7 @@ noun_choice_intro = "同じ言葉でも、前後の言葉によって形が変�
 noun_choice_form = "ここでは «{form}» です。"  # the owner, 2026-11-16: the form, no grammatical term; #429 step 30: «Hér er það»
 contrast_intro = "同じ言葉の、二つの形です。"  # lesson 62: the contrast opens with a line of its own, as the other form work does
 contrast_like = "«{like}» と同じです。"  # #548: the sentence a contrast's line is like, one the learner knows
+contrast_like_words = "同じように"  # #429 step 35: what «Eins og» means, for «意味は：…» when it is taught
 contrast_answer = "今、答えてください。"  # #429 step 17: said as «Svaraðu núna.» once taught
 said_of_intro = "同じ言葉でも、誰のことを言うかで形が変わります。"
 said_of_m = "男性のことなので«{form}»です。"

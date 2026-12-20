@@ -806,3 +806,18 @@ meaning_spoken_ja = "指示：これは知っています"
 difficulty = 1
 topics = ["instructions"]
 command = "embed_known"
+
+# #429 step 35: the line after a contrast's sentence that names the known sentence it is like, «Like «Ég er að leita að flugvellinum.».», said
+# «Eins og» and that sentence once taught (23 lines in lessons 92–121 on the replay of lesson 92's export, the most frequent English line left).
+# Candidates until native-checked (#209).
+[[items]]
+id = "eins_og_command"
+kind = "phrase"
+target = "Eins og"
+meaning = "the instruction \"Like\""
+meaning_ja = "指示の「同じように」"
+meaning_spoken = "An instruction: Like"
+meaning_spoken_ja = "指示：同じように"
+difficulty = 1
+topics = ["instructions"]
+command = "contrast_like"
