@@ -134,6 +134,9 @@ In order:
    #786, which did not play) taught «Æfing dagsins:» and said 143 instructor lines in Icelandic; its remark: the colon is odd said aloud. **Step 34
    (#790):** the form work's lead in the goal (30 of lessons 91–120 on the replay of lesson 91's export), said as a sentence, «Þetta æfum við í dag.»
    («This is what we practise today.»), the goal's lead with «æfum»; a new id, taught in lesson 92 to the learner who has the heading.
+   Lesson 92 (LLA `4117360`, the first built with #790) taught «Þetta æfum við í dag.» and said 138 instructor lines in Icelandic, with no remark.
+   **Step 35 (#793):** «Like «…».», the line after a contrast's sentence that names the known sentence it is like (23 times in 14 of lessons 92–121
+   on the replay of lesson 92's export), said «Eins og» and the sentence once taught; taught in lesson 109 on that replay, lessons 92–108 unchanged.
 2. **Forms as choices (#528, owner 2026-11-12).** «New material should not be more numbers, colours and words to memorise; I want to feel a
    coach who makes me choose the right case and the right verb form.» The course itself is one-sided: of 256 sentences that open with a
    subject pronoun, 207 say «ég»; «vilja», «þurfa» and «eiga» exist in one form; the learner has two forms of three nouns. **Built, step 1 (#531):** the
