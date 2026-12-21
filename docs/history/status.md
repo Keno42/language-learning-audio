@@ -137,6 +137,11 @@ In order:
    Lesson 92 (LLA `4117360`, the first built with #790) taught «Þetta æfum við í dag.» and said 138 instructor lines in Icelandic, with no remark.
    **Step 35 (#793):** «Like «…».», the line after a contrast's sentence that names the known sentence it is like (23 times in 14 of lessons 92–121
    on the replay of lesson 92's export), said «Eins og» and the sentence once taught; taught in lesson 109 on that replay, lessons 92–108 unchanged.
+   Lesson 93 (LLA `4b46df3`, the first built with #793, which did not play) taught «Æfing dagsins aftur.» and said 130 instructor lines in Icelandic,
+   with no remark. **Step 36 (#795):** a known conversation that plays set replies opened on «The conversation again. Answer when you're told what to
+   say. …» and later «The conversation again.» in English (21 times in 15 of lessons 93–122 on the replay of lesson 93's export), though the learner has
+   «Samtalið aftur.» (step 9); it opens on «Samtalið aftur.» once taught, the guide after it in English, no new item; heard from lesson 95 on that
+   replay. «In another sentence.» (13 times in 10 lessons), step 36's candidate after lesson 92, becomes step 37's.
 2. **Forms as choices (#528, owner 2026-11-12).** «New material should not be more numbers, colours and words to memorise; I want to feel a
    coach who makes me choose the right case and the right verb form.» The course itself is one-sided: of 256 sentences that open with a
    subject pronoun, 207 say «ég»; «vilja», «þurfa» and «eiga» exist in one form; the learner has two forms of three nouns. **Built, step 1 (#531):** the
