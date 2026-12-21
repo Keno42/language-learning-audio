@@ -171,9 +171,9 @@ listening_intro_some_asked = "A conversation to listen to. It has a few new expr
 # a scene played again, every line of the learner's one they can say (#263): nothing new, nothing only heard
 listening_intro_known = "The conversation again."  # each of the learner's turns has its own «Say …» cue (the owner, after lesson 79)
 # the same, with the learner's short set replies played in the model voice (#416): what is asked and what is played
-listening_intro_known_voiced = "The conversation again. Answer when you're told what to say. Short replies like yes, no and thanks are played for you."
+listening_intro_known_voiced = "The conversation again. Answer when you're told what to say. Short replies like yes, no and thanks are played for you."  # #429 step 36: «Samtalið aftur.» and dialogue_voiced_note, once taught
 # #438: a scene heard again once the lesson has said that short replies are played
-listening_intro_again = "The conversation again."
+listening_intro_again = "The conversation again."  # #429 step 36: «Samtalið aftur.» once taught
 # any other exchange played again with short set replies played for the learner (#416)
 dialogue_voiced_note = "Answer when you're told what to say. Short replies like yes, no and thanks are played for you."
 listening_line = "Here you say:"  # a learner's line heard, not asked (#240); #429 step 13: said as «Hér segir maður:» once taught

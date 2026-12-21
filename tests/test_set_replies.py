@@ -176,6 +176,33 @@ class SetReplyTests(unittest.TestCase):
             narrated = [s.text for s in sc.segments if s.exercise == e.index and s.type == "narrate"]
             self.assertIn(PROMPTS.get("listening_intro_again"), narrated, e.label)
 
+    def test_a_known_conversation_that_plays_replies_opens_in_icelandic_once_taught(self):
+        """#429 step 36: a scene heard again opens on «Samtalið aftur.» once the learner has it, whether or not it plays set replies; the first
+        that does then says what is asked and what is played in the learner's language. Before it is taught, the English line as always."""
+        from audiolesson.content import for_instructions
+
+        cmd = next(i for i in self.cur.items if i.command == "listening_intro_known")
+        self.assertEqual(cmd.target, "Samtalið aftur.")
+        learner = self.learner(**{cmd.id: {"introduced_lesson": 1}})
+        learner.lessons_completed = 75
+        sc = self.planner(learner=learner, seed=1).build()
+        heard = [e for e in sc.exercises if e.label.startswith("heard: ") and any(how == "voiced" for _, how, _ in self.lines(sc, e))]
+        self.assertGreater(len(heard), 1, "an all-known learner hears set replies played again, more than once")
+        for k, e in enumerate(heard):
+            said = [(s.type, s.text) for s in sc.segments if s.exercise == e.index and s.type in ("speak", "narrate")]
+            self.assertEqual(said[0], ("speak", "Samtalið aftur."), e.label)
+            texts = [t for _, t in said]
+            self.assertNotIn(PROMPTS.get("listening_intro_known_voiced"), texts, e.label)
+            self.assertNotIn(PROMPTS.get("listening_intro_again"), texts, "from the third lesson, the Icelandic alone")
+            self.assertEqual(PROMPTS.get("dialogue_voiced_note") in texts, k == 0, "what is asked and what is played: once, at the first")
+
+        off, _, _ = for_instructions(self.cur, learner, "off")
+        sc = Planner(off, learner, PROMPTS, Timing(level="A1"),
+                     PlanConfig(minutes=30, themes=self.themes, theme_scenarios=self.order, seed=1), today=TODAY).build()
+        heard = [e for e in sc.exercises if e.label.startswith("heard: ") and any(how == "voiced" for _, how, _ in self.lines(sc, e))]
+        first = [s.text for s in sc.segments if s.exercise == heard[0].index and s.type == "narrate"]
+        self.assertIn(PROMPTS.get("listening_intro_known_voiced"), first, "with no Icelandic instructions, the English line as always")
+
     def test_without_the_exception_every_reply_is_asked(self):
         sc = self.planner(set_reply_words=0).build()
         self.assertEqual(sc.meta["voiced_replies"], [])

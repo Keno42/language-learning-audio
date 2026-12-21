@@ -2818,8 +2818,12 @@ class Builder:
                     self.voiced_guide_said = True
             else:
                 key = "listening_intro_some_asked" if any(not t.expect or t.expect not in listening for t in turns) else "listening_intro"
-            if key == "listening_intro_known":
-                self._instruct(sc, ex, key)  # #429 step 9: «Samtalið aftur.» once taught
+            if key in ("listening_intro_known", "listening_intro_again"):
+                self._instruct(sc, ex, "listening_intro_known")  # #429 steps 9 and 36: «Samtalið aftur.» once taught, voiced replies or not
+            elif key == "listening_intro_known_voiced" and self.command_item("listening_intro_known") is not None:
+                # #429 step 36: «Samtalið aftur.», then what is asked and what is played, in the learner's language
+                self._instruct(sc, ex, "listening_intro_known")
+                self._narr(sc, ex, self.prompts.get("dialogue_voiced_note"))
             else:
                 self._narr(sc, ex, self.prompts.get(key))
         if not heard_play:
