@@ -553,3 +553,53 @@ source = "#700"
 pattern = "engin ský"
 by = "native"
 source = "#700"
+
+[[attested]]
+pattern = "svo þú …"
+by = "learner"
+source = "#700"
+
+[[attested]]
+pattern = "það hlýtur líka að hafa verið …"
+by = "learner"
+source = "#700"
+
+[[attested]]
+pattern = "hvað gerirðu um …"
+by = "learner"
+source = "#700"
+
+[[attested]]
+pattern = "ekkert sérstaklega nei"
+by = "native"
+source = "#700"
+
+[[attested]]
+pattern = "við höldum upp á …"
+by = "native"
+source = "#700"
+
+[[attested]]
+pattern = "komum við öll saman heima hjá …"
+by = "native"
+source = "#700"
+
+[[attested]]
+pattern = "borðum hátíðarmatinn um kvöldið"
+by = "native"
+source = "#700"
+
+[[attested]]
+pattern = "opnum pakkana eftir það"
+by = "native"
+source = "#700"
+
+[[attested]]
+pattern = "hvílum við okkur bara"
+by = "native"
+source = "#700"
+
+[[attested]]
+pattern = "hvernig er hefðin hjá …"
+by = "native"
+source = "#700"
