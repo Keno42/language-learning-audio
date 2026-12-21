@@ -1,6 +1,6 @@
 # Evidence of older lessons (archive of LEARNING-DESIGN §5)
 
-This file holds §5.1–§5.78 (lessons 1–89), moved from `docs/LEARNING-DESIGN.md` §5 since 2026-10-15 with only their
+This file holds §5.1–§5.79 (lessons 1–90), moved from `docs/LEARNING-DESIGN.md` §5 since 2026-10-15 with only their
 references fixed. Older subsections move here as new ones are written (LEARNING-DESIGN §10 "Documents"), under their
 own numbers, so a reference such as "§5.14" in any document finds it here. These are a dated record: a statement about what was built or open holds for its
 lesson. Where things stand now is in LEARNING-DESIGN §4, §7 and §8.
@@ -3291,5 +3291,49 @@ minutes: «Þetta lærum við í dag.» is taught in place of «Hún svarar:».
 
 **This round:** no new behaviour PR: lesson 88's round's #776 and #777 are open, and neither has played. The round's long-run step stays step 32
 (#777). If site_update_notifier#292 merges before lesson 90, lesson 90 is the first built with #770 and #771.
+
+---
+
+### 5.79 Lesson 90: the first lesson built with #770, #771, #776, #777 and #782
+
+Lesson 90 was generated with LLA `d864dec` (main with #770–#783), the bot at site_update_notifier `c776cd7`, `--instructions gradual` and
+`--background ja`. The bot's update (site_update_notifier#292, then #294 and #295) merged before it, so lesson 90 is the first built with
+lesson 87's round (#770, #771) and lesson 88's (#776, #777), and with #759's option 2 (#782).
+
+**The rebuild.** On `d864dec`, with a stand-in trip profile in the scenario order the lesson used, it is the same lesson: 105 of 105 exercises
+and 30.9 minutes. On main (`a02567c`, with #784's looked-up pairs) it is the same too.
+
+| | lesson 90 |
+|---|---|
+| length | 30.9 min, 105 exercises |
+| new items; new components, weighted (target) | 4; 5 (5: the target fell from 6), «Þetta lærum við í dag.» taught among them |
+| theme (level) | the post office (1), **with 3 of its 3 new phrases inside it** (#779's parcel home), and bar 3 as the second new level |
+| the last lesson's new items in the review | lesson 89's: **7 of 8 recalled**; «Er pósthúsið opið í dag?» hesitated |
+| lesson 87's and 88's failures at their latest ask | «Ég gleymdi handklæðinu.» recalled at its third ask; «Er stopp á leiðinni?» recalled at its second |
+| items reviewed / due | 42 of the 43 askable due at the start (81 due by date; «Áttu hleðslutæki?» left) |
+| instruction lines in Icelandic | 140 (lesson 89: 157) |
+| feedback form: load; friction; note | **right**; none; none |
+| «sooner» | «Hvar eru skáparnir?» (lesson 88's, recalled at its next ask) and «Er leiðsögn á ensku?» (lesson 87's, not recalled, then hesitated); the reason «to remember» |
+
+- **No remark.** The fifteenth «right» in a row, and a settled lesson.
+- **What played of the five PRs.** #770: «Þetta lærum við í dag.» was taught at the start and said before the goal; the bot's candidate was its last
+  appearance at 43 seconds, not confirmed. #771: the closing opened with «Hann er frekar lítill.», not the item asked before it. #776: none of the
+  12 pick-outs was small talk 1's town turn, and 1 was on a line heard in the three lessons before. #777 did not play (no mixed review; «Nú kemur
+  annað.» is taught in lesson 106 on the replay), nor #782 (new levels are left).
+- **The pace (H9).** Lesson 89's new items, at a target of 6, were recalled 7 of 8 the next day, one hesitated. Lesson 87's 4 of 10 still in the
+  three-lesson window, the target fell to 5.
+  - **The failures.** Lesson 88's prediction holds now: «Ég gleymdi handklæðinu.» was recalled at its third ask, as «Ég er með sjúkratryggingu.»
+    and «Ég fer í ræktina.» were. «Er leiðsögn á ensku?» (lesson 87's) is still not recalled, and the learner marked it «sooner».
+  - **Recall after a gap** stays above #579's 85%: 91% at 3–6 days (70 of 77), 94% at 7–13 (85 of 90), 90% at 14+ (99 of 110).
+- **New material in its scene (H4, H5, #327).** The post office's first level held each of the day's three new phrases. On the replay of this
+  export, on main, the played level holds the day's new items in 8 of lessons 90–119 (90–92, 96, 99, 100, 111, 114); the last new level plays in
+  lesson 113 (lesson 89's replay said 110), and from lesson 114 #782 plays the levels with the learner's weak items (bar 2, café 4, supermarket 4 …).
+- **The long run, #429.** Step 31 played. On the replay of this export, on main, «You know this:», step 33's candidate, comes 23 times in lessons
+  90–119, the most frequent fixed English instruction not yet built (the lines of steps 27–29, «With», «becomes» and «The verb is», are taught in
+  lessons 102–104).
+- **The other learner.** No new export since lesson 32 (2026-11-14).
+
+**This round:** the long run's step 33 (#786): «You know this:» said «Þú kannt þetta.» once taught, a sentence, not a heading. No remark to
+answer.
 
 ---

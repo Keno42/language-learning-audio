@@ -1476,6 +1476,13 @@ load = "right"
 built = ["#790"]
 long_run = ["#790"]
 
+[[lesson]]
+n = 93
+form = true
+load = "right"
+built = ["#793"]
+long_run = ["#793"]
+
 # Built changes: the rows of the §8 table after lesson 50, in its order
 
 [[change]]
@@ -2915,4 +2922,10 @@ heard = "taught at the start of lesson 92 and said in its goal; the bot's candid
 title = "a contrast's «Like «…».», said «Eins og» and the known sentence once taught (#429 step 35: #793)"
 issue = ["#429"]
 pr = ["#793"]
+family = "instruction-language"
+
+[[change]]
+title = "a known conversation that plays set replies opens on «Samtalið aftur.» once taught (#429 step 36: #795)"
+issue = ["#429"]
+pr = ["#795"]
 family = "instruction-language"
