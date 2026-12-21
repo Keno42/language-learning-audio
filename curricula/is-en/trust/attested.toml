@@ -638,3 +638,38 @@ source = "#700"
 pattern = "hljómar samt svo vel"
 by = "native"
 source = "#700"
+
+[[attested]]
+pattern = "ég þekkti ekki …"
+by = "learner"
+source = "#700"
+
+[[attested]]
+pattern = "svo ég gúglaði …"
+by = "learner"
+source = "#700"
+
+[[attested]]
+pattern = "kannski elda ég … einhvern daginn"
+by = "learner"
+source = "#700"
+
+[[attested]]
+pattern = "endilega"
+by = "native"
+source = "#700"
+
+[[attested]]
+pattern = "ég hef ekki prufað að … ennþá"
+by = "native"
+source = "#700"
+
+[[attested]]
+pattern = "ertu kominn til …"
+by = "native"
+source = "#700"
+
+[[attested]]
+pattern = "það er kominn snjór"
+by = "native"
+source = "#700"
