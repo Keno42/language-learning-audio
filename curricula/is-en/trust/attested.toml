@@ -603,3 +603,38 @@ source = "#700"
 pattern = "hvernig er hefðin hjá …"
 by = "native"
 source = "#700"
+
+[[attested]]
+pattern = "hvað er … hjá ykkur"
+by = "learner"
+source = "#700"
+
+[[attested]]
+pattern = "í … borðar fólk …"
+by = "learner"
+source = "#700"
+
+[[attested]]
+pattern = "oft með kærastanum eða kærustunni"
+by = "learner"
+source = "#700"
+
+[[attested]]
+pattern = "það eru bara … sem ráða …"
+by = "learner"
+source = "#700"
+
+[[attested]]
+pattern = "mamma gerir …"
+by = "native"
+source = "#700"
+
+[[attested]]
+pattern = "svo um … þá er yfirleitt …"
+by = "native"
+source = "#700"
+
+[[attested]]
+pattern = "hljómar samt svo vel"
+by = "native"
+source = "#700"
