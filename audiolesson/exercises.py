@@ -605,7 +605,9 @@ class Builder:
                 self._narr(sc, ex, text)
             return False
         lead = f"{whole_key}_lead"
-        if self.command_item(lead) is not None:  # #429 step 8: the lead itself taught («Byrjum á endanum.» for «Let's begin at the end.»)
+        if self.command_item(lead) is not None:  # #429 step 8: the lead itself taught («Byrjum á endanum.», step 37 «Í annarri setningu.»)
+            if gender:  # the speaker's form the sentence takes stays said, as its own lead («Sem kona:», step 25)
+                self.lead_line(sc, ex, self.prompts.get(f"speak_as_{gender}_lead"), alone=True)
             self._instruct(sc, ex, lead)
         else:
             self._narr(sc, ex, self._as(gender, self.prompts.get(lead)))
@@ -902,7 +904,7 @@ class Builder:
         """Introduce a vocab part inside an easy sentence instead of on its own (#149, lesson 13
         feedback: parts of phrases the learner can already say kept coming back as single
         words), as taken out of what they know: «You know this.» ``source`` («Þú kannt þetta.» once taught, #429 step 33), «This word is in
-        it:» the part, «In another sentence. Listen, then repeat.», the sentence, what it means,
+        it:» the part, «In another sentence. Listen, then repeat.» («Í annarri setningu.» «Hlustaðu.» once taught, #429 step 37), the sentence, what it means,
         the sentence again and a pause to repeat it. Nothing is recorded for the part: the next
         review asks the sentence, and what the learner says decides whether it counts as learned
         (``LearnerState.report``). None when no known pattern takes the part in a sentence other than ``source``

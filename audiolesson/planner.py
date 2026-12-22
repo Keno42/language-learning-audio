@@ -1787,7 +1787,7 @@ class Planner:
             # #287: a recombine prompt that promises a link («Use it in a sentence», «Use the pattern again») to the exercise just before, which did not practise that item (0 expected)
             "unkept_links": self._unkept_links(sc),
             # a framing line whose promise does not hold («other words», «again», «something new»; ``audiolesson/claims.py``, 0 expected)
-            "unkept_claims": unkept_claims(sc, self.prompts),
+            "unkept_claims": unkept_claims(sc, self.prompts, {i.target: i.command for i in self.cur.items if i.command}),
             "doses": dict(getattr(self, "doses_given", {})),  # #518: each new item's dose in this lesson (light / middle / heavy)
             "trait_rates": {t: [round(r, 2), n] for t, (r, n) in sorted(self.trait_rates().items())},  # #518: next-day weak rate and count, by trait
             "reviews_starved": getattr(self, "reviews_starved", False),  # #439: today's new items gave up a middle rung to the due reviews

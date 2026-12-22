@@ -274,6 +274,83 @@ class PartsLiveInsideTheirWholeTests(unittest.TestCase):
                 self.assertNotIn(("speak", "Þú kannt þetta."), got, "not taught: the English as before")
                 self.assertIn(("narrate", "You know this."), got)
 
+    def test_the_line_before_another_sentence_is_said_in_icelandic_once_taught(self):
+        """#429 step 37: «In another sentence.», before the other sentence a new part is heard in, is said «Í annarri setningu.» once taught, the
+        English after it in the lesson that teaches it and the next; before, the English alone. «Hlustaðu.» follows it as before."""
+        item = next(i for i in self.cur.items if i.command == "embed_sentence_lead")
+        self.assertEqual(item.target, "Í annarri setningu.")
+        lead = self.en.get("embed_sentence_lead")
+
+        def said(taught_in):
+            b = self._builder(met=["allt_gott", "thetta_er_adj", "hlustadu", "endurtaktu"])
+            b.learner.lessons_completed = 60
+            if taught_in is not None:
+                b.learner.items[item.id] = ItemState(stage="meaning", successes=2, recalled=2, last_outcome="recalled", introduced_lesson=taught_in)
+            sc = Script(61, "t", "is", "en")
+            self.assertIsNotNone(b.embed(sc, self.cur.by_id["gott"], self.cur.by_id["allt_gott"]))
+            return [(g.type, g.text) for g in sc.segments if g.type != "pause"]
+
+        got = said(50)
+        k = got.index(("speak", "Í annarri setningu."))
+        self.assertNotIn(("narrate", lead), got, "taught two lessons ago: no English")
+        self.assertEqual(got[k + 1], ("speak", "Hlustaðu."), "«Hlustaðu.» follows it")
+        got = said(60)
+        k = got.index(("speak", "Í annarri setningu."))
+        self.assertEqual(got[k + 1], ("narrate", lead), "the lesson after: the English line after it")
+        got = said(None)
+        self.assertNotIn(("speak", "Í annarri setningu."), got, "not taught: the English as before")
+        self.assertIn(("narrate", lead), got)
+
+    def test_another_sentence_in_icelandic_keeps_its_promise_checked(self):
+        """Review of #801: «Í annarri setningu.» promises a sentence the exercise has not said, as «In another sentence.» does. With the sentence
+        after it replaced by the one just said, the check (``unkept_claims``) finds it whether the line is English, Icelandic with the English
+        after it (reported once) or Icelandic alone."""
+        from audiolesson.claims import unkept_claims
+        item = next(i for i in self.cur.items if i.command == "embed_sentence_lead")
+        commands = {i.target: i.command for i in self.cur.items if i.command}
+
+        def checked(taught_in):
+            b = self._builder(met=["allt_gott", "thetta_er_adj", "hlustadu", "endurtaktu"])
+            b.learner.lessons_completed = 60
+            if taught_in is not None:
+                b.learner.items[item.id] = ItemState(stage="meaning", successes=2, recalled=2, last_outcome="recalled", introduced_lesson=taught_in)
+            sc = Script(61, "t", "is", "en")
+            ex = b.embed(sc, self.cur.by_id["gott"], self.cur.by_id["allt_gott"])
+            self.assertEqual(unkept_claims(sc, self.en, commands), [], "as built, the other sentence is another one")
+            sentence = next(g for g in sc.segments if g.role == "embed_sentence")
+            sentence.text = self.cur.by_id["allt_gott"].target  # the known sentence said again: the promise broken
+            return unkept_claims(sc, self.en, commands), ex.label
+
+        for taught_in, line in ((None, self.en.get("embed_sentence_lead")), (60, self.en.get("embed_sentence_lead")), (50, "Í annarri setningu.")):
+            with self.subTest(taught_in=taught_in):
+                got, label = checked(taught_in)
+                self.assertEqual(got, [f"{label}: {line}"])
+
+    def test_a_speaker_form_stays_before_another_sentence_in_icelandic(self):
+        """#429 step 37: a sentence whose words follow the speaker's gender is announced «As a woman: In another sentence.»; once «Í annarri
+        setningu.» is taught, the speaker's form is still said before it, as its own lead («Sem kona:» / «Sem karlmaður:» once taught, step 25)."""
+        lead_item = next(i for i in self.cur.items if i.command == "embed_sentence_lead")
+        heads = {g: next(i for i in self.cur.items if i.command == f"speak_as_{g}_lead") for g in ("f", "m")}
+
+        def said(gender, head_taught):
+            b = self._builder(met=["hlustadu", "endurtaktu"])
+            b.learner.lessons_completed = 60
+            taught = [lead_item] + ([heads[gender]] if head_taught else [])
+            for it in taught:
+                b.learner.items[it.id] = ItemState(stage="meaning", successes=2, recalled=2, last_outcome="recalled", introduced_lesson=50)
+            sc = Script(61, "t", "is", "en")
+            ex = sc.new_exercise("embed", "embed", ["gott"], "x")
+            self.assertTrue(b._lead_instruct(sc, ex, "embed_sentence", "listen", frame=True, gender=gender))
+            return [(g.type, g.text) for g in sc.segments if g.type != "pause"]
+
+        for gender in ("f", "m"):
+            with self.subTest(gender=gender):
+                got = said(gender, head_taught=False)
+                self.assertEqual(got[:3], [("narrate", self.en.get(f"speak_as_{gender}_lead")), ("speak", "Í annarri setningu."), ("speak", "Hlustaðu.")])
+                got = said(gender, head_taught=True)
+                self.assertEqual(got[:3], [("speak", heads[gender].target), ("speak", "Í annarri setningu."), ("speak", "Hlustaðu.")])
+                self.assertEqual(said(None, head_taught=False)[:2], [("speak", "Í annarri setningu."), ("speak", "Hlustaðu.")], "no gender: no form")
+
     def test_the_known_line_is_taught_with_what_it_means_not_what_to_do(self):
         """#786: the Japanese line before a known sentence says what to do with it («この文から、新しい言葉を覚えます：»); «Þú kannt þetta.» is taught
         as what it means, the same as its retrieval question."""

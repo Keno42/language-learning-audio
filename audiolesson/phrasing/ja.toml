@@ -114,6 +114,7 @@ form_known_as = "もう知っている形は："
 form_word_of = "«{word}» は «{base}» の形が変わったものです。"  # 新しい表現の中の、基本の形ではない名詞 (#439 step 3)
 embed_sentence = "別の文で聞きます。聞いて、繰り返してください。"
 embed_sentence_lead = "別の文で聞きます。"
+embed_sentence_lead_words = "別の文で"  # #429 step 37: what «Í annarri setningu.» means, for «意味は：…» when it is taught; the line above is the guidance said with it
 embed_meaning = "「{meaning}」"
 # 疑問・否定の形を、出題の前に一度見せる (#211)
 form_model_known = "この文の形を変えます："
