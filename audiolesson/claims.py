@@ -109,15 +109,35 @@ def _is_line(g: Segment, target_lang: str) -> bool:
     return g.type in ("speak", "answer") and g.lang == target_lang and bool(g.text) and g.role not in _SPEECH_EXCEPT
 
 
-def unkept_claims(sc: Script, prompts: Prompts) -> list[str]:
-    """«label: line» for each framing line of ``sc`` whose promise (``CLAIMS``) does not hold."""
+def _command_claim(segs: list[Segment], k: int, commands: dict[str, str]) -> str | None:
+    """The key of ``CLAIMS`` an instruction said in the target language makes («Í annarri setningu.»: ``embed_sentence_lead``, #429; review of
+    #801: a promise said only in Icelandic was not checked), or None. While the learner's own line follows it (``command_support``), that line
+    is the one checked, so the promise is reported once."""
+    g = segs[k]
+    if g.type != "speak" or g.role != "command" or g.exercise is None:
+        return None
+    key = commands.get(g.text.strip())
+    if key not in CLAIMS:
+        return None
+    nxt = next((s for s in segs[k + 1:] if s.type != "pause"), None)
+    if nxt is not None and nxt.exercise == g.exercise and nxt.role == "command_support":
+        return None
+    return key
+
+
+def unkept_claims(sc: Script, prompts: Prompts, commands: dict[str, str] | None = None) -> list[str]:
+    """«label: line» for each framing line of ``sc`` whose promise (``CLAIMS``) does not hold. ``commands`` maps each instruction's
+    target-language phrase to its prompt key (``Item.command``), so a promise said in Icelandic once taught is checked as its English is."""
     patterns = _claim_patterns(prompts)
     segs = sc.segments
     out = []
     for k, g in enumerate(segs):
-        if g.type != "narrate" or g.exercise is None or not g.text:
+        if g.exercise is None or not g.text:
             continue
-        key = claim_of(g.text, prompts, patterns)
+        if g.type == "narrate":
+            key = claim_of(g.text, prompts, patterns)
+        else:
+            key = _command_claim(segs, k, commands or {})
         if key is None:
             continue
         ex = sc.exercises[g.exercise]
