@@ -1,6 +1,6 @@
 # Evidence of older lessons (archive of LEARNING-DESIGN §5)
 
-This file holds §5.1–§5.79 (lessons 1–90), moved from `docs/LEARNING-DESIGN.md` §5 since 2026-10-15 with only their
+This file holds §5.1–§5.80 (lessons 1–91), moved from `docs/LEARNING-DESIGN.md` §5 since 2026-10-15 with only their
 references fixed. Older subsections move here as new ones are written (LEARNING-DESIGN §10 "Documents"), under their
 own numbers, so a reference such as "§5.14" in any document finds it here. These are a dated record: a statement about what was built or open holds for its
 lesson. Where things stand now is in LEARNING-DESIGN §4, §7 and §8.
@@ -3335,5 +3335,59 @@ and 30.9 minutes. On main (`a02567c`, with #784's looked-up pairs) it is the sam
 
 **This round:** the long run's step 33 (#786): «You know this:» said «Þú kannt þetta.» once taught, a sentence, not a heading. No remark to
 answer.
+
+---
+
+### 5.80 Lesson 91: the first lesson built with #786
+
+Lesson 91 was generated with LLA `16cdc3b` (main with #784–#787), the bot at site_update_notifier `1c0e489`, `--instructions gradual` and
+`--background ja`. It is the first lesson built with #786 (step 33), which did not play: no known sentence was taken apart, and «Þú kannt þetta.» is
+taught in lesson 107 on the replay.
+
+**The rebuild.** On `16cdc3b`, with a stand-in trip profile in the scenario order the lesson used, it is the same lesson: 116 of 116 exercises and
+31.3 minutes, with the same transcript except for the pronunciation notes the replay leaves out. On main (`9d73de4`) it is the same too.
+
+| | lesson 91 |
+|---|---|
+| length | 31.3 min, 116 exercises |
+| new items; new components, weighted (target) | 6; 6 (6: the target rose from 5), «Æfing dagsins:» taught among them |
+| theme (level) | the post office (2), **with 2 of its 6 new items inside it** («Hvað kostar að senda pakkann?», «Takk kærlega fyrir aðstoðina.»), and town 7 as the second new level |
+| the last lesson's new items in the review | lesson 90's: **3 of 4 recalled**; «Get ég fengið pappakassa undir hann?» hesitated |
+| earlier failures at their latest ask | «Er leiðsögn á ensku?» hesitated (lesson 90's review); «Er stopp á leiðinni?» not recalled again |
+| items reviewed / due | 47 of the 50 askable due at the start (88 due by date) |
+| instruction lines in Icelandic | 143 (lesson 90: 140) |
+| feedback form: load; friction; note | **right**; «other»; two remarks |
+| «sooner» | seven, with the reason «to remember»: «Þarf ég að klæða mig vel?» (lesson 91's own), «Hvar get ég keypt frímerki?» (89's), «nágranni minn» (80's), «Ótrúlegt!», «Hvar verðum við sótt?», «ferðalögum» and «Í alvöru?» (each recalled at its last review) |
+
+- **«Æfing dagsins:» heard as written language (`note-by-ear`, precision).** «Æfing dagsins: とコロンが入っているのは口頭表現としておかしい».
+  - **What it is.** The form work's lead in the goal (#429 step 20), taught in this lesson as its new instruction and said in every lesson after it
+    (30 of lessons 91–120 on the replay).
+  - **The family.** The third heading remark, after «Að lokum: …» (lesson 85, #756) and «Markmið dagsins:» (lesson 87, #770). #429's rule: a taught
+    heading is reworded, as a long-run step, once it draws a remark.
+  - **The answer (#790, step 34).** «Þetta æfum við í dag.» / "This is what we practise today.", the goal's lead «Þetta lærum við í dag.» with «æfum»,
+    taught in lesson 92 to a learner who has the heading.
+- **A line said in a conversation could not be marked «sooner» (`review-unmarkable`, mechanism).** «道の向こう側、という表現を思い出せなかったがそれが
+  フィードバック中の選択肢に出なかった».
+  - **What it is.** «Það er hinum megin við götuna.», asked once, as a turn of town 4 played again (24:09). The bot offers in the «sooner» list and «他の表現を追加»
+    only the items of recall, connect and generative exercises, so neither list holds a line asked only in a conversation (25 items in lesson 91's 8).
+  - **The family.** The second remark of `review-unmarkable`, after lesson 65's 25-option cap (#585): the form cannot offer every line the lesson
+    made the learner say. #791 holds the options for the owner; nothing is built.
+  - **The item.** Taught in lesson 44, recalled at its last written review, and due 2026-12-31: the part #469's family named to watch.
+- **The pace (H9).** Lesson 90's new items, at a target of 5, were recalled 3 of 4, one hesitated. Lesson 87 left the three-lesson window, and
+  the target rose to 6.
+  - **The failures.** «Er leiðsögn á ensku?» (lesson 87's) was hesitated at its last ask, a step from not recalled. «Er stopp á leiðinni?»
+    (lesson 88's) failed a second time; the replay lists it among the hard items with no connection to practise them through (#326).
+  - **Recall after a gap** stays above #579's 85%: 91% at 3–6 days (72 of 79), 95% at 7–13 (86 of 91), 89% at 14+ (102 of 115).
+- **New material in its scene (H4, H5, #327).** The post office's second level held 2 of the day's 6 new items; the other four were three winter
+  questions («Hvar er best að sjá þau?», «Þarf ég að klæða mig vel?», «Er hættulegt að keyra?») and the new instruction. On the replay of this export, on main, the played level holds the day's new items in
+  6 of lessons 91–120 (91, 92, 96, 100, 104, 116), and none in lessons 93–95, 97–99, 101–103 and 105–115. The last new level plays in lesson 115
+  (lesson 90's replay said 113), and from lesson 116 #782 plays the levels with the learner's weak items (bar 2, café 4, supermarket 4 …).
+- **The bot's candidate.** «Æfing dagsins:», last heard at 41 seconds; not confirmed.
+- **The long run, #429.** Step 33 has not played. On the replay of this export, on main, «Like «…».» comes 22 times in lessons 91–120, the most
+  frequent fixed English instruction left: step 35's candidate.
+- **The other learner.** No new export since lesson 32 (2026-11-14).
+
+**This round:** the long run's step 34 (#790), «Æfing dagsins:» said as a sentence, «Þetta æfum við í dag.», which answers the first remark. The
+second remark's options are on #791, for the owner.
 
 ---
