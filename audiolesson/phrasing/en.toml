@@ -115,7 +115,7 @@ form_of_base = "In this sentence the word changes. The basic word is:"
 form_known_as = "You know it as:"
 form_word_of = "«{word}» is a form of «{base}»."  # a new phrase's noun in a form other than its basic word (#439 step 3)
 embed_sentence = "In another sentence. Listen, then repeat."
-embed_sentence_lead = "In another sentence."
+embed_sentence_lead = "In another sentence."  # #429 step 37: «Í annarri setningu.» once taught, before «Hlustaðu.»
 embed_meaning = "{meaning}"
 # a construction's negative or question form modelled before it is asked (#211)
 form_model_known = "You know this one:"

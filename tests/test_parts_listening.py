@@ -274,6 +274,33 @@ class PartsLiveInsideTheirWholeTests(unittest.TestCase):
                 self.assertNotIn(("speak", "Þú kannt þetta."), got, "not taught: the English as before")
                 self.assertIn(("narrate", "You know this."), got)
 
+    def test_the_line_before_another_sentence_is_said_in_icelandic_once_taught(self):
+        """#429 step 37: «In another sentence.», before the other sentence a new part is heard in, is said «Í annarri setningu.» once taught, the
+        English after it in the lesson that teaches it and the next; before, the English alone. «Hlustaðu.» follows it as before."""
+        item = next(i for i in self.cur.items if i.command == "embed_sentence_lead")
+        self.assertEqual(item.target, "Í annarri setningu.")
+        lead = self.en.get("embed_sentence_lead")
+
+        def said(taught_in):
+            b = self._builder(met=["allt_gott", "thetta_er_adj", "hlustadu", "endurtaktu"])
+            b.learner.lessons_completed = 60
+            if taught_in is not None:
+                b.learner.items[item.id] = ItemState(stage="meaning", successes=2, recalled=2, last_outcome="recalled", introduced_lesson=taught_in)
+            sc = Script(61, "t", "is", "en")
+            self.assertIsNotNone(b.embed(sc, self.cur.by_id["gott"], self.cur.by_id["allt_gott"]))
+            return [(g.type, g.text) for g in sc.segments if g.type != "pause"]
+
+        got = said(50)
+        k = got.index(("speak", "Í annarri setningu."))
+        self.assertNotIn(("narrate", lead), got, "taught two lessons ago: no English")
+        self.assertEqual(got[k + 1], ("speak", "Hlustaðu."), "«Hlustaðu.» follows it")
+        got = said(60)
+        k = got.index(("speak", "Í annarri setningu."))
+        self.assertEqual(got[k + 1], ("narrate", lead), "the lesson after: the English line after it")
+        got = said(None)
+        self.assertNotIn(("speak", "Í annarri setningu."), got, "not taught: the English as before")
+        self.assertIn(("narrate", lead), got)
+
     def test_the_known_line_is_taught_with_what_it_means_not_what_to_do(self):
         """#786: the Japanese line before a known sentence says what to do with it («この文から、新しい言葉を覚えます：»); «Þú kannt þetta.» is taught
         as what it means, the same as its retrieval question."""

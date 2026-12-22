@@ -821,3 +821,18 @@ meaning_spoken_ja = "指示：同じように"
 difficulty = 1
 topics = ["instructions"]
 command = "contrast_like"
+
+# #429 step 37: the line before the other sentence a new part is heard in, «In another sentence.», said «Í annarri setningu.» once taught (15
+# times in 13 of lessons 94–123 on the replay of lesson 94's export, the most frequent fixed English line no step covers). Candidates until
+# native-checked (#209).
+[[items]]
+id = "i_annarri_setningu_command"
+kind = "phrase"
+target = "Í annarri setningu."
+meaning = "the instruction \"In another sentence\""
+meaning_ja = "指示の「別の文で」"
+meaning_spoken = "An instruction: In another sentence"
+meaning_spoken_ja = "指示：別の文で"
+difficulty = 1
+topics = ["instructions"]
+command = "embed_sentence_lead"
