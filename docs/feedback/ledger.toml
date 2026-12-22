@@ -1483,6 +1483,13 @@ load = "right"
 built = ["#793"]
 long_run = ["#793"]
 
+[[lesson]]
+n = 94
+form = true
+load = "right"
+built = ["#795"]
+long_run = ["#795"]
+
 # Built changes: the rows of the §8 table after lesson 50, in its order
 
 [[change]]
@@ -2928,4 +2935,10 @@ family = "instruction-language"
 title = "a known conversation that plays set replies opens on «Samtalið aftur.» once taught (#429 step 36: #795)"
 issue = ["#429"]
 pr = ["#795"]
+family = "instruction-language"
+
+[[change]]
+title = "the line before another sentence, «In another sentence.», said «Í annarri setningu.» once taught (#429 step 37: #801)"
+issue = ["#429"]
+pr = ["#801"]
 family = "instruction-language"
