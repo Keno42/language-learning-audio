@@ -2823,15 +2823,20 @@ class Builder:
             if key in ("listening_intro_known", "listening_intro_again"):
                 self._instruct(sc, ex, "listening_intro_known")  # #429 steps 9 and 36: «Samtalið aftur.» once taught, voiced replies or not
             elif key == "listening_intro_known_voiced" and self.command_item("listening_intro_known") is not None:
-                # #429 step 36: «Samtalið aftur.», then what is asked and what is played, in the learner's language
+                # #429 step 36: «Samtalið aftur.», then what is asked and what is played (step 38: in Icelandic once its two sentences are taught)
                 self._instruct(sc, ex, "listening_intro_known")
-                self._narr(sc, ex, self.prompts.get("dialogue_voiced_note"))
+                self._instruct(sc, ex, "dialogue_voiced_note")
             else:
                 self._narr(sc, ex, self.prompts.get(key))
         if not heard_play:
             self._narr(sc, ex, self.prompts.get("dialogue_start_part" if dlg.part else "dialogue_start"))  # a scene heard again has the one intro, whichever it is (#272)
         if note_voiced and not (heard_play and key in ("listening_intro_known_voiced", "listening_intro_again")) and not self.voiced_guide_said:
-            self._narr(sc, ex, self.prompts.get("dialogue_voiced_note"))  # #416 review: the learner answers when told what to say; the short replies are played
+            # #416: the learner answers when told what to say; the short replies are played. #429 step 38: in Icelandic once taught, in a scene
+            # heard again; the lesson's own exchange opens on «Nú kemur stutt samtal.» and its setting in the learner's language (step 3)
+            if heard_play:
+                self._instruct(sc, ex, "dialogue_voiced_note")
+            else:
+                self._narr(sc, ex, self.prompts.get("dialogue_voiced_note"))
             self.voiced_guide_said = True  # #438: said once a lesson
         self._narr(sc, ex, dlg.setting)
         self._beat(sc, ex)

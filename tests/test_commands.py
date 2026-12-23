@@ -1160,7 +1160,7 @@ class CommandTests(unittest.TestCase):
 
         whole = [i for i in self.cur.items if i.command and i.made_of]
         self.assertEqual({i.command for i in whole}, {"pick_out_need_duration", "pick_out_need_price", "pick_out_need_number", "pick_out_need_time",
-                                                     "pick_out_need_temperature"})
+                                                     "pick_out_need_temperature", "dialogue_voiced_note"})
         for i in self.cur.items:
             if i.command and not i.made_of:
                 self.assertLessEqual(len(re.findall(r"[^.?!]+[.?!]", i.target)), 1, i.id)
@@ -1389,7 +1389,7 @@ class CommandTests(unittest.TestCase):
                                  "sem_karlmadur_command", "sem_kona_command", "ein_tala_olikar_myndir_command",
                                  "eitt_nafnord_tvaer_myndir_command", "ein_sogn_adrir_gerendur_command", "sognin_er_command", "med_ordinu_command",
                                  "breytist_i_command", "her_er_thad_command", "nu_kemur_annad_command", "thu_kannt_thetta_command", "eins_og_command",
-                                 "i_annarri_setningu_command"],
+                                 "i_annarri_setningu_command", "svaradu_thegar_command", "stutt_svor_command", "svaradu_stutt_svor_command"],
                          "lesson 54's then lesson 57's, by how often the lessons say them")
         learner = LearnerState("is", "en", "A1")
         for i in ("endurtaktu", "hlustadu"):

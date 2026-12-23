@@ -203,6 +203,28 @@ class SetReplyTests(unittest.TestCase):
         first = [s.text for s in sc.segments if s.exercise == heard[0].index and s.type == "narrate"]
         self.assertIn(PROMPTS.get("listening_intro_known_voiced"), first, "with no Icelandic instructions, the English line as always")
 
+    def test_what_is_asked_and_played_is_said_in_icelandic_once_both_sentences_are_taught(self):
+        """#429 step 38: the guide after «Samtalið aftur.», «Answer when you're told what to say. Short replies …», is said from its two
+        sentences, each taught alone (a taught instruction is one sentence, lesson 75), once the learner has both; from the third lesson after
+        the last is taught, with no English after them."""
+        guide = next(i for i in self.cur.items if i.command == "dialogue_voiced_note")
+        parts = [self.cur.by_id[p] for p in guide.made_of]
+        self.assertEqual([p.command for p in parts], ["voiced_answer", "voiced_played"])
+        self.assertEqual(" ".join(PROMPTS.get(p.command) for p in parts), PROMPTS.get("dialogue_voiced_note"), "the parts say the guide's words")
+        cmd = next(i for i in self.cur.items if i.command == "listening_intro_known")
+
+        def first_voiced(learner):
+            sc = self.planner(learner=learner, seed=1).build()
+            heard = [e for e in sc.exercises if e.label.startswith("heard: ") and any(how == "voiced" for _, how, _ in self.lines(sc, e))]
+            self.assertTrue(heard, "an all-known learner hears set replies played again")
+            return [(s.type, s.text) for s in sc.segments if s.exercise == heard[0].index and s.type in ("speak", "narrate")]
+
+        learner = self.learner(**{i: {"introduced_lesson": 1} for i in (cmd.id, *guide.made_of)})
+        learner.lessons_completed = 75
+        said = first_voiced(learner)
+        self.assertEqual(said[:3], [("speak", "Samtalið aftur.")] + [("speak", p.target) for p in parts])
+        self.assertNotIn(PROMPTS.get("dialogue_voiced_note"), [t for _, t in said], "from the third lesson, the Icelandic alone")
+
     def test_without_the_exception_every_reply_is_asked(self):
         sc = self.planner(set_reply_words=0).build()
         self.assertEqual(sc.meta["voiced_replies"], [])
