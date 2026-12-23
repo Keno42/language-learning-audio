@@ -1613,6 +1613,33 @@ class Builder:
         self._gap(sc, ex)
         return ex
 
+    def agreement_choice(self, sc: Script, construction: Item, lines: list[tuple[str, str, str, str, list[str]]]) -> Exercise:
+        """Lesson 95's remark («many colours, and the forms that follow the gender are hard to get used to»): one word of a pattern that follows
+        its noun's gender, in a sentence with a noun of each gender («Þetta er blár bíll.», «Þetta er blá bók.», «Þetta er blátt hús.»). Each is
+        heard with the word that decides its form («With «bók»: «blá».», no grammatical term, #571), then each is asked again from its meaning,
+        in another order, so the form is said as the choice its noun makes, as the number choice does. ``lines``:
+        ``Planner.agreement_choice_candidates``'s ``(sentence, meaning, noun, form, item ids)``."""
+        ids = list(dict.fromkeys(i for *_, line_ids in lines for i in line_ids))
+        ex = sc.new_exercise("model", "agreement", ids, "agreement: " + " / ".join(line[0] for line in lines))
+        self._frame(sc, ex, self.prompts.get("agreement_intro"))
+        for sentence, _, noun, form, _ in lines:
+            self._speak(sc, ex, sentence)
+            self._beat(sc, ex)
+            self._with_line(sc, ex, noun, self.prompts.get("agreement_form", word=noun, form=form), form=form)
+            if not (sc.segments and sc.segments[-1].type == "pause"):
+                self._beat(sc, ex)
+            self.heard.add(_norm_utterance(sentence))
+        self._instruct(sc, ex, "number_choice_say")  # #429 step 6: «Segðu hverja setningu.» once taught
+        order = lines[1:] + lines[:1]
+        for n, (sentence, meaning, *_) in enumerate(order):
+            self._narr(sc, ex, self._meaning_prompt(meaning))
+            self._answer_pause(sc, ex, sentence, construction, generative=False)
+            self._answer(sc, ex, sentence)
+            if n < len(order) - 1:
+                self._beat(sc, ex)
+        self._gap(sc, ex)
+        return ex
+
     def said_of_choice(self, sc: Script, item: Item) -> Exercise:
         """#439 step 2 (the owner after lessons 44/45: «Ég er …», «Ég er ekki …», «Ertu …» teach no gender): a gendered line the learner knows, its
         word said of him and of her («Hann er svangur.», «Hún er svöng.»), each with whom it is said of («Said of a man: «svangur».»), then each asked
