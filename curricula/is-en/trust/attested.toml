@@ -708,3 +708,38 @@ source = "#700"
 pattern = "prófa að búa nær …"
 by = "native"
 source = "#700"
+
+[[attested]]
+pattern = "teiknarðu sjálfur …"
+by = "learner"
+source = "#700"
+
+[[attested]]
+pattern = "ef svo er gæti ég kannski …"
+by = "learner"
+source = "#700"
+
+[[attested]]
+pattern = "… eitthvað eftir þig"
+by = "learner"
+source = "#700"
+
+[[attested]]
+pattern = "nýlega kláraði ég …"
+by = "native"
+source = "#700"
+
+[[attested]]
+pattern = "í áfanga í skólanum mínum"
+by = "native"
+source = "#700"
+
+[[attested]]
+pattern = "ég ætla að sjá hvort ég nái að …"
+by = "native"
+source = "#700"
+
+[[attested]]
+pattern = "hlaða því upp hérna"
+by = "native"
+source = "#700"
