@@ -146,6 +146,11 @@ In order:
    Icelandic, with no remark. **Step 37 (#801):** «In another sentence.», the line before the other sentence a new part is heard in (15 times in 13 of
    lessons 94–123 on the replay of lesson 94's export, the most frequent fixed English line no step covered), said «Í annarri setningu.» once taught;
    taught in lesson 110 on that replay, lessons 94–109 unchanged.
+   Lesson 95 (LLA `8f0c2d8`, the first built with #801, which did not play) taught «Nú er komið að þér.» and said 167 instructor lines in Icelandic,
+   with no remark on them. **Step 38 (#805):** the guide in a scene heard again that plays set replies, «Answer when you're told what to say. Short
+   replies like yes, no and thanks are played for you.» (19 times in lessons 95–124 on the replay of lesson 95's export, the most frequent fixed English
+   line no step covered), said from two sentences, each taught alone: «Svaraðu þegar þér er sagt hvað þú átt að segja.» and «Stutt svör eins og já, nei
+   og takk eru spiluð fyrir þig.»; taught in lessons 111 and 112 on that replay, lessons 95–110 unchanged.
 2. **Forms as choices (#528, owner 2026-11-12).** «New material should not be more numbers, colours and words to memorise; I want to feel a
    coach who makes me choose the right case and the right verb form.» The course itself is one-sided: of 256 sentences that open with a
    subject pronoun, 207 say «ég»; «vilja», «þurfa» and «eiga» exist in one form; the learner has two forms of three nouns. **Built, step 1 (#531):** the

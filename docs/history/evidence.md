@@ -1,6 +1,6 @@
 # Evidence of older lessons (archive of LEARNING-DESIGN §5)
 
-This file holds §5.1–§5.80 (lessons 1–91), moved from `docs/LEARNING-DESIGN.md` §5 since 2026-10-15 with only their
+This file holds §5.1–§5.81 (lessons 1–92), moved from `docs/LEARNING-DESIGN.md` §5 since 2026-10-15 with only their
 references fixed. Older subsections move here as new ones are written (LEARNING-DESIGN §10 "Documents"), under their
 own numbers, so a reference such as "§5.14" in any document finds it here. These are a dated record: a statement about what was built or open holds for its
 lesson. Where things stand now is in LEARNING-DESIGN §4, §7 and §8.
@@ -3389,5 +3389,47 @@ taught in lesson 107 on the replay.
 
 **This round:** the long run's step 34 (#790), «Æfing dagsins:» said as a sentence, «Þetta æfum við í dag.», which answers the first remark. The
 second remark's options are on #791, for the owner.
+
+---
+
+### 5.81 Lesson 92: the first lesson built with #790
+
+Lesson 92 was generated with LLA `4117360` (main with #789, #790 and #792), the bot at site_update_notifier `03366f1`, `--instructions gradual`
+and `--background ja`. It is the first lesson built with #790 (step 34), which played: «Þetta æfum við í dag.» was taught at its start and said in its goal.
+
+**The rebuild.** On `4117360`, with a stand-in trip profile in the scenario order the lesson used, it is the same lesson: 125 of 125 exercises and
+31.0 minutes, with the same transcript except for the pronunciation notes the replay leaves out.
+
+| | lesson 92 |
+|---|---|
+| length | 31.0 min, 125 exercises |
+| new items; new components, weighted (target) | 5; 6 (6), «Þetta æfum við í dag.» taught among them |
+| theme (level) | bus (3), **with 1 of its 5 new items inside it**, and restaurant 3 as the second new level; the other new items were two storm lines («Hvenær lagast veðrið?», «Ég verð þá bara inni.») and «Takk fyrir að láta mig vita.» |
+| the last lesson's new items in the review | lesson 91's: **4 of 6 recalled**; «Takk kærlega fyrir aðstoðina.» and «Þarf ég að klæða mig vel?» not recalled |
+| earlier failures at their latest ask | «Er stopp á leiðinni?» **recalled** (its third ask, after two failures); «Er leiðsögn á ensku?» asked in the lesson (its review after it is in the next export) |
+| items reviewed / due | 60 reviewed; 8 of the 65 due at the start not fitted (107 due by date) |
+| instruction lines in Icelandic | 138 (lesson 91: 143) |
+| feedback form: load; friction; note | **right**; none; no note |
+| «sooner» | one, with the reason «to remember»: «Þarf ég að klæða mig vel?», lesson 91's, marked in lesson 91 too and not recalled at its next-day review |
+
+- **No remark.** Lessons 76–92 are seventeen «right» in a row; lesson 92 is the first since lesson 89 with neither a note nor a friction tick.
+- **What played of #790 (step 34).** «Þetta æfum við í dag.» was taught as the new instruction (00:15) and said in the goal. The bot's candidate was its last
+  appearance at 39 seconds, not confirmed. #790's first feedback without a heading remark.
+- **The pick-out (#776).** Small talk 1's Akureyri/Reykjavík turn played in lesson 92 (14:54), four lessons after lesson 88's remark, as #776's own replay
+  foresaw (next on that replay: lesson 98). No remark: #776's third feedback without one, done by §8's rule.
+- **The pace (H9).** Lesson 91's new items, at a target of 6, were recalled 4 of 6. The two failures are a long thank-you and a winter question;
+  «Þarf ég að klæða mig vel?» is the item the learner marked «sooner» after lessons 91 and 92. It is due 2026-12-21 and was practised five times in
+  lesson 92 (a cloze, its own recall and three scenes). The target stays at 6.
+  - **Recall after a gap** stays above #579's 85%: 90% at 3–6 days (72 of 80), 95% at 7–13 (86 of 91), 87% at 14+ (104 of 119).
+- **New material in its scene (H4, H5, #327).** Bus 3 held 1 of the day's 5 new items. On the replay of this export, on main, the played level holds
+  the day's new items in 8 of lessons 92–121 (92, 93, 97, 99, 100, 107, 111, 114), and none in lessons 94–96, 98, 101–106, 108–110, 112, 113 and
+  115–121. The last new level plays in lesson 113 (lesson 91's replay said 115). From lesson 114 #782 plays the levels with the learner's weak items
+  (bar 1, café 4, bar 2, café 2 …).
+- **The long run, #429.** On the replay of this export, on main, «Like «…».», a contrast's line naming the known sentence it is like, comes 23 times
+  in 14 of lessons 92–121, the most frequent fixed English instruction left: step 35 (#793), «Eins og» and the sentence, taught in lesson 109 on
+  that replay. «Þú kannt þetta.» (step 33) is taught in lesson 108.
+- **The other learner.** No new export since lesson 32 (2026-11-14).
+
+**This round:** the long run's step 35 (#793), the contrast's «Like «…».» said «Eins og» and the known sentence. There is no remark to answer.
 
 ---
