@@ -23,7 +23,7 @@ from itertools import groupby
 
 from . import whole_meaning
 from .claims import unkept_claims
-from .content import SUBJECTS, Curriculum, Dialogue, Item
+from .content import GENDERS, SUBJECTS, Curriculum, Dialogue, Item
 from .exercises import NOUN_CASES, Builder, NoAllowedSentence, _norm_utterance, cue_is_answer
 from .sounds import hard_sounds, hard_words_of
 from .learner import REPORTED_HARD_DAYS, ItemState, LearnerState
@@ -387,6 +387,7 @@ class _BuildState:
     subject_played: list[tuple[Item, list[str]]] = field(init=False)  # #528 step 3: the sentence and the subjects set, for the goal and the closing
     subject_choices: list[str] = field(init=False)  # #528 step 1: a sentence said with other subjects this lesson (its label), at most one
     said_of_choices: list[str] = field(init=False)  # #439 step 2: a gendered word said of him and of her this lesson (its label), at most one
+    agreement_choices: list[str] = field(init=False)  # lesson 95: a pattern's word that follows its noun's gender, set as a choice (its label), at most one
     noun_choices: list[str] = field(init=False)  # #528 step 2: a noun said in the frames of its forms this lesson (its label), at most one
     hear_settled: list[str] = field(init=False)  # ... whose slow model already played the line by ear: no second exercise (lesson 49)
     slow_done: set[str] = field(init=False)
@@ -2121,6 +2122,45 @@ class Planner:
         """#439 step 2: the gendered lines the learner has met in an earlier lesson and is not failing that say their word of him and of her
         (``Item.said_of``), in course order."""
         return [it for it in self.cur.items if it.said_of and self.learner.has_met(it.id) and not self.learner.is_open(it.id)]
+
+    def agreement_choice_candidates(self, practised: bool = False) -> list[tuple[Item, list[tuple[str, str, str, str, list[str]]]]]:
+        """Lesson 95's remark (the colours' forms by gender): each pattern whose word follows its noun's gender (``Item.agreement``: «Þetta er
+        {colour} {noun}.», «{adj} {noun}.») with ``(sentence, meaning, noun, form, item ids)`` for one of its words in a noun of each gender the
+        learner has («Þetta er blár bíll.», «Þetta er blá bók.», «Þetta er blátt hús.»), the word taking turns by lesson. A pattern met and not
+        failing, its fills known and not failing, every sentence one the trust check lets say (#631). ``practised``: only a pattern asked
+        earlier in this lesson, so the choice follows its practice the day it comes."""
+        b = self.builder
+
+        def known(item_id: str) -> bool:
+            return (self.learner.has_met(item_id) or item_id in b.in_lesson) and not self.learner.is_open(item_id)
+
+        out = []
+        for it in self.cur.items:
+            if it.kind != "construction" or len(it.agreement) != 1 or not known(it.id) or (practised and not self.exposures.get(it.id)):
+                continue
+            ((slot, rule),) = it.agreement.items()
+            noun_slot = rule["from"]
+            if set(it.slots) - {slot, noun_slot} or noun_slot not in it.slots:
+                continue
+            nouns: dict[str, Item] = {}
+            for f in self.cur.items_with_tag(it.slots[noun_slot], it):
+                if f.gender in GENDERS and f.gender not in nouns and known(f.id):
+                    nouns[f.gender] = f
+            if len(nouns) < len(GENDERS):
+                continue
+            words = [f for f in self.cur.items_with_tag(it.slots[slot], it) if known(f.id)] if slot in it.slots else [None]
+            if not words:
+                continue
+            word = words[self.learner.next_lesson_number() % len(words)]
+            lines = []
+            for g in GENDERS:
+                fills = {noun_slot: nouns[g], **({slot: word} if word is not None else {})}
+                sentence, meaning = self.cur.resolve_slots(it, fills)
+                form = word.gender_forms.get(g, word.target) if word is not None else rule[g]
+                lines.append((sentence, meaning, nouns[g].target.rstrip(".").lower(), form.rstrip(".").lower(), [it.id, *(f.id for f in fills.values())]))
+            if all(self.usual_line(line[0]) for line in lines):
+                out.append((it, lines))
+        return out
 
     def noun_choice_candidates(self) -> list[list[tuple]]:
         """#528 step 2, the noun by its frame: each noun the learner has met in two forms or more, each form in a sentence the learner knows that
@@ -4237,6 +4277,14 @@ class Planner:
             ex = state.b.said_of_choice(state.sc, said_of[state.sc.lesson_number % len(said_of)])
             state.said_of_choices.append(ex.label)
             return True
+        if (kind == "today" and not state.agreement_choices and self.remaining_time(state) >= 60 and self.last_kinds_same(state, 1) != "model"
+                and (agreeing := self.agreement_choice_candidates(practised=True))):
+            # lesson 95 («many colours, and the forms that follow the gender are hard to get used to»): once a lesson, the day a pattern whose
+            # word follows its noun's gender is practised, one of its words in a noun of each gender side by side, then each asked
+            construction, lines = agreeing[state.sc.lesson_number % len(agreeing)]
+            ex = state.b.agreement_choice(state.sc, construction, lines)
+            state.agreement_choices.append(ex.label)
+            return True
         if kind == "today" and self.last_kinds_same(state) not in ("recall", "generative"):
             # #273: an item whose sentence was asked in the last minute goes last. A plain number has had its one recall and waits for the closing
             # (#439 step 1a, lesson 49 as reviewed: «sextán» asked again here as «It costs sixteen thousand krónur.» and «Are you sixteen years old?»)
@@ -4868,6 +4916,7 @@ class Planner:
         state.subject_played = []
         state.subject_choices = []
         state.said_of_choices = []
+        state.agreement_choices = []
         state.noun_choices = []
         state.hear_settled = []
         state.slow_done = set()
@@ -5106,6 +5155,7 @@ class Planner:
             "number_choices": list(state.number_choices),  # #439 step 1b: the forms of 1–4 practised as a choice this lesson
             "subject_choices": list(state.subject_choices),  # #528 step 1: a sentence said with other subjects this lesson
             "said_of_choices": list(state.said_of_choices),  # #439 step 2: a gendered word said of him and of her this lesson
+            "agreement_choices": list(state.agreement_choices),  # lesson 95: a pattern's word in its three nouns' genders, side by side
             "noun_choices": list(state.noun_choices),  # #528 step 2: a noun said in the frames of its forms this lesson
             "slow_models_reported": list(state.slow_models),  # #337: reported-hard items given the slow model of their hard word
             "hear_supports_reported": list(state.hear_supports) + list(state.hear_settled),  # #444: reported-hard-to-hear items given listening support

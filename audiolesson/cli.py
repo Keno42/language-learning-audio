@@ -557,7 +557,7 @@ def _plan(script: Script, cur) -> dict:
         "due_by_date": meta.get("due_by_date", 0),
         "due_not_fitted": list(meta.get("due_not_fitted", [])),
         # the form work played (each its label, at most one a lesson): #439 step 1b, #439 step 2, #528 steps 1 and 2
-        **{k: list(meta.get(k, [])) for k in ("number_choices", "said_of_choices", "subject_choices", "noun_choices")},
+        **{k: list(meta.get(k, [])) for k in ("number_choices", "said_of_choices", "subject_choices", "noun_choices", "agreement_choices")},
         "instructions": meta.get("instructions", "gradual"),  # #429: the learner's choice, resolved (a «pending» one is gradual or off)
         "withdrawn_items": list(meta.get("withdrawn_items", [])),  # #429: items the written review no longer asks (the instruction phrases, when off)
         "review": review,
