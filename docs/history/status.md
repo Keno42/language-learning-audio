@@ -295,3 +295,12 @@ never closes collects work without a finish line):
 - #364 (a route per task, «Now» in one home): built by #374. Reopens if less reading comes with more misses.
 - #236 (a one-off reply with several example answers): low priority, never asked for. Reopens on a learner remark that a
   good reply was treated as wrong.
+
+## Rules replaced
+
+- **The change rate, 2026-10-31 to 2026-12-23** (owner, #456; replaced by LD §9 "What a round builds"). At most two behaviour PRs
+  between one lesson and the next, one of them the long run's and one answering the remarks; a data PR, a scene-plausibility fix and a
+  regression fix were not counted, and `tools/ledger.py` flagged a lesson first built with more than two (an advisory). The owner
+  (2026-12-23): a change's size depends on what it changes, not on which slot it fills; one more instruction in Icelandic (#429's
+  steps) took the same slot as a new kind of exercise, so the cap held back small changes. The long-run rule and the ledger's `built`
+  list stay.

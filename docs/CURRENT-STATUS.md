@@ -12,8 +12,7 @@ makes it. Everything else is in LD: the long run and the table of built changes 
 
 The owner: «tier C追加などこちらの判断がいらない作業はどんどん進めてほしい». Until the trip, a session takes the first open item below
 without waiting for the weekly round, opens its PR, asks the owner for a review and turns on auto-merge, then goes on to the next;
-the owner's approval merges it (LD §9 "Governance"). A behaviour PR among them still counts against the change rate; a data PR, a
-packet or a check does not. An item leaves the list when its PR merges or its packet is handed over.
+the owner's approval merges it (LD §9 "Governance"). An item leaves the list when its PR merges or its packet is handed over.
 
 1. **Scenes for the trip's moments that have none (#327, data).** Every Tier A scenario has a scene now; the bar (#708) and the public
    pool (#709) were the last. For the lines lessons 69–80 taught with no scene: the restaurant (#686), the farewell (#714), holiday small
