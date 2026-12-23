@@ -72,8 +72,44 @@ class AgreementChoiceTests(unittest.TestCase):
         self.assertEqual(spoken, ["Þetta er blár bíll.", "bíll", "blár", "Þetta er blá bók.", "bók", "blá", "Þetta er blátt hús.", "hús", "blátt"],
                          "each sentence, then «With» the noun and the form it takes, in the Icelandic voice")
         self.assertEqual(narrated[1:4], ["With"] * 3)
-        self.assertEqual([g.text for g in sc.segments if g.type == "answer"], ["Þetta er blá bók.", "Þetta er blátt hús.", "Þetta er blár bíll."],
-                         "asked again in another order")
+        # review of #806: each sentence is asked from its meaning, the learner is given time to say it, then hears it
+        asked = sc.segments[next(k for k, g in enumerate(sc.segments) if g.text == "Say each sentence."):]
+        turns = [(g.type, g.role if g.type == "pause" else g.text) for g in asked if g.type in ("narrate", "answer") or (g.type == "pause" and g.role == "answer")]
+        self.assertEqual(turns[1:], [("narrate", "Say: This is a blue book."), ("pause", "answer"), ("answer", "Þetta er blá bók."),
+                                     ("narrate", "Say: This is a blue house."), ("pause", "answer"), ("answer", "Þetta er blátt hús."),
+                                     ("narrate", "How do you say: This is a blue car."), ("pause", "answer"), ("answer", "Þetta er blár bíll.")],
+                         "a cue, an answer pause and the Icelandic answer for each, in another order")
+
+    def test_japanese_cues_say_the_colour_as_an_adjective(self):
+        """Review of #806: in a sentence a colour is said as the adjective («これは青い本です»), not as its name («これは青本です»)."""
+        cur = load_curriculum(ROOT / "curricula" / "is-en", known_lang="ja")
+        pattern = cur.by_id["litur_noun"]
+        for colour, noun, meaning in (("blar", "bok", "これは青い本です。"), ("graenn", "hus", "これは緑の家です。"), ("raudur", "bill", "これは赤い車です。")):
+            self.assertEqual(cur.resolve_slots(pattern, {"colour": cur.by_id[colour], "noun": cur.by_id[noun]})[1], meaning)
+        self.assertEqual(cur.by_id["blar"].meaning, "青", "the word alone keeps its name")
+
+    def test_a_lesson_that_practises_the_pattern_plays_one_and_records_it(self):
+        """Review of #806: built whole, a lesson whose due reviews ask the pattern plays the choice once, after the pattern is asked, and the
+        plan records it; without the pattern due, none."""
+        from audiolesson.cli import _plan
+
+        def build(due_pattern: bool):
+            learner = LearnerState("is", "en", "A1")
+            _known(learner, [i.id for i in self.cur.items if i.order <= max(self.cur.by_id[p].order for p in PATTERN)])
+            if due_pattern:
+                learner.items["litur_noun"].due = TODAY.isoformat()
+            learner.lessons_completed = 60
+            return Planner(self.cur, learner, Prompts.load("en"), Timing(level="A1"), PlanConfig(minutes=30, seed=1, new_items=2, new_target=2.0),
+                           today=TODAY).build()
+
+        sc = build(True)
+        chosen = [e for e in sc.exercises if e.stage == "agreement"]
+        self.assertEqual(len(chosen), 1, [e.label for e in sc.exercises])
+        self.assertEqual(sc.meta["agreement_choices"], [chosen[0].label])
+        self.assertEqual(_plan(sc, self.cur)["agreement_choices"], [chosen[0].label], "plan.json records it")
+        first_ask = next(e.index for e in sc.exercises if "litur_noun" in e.item_ids)
+        self.assertLess(first_ask, chosen[0].index, "after the pattern is asked")
+        self.assertEqual([e for e in build(False).exercises if e.stage == "agreement"], [], "not on a day the pattern is not practised")
 
 
 if __name__ == "__main__":

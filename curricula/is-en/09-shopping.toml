@@ -402,6 +402,7 @@ kind = "vocab"
 target = "rauður"
 meaning = "red"
 meaning_ja = "赤"
+meaning_forms_ja = { in_sentence = "赤い" }  # in a sentence, the adjective («これは青い本です»), not the colour's name
 difficulty = 1
 tags = ["colour"]
 gender_forms = { fem = "rauð", neut = "rautt" }  # the forms a scene's «{noun} er {colour}.» takes (#158): the form follows the noun
@@ -413,6 +414,7 @@ kind = "vocab"
 target = "blár"
 meaning = "blue"
 meaning_ja = "青"
+meaning_forms_ja = { in_sentence = "青い" }  # in a sentence, the adjective («これは青い本です»), not the colour's name
 difficulty = 1
 tags = ["colour"]
 gender_forms = { fem = "blá", neut = "blátt" }  # the forms a scene's «{noun} er {colour}.» takes (#158): the form follows the noun
@@ -424,6 +426,7 @@ kind = "vocab"
 target = "grænn"
 meaning = "green"
 meaning_ja = "緑"
+meaning_forms_ja = { in_sentence = "緑の" }  # in a sentence, the adjective («これは青い本です»), not the colour's name
 difficulty = 1
 tags = ["colour"]
 gender_forms = { fem = "græn", neut = "grænt" }  # the forms a scene's «{noun} er {colour}.» takes (#158): the form follows the noun
@@ -435,6 +438,7 @@ kind = "vocab"
 target = "gulur"
 meaning = "yellow"
 meaning_ja = "黄色"
+meaning_forms_ja = { in_sentence = "黄色い" }  # in a sentence, the adjective («これは青い本です»), not the colour's name
 difficulty = 1
 tags = ["colour"]
 gender_forms = { fem = "gul", neut = "gult" }  # the forms a scene's «{noun} er {colour}.» takes (#158): the form follows the noun
@@ -446,6 +450,7 @@ kind = "vocab"
 target = "svartur"
 meaning = "black"
 meaning_ja = "黒"
+meaning_forms_ja = { in_sentence = "黒い" }  # in a sentence, the adjective («これは青い本です»), not the colour's name
 difficulty = 1
 tags = ["colour"]
 gender_forms = { fem = "svört", neut = "svart" }  # the forms a scene's «{noun} er {colour}.» takes (#158): the form follows the noun
@@ -457,6 +462,7 @@ kind = "vocab"
 target = "hvítur"
 meaning = "white"
 meaning_ja = "白"
+meaning_forms_ja = { in_sentence = "白い" }  # in a sentence, the adjective («これは青い本です»), not the colour's name
 difficulty = 1
 tags = ["colour"]
 gender_forms = { fem = "hvít", neut = "hvítt" }  # the forms a scene's «{noun} er {colour}.» takes (#158): the form follows the noun
@@ -468,6 +474,7 @@ kind = "vocab"
 target = "grár"
 meaning = "grey"
 meaning_ja = "灰色"
+meaning_forms_ja = { in_sentence = "灰色の" }  # in a sentence, the adjective («これは青い本です»), not the colour's name
 difficulty = 1
 tags = ["colour"]
 gender_forms = { fem = "grá", neut = "grátt" }  # the forms a scene's «{noun} er {colour}.» takes (#158): the form follows the noun
@@ -479,6 +486,7 @@ kind = "vocab"
 target = "brúnn"
 meaning = "brown"
 meaning_ja = "茶色"
+meaning_forms_ja = { in_sentence = "茶色の" }  # in a sentence, the adjective («これは青い本です»), not the colour's name
 difficulty = 1
 tags = ["colour"]
 gender_forms = { fem = "brún", neut = "brúnt" }  # the forms a scene's «{noun} er {colour}.» takes (#158): the form follows the noun
