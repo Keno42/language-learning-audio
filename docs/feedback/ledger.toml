@@ -1490,6 +1490,27 @@ load = "right"
 built = ["#795"]
 long_run = ["#795"]
 
+[[lesson]]
+n = 95
+form = true
+load = "right"
+built = ["#801"]
+long_run = ["#801"]
+
+[[lesson.remarks]]
+who = "main"
+text = "«búningsklefanum» is hard to remember and hard to catch, and it was neither practised nor among the form's choices. (Pool 4's catch at 16:24, «Í búningsklefanum, til vinstri.» «Hvað þýðir búningsklefanum?»: a gloss of the partner's line, not an item, so it is caught once and never practised, and the form, which offers items, has nothing to offer; on the replay of lesson 95's export 13 of the 32 words the catch asks in lessons 95–124 have no item. #804 holds the options for the owner.)"
+family = "catch-unpractised"
+class = "mechanism"
+answered_by = []
+
+[[lesson.remarks]]
+who = "main"
+text = "Many colour words, and the forms that change with the gender are hard to get used to. («Þetta er {colour} {noun}.», new in this lesson: 8 sentences of 6 colours in three genders, «gul bók», «gult hús», «grátt hús» …, with nothing said on why a form changed; the reason is only in the item's pronunciation note, which is not said. #803.)"
+family = "easy-substitution"
+class = "twenty"
+answered_by = ["#806"]
+
 # Built changes: the rows of the §8 table after lesson 50, in its order
 
 [[change]]
@@ -2942,3 +2963,15 @@ title = "the line before another sentence, «In another sentence.», said «Í a
 issue = ["#429"]
 pr = ["#801"]
 family = "instruction-language"
+
+[[change]]
+title = "what a conversation with set replies asks and plays, «Answer when you're told what to say. Short replies …», said from its two sentences once taught (#429 step 38: #805)"
+issue = ["#429"]
+pr = ["#805"]
+family = "instruction-language"
+
+[[change]]
+title = "a pattern's word that follows its noun's gender set as a choice: one colour with a noun of each gender, the noun that decides named, each asked (#803: #806)"
+issue = ["#803"]
+pr = ["#806"]
+family = "easy-substitution"
