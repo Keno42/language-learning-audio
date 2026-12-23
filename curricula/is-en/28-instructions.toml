@@ -836,3 +836,49 @@ meaning_spoken_ja = "指示：別の文で"
 difficulty = 1
 topics = ["instructions"]
 command = "embed_sentence_lead"
+
+# #429 step 38: what a conversation that plays the learner's set replies asks and plays, «Answer when you're told what to say. Short replies like
+# yes, no and thanks are played for you.» (19 times in lessons 95–124 on the replay of lesson 95's export, the most frequent fixed English line no
+# step covers). A taught instruction is one sentence (lesson 75), so each sentence is taught alone and the guide is said from both once both are had.
+# «hvað þú átt að segja» says «eiga að», which «what to say» has no word for: `literal` says it (#662).
+# Candidates until native-checked (#209).
+[[items]]
+id = "svaradu_thegar_command"
+kind = "phrase"
+target = "Svaraðu þegar þér er sagt hvað þú átt að segja."
+meaning = "the instruction \"Answer when you're told what to say\""
+meaning_ja = "指示の「言うことの指示が出たら、答えてください」"
+meaning_spoken = "An instruction: Answer when you're told what to say"
+meaning_spoken_ja = "指示：言うことの指示が出たら、答えてください"
+difficulty = 1
+topics = ["instructions"]
+command = "voiced_answer"
+literal = "Answer when you are told what you are to say."
+literal_ja = "何を言うべきか言われたら、答えてください。"
+
+[[items]]
+id = "stutt_svor_command"
+kind = "phrase"
+target = "Stutt svör eins og já, nei og takk eru spiluð fyrir þig."
+meaning = "the instruction \"Short replies like yes, no and thanks are played for you\""
+meaning_ja = "指示の「はい、いいえ、ありがとうなどの短い返事は、音声で流れます」"
+meaning_spoken = "An instruction: Short replies like yes, no and thanks are played for you"
+meaning_spoken_ja = "指示：はい、いいえ、ありがとうなどの短い返事は、音声で流れます"
+difficulty = 1
+topics = ["instructions"]
+command = "voiced_played"
+
+[[items]]
+id = "svaradu_stutt_svor_command"
+kind = "phrase"
+target = "Svaraðu þegar þér er sagt hvað þú átt að segja. Stutt svör eins og já, nei og takk eru spiluð fyrir þig."
+meaning = "the instruction \"Answer when you're told what to say. Short replies like yes, no and thanks are played for you\""
+meaning_ja = "指示の「言うことの指示が出たら、答えてください。はい、いいえ、ありがとうなどの短い返事は、音声で流れます」"
+meaning_spoken = "An instruction: Answer when you're told what to say. Short replies like yes, no and thanks are played for you"
+meaning_spoken_ja = "指示：言うことの指示が出たら、答えてください。はい、いいえ、ありがとうなどの短い返事は、音声で流れます"
+difficulty = 1
+topics = ["instructions"]
+command = "dialogue_voiced_note"
+literal = "Answer when you are told what you are to say. Short replies like yes, no and thanks are played for you."
+literal_ja = "何を言うべきか言われたら、答えてください。はい、いいえ、ありがとうのような短い返事は、あなたのために流されます。"
+made_of = ["svaradu_thegar_command", "stutt_svor_command"]
