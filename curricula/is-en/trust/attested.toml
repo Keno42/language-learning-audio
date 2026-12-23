@@ -673,3 +673,38 @@ source = "#700"
 pattern = "það er kominn snjór"
 by = "native"
 source = "#700"
+
+[[attested]]
+pattern = "ég lærði um … á …"
+by = "learner"
+source = "#700"
+
+[[attested]]
+pattern = "nú langar mig að fara og sjá …"
+by = "learner"
+source = "#700"
+
+[[attested]]
+pattern = "af hverju komstu til …"
+by = "learner"
+source = "#700"
+
+[[attested]]
+pattern = "ég hef mikinn áhuga á …"
+by = "native"
+source = "#700"
+
+[[attested]]
+pattern = "og þá sérstaklega …"
+by = "native"
+source = "#700"
+
+[[attested]]
+pattern = "mig langaði að læra tungumálið"
+by = "native"
+source = "#700"
+
+[[attested]]
+pattern = "prófa að búa nær …"
+by = "native"
+source = "#700"
