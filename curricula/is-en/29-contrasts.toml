@@ -106,6 +106,7 @@ like = "hotelinu"
 id = "fiskur_elska_fyrir"
 by = "word"
 lead = "After «elska» and after «fyrir», the word changes."
+after = ["elska", "fyrir"]
 lead_ja = "«elska» のあとと «fyrir» のあとで、形が変わります。"
 requires = ["eg_elska", "fisk", "fiski", "ofnaemi_fyrir"]
 
@@ -128,6 +129,7 @@ like = "eggjum"
 id = "egg_tharf_fyrir"
 by = "word"
 lead = "After «þarf» and after «fyrir», the word changes."
+after = ["þarf", "fyrir"]
 lead_ja = "«þarf» のあとと «fyrir» のあとで、形が変わります。"
 requires = ["eg_tharf", "egg", "eggjum", "ofnaemi_fyrir"]
 
@@ -172,6 +174,7 @@ answer = "Fluginu er seinkað."
 id = "sundlaug_leita_vid"
 by = "word"
 lead = "After «leita að» and after «við», the word changes."
+after = ["leita að", "við"]
 lead_ja = "«leita að» のあとと «við» のあとで、形が変わります。"
 requires = ["sundlauginni", "eg_er_ad_leita_ad", "hittumst_klukkan"]
 
@@ -195,6 +198,7 @@ answer = "Hittumst við sundlaugina."
 id = "banki_hvar_leita"
 by = "word"
 lead = "After «leita að», the word changes."
+after = ["leita að"]
 lead_ja = "«leita að» のあとで、形が変わります。"
 requires = ["bankinn", "bankanum", "hvar_er", "eg_er_ad_leita_ad"]
 
@@ -217,6 +221,7 @@ like = "vid_hlidina_a_bankanum"
 id = "sundlaug_hvar_leita"
 by = "word"
 lead = "After «leita að», the word changes."
+after = ["leita að"]
 lead_ja = "«leita að» のあとで、形が変わります。"
 requires = ["sundlaugin", "sundlauginni", "hvar_er", "eg_er_ad_leita_ad"]
 
@@ -238,6 +243,7 @@ answer = "Ég er að leita að sundlauginni."
 id = "stoppistod_hvar_leita"
 by = "word"
 lead = "After «leita að», the word changes."
+after = ["leita að"]
 lead_ja = "«leita að» のあとで、形が変わります。"
 requires = ["stoppistodin", "stoppistodinni", "hvar_er", "eg_er_ad_leita_ad"]
 
@@ -259,6 +265,7 @@ answer = "Ég er að leita að stoppistöðinni."
 id = "safn_hvar_leita"
 by = "word"
 lead = "After «leita að», the word changes."
+after = ["leita að"]
 lead_ja = "«leita að» のあとで、形が変わります。"
 requires = ["safnid", "safninu", "hvar_er", "eg_er_ad_leita_ad"]
 
@@ -280,6 +287,7 @@ answer = "Ég er að leita að safninu."
 id = "hotel_hvar_leita"
 by = "word"
 lead = "After «leita að», the word changes."
+after = ["leita að"]
 lead_ja = "«leita að» のあとで、形が変わります。"
 requires = ["hotelid", "hotelinu", "hvar_er", "eg_er_ad_leita_ad"]
 
@@ -301,6 +309,7 @@ answer = "Ég er að leita að hótelinu."
 id = "flugvollur_hvar_leita"
 by = "word"
 lead = "After «leita að», the word changes."
+after = ["leita að"]
 lead_ja = "«leita að» のあとで、形が変わります。"
 requires = ["flugvollurinn", "flugvellinum", "hvar_er", "eg_er_ad_leita_ad"]
 
@@ -322,6 +331,7 @@ answer = "Ég er að leita að flugvellinum."
 id = "lykill_hvar_tharf"
 by = "word"
 lead = "After «þarf», the word changes."
+after = ["þarf"]
 lead_ja = "«þarf» のあとで、形が変わります。"
 requires = ["lykillinn", "lykil", "hvar_er", "eg_tharf"]
 

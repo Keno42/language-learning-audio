@@ -64,6 +64,7 @@ COMMAND_VOICE = "command"
 # #429 step 26: the role of a form-work block's opening said as a taught instruction («Ein tala, ólíkar myndir: …»), so
 # ``transitions.unmarked_turns`` can tell the block's own opening from any other instruction said first («Endurtaktu.»)
 FORM_OPENING = "form_opening"
+AFTER_AND = "og á eftir"  # #429 step 39: a contrast's second word, «Orðið breytist á eftir «elska» og á eftir «fyrir».», of words the learner has
 GENDER_OF = {v: g for g, v in VOICE_OF.items()}
 
 
@@ -1457,7 +1458,7 @@ class Builder:
         # lesson 62 («the explanation of the forms seemed to start abruptly»): the block opens with a line of its own, as the number, noun and
         # subject choices do («One number, different forms: …»), before what changes the form («After «þarf», the word changes.»)
         self._instruct(sc, ex, "contrast_intro", frame=True, role=FORM_OPENING)  # #429 step 26: «Eitt nafnorð, tvær myndir.» once taught
-        self._speak_note_text(sc, ex, contrast.lead)
+        self._after_line(sc, ex, contrast)
         self._beat(sc, ex)
         for ln, like in zip(contrast.lines, likes):
             self._speak(sc, ex, ln.target)
@@ -1535,6 +1536,24 @@ class Builder:
             self._speak_note_text(sc, ex, line)
         else:
             self._speak(sc, ex, form)
+
+    def _after_line(self, sc: Script, ex: Exercise, contrast) -> None:
+        """A contrast's lead. One that names the words the form changes after («After «leita að», the word changes.», ``Contrast.after``) is said
+        «Orðið breytist á eftir» and the words once taught (#429 step 39: the most frequent fixed English line left after step 38; the learner has
+        «breytist» from step 29), a second word after «og á eftir», with the authored lead after it while ``command_support`` holds. Any other lead,
+        and this one before it is taught, is said as authored, in the learner's language."""
+        item = self.command_item("contrast_after") if contrast.after else None
+        if item is None:
+            self._speak_note_text(sc, ex, contrast.lead)
+            return
+        self._speak(sc, ex, item.target, speaker=COMMAND_VOICE, role="command")
+        for n, word in enumerate(contrast.after):
+            if n:
+                self._speak(sc, ex, AFTER_AND, speaker=COMMAND_VOICE, role="command")
+            self._speak(sc, ex, word)
+        if self.command_support(item):
+            self._beat(sc, ex)
+            self._speak_note_text(sc, ex, contrast.lead)
 
     def _like_line(self, sc: Script, ex: Exercise, like: str) -> None:
         """The known sentence a contrast's line is like, «Like «Ég er að leita að flugvellinum.».», said «Eins og» and the sentence once taught

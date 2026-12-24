@@ -159,6 +159,8 @@ form_becomes = "becomes «{form}»."  # #429 step 29: «breytist í», said once
 noun_choice_intro = "One noun, different forms: its form follows the words around it."
 noun_choice_form = "Here it is «{form}»."  # the owner, 2026-11-16: the form, no grammatical term; #429 step 30: «Hér er það» and the form, once taught
 contrast_intro = "One noun, two forms."  # lesson 62: the contrast opens with a line of its own, as the other form work does; said as «Eitt nafnorð, tvær myndir.» once taught (#429 step 26)
+contrast_after = "After «{word}», the word changes."  # #429 step 39: a contrast's authored lead (`Contrast.after`), said «Orðið breytist á eftir» and the words once taught
+contrast_after_words = "The word changes after"  # what «Orðið breytist á eftir» says, for «It means: …» when it is taught
 contrast_like = "Like «{like}»."  # #548: the sentence a contrast's line is like, one the learner knows; #429 step 35: «Eins og» and the sentence, once taught
 contrast_answer = "Answer now."  # #429 step 17: said as «Svaraðu núna.» once taught
 # lesson 95: a pattern's word that follows its noun's gender, in a noun of each gender (``Builder.agreement_choice``)

@@ -474,6 +474,9 @@ class Contrast:
     lines: list[ContrastLine]
     by: str = "meaning"
     requires: list[str] = field(default_factory=list)
+    # #429 step 39: the words a lead of the form «After «leita að», the word changes.» names, in its order, so the lead is said «Orðið breytist á
+    # eftir» and the words once taught (``Builder._after_line``); empty for any other lead, which stays in the learner's language
+    after: list[str] = field(default_factory=list)
 
 
 CONTRAST_BY = ("meaning", "word")
@@ -965,7 +968,9 @@ def _slot_names(text: str) -> list[str]:
 # taken from, «You know this.», «Þú kannt þetta.» (``Builder.embed``, ``Builder._intro_out_of``, ``Builder._intro_construction``); step 35: the known
 # sentence a contrast's line is like, «Like «…».», «Eins og» and the sentence (``Builder._like_line``); step 37: the line before the other sentence a
 # new part is heard in, «In another sentence.», «Í annarri setningu.» (``Builder._lead_instruct``); step 38: what a conversation with set replies
-# asks and plays, «Answer when you're told what to say. Short replies …», said from its two sentences once both are taught (``Builder.dialogue``)
+# asks and plays, «Answer when you're told what to say. Short replies …», said from its two sentences once both are taught (``Builder.dialogue``);
+# step 39: a contrast's lead that names the words the form changes after, «After «…», the word changes.», «Orðið breytist á eftir» and the words
+# (``Builder._after_line``)
 COMMAND_KEYS = ("repeat", "listen", "slowly", "pick_out_again", "natural", "pick_out_answer", "listening_back", "conversation_back", "dialogue_start",
                 "say_frame", "how_say_frame", "cloze_frame", "new_frame", "number_choice_say", "form_back", "aside", "aside_end",
                 "embed_part_words", "build_up_lead", "embed_part", "from_known", "listening_intro_known",
@@ -976,7 +981,8 @@ COMMAND_KEYS = ("repeat", "listen", "slowly", "pick_out_again", "natural", "pick
                 "lesson_goal_form_lead", "closing_form_work", "dialogue_start_another", "recombine_turn_lead",
                 "recombine_build_lead", "form_work_subjects", "speak_as_m_lead", "speak_as_f_lead", "number_choice_intro", "contrast_intro",
                 "subjects_intro", "subject_verb", "with_word", "form_becomes", "noun_choice_form", "connect_next", "embed_known",
-                "contrast_like", "embed_sentence_lead", "dialogue_voiced_note", "voiced_answer", "voiced_played")
+                "contrast_like", "embed_sentence_lead", "dialogue_voiced_note", "voiced_answer", "voiced_played",
+                "contrast_after")
 PROBE_KINDS = ("price", "time", "count", "place", "duration", "number", "temperature")  # what an information probe asks to listen for (#248); "number": a number used as a name, a room, a bus, a code (#451 step 2c); "temperature" (#451 step 2d)
 # #548 step 2: the anchor frames a form points to (``Item.like``), as a native teacher gave the cases: one noun, the small word in front changed
 CASE_FRAMES = ("um", "frá", "til")
