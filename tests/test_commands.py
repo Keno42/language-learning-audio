@@ -876,6 +876,49 @@ class CommandTests(unittest.TestCase):
         b._intro_command(sc, item)
         self.assertEqual([g.text for g in sc.segments if g.type == "narrate" and g.text.startswith("It means")], ["It means: Like."])
 
+    def test_a_contrast_names_the_words_its_form_changes_after_in_icelandic_once_taught(self):
+        """#429 step 39: a contrast's lead that names the words the form changes after, «After «leita að», the word changes.», is said «Orðið
+        breytist á eftir» and the words once taught (a second word after «og á eftir»), the authored lead after it in the lesson that teaches it
+        and the next; before, and for a lead that names no such word («Going there and being there: …»), the authored lead alone."""
+        import re
+        item = next(i for i in self.cur.items if i.command == "contrast_after")
+        self.assertEqual(item.target, "Orðið breytist á eftir")
+        for c in self.cur.contrasts:
+            m = re.fullmatch(r"After «([^»]+)»(?: and after «([^»]+)»)?, the word changes\.", c.lead)
+            self.assertEqual(c.after, [w for w in m.groups() if w] if m else [], f"{c.id}: `after` names the words its lead names")
+
+        def said(c, taught_in):
+            learner = LearnerState("is", "en", "A1")
+            learner.lessons_completed = 60
+            if taught_in is not None:
+                learner.items[item.id] = ItemState(stage="meaning", successes=2, recalled=2, last_outcome="recalled", introduced_lesson=taught_in)
+            sc = Script(61, "t", "is", "en")
+            builder(self.cur, learner=learner).contrast_choice(sc, c, [""] * len(c.lines))
+            return [(g.type, g.text) for g in sc.segments if g.type != "pause"]
+
+        one = next(c for c in self.cur.contrasts if c.id == "banki_hvar_leita")
+        two = next(c for c in self.cur.contrasts if c.id == "fiskur_elska_fyrir")
+        got = said(one, 50)
+        k = got.index(("speak", item.target))
+        self.assertEqual(got[k + 1:k + 3], [("speak", "leita að"), ("speak", one.lines[0].target)], "the word, then the first sentence")
+        self.assertFalse(any(t == "narrate" and x == "After" for t, x in got), "taught two lessons ago: no English")
+        got = said(two, 50)
+        k = got.index(("speak", item.target))
+        self.assertEqual(got[k + 1:k + 4], [("speak", "elska"), ("speak", "og á eftir"), ("speak", "fyrir")])
+        got = said(one, 60)
+        k = got.index(("speak", item.target))
+        self.assertEqual(got[k + 2], ("narrate", "After"), "the lesson after: the authored lead after it")
+        got = said(one, None)
+        self.assertNotIn(("speak", item.target), got, "not taught: the authored lead as before")
+        self.assertIn(("narrate", "After"), got)
+        meaning = next(c for c in self.cur.contrasts if c.id == "hotel_going_being")
+        self.assertNotIn(("speak", item.target), said(meaning, 50), "a lead that names no word stays as authored")
+
+        b = builder(self.cur, learner=LearnerState("is", "en", "A1"))
+        sc = Script(61, "t", "is", "en")
+        b._intro_command(sc, item)
+        self.assertEqual([g.text for g in sc.segments if g.type == "narrate" and g.text.startswith("It means")], ["It means: The word changes after."])
+
     def test_a_mixed_review_goes_to_its_second_situation_in_icelandic_once_taught(self):
         """#429 step 32: a mixed review's «Now another one.», between its two situations, is said «Nú kemur annað.» once taught, the English line
         after it in the lesson that teaches it and the next; before, the English line alone."""
@@ -1389,7 +1432,8 @@ class CommandTests(unittest.TestCase):
                                  "sem_karlmadur_command", "sem_kona_command", "ein_tala_olikar_myndir_command",
                                  "eitt_nafnord_tvaer_myndir_command", "ein_sogn_adrir_gerendur_command", "sognin_er_command", "med_ordinu_command",
                                  "breytist_i_command", "her_er_thad_command", "nu_kemur_annad_command", "thu_kannt_thetta_command", "eins_og_command",
-                                 "i_annarri_setningu_command", "svaradu_thegar_command", "stutt_svor_command", "svaradu_stutt_svor_command"],
+                                 "i_annarri_setningu_command", "svaradu_thegar_command", "stutt_svor_command", "svaradu_stutt_svor_command",
+                                 "ordid_breytist_command"],
                          "lesson 54's then lesson 57's, by how often the lessons say them")
         learner = LearnerState("is", "en", "A1")
         for i in ("endurtaktu", "hlustadu"):

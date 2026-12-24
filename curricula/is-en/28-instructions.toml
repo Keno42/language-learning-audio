@@ -882,3 +882,18 @@ command = "dialogue_voiced_note"
 literal = "Answer when you are told what you are to say. Short replies like yes, no and thanks are played for you."
 literal_ja = "何を言うべきか言われたら、答えてください。はい、いいえ、ありがとうのような短い返事は、あなたのために流されます。"
 made_of = ["svaradu_thegar_command", "stutt_svor_command"]
+
+# #429 step 39: a contrast's lead that names the words its noun's form changes after, «After «leita að», the word changes.» (21 times in 21 of
+# lessons 96–125 on the replay of lesson 96's export, the most frequent fixed English line no step covers), said «Orðið breytist á eftir» and the
+# words, a sentence (lesson 85's remark), a second word after «og á eftir». It builds on «breytist í» (step 29). Candidates until native-checked (#209).
+[[items]]
+id = "ordid_breytist_command"
+kind = "phrase"
+target = "Orðið breytist á eftir"
+meaning = "the instruction \"The word changes after\""
+meaning_ja = "指示の「このあとで、形が変わります」"
+meaning_spoken = "An instruction: The word changes after"
+meaning_spoken_ja = "指示：このあとで、形が変わります"
+difficulty = 1
+topics = ["instructions"]
+command = "contrast_after"
