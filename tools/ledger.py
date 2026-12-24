@@ -14,7 +14,7 @@ family and the lesson it was first heard in, and computes:
 - the **settled run** (§9 "Governance"): settled lessons in a row, up to the latest. A settled lesson has a form, load
   not «heavy», and no twenty-point remark of a recurring family: the structural fixes hold. A new family of any class
   does not break the run (new material brings new kinds of remark), and neither does «light» (the pace answers it, H9);
-- per lesson, as an advisory: the behaviour PRs it is the first built with (``built``), flagged past two (§9 "Governance");
+- per lesson: the behaviour PRs it is the first built with (``built``), so its feedback can be read against them (§9 "Governance");
 - per development round from ``LONG_RUN_FROM``: a lesson first built with behaviour PRs names its long-run PR (``long_run``) or the
   owner's waiver (``long_run_waived``), and no more than ``LONG_RUN_SPAN`` lessons pass in a row without one (``long_run_gaps``);
   ``tests/test_docs.py`` fails on a gap: the long run moves every round unless the owner says why not (§9 "Governance", owner 2026-11-09).
@@ -34,7 +34,6 @@ from pathlib import Path
 
 LEDGER = Path(__file__).resolve().parent.parent / "docs" / "feedback" / "ledger.toml"
 CLEAN_FEEDBACKS = 3  # LD §8: three feedbacks without a remark of the same kind
-MAX_BUILT = 2  # LD §9 "Governance": at most two behaviour PRs between one lesson and the next
 # LD §9 "Governance" (owner, 2026-11-09): one of them advances the long run. From this lesson on, every lesson names its long-run PR or the
 # owner's waiver; lessons 35–51 spent every PR on remarks and the long run moved in none of them
 LONG_RUN_FROM = 53
@@ -143,11 +142,6 @@ def settled_run(reads: list[LessonRead]) -> int:
     return run
 
 
-def too_many_built(reads: list[LessonRead]) -> list[int]:
-    """The lessons that are the first built with more than ``MAX_BUILT`` behaviour PRs (advisory: nothing fails on it)."""
-    return [r.n for r in reads if r.built is not None and len(r.built) > MAX_BUILT]
-
-
 def long_run_gaps(ls: list[dict]) -> list[int]:
     """The lessons from ``LONG_RUN_FROM`` that break the long-run rule, counted by development round, not by lesson (review of #505: a weekly
     round is allowed): a lesson that is the first built with behaviour PRs (``built``) is a round's, and names its long-run PR (``long_run``)
@@ -220,12 +214,9 @@ def report(ledger: dict) -> str:
     out.append(f"settled run: {run} lesson{'s' if run != 1 else ''} up to lesson {reads[-1].n}" if reads else "settled run: no lessons")
     recorded = [r for r in reads if r.built is not None]
     if recorded:
-        over = set(too_many_built(reads))
-        out.append(f"behaviour PRs a lesson is the first built with, at most {MAX_BUILT} "
-                   f"(advisory; lessons {spans([r.n for r in recorded])}):")
+        out.append(f"behaviour PRs a lesson is the first built with (lessons {spans([r.n for r in recorded])}):")
         for r in recorded:
-            flag = f"  [more than {MAX_BUILT}]" if r.n in over else ""
-            out.append(f"  {r.n:<5} {len(r.built):<3} {', '.join(r.built) or '-'}{flag}")
+            out.append(f"  {r.n:<5} {len(r.built):<3} {', '.join(r.built) or '-'}")
     out.append(f"the long run (a PR in every round from lesson {LONG_RUN_FROM}, or the owner's waiver; at most {LONG_RUN_SPAN} lessons without one):")
     gaps = set(long_run_gaps(ls))
     for lesson in (lesson for lesson in ls if lesson["n"] >= LONG_RUN_FROM):

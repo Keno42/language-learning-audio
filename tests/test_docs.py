@@ -278,18 +278,17 @@ class LedgerToolTests(unittest.TestCase):
         self.assertEqual(self.settled_run({"n": 6, "form": "unknown"}), 0)
         self.assertEqual(self.settled_run({"n": 6, "form": False}, {"n": 7, "form": True, "load": "right"}), 1)
 
-    def test_more_than_two_behaviour_prs_in_a_lesson_is_flagged(self):
-        """An advisory: a lesson first built with three behaviour PRs is named, one with two is not, and one the ledger
-        holds no `built` for is never named."""
+    def test_each_lesson_lists_the_behaviour_prs_it_is_first_built_with(self):
+        """LD §9 "Governance" (owner, 2026-12-23): no number caps a round's behaviour PRs; the report lists each lesson's, so its feedback
+        can be read against them, and the list does not touch the settled run."""
         tool = ledger_tool()
         ls = [{"n": 6, "form": True, "load": "right", "built": ["#1", "#2"]},
               {"n": 7, "form": True, "load": "right", "built": ["#3", "#4", "#5"]},
               {"n": 8, "form": True, "load": "right", "built": []}]
-        reads = tool.read_lessons([*self.LEDGER["lesson"], *ls])
-        self.assertEqual(tool.too_many_built(reads), [7])
-        self.assertEqual(self.settled_run(*ls), 6, "the advisory does not touch the settled run")
+        self.assertEqual(self.settled_run(*ls), 6)
         text = tool.report({**self.LEDGER, "lesson": [*self.LEDGER["lesson"], *ls], "change": []})
-        self.assertIn("  7     3   #3, #4, #5  [more than 2]", text)
+        self.assertIn("  7     3   #3, #4, #5\n", text + "\n")
+        self.assertNotIn("more than", text)
         self.assertIn("  8     0   -", text)
 
     def test_the_table_has_the_section_8_columns_and_a_row_per_change(self):

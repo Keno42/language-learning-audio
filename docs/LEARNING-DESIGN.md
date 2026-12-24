@@ -1072,16 +1072,15 @@ revised by the owner after lesson 20 to fit the concept (§3) and "Good enough o
     the daily replay shows nothing already fixed coming back (length, a short item alone at
     most three times, open items practised). Slow signals (recall rates, phrase length,
     readiness) gate only the decisions that depend on them, not development.
-  - **The change rate (owner, 2026-10-31; after lesson 41).** In the fix-up phase and after it, so that each
-    lesson's feedback can tell its changes apart (§10):
-    - at most two behaviour PRs between one lesson and the next. **One advances the long run** (owner, 2026-11-09): the step
-      `docs/CURRENT-STATUS.md` names in «The long run», built whatever the remarks say. The other answers the remarks: first a
-      structural fix for a twenty-point remark of a recurring family (in one place, or one check across the course, as
-      `audiolesson/claims.py` is for framing lines, #397); then the fix for a new twenty-point remark, checked on the replay. A data PR
-      (a scene, its lines or verdicts, a native correction) is not counted. Nor is a fix for a scene that rings false (a task or line out
-      of place in its scene, the `scene-plausibility` family; owner, 2026-11-25, #599), nor the fix for a regression (something already fixed
-      coming back on the replay), which is made at once. The ledger lists the counted behaviour PRs each lesson is the first built with
-      (`built`), and `tools/ledger.py` flags more than two. From lesson 53 each round (the lesson first built with its PRs) names its
+  - **What a round builds (owner, 2026-12-23).** No number caps the behaviour PRs between one lesson and the next: a change's size
+    depends on what it changes, not on whether it is the long run's or a remark's, and a count that treats a new kind of exercise and one
+    more instruction alike holds back the small ones. So that each lesson's feedback can still tell its changes apart (§10), every
+    behaviour PR says what the learner will hear differently, and the ledger lists the behaviour PRs each lesson is the first built with
+    (`built`). **Each round advances the long run** (owner, 2026-11-09): the step `docs/CURRENT-STATUS.md` names in «The long run», built
+    whatever the remarks say. The remarks are answered alongside it: first a structural fix for a twenty-point remark of a recurring family
+    (in one place, or one check across the course, as `audiolesson/claims.py` is for framing lines, #397); then the fix for a new
+    twenty-point remark, checked on the replay; the fix for a regression (something already fixed coming back on the replay) is made at
+    once. A data PR (a scene, its lines or verdicts, a native correction) is not a behaviour PR. From lesson 53 each round (the lesson first built with its PRs) names its
       long-run PR (`long_run`) or the owner's waiver with its reason (`long_run_waived`), and no more than seven lessons pass in a row
       without one, so a weekly round is allowed and a week with none is not; `tests/test_docs.py` fails otherwise: the round's docs
       cannot merge until the long run has moved or the owner has said why not. Lessons 35–51 spent every PR on remarks: #429, #428,
@@ -1101,7 +1100,7 @@ revised by the owner after lesson 20 to fit the concept (§3) and "Good enough o
   - **Priorities (owner, 2026-10-14; restated 2026-11-09).** The aim is the learner's accomplishment over the long run: their time and
     life are limited, and what they can do at the end is what the lessons are for. The daily lesson and its feedback keep it going, and a
     lesson that jars loses the learner, so the remarks are answered; but they do not set the agenda alone. Each round builds one step of
-    the long run (the change rate above) and answers the remarks with the other. A remark is ranked by how often its cause will recur on
+    the long run ("What a round builds" above) and answers the remarks alongside it. A remark is ranked by how often its cause will recur on
     the replay and what a fix costs, not by its place in the feedback: the first remark is not always the largest. The owner's proposals
     are checked against the same aim, and so are the learner's, which may be short-term. Effort (and model tokens) goes first to changes
     whose result tests a hypothesis that matters. "Now" (`docs/CURRENT-STATUS.md`) holds the long run's order and step, then the
@@ -1122,9 +1121,9 @@ revised by the owner after lesson 20 to fit the concept (§3) and "Good enough o
 - **Every change is an experiment with a prediction.** State the hypothesis (§4), what
   should move in which signal (§6) and when it will be checked. At the check, keep the
   change, revert it or extend it, and write down which.
-- **Few changes at a time.** With one learner, two simultaneous changes can't be told apart.
-  §9 "Governance" sets the rate: at most two behaviour PRs between one lesson and the next, one of them the long run's,
-  in the fix-up phase and after it, and two lever changes a week once the phase has ended.
+- **Changes told apart by what they change.** With one learner, two changes that touch the same part of a lesson can't be told
+  apart. Each behaviour PR says what the learner will hear differently, and the ledger names the PRs each lesson is the first built
+  with (§9 "Governance": no number caps them; a lever change is still at most two a week once the fix-up phase has ended).
 - **Waiting is not a task.** A read that needs several lessons of data never sits in the queue
   of work ahead of development; it accumulates alongside the daily read (§1).
 - **An owner request is evidence of a need.** Restate the need in terms of §3 and §4 as a classification of what it covers,
