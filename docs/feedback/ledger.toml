@@ -1511,6 +1511,13 @@ family = "easy-substitution"
 class = "twenty"
 answered_by = ["#806"]
 
+[[lesson]]
+n = 96
+form = true
+load = "light"
+built = ["#805"]
+long_run = ["#805"]
+
 # Built changes: the rows of the §8 table after lesson 50, in its order
 
 [[change]]
@@ -2975,3 +2982,9 @@ title = "a pattern's word that follows its noun's gender set as a choice: one co
 issue = ["#803"]
 pr = ["#806"]
 family = "easy-substitution"
+
+[[change]]
+title = "a contrast's lead «After «…», the word changes.» said «Orðið breytist á eftir» and the words once taught (#429 step 39: #811)"
+issue = ["#429"]
+pr = ["#811"]
+family = "instruction-language"

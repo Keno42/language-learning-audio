@@ -151,6 +151,10 @@ In order:
    replies like yes, no and thanks are played for you.» (19 times in lessons 95–124 on the replay of lesson 95's export, the most frequent fixed English
    line no step covered), said from two sentences, each taught alone: «Svaraðu þegar þér er sagt hvað þú átt að segja.» and «Stutt svör eins og já, nei
    og takk eru spiluð fyrir þig.»; taught in lessons 111 and 112 on that replay, lessons 95–110 unchanged.
+   Lesson 96 (LLA `799beee`, the first built with #805, which did not play) taught «Búðu til setninguna.» and said 181 instructor lines in Icelandic,
+   with no remark on them. **Step 39 (#811):** a contrast's lead that names the words its noun's form changes after, «After «leita að», the word
+   changes.» (21 times in 21 of lessons 96–125 on the replay of lesson 96's export, the most frequent fixed English line no step covered), said
+   «Orðið breytist á eftir» and the words once taught, a second word after «og á eftir»; taught in lesson 113 on that replay, lessons 96–112 unchanged.
 2. **Forms as choices (#528, owner 2026-11-12).** «New material should not be more numbers, colours and words to memorise; I want to feel a
    coach who makes me choose the right case and the right verb form.» The course itself is one-sided: of 256 sentences that open with a
    subject pronoun, 207 say «ég»; «vilja», «þurfa» and «eiga» exist in one form; the learner has two forms of three nouns. **Built, step 1 (#531):** the

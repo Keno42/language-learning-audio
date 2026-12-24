@@ -1,6 +1,6 @@
 # Evidence of older lessons (archive of LEARNING-DESIGN §5)
 
-This file holds §5.1–§5.81 (lessons 1–92), moved from `docs/LEARNING-DESIGN.md` §5 since 2026-10-15 with only their
+This file holds §5.1–§5.82 (lessons 1–93), moved from `docs/LEARNING-DESIGN.md` §5 since 2026-10-15 with only their
 references fixed. Older subsections move here as new ones are written (LEARNING-DESIGN §10 "Documents"), under their
 own numbers, so a reference such as "§5.14" in any document finds it here. These are a dated record: a statement about what was built or open holds for its
 lesson. Where things stand now is in LEARNING-DESIGN §4, §7 and §8.
@@ -3431,5 +3431,52 @@ and `--background ja`. It is the first lesson built with #790 (step 34), which p
 - **The other learner.** No new export since lesson 32 (2026-11-14).
 
 **This round:** the long run's step 35 (#793), the contrast's «Like «…».» said «Eins og» and the known sentence. There is no remark to answer.
+
+---
+
+### 5.82 Lesson 93: the first lesson built with #793
+
+Lesson 93 was generated with LLA `4b46df3` (main with #793 and #794), the bot at site_update_notifier `0e58c99`, `--instructions gradual`
+and `--background ja`. It is the first lesson built with #793 (step 35), which did not play yet: «Eins og» is taught around lesson 109.
+
+**The rebuild.** On `4b46df3`, with a stand-in trip profile in the scenario order the lesson used, it is the same lesson: 116 of 116 exercises and
+31.0 minutes, with the same transcript except for the pronunciation notes the replay leaves out.
+
+| | lesson 93 |
+|---|---|
+| length | 31.0 min, 116 exercises |
+| new items; new components, weighted (target) | 6; 6 (6), «Æfing dagsins aftur.» taught among them |
+| theme (level) | meet (4), **with 1 of its 6 new items inside it** («Hvar eigum við að hittast?»), and farewell 3 as the second new level; the other new items were two hotel-noise lines, «Geturðu pantað leigubíl fyrir mig?» and «Er hált úti?» |
+| the last lesson's new items in the review | lesson 92's: **4 of 5 recalled**; «Ég verð þá bara inni.» not recalled |
+| earlier failures at their latest ask | «Takk kærlega fyrir aðstoðina.» **recalled** (its second ask); «Þarf ég að klæða mig vel?» **not recalled again** (its second ask, after five practices in lesson 92); «Er leiðsögn á ensku?» hesitated |
+| items reviewed / due | 55 reviewed; all 53 due at the start fitted (96 due by date) |
+| instruction lines in Icelandic | 130 (lesson 92: 138) |
+| feedback form: load; friction; note | **right**; none; no note |
+| «sooner» | none |
+
+- **No remark.** Lessons 76–93 are eighteen «right» in a row, and lesson 93 is the second in a row with no note, no friction tick and no remark.
+  The bot showed two candidates, and the learner confirmed neither: «Æfing dagsins aftur.» last heard at 38 seconds, and «Geturðu pantað leigubíl fyrir
+  mig?» with no late recall. The first candidate misreads the lesson: «Æfing dagsins aftur.» is said again in the closing (30:44).
+- **What played.** #793 did not play: «Eins og» is taught around lesson 109. «Æfing dagsins aftur.» (step 20's line) was taught as the new
+  instruction and said again before the closing's question, with no remark. It is the same kind of label as «Æfing dagsins:», remarked after
+  lesson 91 (step 34). #429's rule applies: a heading is reworded once it draws a remark.
+- **The pace (H9).** Lesson 92's new items, at a target of 6, were recalled 4 of 5. «Ég verð þá bara inni.» was not recalled, and the new
+  instruction was. Of lesson 91's two failures, «Takk kærlega fyrir aðstoðina.» was recalled at its second ask. «Þarf ég að klæða mig vel?», marked «sooner»
+  after lessons 91 and 92, failed again after five practices in lesson 92. This is #579's family: a long line failing the first nights, not
+  for want of practice. Its next ask is 2026-12-22. The target stays at 6.
+  - **Recall after a gap** stays above #579's 85%: 90% at 3–6 days (72 of 80), 95% at 7–13 (88 of 93), 87% at 14+ (106 of 122).
+- **New material in its scene (H4, H5, #327).** Meet 4 held 1 of the day's 6 new items.
+  - On the replay of this export, on main, the played level holds the day's new items in 7 of lessons 93–122: 93, 97, 98, 99, 106, 112 and 115.
+    Supermarket 5 in lesson 98 holds 9 of its 20.
+  - The last new level (small talk 11) plays in lesson 114; lesson 92's replay said 113.
+  - From lesson 115 on, #782 plays the levels with the learner's weak items: bar 2, café 4, supermarket 4, café 2 …
+- **The long run, #429.** On the replay of this export, on main, the most frequent fixed English instruction left is the opening of a known
+  conversation that plays the learner's set replies: «The conversation again. Answer when you're told what to say. …» and, after it, «The conversation
+  again.». It is said 21 times in 15 of lessons 93–122, though the learner has «Samtalið aftur.» for it (step 9).
+  - Step 36 (#795) says «Samtalið aftur.» there. It needs no new item and is heard from lesson 95 on that replay.
+  - «In another sentence.» (13 times in 10 lessons), named as step 36's candidate after lesson 92, becomes step 37's.
+- **The other learner.** No new export since lesson 32 (2026-11-14).
+
+**This round:** the long run's step 36 (#795), a known conversation that plays set replies opens on «Samtalið aftur.». There is no remark to answer.
 
 ---
