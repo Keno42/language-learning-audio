@@ -743,3 +743,48 @@ source = "#700"
 pattern = "hlaða því upp hérna"
 by = "native"
 source = "#700"
+
+[[attested]]
+pattern = "en ég hlakka til að sjá …"
+by = "learner"
+source = "#700"
+
+[[attested]]
+pattern = "er hægt að drekka …"
+by = "learner"
+source = "#700"
+
+[[attested]]
+pattern = "þarf ég að kaupa …"
+by = "learner"
+source = "#700"
+
+[[attested]]
+pattern = "svolítið sérstakt"
+by = "native"
+source = "#700"
+
+[[attested]]
+pattern = "skrá sig í áfangann"
+by = "native"
+source = "#700"
+
+[[attested]]
+pattern = "það hlýtur að vera …"
+by = "native"
+source = "#700"
+
+[[attested]]
+pattern = "snjóaði í nótt"
+by = "native"
+source = "#700"
+
+[[attested]]
+pattern = "hægt að drekka vatn úr krananum"
+by = "native"
+source = "#700"
+
+[[attested]]
+pattern = "ég hef aldrei þurft að …"
+by = "native"
+source = "#700"
