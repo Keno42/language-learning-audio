@@ -64,6 +64,17 @@ topics = ["likes"]
 text = "The word «gaman» is fun itself, and it comes in set ways of saying things. «Gaman að sjá þig.» «Ég hef gaman af tónlist.» «Mér finnst gaman að synda.» The word «skemmtilegt» says that something or someone is fun, and it changes with what it describes. «Þetta er skemmtilegt.» «Þetta er skemmtileg bók.»"
 text_ja = "«gaman» という言葉は「楽しみ」そのもので、決まった言い方で使います。«Gaman að sjá þig.» «Ég hef gaman af tónlist.» «Mér finnst gaman að synda.» «skemmtilegt» という言葉は、物や人が「楽しい」と説明する言葉で、説明するものによって形が変わります。«Þetta er skemmtilegt.» «Þetta er skemmtileg bók.»"
 
+# #814: «vont» (lesson 96) and «slæmt» (lesson 97) both say bad, of the same shark; said once where both are met, each in the phrases it comes in.
+# Both words often fit, so the note names their phrases, not a rule; «vont veður» (known since lesson 49) is asked after it
+[[notes]]
+id = "vont_slaemt"
+milestone = true
+items = ["thetta_er_vont", "thetta_er_ekki_svo_slaemt"]
+transfer_items = ["vont_vedur"]
+topics = ["food", "adjectives"]
+text = "Two words for bad. Often either fits, and each comes in its own ways of saying things. Food that tastes bad: «Þetta er vont.» Not as bad as you feared: «Þetta er ekki svo slæmt.» And bad weather, as you know: «vont veður»"
+text_ja = "「悪い」を表す言葉が二つあります。どちらでも言えることも多く、それぞれ決まった言い方で使います。まずい食べ物には：«Þetta er vont.» 思ったほど悪くないときは：«Þetta er ekki svo slæmt.» そして、知っているとおり、悪い天気は：«vont veður»"
+
 [[notes]]
 id = "tvo_l"
 items = ["fjall", "eldfjall", "jokull"]
