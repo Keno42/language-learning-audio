@@ -568,6 +568,42 @@ class CommandTests(unittest.TestCase):
         self.assertEqual(framed("en", "Your turn. Say: I need a taxi.", taught=("segdu_command",))[0],
                          ("narrate", "Your turn."), "not taught: the English as before")
 
+    def test_a_new_recombination_s_lead_is_said_in_icelandic_once_taught(self):
+        """#429 step 40: a new recombination's lead, «Now something you haven't heard yet.», opens «Nú kemur setning sem þú hefur ekki heyrt.»
+        before «Segðu:», with the English after it in the lesson that teaches it and the next; before a scene's line it is said alone, with a beat."""
+        item = next(i for i in self.cur.items if i.command == "recombine_new_lead")
+
+        def framed(lang, text, taught=("segdu_command", item.id), introduced=50, scene=False):
+            cur = load_curriculum(ROOT / "curricula" / "is-en", known_lang=lang)
+            learner = LearnerState("is", lang, "A1")
+            learner.lessons_completed = 60
+            for i in taught:
+                learner.items[i] = ItemState(stage="meaning", successes=2, recalled=2, last_outcome="recalled",
+                                             introduced_lesson=introduced if i == item.id else 50)
+            sc = Script(1, "t", "is", lang)
+            b = builder(cur, lang, learner)
+            ex = sc.new_exercise("generative", "recombine", [], "x")
+            if scene:
+                b.lead_line(sc, ex, text, alone=True)
+            else:
+                b._narr(sc, ex, text)
+            return [(g.type, g.text) for g in sc.segments if g.type != "pause"]
+
+        en, ja = Prompts.load("en"), Prompts.load("ja")
+        self.assertEqual(en.get("recombine_new"), en.get("recombine_new_lead") + " Say: {meaning}", "the lead is the cue's own words")
+        self.assertEqual(ja.get("recombine_new"), ja.get("recombine_new_lead") + "「{meaning}」と言ってください。")
+        self.assertEqual(framed("en", "Now something you haven't heard yet. Say: I need a taxi."),
+                         [("speak", item.target), ("speak", "Segðu:"), ("narrate", "I need a taxi.")])
+        self.assertEqual(framed("ja", "まだ聞いたことのない文です。「タクシーが必要です」と言ってください。"),
+                         [("speak", item.target), ("speak", "Segðu:"), ("narrate", "「タクシーが必要です」")])
+        self.assertEqual(framed("en", "Now something you haven't heard yet. Say: I need a taxi.", introduced=61),
+                         [("speak", item.target), ("narrate", "Now something you haven't heard yet."), ("speak", "Segðu:"),
+                          ("narrate", "I need a taxi.")], "the lesson after the one that teaches it: the English follows")
+        self.assertEqual(framed("en", "Now something you haven't heard yet. Say: I need a taxi.", taught=("segdu_command",))[0],
+                         ("narrate", "Now something you haven't heard yet."), "not taught: the English as before")
+        self.assertEqual(framed("en", "Now something you haven't heard yet.", scene=True), [("speak", item.target)],
+                         "before a scene's line, which takes the place of «Say: …»: the phrase alone")
+
     def test_a_recombine_cue_s_put_it_together_is_said_in_icelandic_once_taught(self):
         """#429 step 23: the recombine cue's other lead, «Put it together yourself.», opens «Búðu til setninguna.» ('make the sentence',
         words that name no listener's gender) before «Segðu:», with the English after it in the lesson that teaches it and the next."""
@@ -1433,7 +1469,7 @@ class CommandTests(unittest.TestCase):
                                  "eitt_nafnord_tvaer_myndir_command", "ein_sogn_adrir_gerendur_command", "sognin_er_command", "med_ordinu_command",
                                  "breytist_i_command", "her_er_thad_command", "nu_kemur_annad_command", "thu_kannt_thetta_command", "eins_og_command",
                                  "i_annarri_setningu_command", "svaradu_thegar_command", "stutt_svor_command", "svaradu_stutt_svor_command",
-                                 "ordid_breytist_command"],
+                                 "ordid_breytist_command", "setning_sem_thu_hefur_ekki_heyrt_command"],
                          "lesson 54's then lesson 57's, by how often the lessons say them")
         learner = LearnerState("is", "en", "A1")
         for i in ("endurtaktu", "hlustadu"):

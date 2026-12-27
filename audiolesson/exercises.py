@@ -164,9 +164,10 @@ class NoAllowedSentence(Exception):
 # to say:», a new item's «Something new.»); not a note, whose prose stays as written
 CUE_FRAME_KINDS = frozenset({"recall", "generative", "intro", "model", "embed", "connect"})
 # #429: a cue's lead with a phrase of its own (``Builder.lead_line``): «Use it in a sentence.» (step 14), «Your turn.» (step 22), «Put it
-# together yourself.» (step 23) and the speaker's form, «As a man:» / «As a woman:» (step 25), each the most frequent English cue lead left on the
-# replay when it was chosen
-LEAD_COMMANDS = ("recombine_vocab_again_lead", "recombine_turn_lead", "recombine_build_lead", "speak_as_m_lead", "speak_as_f_lead")
+# together yourself.» (step 23), the speaker's form, «As a man:» / «As a woman:» (step 25), and «Now something you haven't heard yet.» (step 40),
+# each the most frequent English cue lead left on the replay when it was chosen
+LEAD_COMMANDS = ("recombine_vocab_again_lead", "recombine_turn_lead", "recombine_build_lead", "speak_as_m_lead", "speak_as_f_lead",
+                 "recombine_new_lead")
 # #429 step 25: the speaker's form that can open another lead («As a woman: Put it together yourself.»), each said as a phrase of its own once taught
 SPEAKER_LEADS = ("speak_as_m_lead", "speak_as_f_lead")
 
