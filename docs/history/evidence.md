@@ -1,6 +1,6 @@
 # Evidence of older lessons (archive of LEARNING-DESIGN §5)
 
-This file holds §5.1–§5.82 (lessons 1–93), moved from `docs/LEARNING-DESIGN.md` §5 since 2026-10-15 with only their
+This file holds §5.1–§5.83 (lessons 1–94), moved from `docs/LEARNING-DESIGN.md` §5 since 2026-10-15 with only their
 references fixed. Older subsections move here as new ones are written (LEARNING-DESIGN §10 "Documents"), under their
 own numbers, so a reference such as "§5.14" in any document finds it here. These are a dated record: a statement about what was built or open holds for its
 lesson. Where things stand now is in LEARNING-DESIGN §4, §7 and §8.
@@ -3478,5 +3478,54 @@ and `--background ja`. It is the first lesson built with #793 (step 35), which d
 - **The other learner.** No new export since lesson 32 (2026-11-14).
 
 **This round:** the long run's step 36 (#795), a known conversation that plays set replies opens on «Samtalið aftur.». There is no remark to answer.
+
+---
+
+### 5.83 Lesson 94: the first lesson built with #795
+
+Lesson 94 was generated with LLA `0da0d80` (main with #795 and the trust-check data #796, #798–#800), the bot at site_update_notifier
+`9bde221`, `--instructions gradual` and `--background ja`. It is the first lesson built with #795 (step 36), which did not play yet: no known
+conversation that plays set replies came in it.
+
+**The rebuild.** On `0da0d80`, with a stand-in trip profile in the scenario order the lesson used, it is the same lesson: 121 of 121 exercises and
+30.9 minutes, with the same transcript except for the pronunciation notes the replay leaves out.
+
+| | lesson 94 |
+|---|---|
+| length | 30.9 min, 121 exercises |
+| new items; new components, weighted (target) | 9; 6 (6), «Nú kemur annað stutt samtal.» taught among them |
+| theme (level) | holidays (3), **with none of its 9 new items inside it**, and the pool's fourth as the second new level; the new items were a museum shop question, the parcel box («Ég held að þessi passi.»), «Mér finnst spennandi að vera á Íslandi.», a time, «En hjá þér?», «Hvaða dagur er í dag?» and spikes for the shoes |
+| the last lesson's new items in the review | lesson 93's: **6 of 6 recalled** |
+| earlier failures at their latest ask | «Þarf ég að klæða mig vel?» **recalled** (its third ask); «Ég verð þá bara inni.» **recalled** (its second) |
+| items reviewed / due | 58 reviewed; all 59 due at the start fitted (106 due by date) |
+| instruction lines in Icelandic | 153 (lesson 93: 130) |
+| feedback form: load; friction; note | **right**; none; no note |
+| «sooner» | none |
+
+- **No remark.** Lessons 76–94 are nineteen «right» in a row, and lesson 94 is the third in a row with no note, no friction tick and no remark.
+  The bot showed five candidates, and the learner confirmed none: «Nú kemur annað stutt samtal.» last heard at 39 seconds, and four items with no late
+  recall. The first misreads the lesson: the line opened holidays 3 at 4:59, right after daily 3's conversation.
+- **A grammar question through the bot** on «Ég held að þessi passi.»: what each of «að», «þessi» and «passi» means and does. The item has no
+  note, and its build-up said the words with no meaning for each. It is the bot's to answer, as lesson 86's question on «heita» and «næstum» was;
+  the support requests since lesson 40 are about a word's form or its pronunciation (form-why's cause), and none says the lesson was harder for it.
+- **What played.** #795 did not play: lesson 94 heard two known conversations without set replies, which already opened on «Samtalið aftur.».
+- **The pace (H9).** Lesson 93's new items, at a target of 6, were recalled 6 of 6. «Þarf ég að klæða mig vel?», which failed at its first two asks
+  after lessons 91 and 92, was recalled at its third; «Ég verð þá bara inni.» at its second. #579's family read as before: the first nights fail, the
+  line holds once relearned. The target stays at 6.
+  - **Recall after a gap** stays above #579's 85%: 90% at 3–6 days (73 of 81), 95% at 7–13 (89 of 94), 87% at 14+ (109 of 125).
+- **New material in its scene (H4, H5, #327).** Holidays 3 held none of the day's 9 new items.
+  - On the replay of this export, on main, the played level holds the day's new items in 4 of lessons 94–123 (97, 100, 112, 114):
+    supermarket 5 in lesson 97 holds 8 of its 21, and bar 2 in lesson 114, the first level #782 chooses, 1 of its 11. None in lessons 94–96, 98, 99,
+    101–111 and 113.
+  - The last new level (small talk 11) plays in lesson 113; lesson 93's replay said 114.
+- **The long run, #429.** On the replay of this export, on main, «In another sentence.», the line before the other sentence a new part is heard in,
+  is said 15 times in 13 of lessons 94–123: the most frequent fixed English line no step covers. The more frequent English lines («With», «becomes»,
+  «You know this.», «The verb is», «Said of a woman:» …) have their Icelandic and are English only until taught.
+  - Step 37 (#801) says it «Í annarri setningu.» once taught: lesson 110 teaches it on that replay, lessons 94–109 are unchanged.
+  - The guide after «Samtalið aftur.» in a scene that plays set replies («Answer when you're told what to say. …», 22 times in 30 lessons) is
+    step 38's candidate: a guide, not an instruction, it needs a new item.
+- **The other learner.** No new export since lesson 32 (2026-11-14).
+
+**This round:** the long run's step 37 (#801), «In another sentence.» said «Í annarri setningu.» once taught. There is no remark to answer.
 
 ---

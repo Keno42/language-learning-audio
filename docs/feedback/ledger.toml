@@ -1518,6 +1518,20 @@ load = "light"
 built = ["#805"]
 long_run = ["#805"]
 
+[[lesson]]
+n = 97
+form = true
+load = "right"
+built = ["#806", "#811"]
+long_run = ["#811"]
+
+[[lesson.remarks]]
+who = "main"
+text = "(A question through the bot on «Þetta er ekki svo slæmt.».) How does it differ from «vont»? (Lesson 96 taught «Þetta er vont.», the shark tastes bad, and lesson 97 «Þetta er ekki svo slæmt.», the same shark not so bad, and nothing in either says what tells the two words for bad apart; the learner also marked the line «sooner», hard to remember. #814.)"
+family = "form-why"
+class = "twenty"
+answered_by = ["#816"]
+
 # Built changes: the rows of the §8 table after lesson 50, in its order
 
 [[change]]
@@ -2987,4 +3001,10 @@ family = "easy-substitution"
 title = "a contrast's lead «After «…», the word changes.» said «Orðið breytist á eftir» and the words once taught (#429 step 39: #811)"
 issue = ["#429"]
 pr = ["#811"]
+family = "instruction-language"
+
+[[change]]
+title = "a new recombination's lead «Now something you haven't heard yet.» said «Nú kemur setning sem þú hefur ekki heyrt.» once taught (#429 step 40: #815)"
+issue = ["#429"]
+pr = ["#815"]
 family = "instruction-language"

@@ -155,6 +155,10 @@ In order:
    with no remark on them. **Step 39 (#811):** a contrast's lead that names the words its noun's form changes after, «After «leita að», the word
    changes.» (21 times in 21 of lessons 96–125 on the replay of lesson 96's export, the most frequent fixed English line no step covered), said
    «Orðið breytist á eftir» and the words once taught, a second word after «og á eftir»; taught in lesson 113 on that replay, lessons 96–112 unchanged.
+   Lesson 97 (LLA `9d144dc`, the first built with #811, which did not play) taught «Setning sem þú kannt, um einhvern annan.» and said 172 instructor
+   lines in Icelandic, with no remark on them. **Step 40 (#815):** a new recombination's lead, «Now something you haven't heard yet.» (12 times in 11 of
+   lessons 97–126 on the replay of lesson 97's export, the most frequent cue lead left in English), said «Nú kemur setning sem þú hefur ekki heyrt.»
+   before «Segðu:» once taught; taught in lesson 114 on that replay, lessons 97–113 unchanged.
 2. **Forms as choices (#528, owner 2026-11-12).** «New material should not be more numbers, colours and words to memorise; I want to feel a
    coach who makes me choose the right case and the right verb form.» The course itself is one-sided: of 256 sentences that open with a
    subject pronoun, 207 say «ég»; «vilja», «þurfa» and «eiga» exist in one form; the learner has two forms of three nouns. **Built, step 1 (#531):** the
