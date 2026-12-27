@@ -28,7 +28,7 @@ COMMANDS = ["endurtaktu", "hlustadu", "haegt_command", "hlustadu_aftur", "edlile
             "eitt_nafnord_tvaer_myndir_command", "ein_sogn_adrir_gerendur_command", "sognin_er_command", "med_ordinu_command", "breytist_i_command",
             "her_er_thad_command", "nu_kemur_annad_command", "thu_kannt_thetta_command", "eins_og_command",
             "i_annarri_setningu_command", "svaradu_thegar_command", "stutt_svor_command", "svaradu_stutt_svor_command",
-            "ordid_breytist_command"]
+            "ordid_breytist_command", "setning_sem_thu_hefur_ekki_heyrt_command"]
 
 
 class InstructionChoiceTests(unittest.TestCase):

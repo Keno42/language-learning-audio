@@ -897,3 +897,19 @@ meaning_spoken_ja = "指示：このあとで、形が変わります"
 difficulty = 1
 topics = ["instructions"]
 command = "contrast_after"
+
+# #429 step 40: the lead of a new recombination's cue, «Now something you haven't heard yet.» («… Say: …», `recombine_new`, and before a scene's
+# line; 12 times in 11 of lessons 97–126 on the replay of lesson 97's export, the most frequent cue lead left in English), said «Nú kemur setning sem
+# þú hefur ekki heyrt.» ('now comes a sentence you have not heard') before «Segðu:»: it builds on «Nú kemur annað.» (step 32) and «Setning sem þú
+# kannt» (step 24). Candidates until native-checked (#209).
+[[items]]
+id = "setning_sem_thu_hefur_ekki_heyrt_command"
+kind = "phrase"
+target = "Nú kemur setning sem þú hefur ekki heyrt."
+meaning = "the instruction \"Now something you haven't heard yet\""
+meaning_ja = "指示の「まだ聞いたことのない文です」"
+meaning_spoken = "An instruction: Now something you haven't heard yet"
+meaning_spoken_ja = "指示：まだ聞いたことのない文です"
+difficulty = 1
+topics = ["instructions"]
+command = "recombine_new_lead"
